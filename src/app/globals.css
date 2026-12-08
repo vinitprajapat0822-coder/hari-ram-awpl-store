@@ -1398,7 +1398,7 @@ h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; }
 body { font-size: var(--font-body); line-height: var(--line-body); }
 small, .text-sm { line-height: 1.5; }
 :where(a, button, input, textarea, select, [role="button"]):focus-visible,
-.focus-visible\\:amber:focus-visible {
+.focus-visible\:amber:focus-visible {
   outline: 2px solid #FFB300 !important;
   outline-offset: 2px !important;
 }
