@@ -66,6 +66,15 @@ test("core customer routes remain horizontally contained on phone, tablet and de
   }
 });
 
+test("initial category centring never scrolls the document vertically", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  await expect(page.locator("#catalogue-categories")).toBeVisible();
+
+  await expect.poll(() => page.evaluate(() => Math.abs(window.scrollY)), { timeout: 1500 }).toBeLessThanOrEqual(1);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
 test("catalogue sorting supports all visible sort modes", async ({ page }) => {
   await page.goto("./");
   const sort = page.getByRole("combobox", { name: "Sort products" });

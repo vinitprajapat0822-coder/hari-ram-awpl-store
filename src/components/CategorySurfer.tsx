@@ -11,8 +11,22 @@ export default function CategorySurfer({ categories, activeCategory, onSelect }:
 
   useEffect(() => {
     const activeButton = buttonRefs.current.get(activeCategory);
+    const container = activeButton?.parentElement;
+    if (!activeButton || !container) return;
+
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    activeButton?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest", inline: "center" });
+    const containerRect = container.getBoundingClientRect();
+    const buttonRect = activeButton.getBoundingClientRect();
+    const targetLeft = container.scrollLeft + buttonRect.left - containerRect.left -
+      (container.clientWidth - activeButton.offsetWidth) / 2;
+
+    // Centre the active category horizontally without scrolling the page
+    // vertically to reach a chip that sits below the hero section.
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      top: container.scrollTop,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
   }, [activeCategory]);
 
   return (
