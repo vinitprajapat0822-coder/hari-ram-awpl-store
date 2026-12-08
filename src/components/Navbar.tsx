@@ -128,7 +128,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 min-[900px]:flex">
             <span className="mr-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">{t("productCatalogue")}</span>
             <nav aria-label={t("productCatalogue")} className="flex items-center gap-1">
               {navigation.map((item) => {
@@ -167,7 +167,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-3 z-50 px-4 md:hidden">
+      <div className="pointer-events-none fixed inset-x-0 bottom-3 z-50 px-4 min-[900px]:hidden">
         <nav
           ref={dockRef}
           aria-label={t("navCatalogue")}
