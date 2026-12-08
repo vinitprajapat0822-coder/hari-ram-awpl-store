@@ -54,7 +54,7 @@ export default function CartPage() {
             <Link href="/" className="hero-cta focus-visible:amber mt-6 min-h-11">{t("browseProducts")} <ArrowLeft className="rotate-180" size={15} aria-hidden="true" /></Link>
           </GlassCard>
         ) : (
-          <div className="grid items-start gap-5 md:grid-cols-[1fr_290px]">
+          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_290px]">
             <div className="space-y-3">
               {cart.map((item) => {
                 const name = lang === "hi" && item.product.nameHi ? item.product.nameHi : item.product.name;
@@ -92,7 +92,7 @@ export default function CartPage() {
               })}
             </div>
 
-            <GlassCard className="rounded-[22px] p-5 md:sticky md:top-24">
+            <GlassCard className="rounded-[22px] p-5 lg:sticky lg:top-24">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-200/85">{t("orderSummary")}</p>
               <div className="mt-4 flex items-center justify-between text-sm text-white/85"><span>{t("items")}</span><span>{itemCount}</span></div>
               <div className="mt-3 flex items-center justify-between text-sm text-white/85"><span>{t("subtotalMrp")}</span><span>{formatPrice(total)}</span></div>
