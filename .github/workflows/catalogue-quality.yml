@@ -164,7 +164,7 @@ jobs:
           const cls = report.audits["cumulative-layout-shift"].numericValue;
           const lcp = report.audits["largest-contentful-paint"].numericValue;
           const metrics = {
-            formFactor: report.configSettings?.formFactor ?? "mobile",
+            formFactor: report.configSettings?.formFactor ?? "desktop",
             scores,
             cls,
             lcpMs: lcp,
@@ -200,7 +200,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: lighthouse-mobile-report
+          name: lighthouse-mobile-and-desktop-reports
           path: |
             .artifacts/lighthouse-mobile.json
             .artifacts/lighthouse-mobile-summary.json
