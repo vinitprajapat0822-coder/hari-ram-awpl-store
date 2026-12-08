@@ -1,7 +1,7 @@
 import { products, categories } from "@/data/products";
 import StorefrontClient from "@/components/StorefrontClient";
 
-const INITIAL_PRODUCTS = 12;
+const INITIAL_PRODUCTS = 8;
 const featuredProduct = products.find((product) =>
   product.status === "VERIFIED" &&
   product.imageStatus === "VERIFIED" &&
