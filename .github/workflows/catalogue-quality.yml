@@ -103,7 +103,7 @@ jobs:
           echo "Using Chromium: $CHROME_BIN"
           npm exec --yes --package=lighthouse@13.6.0 -- lighthouse \
             http://127.0.0.1:4173/hari-ram-awpl-store/ \
-            --only-categories=performance \
+            --only-categories=performance,accessibility,best-practices,seo \
             --output=json \
             --output-path=.artifacts/lighthouse-mobile.json \
             --chrome-path="$CHROME_BIN" \
@@ -111,20 +111,26 @@ jobs:
           node <<'NODE'
           const fs = require("node:fs");
           const report = JSON.parse(fs.readFileSync(".artifacts/lighthouse-mobile.json", "utf8"));
-          const performance = Math.round((report.categories.performance.score ?? 0) * 100);
+          const categories = ["performance", "accessibility", "best-practices", "seo"];
+          const scores = Object.fromEntries(categories.map((name) => [
+            name,
+            Math.round((report.categories[name]?.score ?? 0) * 100),
+          ]));
           const cls = report.audits["cumulative-layout-shift"].numericValue;
           const lcp = report.audits["largest-contentful-paint"].numericValue;
           const metrics = {
             formFactor: report.configSettings?.formFactor ?? "mobile",
-            performance,
+            scores,
             cls,
             lcpMs: lcp,
             url: report.finalDisplayedUrl,
           };
           fs.writeFileSync(".artifacts/lighthouse-mobile-summary.json", JSON.stringify(metrics, null, 2));
           console.log("LIGHTHOUSE_MOBILE_METRICS=" + JSON.stringify(metrics));
-          if (performance < 85) {
-            console.error("Lighthouse mobile Performance is below 85.");
+          const thresholds = { performance: 90, accessibility: 95, "best-practices": 95, seo: 95 };
+          const failed = Object.entries(thresholds).filter(([name, minimum]) => scores[name] < minimum);
+          if (failed.length) {
+            console.error("Lighthouse mobile category thresholds not met: " + JSON.stringify(failed));
             process.exit(1);
           }
           NODE
@@ -136,7 +142,7 @@ jobs:
         if: always() && steps.build.conclusion == 'success'
         run: |
           if [ "${{ steps.lighthouse.outcome }}" != "success" ]; then
-            echo "Lighthouse failed or mobile Performance did not reach 85. See the attached JSON report."
+            echo "Lighthouse failed or one or more mobile category thresholds were not met (Performance 90+, Accessibility/Best Practices/SEO 95+). See the attached JSON report."
             exit 1
           fi
 
