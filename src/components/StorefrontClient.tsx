@@ -28,6 +28,7 @@ type Props = {
 };
 
 const PAGE_SIZE = 24;
+type SortMode = "recommended" | "name-asc" | "price-asc" | "price-desc";
 
 export default function StorefrontClient({
   initialProducts,
@@ -48,8 +49,9 @@ export default function StorefrontClient({
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(0);
   const [page, setPage] = useState(1);
+  const [sortMode, setSortMode] = useState<SortMode>("recommended");
   const router = useRouter();
-  const { t, categoryLabel, formatNumber } = useLanguage();
+  const { lang, t, categoryLabel, formatNumber } = useLanguage();
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebouncedSearch(search), 300);
@@ -85,11 +87,27 @@ export default function StorefrontClient({
     return rankProducts(list, search).slice(0, 5);
   }, [catalogue, activeCategory, search]);
 
-  const visibleProducts = filtered.slice(0, page * PAGE_SIZE);
+  const sortedProducts = useMemo(() => {
+    if (sortMode === "recommended") return filtered;
+    const collator = new Intl.Collator(lang === "hi" ? "hi-IN" : "en-IN", {
+      sensitivity: "base",
+      numeric: true,
+    });
+    return [...filtered].sort((left, right) => {
+      if (sortMode === "name-asc") return collator.compare(
+        lang === "hi" ? left.nameHi || left.name : left.name,
+        lang === "hi" ? right.nameHi || right.name : right.name
+      );
+      if (sortMode === "price-asc") return left.mrp - right.mrp || collator.compare(left.name, right.name);
+      return right.mrp - left.mrp || collator.compare(left.name, right.name);
+    });
+  }, [filtered, lang, sortMode]);
+
+  const visibleProducts = sortedProducts.slice(0, page * PAGE_SIZE);
   const categoryPending = !search.trim() && ["Wellness", "Wellroot", "Agriculture", "Veterinary"].includes(activeCategory);
   const selectedCategory = catalogueCategories.find((category) => category.name === activeCategory);
   const resultCount = catalogueReady || search.trim() || activeCategory !== "All" ? filtered.length : productCount;
-  const hasMore = visibleProducts.length < filtered.length || (!catalogueReady && !search.trim() && activeCategory === "All");
+  const hasMore = visibleProducts.length < sortedProducts.length || (!catalogueReady && !search.trim() && activeCategory === "All");
 
   const clearFilters = () => {
     setSearch("");
@@ -180,7 +198,7 @@ export default function StorefrontClient({
               {suggestionResults.map((product, index) => (
                 <button id={"catalogue-search-option-" + index} key={product.id} type="button" role="option" aria-selected={activeSuggestion === index} onMouseDown={(event) => event.preventDefault()} onClick={() => selectSuggestion(product)} className={"flex min-h-14 w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors focus-visible:amber " + (activeSuggestion === index ? "bg-teal-200/10 text-white" : "text-white/85 hover:bg-white/[0.06]")}>
                   <span className="min-w-0">
-                    <span className="block truncate text-xs font-bold">{product.name}</span>
+                    <span className="block truncate text-xs font-bold">{lang === "hi" && product.nameHi ? product.nameHi : product.name}</span>
                     <span className="mt-1 block truncate text-[10px] text-white/55">{categoryLabel(product.category)} · {product.qty || t("notListed")}</span>
                   </span>
                   <span className="shrink-0 text-xs font-extrabold text-teal-100">{formatPrice(product.mrp)}</span>
@@ -197,11 +215,30 @@ export default function StorefrontClient({
             </Link>
           </div>
         )}
-        <div className="mb-4 flex min-h-11 items-center justify-between gap-3">
+        <div className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-3">
           <p className="text-xs font-medium text-white/75" aria-live="polite">
             {formatNumber(resultCount)} {t("resultCount")}{activeCategory !== "All" ? " · " + categoryLabel(activeCategory) : ""}
           </p>
-          {(search || activeCategory !== "All") && <button type="button" onClick={clearFilters} className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-teal-100 hover:text-teal-50 focus-visible:amber">{t("clearFilters")} <X size={13} aria-hidden="true" /></button>}
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <label htmlFor="catalogue-sort" className="sr-only">
+              {lang === "hi" ? "उत्पाद क्रमबद्ध करें" : "Sort products"}
+            </label>
+            <select
+              id="catalogue-sort"
+              value={sortMode}
+              onChange={(event) => {
+                setSortMode(event.target.value as SortMode);
+                setPage(1);
+              }}
+              className="min-h-11 max-w-full rounded-xl border border-white/10 bg-[#0a1b27] px-3 text-xs font-semibold text-white focus-visible:amber"
+            >
+              <option value="recommended">{lang === "hi" ? "अनुशंसित" : "Recommended"}</option>
+              <option value="name-asc">{lang === "hi" ? "नाम: अ से ज्ञ" : "Name: A to Z"}</option>
+              <option value="price-asc">{lang === "hi" ? "कीमत: कम से अधिक" : "Price: Low to high"}</option>
+              <option value="price-desc">{lang === "hi" ? "कीमत: अधिक से कम" : "Price: High to low"}</option>
+            </select>
+            {(search || activeCategory !== "All") && <button type="button" onClick={clearFilters} className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-teal-100 hover:text-teal-50 focus-visible:amber">{t("clearFilters")} <X size={13} aria-hidden="true" /></button>}
+          </div>
         </div>
         {filtered.length === 0 ? (
           <div className="catalogue-card rounded-[22px] px-5 py-14 text-center">

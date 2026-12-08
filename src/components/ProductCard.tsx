@@ -13,11 +13,15 @@ import { useLanguage } from "@/i18n/useLanguage";
 type Props = { product: Product; index?: number };
 
 function ProductCard({ product }: Props) {
-  const addToCart = useStore((state) => state.addToCart);
-  const toggleWishlist = useStore((state) => state.toggleWishlist);
-  const isSaved = useStore((state) => state.wishlistIds.includes(product.id));
+  // Keep each product card to one Zustand subscription instead of four.
+  // Action functions are read at event time so they do not need subscriptions.
+  const cartFlags = useStore((state) =>
+    (state.wishlistIds.includes(product.id) ? 1 : 0) |
+    (state.cart.some((item) => item.product.id === product.id) ? 2 : 0)
+  );
+  const isSaved = (cartFlags & 1) !== 0;
+  const inCart = (cartFlags & 2) !== 0;
   const [added, setAdded] = useState(false);
-  const inCart = useStore((state) => state.cart.some((item) => item.product.id === product.id));
   const { lang, t, categoryLabel } = useLanguage();
   const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
   const productDescription = lang === "hi" && product.descriptionHi ? product.descriptionHi : product.description;
@@ -27,7 +31,7 @@ function ProductCard({ product }: Props) {
 
   const handleAdd = () => {
     if (!canOrder) return;
-    addToCart(product);
+    useStore.getState().addToCart(product);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1100);
   };
@@ -41,7 +45,7 @@ function ProductCard({ product }: Props) {
     event.currentTarget.style.setProperty("--ripple-y", y + "%");
   };
 
-  const handleWishlistToggle = () => toggleWishlist(product.id);
+  const handleWishlistToggle = () => useStore.getState().toggleWishlist(product.id);
 
   return (
     <article role="group" aria-label={(lang === "hi" ? "उत्पाद " : "Product ") + productName} className="catalogue-card product-card relative flex h-full flex-col rounded-[22px] p-3 sm:p-4">

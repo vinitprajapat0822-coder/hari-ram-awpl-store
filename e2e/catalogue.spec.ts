@@ -118,8 +118,11 @@ test("product detail and cart retain the selected verified SKU", async ({ page }
   await expect(add).toBeEnabled();
   await add.click();
   await page.goto("cart/");
-  await expect(page.getByRole("heading", { name: "Your Cart" })).toBeVisible();
-  await expect(page.getByText("ASCLEPIUS WOMEN SAREE CRAPE", { exact: true })).toBeVisible();
+  // Wait for the persisted store to hydrate and the selected SKU to render.
+  // The empty-state heading "Your cart is waiting" must not satisfy this check.
+  await expect(page.getByText("ASCLEPIUS WOMEN SAREE CRAPE", { exact: true })).toBeVisible({ timeout: 10000 });
+  await expect(page.getByRole("heading", { name: "Your Cart", exact: true })).toBeVisible();
+  await expect(page.getByText("Your cart is waiting", { exact: true })).toHaveCount(0);
   await expect(page.getByText("1 NUMBER", { exact: true })).toBeVisible();
 });
 
