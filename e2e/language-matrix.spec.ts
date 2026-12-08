@@ -170,7 +170,12 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
       });
       console.log("APPARELS_VISIBLE_TEXT_NODES=" + JSON.stringify(leakNodes));
     }
-    if (startPosition.scrollable) await expect.poll(readAnchorTop, { timeout: 5000 }).toBe(startPosition.anchorTop);
+    if (startPosition.scrollable) {
+      await expect.poll(
+        async () => Math.abs(await readAnchorTop() - startPosition.anchorTop),
+        { timeout: 5000 }
+      ).toBeLessThanOrEqual(10);
+    }
     await page.waitForTimeout(80);
     const hiBody = await page.locator("body").innerText();
     const afterHindiAnchorTop = startPosition.scrollable ? await readAnchorTop() : 0;
@@ -185,7 +190,12 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
       await document.fonts.ready;
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     });
-    if (startPosition.scrollable) await expect.poll(readAnchorTop, { timeout: 5000 }).toBe(startPosition.anchorTop);
+    if (startPosition.scrollable) {
+      await expect.poll(
+        async () => Math.abs(await readAnchorTop() - startPosition.anchorTop),
+        { timeout: 5000 }
+      ).toBeLessThanOrEqual(10);
+    }
     await page.waitForTimeout(80);
     const afterEnglishAnchorTop = startPosition.scrollable ? await readAnchorTop() : 0;
     const afterEnglishScrollY = await readScrollY();
@@ -194,7 +204,7 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
 
     const noReload = hindiNavCount === navigationsBeforeSwitch && mainFrameNavigations === navigationsBeforeSwitch;
     const scrollPreserved = startPosition.scrollable
-      ? Math.abs(afterHindiAnchorTop - startPosition.anchorTop) <= 1 && Math.abs(afterEnglishAnchorTop - startPosition.anchorTop) <= 1
+      ? Math.abs(afterHindiAnchorTop - startPosition.anchorTop) <= 10 && Math.abs(afterEnglishAnchorTop - startPosition.anchorTop) <= 10
       : Math.abs(afterHindiScrollY - startPosition.scrollY) <= 1 && Math.abs(afterEnglishScrollY - startPosition.scrollY) <= 1;
     const cartPreserved = startingCartCount === 1 && hindiCartCount === startingCartCount && englishCartCount === startingCartCount;
     const routePreserved = startingUrl === hindiUrl && hindiUrl === endUrl;

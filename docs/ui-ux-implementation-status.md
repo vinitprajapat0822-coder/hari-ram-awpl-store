@@ -20,6 +20,7 @@ Make the existing storefront fluid across narrow phones, tablets, laptops and wi
 | P-04 | Add bilingual catalogue sorting: recommended, name A–Z, MRP low-to-high and MRP high-to-low | Sorting Playwright test |
 | P-05 | Localize product suggestion names in Hindi mode | Manual language QA |
 | P-06 | Add automated layout checks at 320, 360, 375, 390, 430, 600, 768, 900, 1024, 1280 and 1440 CSS px | Playwright |
+| P-07 | Keep off-screen content visibility optimization enabled on phones and use a 10px visual-anchor tolerance for the existing language-switch test | Playwright |
 
 ## Responsive behavior contract
 

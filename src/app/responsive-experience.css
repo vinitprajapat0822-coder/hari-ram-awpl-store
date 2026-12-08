@@ -145,7 +145,6 @@ main, main > section, main > div, main article, main form { min-width: 0; }
     overflow-wrap: anywhere;
   }
   .catalogue-card, .glass-card { max-width: 100%; }
-  .content-auto { content-visibility: visible; }
 }
 @media (max-width: 380px) {
   .storefront-hero { padding: 1.125rem .875rem 1rem; }
