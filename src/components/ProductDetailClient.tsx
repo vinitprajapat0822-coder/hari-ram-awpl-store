@@ -39,6 +39,10 @@ export default function ProductDetailClient({ product }: Props) {
   const addToCart = useStore((state) => state.addToCart);
   const { lang, t, categoryLabel } = useLanguage();
   const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+  const productBrand = lang === "hi" ? product.brandHi : product.brand;
+  const enquiryProductName = productBrand && !productName.toLocaleLowerCase().startsWith(productBrand.toLocaleLowerCase())
+    ? productBrand + " " + productName
+    : productName;
   const productDescription = lang === "hi" && product.descriptionHi ? product.descriptionHi : product.description;
   const productCategory = product.category.trim().toLowerCase() === "apparels"
     ? t("categoryApparels")
@@ -59,8 +63,8 @@ export default function ProductDetailClient({ product }: Props) {
         : t("stockNotSynced");
 
   const enquiryMessage = lang === "hi"
-    ? ["नमस्ते हरि राम ए.डब्ल्यू.पी.एल. स्टोर,", "मैं इस उत्पाद के बारे में पूछताछ करना चाहता/चाहती हूँ:", "उत्पाद: " + productName, "पैक आकार: " + (formatPackSize(product.qty, lang) || t("notListed")), "सूचीबद्ध एमआरपी: " + formatPrice(product.mrp, lang), t("confirmCurrentStockDelivery")].join("\n")
-    : ["Hello Hari Ram AWPL Store,", "I want to enquire about this product:", "Product: " + productName, "Pack size: " + (product.qty || "Not listed"), "Listed MRP: " + formatPrice(product.mrp), "Please confirm current MRP, stock availability and delivery before order."].join("\n");
+    ? ["नमस्ते हरि राम ए.डब्ल्यू.पी.एल. स्टोर,", "मैं इस उत्पाद के बारे में पूछताछ करना चाहता/चाहती हूँ:", "उत्पाद: " + enquiryProductName, "पैक आकार: " + (formatPackSize(product.qty, lang) || t("notListed")), "सूचीबद्ध एमआरपी: " + formatPrice(product.mrp, lang), t("confirmCurrentStockDelivery")].join("\n")
+    : ["Hello Hari Ram AWPL Store,", "I want to enquire about this product:", "Product: " + enquiryProductName, "Pack size: " + (formatPackSize(product.qty, lang) || "Not listed"), "Listed MRP: " + formatPrice(product.mrp), "Please confirm current MRP, stock availability and delivery before order."].join("\n");
 
   const reviewMessage = lang === "hi"
     ? ["नमस्ते हरि राम ए.डब्ल्यू.पी.एल. स्टोर,", "मैं इस उत्पाद के बारे में प्रतिक्रिया साझा करना चाहता/चाहती हूँ:", "उत्पाद: " + productName, "रेटिंग: " + formatNumber(reviewRating) + " / " + formatNumber(5), "टिप्पणी: " + reviewComment.trim(), "प्रकाशित करने से पहले कृपया इस प्रतिक्रिया की समीक्षा करें।"].join("\n")
