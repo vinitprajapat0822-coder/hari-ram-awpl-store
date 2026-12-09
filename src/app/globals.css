@@ -150,6 +150,7 @@ button, a { touch-action: manipulation; }
 .product-card__cart-button { display: flex; width: 100% !important; min-width: 0; flex: 0 0 auto; box-sizing: border-box; }
 .product-card__cart-label { min-width: 0; flex: 1 1 auto; white-space: nowrap; }
 @media (min-width: 420px) { .product-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (min-width: 600px) { .product-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
 @media (min-width: 1024px) { .product-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
 .product-card:hover {
   border-color: rgba(151,234,222,.26);
