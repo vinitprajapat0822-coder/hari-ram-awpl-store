@@ -110,9 +110,9 @@ export const productHindiNameById: Readonly<Record<string, string>> = {
   "awpl-herbal-shaving-cream": "पुरुषों के लिए शेविंग क्रीम",
   "awpl-herbal-hair-cleanser-shampoo": "हेयर क्लींजर-शैम्पू",
   "awpl-herbal-hairdoc-oil-200ml": "हेयर डॉक ऑयल (२०० मिलीलीटर)",
-  "awpl-baby-little-pie-shampoo": "लिटल पाई बेबी शैम्पू",
-  "awpl-baby-little-pie-gentle-soap": "लिटल पाई सूदिंग बेबी जेंटल सोप",
-  "awpl-baby-little-pie-lotion": "लिटल पाई बेबी लोशन",
+  "awpl-baby-little-pie-shampoo": "लिटिल पाई बेबी शैम्पू",
+  "awpl-baby-little-pie-gentle-soap": "लिटिल पाई सूदिंग बेबी जेंटल सोप",
+  "awpl-baby-little-pie-lotion": "लिटिल पाई बेबी लोशन",
   "awpl-food-multiflora-honey": "ईको आरोग्यम मल्टीफ्लोरा शहद (नया)",
   "awpl-food-eco-arogyam-tea": "ईको आरोग्यम चाय",
   "awpl-home-bathveda-fresh-lime-bar": "बाथवेदा फ्रेश लाइम साबुन",
@@ -155,7 +155,7 @@ export const productHindiNameById: Readonly<Record<string, string>> = {
 const brandHindiNames: Readonly<Record<string, string>> = {
   "sniss": "एसएनआईएसएस",
   "jeeveda": "जीवेदा",
-  "little pie": "लिटल पाई",
+  "little pie": "लिटिल पाई",
   "asclepius": "एस्क्लेपियस",
   "eco arogyam": "ईको आरोग्यम",
 };
