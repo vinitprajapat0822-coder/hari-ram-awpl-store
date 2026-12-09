@@ -9,7 +9,6 @@ const packFormatter = read("src/lib/utils.ts");
 const productIds = [...source.matchAll(/\bid:\s*"(awpl-[^"]+)"/g)].map((match) => match[1]);
 const entries = [...namesSource.matchAll(/^\s*"(awpl-[^"]+)":\s*"([^"]+)",?$/gm)];
 const mappedIds = entries.map((match) => match[1]);
-const hindiValues = entries.map((match) => match[2]);
 
 const fail = (message) => {
   console.error("PRODUCT LOCALIZATION AUDIT FAILED: " + message);
