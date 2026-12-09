@@ -9,6 +9,7 @@ import { useLanguage } from "@/i18n/useLanguage";
 export default function FeaturedProductCard({ product }: { product: Product }) {
   const { lang, t } = useLanguage();
   const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+  const productBrand = lang === "hi" ? product.brandHi : product.brand;
   const description = lang === "hi" && product.descriptionHi ? product.descriptionHi : product.description;
 
   return (
@@ -45,6 +46,7 @@ export default function FeaturedProductCard({ product }: { product: Product }) {
               {t("featuredPick")}
             </p>
             <h2 className="mt-2 text-lg font-extrabold leading-snug text-[#EAF6F5] sm:text-xl">{productName}</h2>
+            {productBrand && !productName.toLocaleLowerCase().startsWith(productBrand.toLocaleLowerCase()) && <p className="mt-1 text-[10px] font-semibold text-teal-100/80">{productBrand}</p>}
             <p className="mt-2 line-clamp-3 text-xs leading-6 text-[#C2D8D8]/85">
               {description || (lang === "hi" ? "उत्पाद विवरण के लिए उत्पाद पृष्ठ देखें।" : "Open the product page for available details.")}
             </p>
