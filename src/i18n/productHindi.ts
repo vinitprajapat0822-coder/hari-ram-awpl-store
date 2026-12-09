@@ -53,7 +53,7 @@ const phraseMap: Array<[string, string]> = [
   ["EASY SWEEP", "ईज़ी स्वीप"], ["POWER FLUSH", "पावर फ्लश"], ["WINTERWEAR", "सर्दियों के कपड़े"],
   ["WASH", "वॉश"], ["PACK", "पैक"], ["FOR", "के लिए"], ["WITH", "के साथ"], ["AND", "और"],
   ["NEW", "नया"], ["WOMEN'S", "महिलाओं के"], ["WOMEN", "महिलाओं के"], ["MEN", "पुरुषों के"],
-  ["SIZE", "आकार"], ["GM", "GM"], ["ML", "ML"], ["LTR", "LTR"], ["SPF", "SPF"], ["PA", "PA"],
+  ["SIZE", "आकार"], ["GM", "ग्राम"], ["ML", "मिलीलीटर"], ["LTR", "लीटर"], ["SPF", "एसपीएफ़"], ["PA", "पीए"],
 ];
 
 const vowelSigns: Record<string, string> = { a: "", aa: "ा", i: "ि", ee: "ी", u: "ु", oo: "ू", e: "े", ai: "ै", o: "ो", au: "ौ", ri: "ृ" };
