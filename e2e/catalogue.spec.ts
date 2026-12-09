@@ -225,11 +225,11 @@ test("Hindi product localization preserves product brand, source description and
   await page.evaluate(() => window.localStorage.setItem("lang", "hi"));
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
-  await expect(page.getByRole("heading", { name: "हेयर डॉक ऑयल", exact: true })).toBeVisible();
-  await expect(page.getByText("एसएनआईएसएस हर्बल", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "चारकोल फेस वॉश", exact: true })).toBeVisible();
+  await expect(page.getByText("एसएनआईएसएस एलीट", { exact: true })).toBeVisible();
   await expect(page.getByText("१०० मिलीलीटर", { exact: true }).first()).toBeVisible();
   await expect(page.getByText(
-    "एसएनआईएसएस एलीट चारकोल फेस वॉश, १०० मिलीलीटर। सामग्री और उपयोग के निर्देशों के लिए लेबल देखें।",
+    "एसएनआईएसएस एलीट चारकोल फेस वॉश, १०० मिलीलीटर। सामग्री और उपयोग के निर्देशों के लिए लेबल देखें।"
     { exact: true }
   )).toBeVisible();
 
@@ -259,8 +259,8 @@ test("saved cart from the previous store version rehydrates current Hindi produc
     }));
   });
   await page.goto("cart/");
-  await expect(page.getByRole("heading", { name: "चारकोल फेस वॉश", exact: true })).toBeVisible();
-  await expect(page.getByText("एसएनआईएसएस एलीट", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "हेयर डॉक ऑयल", exact: true })).toBeVisible();
+  await expect(page.getByText("एसएनआईएसएस हर्बल", { exact: true })).toBeVisible();
   await expect(page.getByText("१०० मिलीलीटर", { exact: true })).toBeVisible();
   await expect(page.getByText("OLD NAME", { exact: true })).toHaveCount(0);
 });
