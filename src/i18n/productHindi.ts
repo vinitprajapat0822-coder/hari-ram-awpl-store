@@ -1,9 +1,7 @@
-const protectedBrands = [
-  "ECO AROGYAM", "LITTLE PIE", "ASCLEPIUS", "BATHVEDA", "LIMFRESH", "TOSHINE",
-  "HAIRDOC", "AYUCOCO", "JEEVEDA", "ORELLA", "NEBEL", "SNISS", "AWPL",
-];
+import { formatPackSize } from "@/lib/utils";
 
 const phraseMap: Array<[string, string]> = [
+  ["HARI RAM", "हरि राम"], ["AWPL", "ए.डब्ल्यू.पी.एल."], ["JEEVEDA", "जीवेदा"], ["SNISS", "एसएनआईएसएस"], ["VITAMIN C", "विटामिन सी"],
   ["RICE BRAN OIL", "चावल के चोकर का तेल"], ["CHHOLE CHANA", "छोले चना"], ["DAL MAKHANI", "दाल मखनी"],
   ["PAV BHAJI", "पाव भाजी"], ["SHAHI PANEER", "शाही पनीर"], ["KITCHEN KING", "किचन किंग"],
   ["TANDOORI CHICKEN", "तंदूरी चिकन"], ["CAROM SEEDS", "अजवाइन"], ["BLACK PEPPER", "काली मिर्च"],
@@ -56,7 +54,7 @@ const phraseMap: Array<[string, string]> = [
   ["EASY SWEEP", "ईज़ी स्वीप"], ["POWER FLUSH", "पावर फ्लश"], ["WINTERWEAR", "सर्दियों के कपड़े"],
   ["WASH", "वॉश"], ["PACK", "पैक"], ["FOR", "के लिए"], ["WITH", "के साथ"], ["AND", "और"],
   ["NEW", "नया"], ["WOMEN'S", "महिलाओं के"], ["WOMEN", "महिलाओं के"], ["MEN", "पुरुषों के"],
-  ["SIZE", "आकार"], ["GM", "GM"], ["ML", "ML"], ["LTR", "LTR"], ["SPF", "SPF"], ["PA", "PA"],
+  ["SIZE", "आकार"], ["GM", "ग्राम"], ["ML", "मिलीलीटर"], ["LTR", "लीटर"], ["SPF", "एसपीएफ़"], ["PA", "पीए"],
 ];
 
 const vowelSigns: Record<string, string> = { a: "", aa: "ा", i: "ि", ee: "ी", u: "ु", oo: "ू", e: "े", ai: "ै", o: "ो", au: "ौ", ri: "ृ" };
@@ -67,35 +65,54 @@ const consonants: Record<string, string> = {
   y:"य", r:"र", l:"ल", v:"व", w:"व", s:"स", h:"ह", f:"फ़", z:"ज़", q:"क", x:"क्स",
 };
 const vowelTokens = ["aa", "ee", "oo", "ai", "au", "ri", "a", "i", "u", "e", "o"];
-const consonantTokens = ["ksh", "chh", "kh", "gh", "ch", "jh", "th", "dh", "ph", "bh", "sh", "Th", "Dh", "T", "D", "N", "k", "g", "j", "t", "d", "n", "p", "b", "m", "y", "r", "l", "v", "w", "s", "h", "f", "z", "q", "x"];
+const consonantTokens = ["ksh", "chh", "kh", "gh", "ch", "jh", "th", "dh", "ph", "bh", "sh", "k", "g", "j", "t", "d", "n", "p", "b", "m", "y", "r", "l", "v", "w", "s", "h", "f", "z", "q", "x"];
+
+const specialWords: Record<string, string> = {
+  AWPL: "ए.डब्ल्यू.पी.एल.",
+  SPF: "एसपीएफ़",
+  PA: "पीए",
+  GM: "ग्राम",
+  ML: "मिलीलीटर",
+  LTR: "लीटर",
+  XS: "एक्स-स्मॉल",
+  XL: "एक्स-लार्ज",
+  C: "सी",
+};
 
 function transliterateWord(word: string): string {
-  if (!/[A-Za-z]/.test(word) || /^(?:[A-Z]{2,}|\d|SPF|PA|LTR|ML|GM)$/i.test(word)) return word;
+  if (!/[A-Za-z]/.test(word)) return word;
+  const special = specialWords[word.toUpperCase()];
+  if (special) return special;
+
+  const source = word.toLowerCase();
   let result = "";
   let index = 0;
-  while (index < word.length) {
-    const rest = word.slice(index);
-    const vowel = vowelTokens.find((token) => rest.toLowerCase().startsWith(token));
+
+  while (index < source.length) {
+    const rest = source.slice(index);
+    const vowel = vowelTokens.find((token) => rest.startsWith(token));
     if (vowel) {
       result += result ? (vowelSigns[vowel] ?? "") : independentVowels[vowel];
       index += vowel.length;
       continue;
     }
+
     const consonant = consonantTokens.find((token) => rest.startsWith(token));
     if (consonant) {
       result += consonants[consonant] ?? "";
       index += consonant.length;
-      const nextRest = word.slice(index);
-      const nextVowel = vowelTokens.find((token) => nextRest.toLowerCase().startsWith(token));
+      const nextRest = source.slice(index);
+      const nextVowel = vowelTokens.find((token) => nextRest.startsWith(token));
       if (nextVowel) {
         result += vowelSigns[nextVowel] ?? "";
         index += nextVowel.length;
-      } else if (index < word.length && /[A-Za-z]/.test(word[index])) {
+      } else if (index < source.length && /[a-z]/.test(source[index])) {
         result += "्";
       }
       continue;
     }
-    result += word[index];
+
+    result += source[index];
     index += 1;
   }
   return result;
@@ -103,29 +120,34 @@ function transliterateWord(word: string): string {
 
 export function translateProductNameToHindi(name: string): string {
   let output = name;
-  const preserved: string[] = [];
-  for (const brand of protectedBrands) {
-    const expression = new RegExp(brand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
-    output = output.replace(expression, (match) => {
-      const marker = `BRANDTOKEN${preserved.length}TOKEN`;
-      preserved.push(match);
-      return marker;
-    });
-  }
   for (const [source, target] of phraseMap.sort((a, b) => b[0].length - a[0].length)) {
-    output = output.replace(new RegExp(source.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), target);
+    output = output.replace(new RegExp(source, "gi"), target);
   }
-  output = output.replace(/\b(\d+(?:\.\d+)?\s*(?:ML|GM|LTR|L|XS|S|M|L|XL))\b/gi, "$1");
-  output = output.replace(/[A-Za-z]+/g, (word) => {
-    if (/^BRANDTOKEN\d+TOKEN$/i.test(word)) return word;
-    if (/^(?:SPF|PA|GM|ML|LTR|XS|XL)$/i.test(word)) return word;
-    return transliterateWord(word);
+  const unitNames: Record<string, string> = {
+    GMS: "ग्राम",
+    KG: "किलोग्राम",
+    KGS: "किलोग्राम",
+    PC: "नग",
+    PCS: "नग",
+    NO: "नग",
+    NOS: "नग",
+    GM: "ग्राम",
+    ML: "मिलीलीटर",
+    LTR: "लीटर",
+    L: "लीटर",
+    SPF: "एसपीएफ़",
+    PA: "पीए",
+    XS: "एक्स-स्मॉल",
+    XL: "एक्स-लार्ज",
+  };
+  output = output.replace(/(\d+(?:\.\d+)?)\s*(KGS?|GMS?|ML|GM|LTR|L|SPF|PA|XS|XL|PCS?|NOS?)\b/gi, (_match, amount: string, unit: string) => {
+    const localAmount = amount.replace(/\d/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
+    return localAmount + " " + (unitNames[unit.toUpperCase()] ?? transliterateWord(unit));
   });
-  return output.replace(/BRANDTOKEN(\d+)TOKEN/gi, (_, index: string) => preserved[Number(index)] ?? "");
+  return output.replace(/[A-Za-z]+/g, (word) => transliterateWord(word)).replace(/\d/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
 }
-
 export function translateProductDescriptionToHindi(nameHi: string, category: string, packSize: string): string {
-  const pack = packSize ? ` पैक आकार: ${packSize}।` : "";
+  const pack = packSize ? ` पैक आकार: ${formatPackSize(packSize, "hi")}।` : "";
   if (category === "jeeveda" || category === "food") {
     return `${nameHi}। सामग्री, पोषण संबंधी जानकारी और भंडारण निर्देश पैक पर देखें।${pack}`;
   }

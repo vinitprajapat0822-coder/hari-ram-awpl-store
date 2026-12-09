@@ -114,8 +114,6 @@ export default function Navbar() {
     setActiveHash(href === "/#catalogue" ? "#catalogue" : "");
   };
 
-  const activeLanguageLabel = t(lang === "en" ? "english" : "hindi");
-
   return (
     <>
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
@@ -123,8 +121,8 @@ export default function Navbar() {
           <Link href="/" prefetch={false} onClick={() => handleNavigation("/")} className="flex min-w-0 items-center gap-3">
             <span className="brand-mark text-lg font-black tracking-tight">H</span>
             <span className="min-w-0 leading-tight">
-              <span className="block text-sm font-extrabold tracking-[0.13em] text-white">HARI RAM</span>
-              <span className="mt-1 block text-[9px] font-bold tracking-[0.25em] text-teal-200/80">AWPL {t("authStoreSuffix").toUpperCase()}</span>
+              <span className="block text-sm font-extrabold tracking-[0.13em] text-white">{lang === "hi" ? "हरि राम" : "HARI RAM"}</span>
+              <span className="mt-1 block text-[9px] font-bold tracking-[0.25em] text-teal-200/80">{lang === "hi" ? "ए.डब्ल्यू.पी.एल." : "AWPL"} {t("authStoreSuffix").toUpperCase()}</span>
             </span>
           </Link>
 
@@ -160,8 +158,8 @@ export default function Navbar() {
               <span className="hidden sm:inline">{t("navSearch")}</span>
             </Link>
             <div role="group" aria-label={t("language")} className="language-switcher">
-              <button type="button" onClick={() => setLang("en")} aria-pressed={lang === "en"} aria-label={"EN, " + t("switchToEnglish")} title={activeLanguageLabel}>EN</button>
-              <button type="button" onClick={() => setLang("hi")} aria-pressed={lang === "hi"} aria-label={"HI, " + t("switchToHindi")} title={activeLanguageLabel}>HI</button>
+              <button type="button" onClick={() => setLang("en")} aria-pressed={lang === "en"} aria-label={(lang === "hi" ? "अं" : "EN") + " — " + t("switchToEnglish")} title={t("switchToEnglish")}>{lang === "hi" ? "अं" : "EN"}</button>
+              <button type="button" onClick={() => setLang("hi")} aria-pressed={lang === "hi"} aria-label={(lang === "hi" ? "हि" : "HI") + " — " + t("switchToHindi")} title={t("switchToHindi")}>{lang === "hi" ? "हि" : "HI"}</button>
             </div>
           </div>
         </div>

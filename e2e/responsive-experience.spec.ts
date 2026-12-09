@@ -33,8 +33,10 @@ test("home page adapts across narrow phones, tablets and wide desktop viewports"
       expect(dimensions.productColumns).toBe(4);
     } else if (width >= 600) {
       expect(dimensions.productColumns).toBe(3);
-    } else {
+    } else if (width >= 420) {
       expect(dimensions.productColumns).toBe(2);
+    } else {
+      expect(dimensions.productColumns).toBe(1);
     }
   }
 });
@@ -84,5 +86,70 @@ test("catalogue sorting supports all visible sort modes", async ({ page }) => {
     await sort.selectOption(mode);
     await expect(sort).toHaveValue(mode);
     await expect(page.getByTestId("product-grid").locator("article").first()).toBeVisible();
+  }
+});
+
+test("product card add-to-cart labels stay readable and contained on phone and desktop widths", async ({ page }) => {
+  const widths = [320, 360, 375, 390, 430, 600, 1024, 1440];
+
+  await page.goto("./");
+  for (const language of ["en", "hi"]) {
+    await page.evaluate((value) => window.localStorage.setItem("lang", value), language);
+
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute("lang", language);
+      const languageButtons = page.locator(".language-switcher button");
+      await expect(languageButtons.nth(0)).toHaveAccessibleName(new RegExp(language === "hi" ? "अं" : "EN"));
+      await expect(languageButtons.nth(1)).toHaveAccessibleName(new RegExp(language === "hi" ? "हि" : "HI"));
+
+      const grid = page.getByTestId("product-grid");
+      const button = grid.locator(".product-card__cart-button:not(:disabled)").first();
+      await expect(button, "An orderable product should expose its cart action").toBeVisible();
+      const card = button.locator("xpath=..");
+      const label = button.locator(".product-card__cart-label");
+      await expect(label).toBeVisible();
+
+      const layout = await page.evaluate(() => {
+        const button = document.querySelector<HTMLButtonElement>(
+          '[data-testid="product-grid"] .product-card__cart-button:not(:disabled)'
+        );
+        const card = button?.closest("article");
+        const label = button?.querySelector<HTMLElement>(".product-card__cart-label");
+        if (!card || !button || !label) return null;
+
+        const cardRect = card.getBoundingClientRect();
+        const buttonRect = button.getBoundingClientRect();
+        const labelStyle = getComputedStyle(label);
+
+        return {
+          cardLeft: cardRect.left,
+          cardRight: cardRect.right,
+          buttonLeft: buttonRect.left,
+          buttonRight: buttonRect.right,
+          buttonWidth: button.clientWidth,
+          buttonScrollWidth: button.scrollWidth,
+          labelClientWidth: label.clientWidth,
+          labelScrollWidth: label.scrollWidth,
+          labelHeight: label.getBoundingClientRect().height,
+          labelLineHeight: Number.parseFloat(labelStyle.lineHeight),
+          whiteSpace: labelStyle.whiteSpace,
+          language: document.documentElement.lang,
+          viewport: window.innerWidth,
+        };
+      });
+
+      expect(layout, "Add-to-cart layout should exist at " + width + "px").not.toBeNull();
+      expect(layout!.language).toBe(language);
+      expect(layout!.whiteSpace).toBe("nowrap");
+      await expect(label).toHaveText(language === "hi" ? "कार्ट में जोड़ें" : "Add to cart");
+      expect(layout!.buttonWidth, `Cart button should have room for its label at ${width}px (${language})`).toBeGreaterThanOrEqual(80);
+      expect(layout!.buttonLeft).toBeGreaterThanOrEqual(layout!.cardLeft - 1);
+      expect(layout!.buttonRight).toBeLessThanOrEqual(layout!.cardRight + 1);
+      expect(layout!.buttonScrollWidth).toBeLessThanOrEqual(layout!.buttonWidth + 1);
+      expect(layout!.labelScrollWidth).toBeLessThanOrEqual(layout!.labelClientWidth + 1);
+      expect(layout!.labelHeight).toBeLessThanOrEqual(layout!.labelLineHeight + 1);
+    }
   }
 });

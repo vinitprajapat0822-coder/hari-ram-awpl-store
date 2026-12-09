@@ -18,7 +18,7 @@ const devanagari = Noto_Sans_Devanagari({ subsets: ["devanagari"], variable: "--
 // Both descriptions are retained here; GitHub Pages serves the English static metadata.
 export const metadataDescriptions = {
   en: "Explore the Hari Ram AWPL product catalogue, review listed MRP and pack sizes, and send an order enquiry on WhatsApp.",
-  hi: "Hari Ram AWPL उत्पाद कैटलॉग देखें, सूचीबद्ध एमआरपी और पैक आकार जाँचें तथा WhatsApp पर ऑर्डर पूछताछ भेजें।",
+  hi: "हरि राम ए.डब्ल्यू.पी.एल. उत्पाद कैटलॉग देखें, सूचीबद्ध एमआरपी और पैक आकार जाँचें तथा व्हाट्सऐप पर ऑर्डर पूछताछ भेजें।",
 } as const;
 
 export const metadata: Metadata = {
@@ -41,7 +41,7 @@ const restoreLanguageScript = `(function(){try{var l=localStorage.getItem('lang'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${devanagari.variable}`}>
         <Script id="restore-language" strategy="beforeInteractive">{restoreLanguageScript}</Script>
         <svg

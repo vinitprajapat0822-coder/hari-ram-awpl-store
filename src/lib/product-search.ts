@@ -45,6 +45,7 @@ function searchableFields(product: Product): string[] {
     product.category,
     product.qty,
     product.brand ?? "",
+    product.brandHi ?? "",
     product.description ?? "",
     product.descriptionHi,
   ].map(normalize).filter(Boolean);

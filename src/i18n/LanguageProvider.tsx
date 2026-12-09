@@ -208,8 +208,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       const remembered = textState.current.get(node);
       const source = remembered && current === remembered.rendered ? remembered.source : current;
       if (!remembered || current !== remembered.rendered) textState.current.set(node, { source, rendered: current });
-      const leading = source.match(/^\\s*/)?.[0] ?? "";
-      const trailing = source.match(/\\s*$/)?.[0] ?? "";
+      const leading = source.match(/^\s*/)?.[0] ?? "";
+      const trailing = source.match(/\s*$/)?.[0] ?? "";
       const body = source.slice(leading.length, source.length - trailing.length);
       const target = translationMap.get(body) ?? source;
       const previous = textState.current.get(node);
@@ -265,9 +265,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const key = categoryKeys[normalized] ?? categoryKeys[normalized.toLowerCase()];
     return key ? (lang === "hi" ? hi[key] : en[key]) : normalized;
   }, [lang]);
-  const formatNumber = useCallback((value: number) => new Intl.NumberFormat("en-IN").format(value), []);
+  const formatNumber = useCallback((value: number) => new Intl.NumberFormat(lang === "hi" ? "hi-IN-u-nu-deva" : "en-IN").format(value), [lang]);
   const formatDate = useCallback((value: Date | string | number) =>
-    new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : "en-IN", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(value)), [lang]);
+    new Intl.DateTimeFormat(lang === "hi" ? "hi-IN-u-nu-deva" : "en-IN", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(value)), [lang]);
   const value = useMemo(() => ({ lang, setLang, t, categoryLabel, formatNumber, formatDate, translateText }), [lang, setLang, t, categoryLabel, formatNumber, formatDate, translateText]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
