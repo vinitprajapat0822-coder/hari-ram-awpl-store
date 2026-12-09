@@ -1,7 +1,4 @@
-const protectedBrands = [
-  "ECO AROGYAM", "LITTLE PIE", "ASCLEPIUS", "BATHVEDA", "LIMFRESH", "TOSHINE",
-  "HAIRDOC", "AYUCOCO", "JEEVEDA", "ORELLA", "NEBEL", "SNISS", "AWPL",
-];
+import { formatPackSize } from "@/lib/utils";
 
 const phraseMap: Array<[string, string]> = [
   ["RICE BRAN OIL", "चावल के चोकर का तेल"], ["CHHOLE CHANA", "छोले चना"], ["DAL MAKHANI", "दाल मखनी"],
@@ -103,29 +100,27 @@ function transliterateWord(word: string): string {
 
 export function translateProductNameToHindi(name: string): string {
   let output = name;
-  const preserved: string[] = [];
-  for (const brand of protectedBrands) {
-    const expression = new RegExp(brand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
-    output = output.replace(expression, (match) => {
-      const marker = `BRANDTOKEN${preserved.length}TOKEN`;
-      preserved.push(match);
-      return marker;
-    });
-  }
   for (const [source, target] of phraseMap.sort((a, b) => b[0].length - a[0].length)) {
-    output = output.replace(new RegExp(source.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), target);
+    output = output.replace(new RegExp(source.replace(/[.*+?^${}()|[\]\\]/g, "\\\\$&"), "gi"), target);
   }
-  output = output.replace(/\b(\d+(?:\.\d+)?\s*(?:ML|GM|LTR|L|XS|S|M|L|XL))\b/gi, "$1");
-  output = output.replace(/[A-Za-z]+/g, (word) => {
-    if (/^BRANDTOKEN\d+TOKEN$/i.test(word)) return word;
-    if (/^(?:SPF|PA|GM|ML|LTR|XS|XL)$/i.test(word)) return word;
-    return transliterateWord(word);
+  const unitNames: Record<string, string> = {
+    GM: "ग्राम",
+    ML: "मिलीलीटर",
+    LTR: "लीटर",
+    L: "लीटर",
+    SPF: "एसपीएफ़",
+    PA: "पीए",
+    XS: "एक्स-स्मॉल",
+    XL: "एक्स-लार्ज",
+  };
+  output = output.replace(/(\\d+(?:\\.\\d+)?)\\s*(ML|GM|LTR|L|SPF|PA|XS|XL)\\b/gi, (_match, amount: string, unit: string) => {
+    const localAmount = amount.replace(/\\d/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
+    return localAmount + " " + (unitNames[unit.toUpperCase()] ?? transliterateWord(unit));
   });
-  return output.replace(/BRANDTOKEN(\d+)TOKEN/gi, (_, index: string) => preserved[Number(index)] ?? "");
+  return output.replace(/[A-Za-z]+/g, (word) => transliterateWord(word));
 }
-
 export function translateProductDescriptionToHindi(nameHi: string, category: string, packSize: string): string {
-  const pack = packSize ? ` पैक आकार: ${packSize}।` : "";
+  const pack = packSize ? ` पैक आकार: ${formatPackSize(packSize, "hi")}।` : "";
   if (category === "jeeveda" || category === "food") {
     return `${nameHi}। सामग्री, पोषण संबंधी जानकारी और भंडारण निर्देश पैक पर देखें।${pack}`;
   }
