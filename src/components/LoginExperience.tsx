@@ -315,7 +315,7 @@ export default function LoginExperience() {
               <>
                 <div className="mb-6 text-center">
                   <div className="auth-brand-icon"><ShieldCheck size={23} aria-hidden="true" /></div>
-                  <p className="auth-kicker mt-3">HARI RAM · {t("authCustomerAccount")}</p>
+                  <p className="auth-kicker mt-3">{lang === "hi" ? "हरि राम" : "HARI RAM"} · {t("authCustomerAccount")}</p>
                   <h2 className="mt-2 text-[1.7rem] font-extrabold tracking-tight text-white">
                     {mode === "login" ? t("welcomeBack") : mode === "register" ? t("createYourAccount") : t("resetYourPassword")}
                   </h2>
