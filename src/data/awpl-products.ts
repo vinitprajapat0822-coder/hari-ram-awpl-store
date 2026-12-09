@@ -1,5 +1,4 @@
 import type { ProductMasterRecord } from "./catalogue";
-import { getProductHindiName } from "../i18n/productHindiNames";
 
 /** Official AWPL Wellness products - MRP from asclepiuswellness.com (2026-11-06) */
 
@@ -205,7 +204,6 @@ const importedCatalogueProducts: ProductMasterRecord[] = importedCatalogueSeeds.
   return {
     id: seed.id,
     name: seed.name,
-    nameHi: getProductHindiName(seed.id),
     brand: seed.category.startsWith("sniss-") ? "SNISS"
       : seed.category === "jeeveda" ? "Jeeveda"
       : seed.category === "baby-care" ? "Little Pie"
@@ -251,7 +249,6 @@ export const awplProducts: ProductMasterRecord[] = [
   {
     id: "awpl-herbal-hairdoc",
     name: "HAIRDOC OIL",
-    nameHi: getProductHindiName("awpl-herbal-hairdoc"),
     brand: null,
     category: "sniss-herbal",
     subcategory: null,
@@ -278,7 +275,6 @@ export const awplProducts: ProductMasterRecord[] = [
   {
     id: "awpl-oral-dentodoc",
     name: "DENTODOC CREAM",
-    nameHi: getProductHindiName("awpl-oral-dentodoc"),
     brand: null,
     category: "oral-care",
     subcategory: null,
