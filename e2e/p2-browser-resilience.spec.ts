@@ -19,7 +19,7 @@ test("malformed persisted JSON is recovered without breaking profile editing", a
   await page.getByLabel("Full name *").fill("Storage Recovery QA");
   await page.getByLabel("Mobile Number *").fill("9876543210");
   await page.getByLabel("Delivery Address *").fill("12 QA Road");
-  await page.locator("button.btn-cyan").click();
+  await page.getByRole("button", { name: "Save details", exact: true }).click();
 
   await expect.poll(async () => page.evaluate((key) => {
     const raw = window.localStorage.getItem(key);
