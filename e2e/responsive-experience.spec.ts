@@ -86,3 +86,52 @@ test("catalogue sorting supports all visible sort modes", async ({ page }) => {
     await expect(page.getByTestId("product-grid").locator("article").first()).toBeVisible();
   }
 });
+
+test("product card add-to-cart controls stay single-line and inside each card on phone and desktop widths", async ({ page }) => {
+  const widths = [320, 360, 375, 390, 430, 600, 1024, 1440];
+
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("./");
+
+    const firstCard = page.getByTestId("product-grid").locator("article").first();
+    await expect(firstCard).toBeVisible();
+    const button = firstCard.locator(".product-card__cart-button");
+    const label = firstCard.locator(".product-card__cart-label");
+    await expect(button).toBeVisible();
+
+    const layout = await page.evaluate(() => {
+      const card = document.querySelector('[data-testid="product-grid"] article');
+      const button = card?.querySelector<HTMLButtonElement>(".product-card__cart-button");
+      const label = card?.querySelector<HTMLElement>(".product-card__cart-label");
+      if (!card || !button || !label) return null;
+
+      const cardRect = card.getBoundingClientRect();
+      const buttonRect = button.getBoundingClientRect();
+      const labelStyle = getComputedStyle(label);
+
+      return {
+        cardLeft: cardRect.left,
+        cardRight: cardRect.right,
+        buttonLeft: buttonRect.left,
+        buttonRight: buttonRect.right,
+        buttonWidth: button.clientWidth,
+        buttonScrollWidth: button.scrollWidth,
+        labelClientWidth: label.clientWidth,
+        labelScrollWidth: label.scrollWidth,
+        labelHeight: label.getBoundingClientRect().height,
+        labelLineHeight: Number.parseFloat(labelStyle.lineHeight),
+        whiteSpace: labelStyle.whiteSpace,
+        viewport: window.innerWidth,
+      };
+    });
+
+    expect(layout, "Add-to-cart layout should exist at " + width + "px").not.toBeNull();
+    expect(layout!.whiteSpace).toBe("nowrap");
+    expect(layout!.buttonLeft).toBeGreaterThanOrEqual(layout!.cardLeft - 1);
+    expect(layout!.buttonRight).toBeLessThanOrEqual(layout!.cardRight + 1);
+    expect(layout!.buttonScrollWidth).toBeLessThanOrEqual(layout!.buttonWidth + 1);
+    expect(layout!.labelScrollWidth).toBeLessThanOrEqual(layout!.labelClientWidth + 1);
+    expect(layout!.labelHeight).toBeLessThanOrEqual(layout!.labelLineHeight + 1);
+  }
+});
