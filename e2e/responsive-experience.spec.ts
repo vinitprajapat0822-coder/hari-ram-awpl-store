@@ -87,51 +87,61 @@ test("catalogue sorting supports all visible sort modes", async ({ page }) => {
   }
 });
 
-test("product card add-to-cart controls stay single-line and inside each card on phone and desktop widths", async ({ page }) => {
+test("product card add-to-cart labels stay readable and contained on phone and desktop widths", async ({ page }) => {
   const widths = [320, 360, 375, 390, 430, 600, 1024, 1440];
 
-  for (const width of widths) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("./");
+  await page.goto("./");
+  for (const language of ["en", "hi"]) {
+    await page.evaluate((value) => window.localStorage.setItem("lang", value), language);
 
-    const firstCard = page.getByTestId("product-grid").locator("article").first();
-    await expect(firstCard).toBeVisible();
-    const button = firstCard.locator(".product-card__cart-button");
-    const label = firstCard.locator(".product-card__cart-label");
-    await expect(button).toBeVisible();
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.reload();
 
-    const layout = await page.evaluate(() => {
-      const card = document.querySelector('[data-testid="product-grid"] article');
-      const button = card?.querySelector<HTMLButtonElement>(".product-card__cart-button");
-      const label = card?.querySelector<HTMLElement>(".product-card__cart-label");
-      if (!card || !button || !label) return null;
+      const grid = page.getByTestId("product-grid");
+      const button = grid.locator(".product-card__cart-button:not(:disabled)").first();
+      await expect(button, "An orderable product should expose its cart action").toBeVisible();
+      const card = button.locator("xpath=..");
+      const label = button.locator(".product-card__cart-label");
+      await expect(label).toBeVisible();
 
-      const cardRect = card.getBoundingClientRect();
-      const buttonRect = button.getBoundingClientRect();
-      const labelStyle = getComputedStyle(label);
+      const layout = await page.evaluate(() => {
+        const button = document.querySelector<HTMLButtonElement>(
+          '[data-testid="product-grid"] .product-card__cart-button:not(:disabled)'
+        );
+        const card = button?.closest("article");
+        const label = button?.querySelector<HTMLElement>(".product-card__cart-label");
+        if (!card || !button || !label) return null;
 
-      return {
-        cardLeft: cardRect.left,
-        cardRight: cardRect.right,
-        buttonLeft: buttonRect.left,
-        buttonRight: buttonRect.right,
-        buttonWidth: button.clientWidth,
-        buttonScrollWidth: button.scrollWidth,
-        labelClientWidth: label.clientWidth,
-        labelScrollWidth: label.scrollWidth,
-        labelHeight: label.getBoundingClientRect().height,
-        labelLineHeight: Number.parseFloat(labelStyle.lineHeight),
-        whiteSpace: labelStyle.whiteSpace,
-        viewport: window.innerWidth,
-      };
-    });
+        const cardRect = card.getBoundingClientRect();
+        const buttonRect = button.getBoundingClientRect();
+        const labelStyle = getComputedStyle(label);
 
-    expect(layout, "Add-to-cart layout should exist at " + width + "px").not.toBeNull();
-    expect(layout!.whiteSpace).toBe("nowrap");
-    expect(layout!.buttonLeft).toBeGreaterThanOrEqual(layout!.cardLeft - 1);
-    expect(layout!.buttonRight).toBeLessThanOrEqual(layout!.cardRight + 1);
-    expect(layout!.buttonScrollWidth).toBeLessThanOrEqual(layout!.buttonWidth + 1);
-    expect(layout!.labelScrollWidth).toBeLessThanOrEqual(layout!.labelClientWidth + 1);
-    expect(layout!.labelHeight).toBeLessThanOrEqual(layout!.labelLineHeight + 1);
+        return {
+          cardLeft: cardRect.left,
+          cardRight: cardRect.right,
+          buttonLeft: buttonRect.left,
+          buttonRight: buttonRect.right,
+          buttonWidth: button.clientWidth,
+          buttonScrollWidth: button.scrollWidth,
+          labelClientWidth: label.clientWidth,
+          labelScrollWidth: label.scrollWidth,
+          labelHeight: label.getBoundingClientRect().height,
+          labelLineHeight: Number.parseFloat(labelStyle.lineHeight),
+          whiteSpace: labelStyle.whiteSpace,
+          language: document.documentElement.lang,
+          viewport: window.innerWidth,
+        };
+      });
+
+      expect(layout, "Add-to-cart layout should exist at " + width + "px").not.toBeNull();
+      expect(layout!.language).toBe(language);
+      expect(layout!.whiteSpace).toBe("nowrap");
+      expect(layout!.buttonLeft).toBeGreaterThanOrEqual(layout!.cardLeft - 1);
+      expect(layout!.buttonRight).toBeLessThanOrEqual(layout!.cardRight + 1);
+      expect(layout!.buttonScrollWidth).toBeLessThanOrEqual(layout!.buttonWidth + 1);
+      expect(layout!.labelScrollWidth).toBeLessThanOrEqual(layout!.labelClientWidth + 1);
+      expect(layout!.labelHeight).toBeLessThanOrEqual(layout!.labelLineHeight + 1);
+    }
   }
 });
