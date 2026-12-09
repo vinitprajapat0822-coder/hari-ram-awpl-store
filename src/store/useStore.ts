@@ -194,7 +194,7 @@ export function generateWhatsAppMessage(
     ? "कृपया पूछताछ की पुष्टि करें और ऑर्डर स्वीकार करने से पहले वर्तमान एमआरपी, उपलब्धता तथा डिलीवरी की जानकारी दें।"
     : "Please confirm this enquiry and verify the current MRP, availability and delivery before accepting an order.");
 
-  return lines.join("\\n");
+  return lines.join("\n");
 }
 
 export function getWhatsAppUrl(message: string) {
