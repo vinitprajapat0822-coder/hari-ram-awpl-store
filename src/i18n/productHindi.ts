@@ -101,7 +101,7 @@ function transliterateWord(word: string): string {
 export function translateProductNameToHindi(name: string): string {
   let output = name;
   for (const [source, target] of phraseMap.sort((a, b) => b[0].length - a[0].length)) {
-    output = output.replace(new RegExp(source.replace(/[.*+?^${}()|[\]\\]/g, "\\\\$&"), "gi"), target);
+    output = output.replace(new RegExp(source, "gi"), target);
   }
   const unitNames: Record<string, string> = {
     GM: "ग्राम",
@@ -113,8 +113,8 @@ export function translateProductNameToHindi(name: string): string {
     XS: "एक्स-स्मॉल",
     XL: "एक्स-लार्ज",
   };
-  output = output.replace(/(\\d+(?:\\.\\d+)?)\\s*(ML|GM|LTR|L|SPF|PA|XS|XL)\\b/gi, (_match, amount: string, unit: string) => {
-    const localAmount = amount.replace(/\\d/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
+  output = output.replace(/(\d+(?:\.\d+)?)\s*(ML|GM|LTR|L|SPF|PA|XS|XL)\b/gi, (_match, amount: string, unit: string) => {
+    const localAmount = amount.replace(/\d/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
     return localAmount + " " + (unitNames[unit.toUpperCase()] ?? transliterateWord(unit));
   });
   return output.replace(/[A-Za-z]+/g, (word) => transliterateWord(word));
