@@ -12,6 +12,7 @@ export type Product = {
   name: string;
   nameHi: string;
   brand?: string | null;
+  brandHi?: string | null;
   category: string;
   subcategory?: string | null;
   description?: string | null;
@@ -45,6 +46,7 @@ export const products: Product[] = awplProducts.flatMap((record) => {
     name: record.name,
     nameHi,
     brand: record.brand ?? null,
+    brandHi: record.brand ? translateProductNameToHindi(record.brand) : null,
     category,
     subcategory: record.subcategory ?? null,
     description: record.description ?? null,
