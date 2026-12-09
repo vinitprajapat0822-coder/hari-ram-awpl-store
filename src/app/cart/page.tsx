@@ -58,6 +58,7 @@ export default function CartPage() {
             <div className="space-y-3">
               {cart.map((item) => {
                 const name = lang === "hi" && item.product.nameHi ? item.product.nameHi : item.product.name;
+                const brand = lang === "hi" ? item.product.brandHi : item.product.brand;
                 return (
                   <GlassCard key={item.product.id} className="rounded-[22px] p-3.5 sm:p-4">
                     <div className="flex gap-3.5">
@@ -69,6 +70,7 @@ export default function CartPage() {
                       <div className="min-w-0 flex-1 py-0.5">
                         <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.15em] text-teal-200/85">{categoryLabel(item.product.category)}</p>
                         <h2 className="line-clamp-2 text-sm font-bold leading-snug text-white">{name}</h2>
+                        {brand && !name.toLocaleLowerCase().startsWith(brand.toLocaleLowerCase()) && <p className="mt-1 text-[10px] font-semibold text-teal-100/80">{brand}</p>}
                         <p className="mt-1 text-[11px] text-white/75">{formatPackSize(item.product.qty, lang)}</p>
                         <p className="mt-2 text-sm font-extrabold text-teal-100">{formatPrice(item.product.mrp * item.quantity, lang)}</p>
                       </div>

@@ -243,3 +243,23 @@ test("Hindi product localization preserves product brand, source description and
     { exact: true }
   )).toBeVisible();
 });
+
+
+test("saved cart from the previous store version rehydrates current Hindi product brand data", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("lang", "hi");
+    window.localStorage.setItem("hari-ram-awpl-store", JSON.stringify({
+      state: {
+        cart: [{ product: { id: "awpl-elite-charcoal-face-wash", name: "OLD NAME", brand: "Asclepius" }, quantity: 1 }],
+        user: { name: "", phone: "", address: "" },
+        wishlistIds: []
+      },
+      version: 4
+    }));
+  });
+  await page.goto("cart/");
+  await expect(page.getByRole("heading", { name: "चारकोल फेस वॉश", exact: true })).toBeVisible();
+  await expect(page.getByText("एसएनआईएसएस एलीट", { exact: true })).toBeVisible();
+  await expect(page.getByText("१०० मिलीलीटर", { exact: true })).toBeVisible();
+  await expect(page.getByText("OLD NAME", { exact: true })).toHaveCount(0);
+});

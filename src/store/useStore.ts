@@ -108,7 +108,7 @@ export const useStore = create<StoreState>()(
     }),
     {
       name: "hari-ram-awpl-store",
-      version: 4,
+      version: 5,
       skipHydration: true,
       // Resolve saved SKU identifiers against the current catalogue. Never trust
       // stale persisted prices, orderability flags or unbounded quantities.

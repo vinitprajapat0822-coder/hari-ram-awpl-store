@@ -63,10 +63,10 @@ if (!products.includes("getProductHindiName(record.id)") ||
 if (!formatter.includes("unitNames") || !formatter.includes("NUMBER") || !formatter.includes("PACK")) {
   fail("Hindi pack-size formatter must support units, unit counts and pack counts.");
 }
-if (!search.includes("product.brandHi") || !store.includes("item.product.descriptionHi")) {
+if (!search.includes("product.brandHi") || !store.includes("item.product.descriptionHi") || !store.includes("version: 5")) {
   fail("Localized brand search or WhatsApp product-description output is missing.");
 }
-if (!tests.includes("Hindi product localization preserves product brand, source description and pack size")) {
+if (!tests.includes("Hindi product localization preserves product brand, source description and pack size") || !tests.includes("saved cart from the previous store version rehydrates current Hindi product brand data")) {
   fail("Hindi-and-English browser regression test is missing.");
 }
 

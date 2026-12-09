@@ -159,6 +159,7 @@ export default function CatalogueAssistant({ initialOpen = false }: { initialOpe
                   <ul className="space-y-2">
                     {message.reply.products.map((product) => {
                       const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+                      const brand = lang === "hi" ? product.brandHi : product.brand;
                       const price = lang === "hi" ? formatPrice(product.mrp, lang) + " (सूचीबद्ध)" : formatMrp(product);
                       return (
                         <li key={product.id}>
@@ -174,6 +175,7 @@ export default function CatalogueAssistant({ initialOpen = false }: { initialOpe
                             className="focus-visible:amber block min-h-11 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 hover:border-teal-200/30"
                           >
                             <span className="block text-xs font-semibold text-white">{name}</span>
+                            {brand && !name.toLocaleLowerCase().startsWith(brand.toLocaleLowerCase()) && <span className="mt-1 block text-[10px] font-semibold text-teal-100/80">{brand}</span>}
                             <span className="mt-1 block text-[11px] text-white/85">{formatPackSize(product.qty, lang) || t("assistantPackPending")} · {price}</span>
                           </Link>
                         </li>
