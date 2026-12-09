@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/data/products";
-import { formatPrice } from "@/lib/utils";
+import { formatPackSize, formatPrice } from "@/lib/utils";
 import { useLanguage } from "@/i18n/useLanguage";
 
 export default function FeaturedProductCard({ product }: { product: Product }) {
@@ -26,7 +26,7 @@ export default function FeaturedProductCard({ product }: { product: Product }) {
             {product.image ? (
               <Image
                 src={product.image}
-                alt={productName + " product image"}
+                alt={productName + (lang === "hi" ? " उत्पाद छवि" : " product image")}
                 fill
                 loading="lazy"
                 unoptimized
@@ -49,8 +49,8 @@ export default function FeaturedProductCard({ product }: { product: Product }) {
               {description || (lang === "hi" ? "उत्पाद विवरण के लिए उत्पाद पृष्ठ देखें।" : "Open the product page for available details.")}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="text-[11px] text-[#C2D8D8]/85">{t("pack")} {product.qty || "—"}</span>
-              <strong className="text-base font-black text-[#FFB300]">{formatPrice(product.mrp)}</strong>
+              <span className="text-[11px] text-[#C2D8D8]/85">{t("pack")} {formatPackSize(product.qty, lang) || "—"}</span>
+              <strong className="text-base font-black text-[#FFB300]">{formatPrice(product.mrp, lang)}</strong>
             </div>
             <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="focus-visible:amber mt-4 inline-flex min-h-11 items-center rounded-xl border border-[#FFB300]/40 bg-[#FFB300]/10 px-4 text-xs font-extrabold text-[#FFD166] transition-colors hover:bg-[#FFB300]/20">
               {t("viewProduct")}
