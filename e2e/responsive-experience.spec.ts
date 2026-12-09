@@ -138,6 +138,7 @@ test("product card add-to-cart labels stay readable and contained on phone and d
       expect(layout, "Add-to-cart layout should exist at " + width + "px").not.toBeNull();
       expect(layout!.language).toBe(language);
       expect(layout!.whiteSpace).toBe("nowrap");
+      await expect(label).toHaveText(language === "hi" ? "कार्ट में जोड़ें" : "Add to cart");
       expect(layout!.buttonLeft).toBeGreaterThanOrEqual(layout!.cardLeft - 1);
       expect(layout!.buttonRight).toBeLessThanOrEqual(layout!.cardRight + 1);
       expect(layout!.buttonScrollWidth).toBeLessThanOrEqual(layout!.buttonWidth + 1);
