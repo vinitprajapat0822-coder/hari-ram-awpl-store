@@ -41,7 +41,7 @@ const lookup = new Map(entries.map((entry) => [entry[1], entry[2]]));
 if (lookup.get("awpl-herbal-hairdoc") !== "हेयर डॉक ऑयल") {
   fail("Hair Doc Oil must display exactly as 'हेयर डॉक ऑयल'.");
 }
-if (lookup.get("awpl-herbal-hairdoc-200ml") !== "हेयर डॉक ऑयल (२०० मिलीलीटर)") {
+if (lookup.get("awpl-herbal-hairdoc-oil-200ml") !== "हेयर डॉक ऑयल (२०० मिलीलीटर)") {
   fail("The 200 ml Hair Doc Oil variant has an incorrect Hindi name.");
 }
 if (lookup.get("awpl-oral-dentodoc") !== "डेंटोडॉक क्रीम") {
