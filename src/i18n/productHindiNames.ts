@@ -3,12 +3,12 @@
  * Keys are stable catalogue IDs; English source names remain unchanged.
  */
 export const productHindiNameById: Readonly<Record<string, string>> = {
-  "awpl-jeeveda-rice-bran-oil-2l": "जीवेदा राइस ब्रान ऑयल (२ लीटर)",
-  "awpl-jeeveda-rice-bran-oil-5l": "जीवेदा राइस ब्रान ऑयल (५ लीटर)",
+  "awpl-jeeveda-rice-bran-oil-2l": "जीवेदा राइस ब्रान ऑयल",
+  "awpl-jeeveda-rice-bran-oil-5l": "जीवेदा राइस ब्रान ऑयल",
   "awpl-jeeveda-chhole-chana-masala": "जीवेदा छोले-चना मसाला",
   "awpl-jeeveda-chicken-masala": "जीवेदा चिकन मसाला",
   "awpl-jeeveda-dal-makhani-masala": "जीवेदा दाल मखनी मसाला",
-  "awpl-jeeveda-fish-masala": "जीवेदा मछली मसाला",
+  "awpl-jeeveda-fish-masala": "जीवेदा फिश मसाला",
   "awpl-jeeveda-garam-masala": "जीवेदा गरम मसाला",
   "awpl-jeeveda-kitchen-king-masala": "जीवेदा किचन किंग मसाला",
   "awpl-jeeveda-mutton-masala": "जीवेदा मटन मसाला",
@@ -17,22 +17,22 @@ export const productHindiNameById: Readonly<Record<string, string>> = {
   "awpl-jeeveda-shahi-paneer-masala": "जीवेदा शाही पनीर मसाला",
   "awpl-jeeveda-sambhar-masala": "जीवेदा सांभर मसाला",
   "awpl-jeeveda-tandoori-chicken-masala": "जीवेदा तंदूरी चिकन मसाला",
-  "awpl-jeeveda-ajwain": "जीवेदा अजवाइन",
-  "awpl-jeeveda-black-pepper": "जीवेदा काली मिर्च",
-  "awpl-jeeveda-black-cardamom": "जीवेदा बड़ी इलायची",
-  "awpl-jeeveda-green-cardamom": "जीवेदा हरी इलायची",
-  "awpl-jeeveda-cumin-seeds": "जीवेदा जीरा",
-  "awpl-jeeveda-nigella-seeds": "जीवेदा कलौंजी",
-  "awpl-jeeveda-fenugreek-seeds": "जीवेदा मेथी दाना",
-  "awpl-jeeveda-mustard-seeds": "जीवेदा सरसों के दाने",
-  "awpl-jeeveda-clove": "जीवेदा लौंग",
-  "awpl-jeeveda-cinnamon": "जीवेदा दालचीनी",
-  "awpl-jeeveda-bay-leaf": "जीवेदा तेज पत्ता",
-  "awpl-jeeveda-kasoori-methi": "कसूरी मेथी",
-  "awpl-jeeveda-chilli-powder": "लाल मिर्च पाउडर (१०० ग्राम)",
-  "awpl-jeeveda-turmeric-powder": "हल्दी पाउडर (५०० ग्राम)",
-  "awpl-jeeveda-coriander-powder": "धनिया पाउडर (१०० ग्राम)",
-  "awpl-jeeveda-rice-bran-oil-1l": "जीवेदा राइस ब्रान ऑयल (१ लीटर)",
+  "awpl-jeeveda-ajwain": "जीवेदा कैरम सीड्स (अजवाइन)",
+  "awpl-jeeveda-black-pepper": "जीवेदा ब्लैक पेपर (काली मिर्च)",
+  "awpl-jeeveda-black-cardamom": "जीवेदा ब्लैक कार्डमम (बड़ी इलायची)",
+  "awpl-jeeveda-green-cardamom": "जीवेदा ग्रीन कार्डमम (छोटी इलायची)",
+  "awpl-jeeveda-cumin-seeds": "जीवेदा क्यूमिन सीड्स (जीरा)",
+  "awpl-jeeveda-nigella-seeds": "जीवेदा निगेला सीड्स (कलौंजी)",
+  "awpl-jeeveda-fenugreek-seeds": "जीवेदा फेनुग्रीक सीड्स (मेथी दाना)",
+  "awpl-jeeveda-mustard-seeds": "जीवेदा मस्टर्ड सीड्स (राई)",
+  "awpl-jeeveda-clove": "जीवेदा क्लोव (लौंग)",
+  "awpl-jeeveda-cinnamon": "जीवेदा सिनेमन स्टिक्स (दालचीनी)",
+  "awpl-jeeveda-bay-leaf": "जीवेदा बे लीफ (तेज पत्ता)",
+  "awpl-jeeveda-kasoori-methi": "जीवेदा कसूरी मेथी",
+  "awpl-jeeveda-chilli-powder": "जीवेदा चिल्ली पाउडर",
+  "awpl-jeeveda-turmeric-powder": "जीवेदा टर्मरिक पाउडर",
+  "awpl-jeeveda-coriander-powder": "जीवेदा कोरिएंडर पाउडर",
+  "awpl-jeeveda-rice-bran-oil-1l": "जीवेदा राइस ब्रान ऑयल",
   "awpl-cosmetic-prep-it-primer": "प्रेप-इट प्राइमर",
   "awpl-cosmetic-lift-sculpt-concealer-ivory-play": "लिफ्ट एंड स्कल्प्ट कंसीलर – आइवरी प्ले",
   "awpl-cosmetic-ultra-smooth-foundation-creamy-vanilla": "अल्ट्रा स्मूद फाउंडेशन – रेडिएंट ग्लो, क्रीमी वनीला",
@@ -60,17 +60,17 @@ export const productHindiNameById: Readonly<Record<string, string>> = {
   "awpl-elite-charcoal-face-wash": "चारकोल फेस वॉश",
   "awpl-elite-vitamin-c-face-wash": "विटामिन सी फेस वॉश",
   "awpl-elite-hydrating-face-wash": "हाइड्रेटिंग फेस वॉश",
-  "awpl-elite-aloevera-cucumber-gel": "एलोवेरा-कुकंबर जेल",
+  "awpl-elite-aloevera-cucumber-gel": "एलोवेरा क्यूकम्बर जेल",
   "awpl-elite-aloevera-turmeric-gel": "एलोवेरा-हल्दी जेल",
   "awpl-elite-aloevera-pink-gel": "एलोवेरा गुलाबी जेल",
   "awpl-elite-hyaluronic-moisturizer": "हायलूरोनिक एसिड फेस मॉइस्चराइज़र",
-  "awpl-elite-gold-moisturizer": "२४ कैरेट गोल्ड फेस मॉइस्चराइज़र",
+  "awpl-elite-gold-moisturizer": "२४के गोल्ड फेस मॉइस्चराइज़र",
   "awpl-elite-under-eye-cream": "अंडर-आई क्रीम",
   "awpl-elite-vitamin-c-toner": "विटामिन सी फेस टोनर",
-  "awpl-elite-snail-mucin-serum": "हायलूरोनिक एसिड और स्नेल म्यूसिन सीरम",
+  "awpl-elite-snail-mucin-serum": "हायलूरोनिक एसिड विद स्नेल म्यूसिन फेस सीरम",
   "awpl-elite-vitamin-c-serum": "विटामिन सी फेस सीरम",
   "awpl-elite-niacinamide-serum": "नायसिनामाइड फेस सीरम",
-  "awpl-elite-gold-serum": "२४ कैरेट गोल्ड फेस सीरम",
+  "awpl-elite-gold-serum": "२४के गोल्ड फेस सीरम",
   "awpl-elite-hair-growth-serum": "हेयर ग्रोथ सीरम",
   "awpl-elite-salicylic-sheet-mask": "सैलिसिलिक एसिड फेस शीट मास्क",
   "awpl-elite-aha-bha-sheet-mask": "एएचए + बीएचए फेस शीट मास्क",
@@ -84,7 +84,7 @@ export const productHindiNameById: Readonly<Record<string, string>> = {
   "awpl-herbal-conditioner-hair-shine": "हेयर शाइन ऑइंटमेंट-कंडीशनर",
   "awpl-herbal-almond-olive-hair-oil": "बादाम-ऑलिव हेयर ऑयल",
   "awpl-herbal-amla-hair-oil": "आंवला हेयर ऑयल",
-  "awpl-herbal-aloevera-cucumber-cream": "एलोवेरा-कुकंबर क्रीम",
+  "awpl-herbal-aloevera-cucumber-cream": "एलोवेरा क्यूकम्बर क्रीम",
   "awpl-herbal-ayucoco-hair-oil": "आयुकोको हेयर ऑयल",
   "awpl-herbal-cool-oil": "कूल ऑयल",
   "awpl-herbal-face-scrub-cream": "फेस स्क्रब क्रीम",
@@ -109,12 +109,12 @@ export const productHindiNameById: Readonly<Record<string, string>> = {
   "awpl-herbal-talcum-powder": "टैल्कम पाउडर",
   "awpl-herbal-shaving-cream": "पुरुषों के लिए शेविंग क्रीम",
   "awpl-herbal-hair-cleanser-shampoo": "हेयर क्लींजर-शैम्पू",
-  "awpl-herbal-hairdoc-oil-200ml": "हेयर डॉक ऑयल (२०० मिलीलीटर)",
+  "awpl-herbal-hairdoc-oil-200ml": "हेयर डॉक ऑयल",
   "awpl-baby-little-pie-shampoo": "लिटिल पाई बेबी शैम्पू",
   "awpl-baby-little-pie-gentle-soap": "लिटिल पाई सूदिंग बेबी जेंटल सोप",
   "awpl-baby-little-pie-lotion": "लिटिल पाई बेबी लोशन",
-  "awpl-food-multiflora-honey": "ईको आरोग्यम मल्टीफ्लोरा शहद (नया)",
-  "awpl-food-eco-arogyam-tea": "ईको आरोग्यम चाय",
+  "awpl-food-multiflora-honey": "ईको आरोग्यम मल्टीफ्लोरा हनी (न्यू)",
+  "awpl-food-eco-arogyam-tea": "ईको आरोग्यम टी",
   "awpl-home-bathveda-fresh-lime-bar": "बाथवेदा फ्रेश लाइम साबुन",
   "awpl-home-bathveda-mysore-sandal-soap": "बाथवेदा मैसूर चंदन साबुन",
   "awpl-home-bathveda-neem-tulsi-bar": "बाथवेदा नीम-तुलसी साबुन",
@@ -152,22 +152,31 @@ export const productHindiNameById: Readonly<Record<string, string>> = {
   "awpl-oral-dentodoc": "डेंटोडॉक क्रीम",
 };
 
-const brandHindiNames: Readonly<Record<string, string>> = {
-  "sniss": "एसएनआईएसएस",
-  "jeeveda": "जीवेदा",
-  "little pie": "लिटिल पाई",
-  "asclepius": "एस्क्लेपियस",
-  "eco arogyam": "ईको आरोग्यम",
-};
+export type ProductBrand = { name: string; nameHi: string };
 
-export function getProductHindiName(productId: string): string {
-  const value = productHindiNameById[productId];
-  if (!value) throw new Error(`Missing reviewed Hindi product name for ID: ${productId}`);
-  return value;
-}
+const brandRules: ReadonlyArray<{ prefix: string; name: string; nameHi: string }> = [
+  { prefix: "awpl-jeeveda-", name: "Jeeveda", nameHi: "जीवेदा" },
+  { prefix: "awpl-cosmetic-", name: "SNISS", nameHi: "एसएनआईएसएस" },
+  { prefix: "awpl-elite-", name: "SNISS Elite", nameHi: "एसएनआईएसएस एलीट" },
+  { prefix: "awpl-herbal-", name: "SNISS Herbal", nameHi: "एसएनआईएसएस हर्बल" },
+  { prefix: "awpl-baby-", name: "Little Pie", nameHi: "लिटिल पाई" },
+  { prefix: "awpl-food-", name: "Eco Arogyam", nameHi: "ईको आरोग्यम" },
+  { prefix: "awpl-home-bathveda-", name: "BathVeda", nameHi: "बाथवेदा" },
+  { prefix: "awpl-home-limfresh-", name: "Limfresh", nameHi: "लिमफ्रेश" },
+  { prefix: "awpl-home-toshine-", name: "Toshine", nameHi: "टोशाइन" },
+  { prefix: "awpl-home-easysweep-", name: "Easy Sweep", nameHi: "ईज़ी स्वीप" },
+  { prefix: "awpl-home-powerflush-", name: "Power Flush", nameHi: "पावर फ्लश" },
+  { prefix: "awpl-fragrance-", name: "SNISS", nameHi: "एसएनआईएसएस" },
+  { prefix: "awpl-apparels-", name: "Asclepius", nameHi: "एस्क्लेपियस" },
+  { prefix: "awpl-others-back-pack", name: "Asclepius Wellness", nameHi: "एस्क्लेपियस वेलनेस" },
+  { prefix: "awpl-oral-dentodoc", name: "DentoDoc", nameHi: "डेंटोडॉक" },
+];
 
-export function getProductBrandHindi(brand: string): string {
-  const value = brandHindiNames[brand.trim().toLowerCase()];
-  if (!value) throw new Error(`Missing reviewed Hindi brand name for: ${brand}`);
-  return value;
+const explicitlyUnbrandedProductIds = new Set(["awpl-home-room-freshener-musk"]);
+
+export function getProductBrand(productId: string): ProductBrand | null {
+  const rule = brandRules.find((entry) => productId.startsWith(entry.prefix));
+  if (rule) return { name: rule.name, nameHi: rule.nameHi };
+  if (explicitlyUnbrandedProductIds.has(productId)) return null;
+  throw new Error("Missing product brand classification for ID: " + productId);
 }

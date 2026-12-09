@@ -24,6 +24,7 @@ function ProductCard({ product }: Props) {
   const [added, setAdded] = useState(false);
   const { lang, t, categoryLabel } = useLanguage();
   const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+  const productBrand = lang === "hi" ? product.brandHi : product.brand;
   const productDescription = lang === "hi" && product.descriptionHi ? product.descriptionHi : product.description;
   const canOrder = product.status === "VERIFIED";
   const reviewLabel = product.status === "PRICE_REVIEW_REQUIRED" ? t("priceReviewRequired") : t("productDetailsReview");
@@ -58,7 +59,8 @@ function ProductCard({ product }: Props) {
         </div>
         <div className="flex min-w-0 flex-col px-1 pb-2">
           <p className="mb-2 truncate text-[9px] font-bold uppercase tracking-[0.16em] text-teal-100/85">{categoryLabel(product.category)}</p>
-          <h3 className="mb-2 line-clamp-2 min-h-[2.6em] text-[12px] font-bold leading-[1.3] text-white sm:text-sm">{productName}</h3>
+          <h3 className="mb-1 line-clamp-2 min-h-[2.6em] text-[12px] font-bold leading-[1.3] text-white sm:text-sm">{productName}</h3>
+          {productBrand && !productName.toLocaleLowerCase().startsWith(productBrand.toLocaleLowerCase()) && <p className="mb-2 truncate text-[10px] font-semibold text-teal-100/80">{productBrand}</p>}
           <p className="line-clamp-2 min-h-[2.7em] text-[11px] leading-relaxed text-slate-200/85">{productDescription || (lang === "hi" ? "उत्पाद विवरण के लिए उत्पाद खोलें।" : "Open product for available details and store confirmation.")}</p>
         </div>
         <div className="mb-3 border-t border-white/[0.075] px-1 pt-3">

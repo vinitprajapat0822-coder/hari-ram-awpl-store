@@ -174,11 +174,16 @@ export function generateWhatsAppMessage(
   cart.forEach((item, index) => {
     const lineTotal = item.product.mrp * item.quantity;
     const name = isHindi ? (item.product.nameHi || item.product.name) : item.product.name;
+    const brand = isHindi ? item.product.brandHi : item.product.brand;
+    const displayName = brand && !name.toLocaleLowerCase().startsWith(brand.toLocaleLowerCase()) ? brand + " " + name : name;
     const pack = formatPackSize(item.product.qty, lang);
+    const description = isHindi ? item.product.descriptionHi : item.product.description;
     if (isHindi) {
-      lines.push(`${formatNumber(index + 1, lang)}. ${name} (${pack || "पैक आकार उपलब्ध नहीं"}) × ${formatNumber(item.quantity, lang)} = ${formatPrice(lineTotal, lang)}`);
+      lines.push(`${formatNumber(index + 1, lang)}. ${displayName} (${pack || "पैक आकार उपलब्ध नहीं"}) × ${formatNumber(item.quantity, lang)} = ${formatPrice(lineTotal, lang)}`);
+      if (description) lines.push("   " + description);
     } else {
-      lines.push(`${index + 1}. ${name} (${pack || "Not listed"}) × ${item.quantity} = ${formatPrice(lineTotal, lang)}`);
+      lines.push(`${index + 1}. ${displayName} (${pack || "Not listed"}) × ${item.quantity} = ${formatPrice(lineTotal, lang)}`);
+      if (description) lines.push("   " + description);
     }
   });
 

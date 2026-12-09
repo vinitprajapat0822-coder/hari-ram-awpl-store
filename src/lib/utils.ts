@@ -25,21 +25,23 @@ export function formatPackSize(value: string | null | undefined, lang: DisplayLa
   if (!value) return "";
   if (lang === "en") return value;
 
+  const unitNames: Readonly<Record<string, string>> = {
+    LTR: "लीटर", L: "लीटर", ML: "मिलीलीटर", GM: "ग्राम", GMS: "ग्राम",
+    KG: "किलोग्राम", KGS: "किलोग्राम", NUMBER: "नग", NO: "नग", NOS: "नग",
+    UNIT: "इकाई", UNITS: "इकाई", PC: "नग", PCS: "नग",
+  };
+
   const translated = value
-    .replace(/\bLTR\b/gi, "लीटर")
-    .replace(/\bL\b/gi, "लीटर")
-    .replace(/\bML\b/gi, "मिलीलीटर")
-    .replace(/\bGMS?\b/gi, "ग्राम")
-    .replace(/\bKGS?\b/gi, "किलोग्राम")
-    .replace(/\bSPF\b/gi, "एसपीएफ़")
-    .replace(/\bPA\b/gi, "पीए")
+    .replace(/\bPACK\s+OF\s+(\d+)\b/gi, (_match, count: string) => count + " का पैक")
+    .replace(/(\d+(?:\.\d+)?)\s*(LTR|ML|GMS?|KGS?|GM|KG|L|NUMBER|NOS?|NO|UNITS?|PCS?|PC)\b/gi, (_match, amount: string, unit: string) => {
+      const normalizedAmount = Number.isFinite(Number(amount)) ? String(Number(amount)) : amount;
+      return normalizedAmount + " " + (unitNames[unit.toUpperCase()] ?? unit);
+    })
     .replace(/\bXS\b/gi, "एक्स-स्मॉल")
+    .replace(/\bXXL\b/gi, "एक्स-एक्स-लार्ज")
     .replace(/\bXL\b/gi, "एक्स-लार्ज")
-    .replace(/\bUNIT(S)?\b/gi, "इकाई")
-    .replace(/\bPACK(S)?\b/gi, "पैक")
-    .replace(/\bNUMBER\b/gi, "नग")
-    .replace(/\bNOS?\b/gi, "नग")
-    .replace(/\bPCS?\b/gi, "नग");
+    .replace(/\bSPF\b/gi, "एसपीएफ़")
+    .replace(/\bPA\b/gi, "पीए");
 
   return translated.replace(/\d/g, (digit) => devanagariDigits[Number(digit)]);
 }

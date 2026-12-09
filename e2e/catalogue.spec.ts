@@ -218,3 +218,28 @@ test("home, cart, profile, login, reset-password and product pages pass WCAG 2.1
     ).toEqual([]);
   }
 });
+
+
+test("Hindi product localization preserves product brand, source description and pack size and switches back to English", async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem("lang", "hi"));
+  await page.goto("product/awpl-elite-charcoal-face-wash/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  await expect(page.getByRole("heading", { name: "चारकोल फेस वॉश", exact: true })).toBeVisible();
+  await expect(page.getByText("एसएनआईएसएस एलीट", { exact: true })).toBeVisible();
+  await expect(page.getByText("१०० मिलीलीटर", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(
+    "एसएनआईएसएस एलीट चारकोल फेस वॉश, १०० मिलीलीटर। सामग्री और उपयोग के निर्देशों के लिए लेबल देखें।",
+    { exact: true }
+  )).toBeVisible();
+
+  await page.evaluate(() => window.localStorage.setItem("lang", "en"));
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { name: "CHARCOAL FACE WASH", exact: true })).toBeVisible();
+  await expect(page.getByText("SNISS Elite", { exact: true })).toBeVisible();
+  await expect(page.getByText("100 ML", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(
+    "SNISS Elite charcoal face wash, 100 ML. Refer to the label for ingredients and directions.",
+    { exact: true }
+  )).toBeVisible();
+});

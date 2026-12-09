@@ -200,7 +200,7 @@ export default function StorefrontClient({
                 <button id={"catalogue-search-option-" + index} key={product.id} type="button" role="option" aria-selected={activeSuggestion === index} onMouseDown={(event) => event.preventDefault()} onClick={() => selectSuggestion(product)} className={"flex min-h-14 w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors focus-visible:amber " + (activeSuggestion === index ? "bg-teal-200/10 text-white" : "text-white/85 hover:bg-white/[0.06]")}>
                   <span className="min-w-0">
                     <span className="block truncate text-xs font-bold">{lang === "hi" && product.nameHi ? product.nameHi : product.name}</span>
-                    <span className="mt-1 block truncate text-[10px] text-white/55">{categoryLabel(product.category)} · {formatPackSize(product.qty, lang) || t("notListed")}</span>
+                    <span className="mt-1 block truncate text-[10px] text-white/55">{(lang === "hi" ? product.brandHi : product.brand) ? (lang === "hi" ? product.brandHi : product.brand) + " · " : ""}{categoryLabel(product.category)} · {formatPackSize(product.qty, lang) || t("notListed")}</span>
                   </span>
                   <span className="shrink-0 text-xs font-extrabold text-teal-100">{formatPrice(product.mrp, lang)}</span>
                 </button>
