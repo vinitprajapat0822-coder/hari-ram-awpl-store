@@ -48,7 +48,7 @@ function ProductCard({ product }: Props) {
   const handleWishlistToggle = () => useStore.getState().toggleWishlist(product.id);
 
   return (
-    <article role="group" aria-label={(lang === "hi" ? "उत्पाद " : "Product ") + productName} className="catalogue-card product-card relative flex h-full flex-col rounded-[22px] p-3 sm:p-4">
+    <article role="group" aria-label={(lang === "hi" ? "उत्पाद " : "Product ") + productName} className="catalogue-card product-card relative flex h-full min-w-0 flex-col rounded-[22px] p-3 sm:p-4">
       <button type="button" onClick={handleWishlistToggle} aria-pressed={isSaved} aria-label={(isSaved ? t("removeFromWishlist") : t("addToWishlist")) + " — " + productName} title={isSaved ? t("removeFromWishlist") : t("addToWishlist")} className="absolute right-5 top-5 z-20 grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-slate-950/75 text-white shadow-lg backdrop-blur-md transition-colors hover:border-rose-200/35 hover:text-rose-200 focus-visible:amber">
         <Heart size={17} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
       </button>
@@ -73,9 +73,20 @@ function ProductCard({ product }: Props) {
         onClick={handleAdd}
         aria-label={canOrder ? (added ? t("addedToCart") : inCart ? t("addAnother") : t("addToCart")) + " — " + productName : reviewLabel}
         disabled={!canOrder}
-        className={"flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-extrabold transition-all active:scale-[0.98] focus-visible:amber " + (added || inCart ? "border border-teal-200/25 bg-teal-200/[0.10] text-teal-100" : canOrder ? "btn-cyan" : "cursor-not-allowed border border-white/10 bg-white/[0.045] text-white/75")}
+        className={"product-card__cart-button flex min-h-11 w-full min-w-0 flex-nowrap items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-[clamp(10px,2.8vw,12px)] font-extrabold leading-none transition-all active:scale-[0.98] focus-visible:amber sm:px-3 sm:text-xs " + (added || inCart ? "border border-teal-200/25 bg-teal-200/[0.10] text-teal-100" : canOrder ? "btn-cyan" : "cursor-not-allowed border border-white/10 bg-white/[0.045] text-white/75")}
       >
-        {canOrder ? added ? <><Check size={14} aria-hidden="true" />{t("addedToCart")}</> : inCart ? <><Plus size={14} aria-hidden="true" />{t("addAnother")}</> : <><Plus size={14} aria-hidden="true" />{t("addToCart")}</> : reviewLabel}
+        {canOrder ? (
+          <>
+            {added ? <Check size={14} className="shrink-0" aria-hidden="true" /> : <Plus size={14} className="shrink-0" aria-hidden="true" />}
+            <span className="product-card__cart-label block min-w-0 max-w-full overflow-hidden text-ellipsis whitespace-nowrap leading-none">
+              {added ? t("addedToCart") : inCart ? t("addAnother") : t("addToCart")}
+            </span>
+          </>
+        ) : (
+          <span className="product-card__cart-label block min-w-0 max-w-full overflow-hidden text-ellipsis whitespace-nowrap leading-none">
+            {reviewLabel}
+          </span>
+        )}
       </button>
     </article>
   );
