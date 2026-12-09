@@ -249,7 +249,7 @@ export default function StorefrontClient({
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5" data-testid="product-grid">
+            <div className="product-card-grid grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5" data-testid="product-grid">
               {visibleProducts.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
             </div>
             {hasMore && (
