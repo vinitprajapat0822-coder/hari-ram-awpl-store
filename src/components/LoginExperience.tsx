@@ -118,7 +118,7 @@ function Character({ passwordFocus }: { passwordFocus: boolean }) {
 }
 
 export default function LoginExperience() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [mode, setMode] = useState<Mode>("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
