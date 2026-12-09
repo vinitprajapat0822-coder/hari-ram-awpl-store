@@ -1,6 +1,7 @@
 import { formatPackSize } from "@/lib/utils";
 
 const phraseMap: Array<[string, string]> = [
+  ["HARI RAM", "हरि राम"], ["AWPL", "ए.डब्ल्यू.पी.एल."], ["JEEVEDA", "जीवेदा"], ["SNISS", "एसएनआईएसएस"], ["VITAMIN C", "विटामिन सी"],
   ["RICE BRAN OIL", "चावल के चोकर का तेल"], ["CHHOLE CHANA", "छोले चना"], ["DAL MAKHANI", "दाल मखनी"],
   ["PAV BHAJI", "पाव भाजी"], ["SHAHI PANEER", "शाही पनीर"], ["KITCHEN KING", "किचन किंग"],
   ["TANDOORI CHICKEN", "तंदूरी चिकन"], ["CAROM SEEDS", "अजवाइन"], ["BLACK PEPPER", "काली मिर्च"],
@@ -64,35 +65,54 @@ const consonants: Record<string, string> = {
   y:"य", r:"र", l:"ल", v:"व", w:"व", s:"स", h:"ह", f:"फ़", z:"ज़", q:"क", x:"क्स",
 };
 const vowelTokens = ["aa", "ee", "oo", "ai", "au", "ri", "a", "i", "u", "e", "o"];
-const consonantTokens = ["ksh", "chh", "kh", "gh", "ch", "jh", "th", "dh", "ph", "bh", "sh", "Th", "Dh", "T", "D", "N", "k", "g", "j", "t", "d", "n", "p", "b", "m", "y", "r", "l", "v", "w", "s", "h", "f", "z", "q", "x"];
+const consonantTokens = ["ksh", "chh", "kh", "gh", "ch", "jh", "th", "dh", "ph", "bh", "sh", "k", "g", "j", "t", "d", "n", "p", "b", "m", "y", "r", "l", "v", "w", "s", "h", "f", "z", "q", "x"];
+
+const specialWords: Record<string, string> = {
+  AWPL: "ए.डब्ल्यू.पी.एल.",
+  SPF: "एसपीएफ़",
+  PA: "पीए",
+  GM: "ग्राम",
+  ML: "मिलीलीटर",
+  LTR: "लीटर",
+  XS: "एक्स-स्मॉल",
+  XL: "एक्स-लार्ज",
+  C: "सी",
+};
 
 function transliterateWord(word: string): string {
-  if (!/[A-Za-z]/.test(word) || /^(?:[A-Z]{2,}|\d|SPF|PA|LTR|ML|GM)$/i.test(word)) return word;
+  if (!/[A-Za-z]/.test(word)) return word;
+  const special = specialWords[word.toUpperCase()];
+  if (special) return special;
+
+  const source = word.toLowerCase();
   let result = "";
   let index = 0;
-  while (index < word.length) {
-    const rest = word.slice(index);
-    const vowel = vowelTokens.find((token) => rest.toLowerCase().startsWith(token));
+
+  while (index < source.length) {
+    const rest = source.slice(index);
+    const vowel = vowelTokens.find((token) => rest.startsWith(token));
     if (vowel) {
       result += result ? (vowelSigns[vowel] ?? "") : independentVowels[vowel];
       index += vowel.length;
       continue;
     }
+
     const consonant = consonantTokens.find((token) => rest.startsWith(token));
     if (consonant) {
       result += consonants[consonant] ?? "";
       index += consonant.length;
-      const nextRest = word.slice(index);
-      const nextVowel = vowelTokens.find((token) => nextRest.toLowerCase().startsWith(token));
+      const nextRest = source.slice(index);
+      const nextVowel = vowelTokens.find((token) => nextRest.startsWith(token));
       if (nextVowel) {
         result += vowelSigns[nextVowel] ?? "";
         index += nextVowel.length;
-      } else if (index < word.length && /[A-Za-z]/.test(word[index])) {
+      } else if (index < source.length && /[a-z]/.test(source[index])) {
         result += "्";
       }
       continue;
     }
-    result += word[index];
+
+    result += source[index];
     index += 1;
   }
   return result;
@@ -103,7 +123,7 @@ export function translateProductNameToHindi(name: string): string {
   for (const [source, target] of phraseMap.sort((a, b) => b[0].length - a[0].length)) {
     output = output.replace(new RegExp(source, "gi"), target);
   }
-  const unitNames: Record<string, string> = {
+  const unitNames: Record<string, string> = {\n    GMS: "ग्राम",\n    KG: "किलोग्राम",\n    KGS: "किलोग्राम",
     GM: "ग्राम",
     ML: "मिलीलीटर",
     LTR: "लीटर",
