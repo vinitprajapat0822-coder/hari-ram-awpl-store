@@ -27,8 +27,16 @@ export function formatPackSize(value: string | null | undefined, lang: DisplayLa
 
   const translated = value
     .replace(/\bLTR\b/gi, "लीटर")
+    .replace(/\bL\b/gi, "लीटर")
     .replace(/\bML\b/gi, "मिलीलीटर")
-    .replace(/\bGM\b/gi, "ग्राम")
+    .replace(/\bGMS?\b/gi, "ग्राम")
+    .replace(/\bKGS?\b/gi, "किलोग्राम")
+    .replace(/\bSPF\b/gi, "एसपीएफ़")
+    .replace(/\bPA\b/gi, "पीए")
+    .replace(/\bXS\b/gi, "एक्स-स्मॉल")
+    .replace(/\bXL\b/gi, "एक्स-लार्ज")
+    .replace(/\bUNIT(S)?\b/gi, "इकाई")
+    .replace(/\bPACK(S)?\b/gi, "पैक")
     .replace(/\bNUMBER\b/gi, "नग")
     .replace(/\bNOS?\b/gi, "नग")
     .replace(/\bPCS?\b/gi, "नग");
