@@ -94,7 +94,7 @@ export default function CartPage() {
 
             <GlassCard className="rounded-[22px] p-5 lg:sticky lg:top-24">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-200/85">{t("orderSummary")}</p>
-              <div className="mt-4 flex items-center justify-between text-sm text-white/85"><span>{t("items")}</span><span>{itemCount}</span></div>
+              <div className="mt-4 flex items-center justify-between text-sm text-white/85"><span>{t("items")}</span><span>{formatNumber(itemCount)}</span></div>
               <div className="mt-3 flex items-center justify-between text-sm text-white/85"><span>{t("subtotalMrp")}</span><span>{formatPrice(total, lang)}</span></div>
               <div className="my-4 border-t border-white/10" />
               <div className="flex items-end justify-between gap-3">
