@@ -208,8 +208,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       const remembered = textState.current.get(node);
       const source = remembered && current === remembered.rendered ? remembered.source : current;
       if (!remembered || current !== remembered.rendered) textState.current.set(node, { source, rendered: current });
-      const leading = source.match(/^\\s*/)?.[0] ?? "";
-      const trailing = source.match(/\\s*$/)?.[0] ?? "";
+      const leading = source.match(/^\s*/)?.[0] ?? "";
+      const trailing = source.match(/\s*$/)?.[0] ?? "";
       const body = source.slice(leading.length, source.length - trailing.length);
       const target = translationMap.get(body) ?? source;
       const previous = textState.current.get(node);
