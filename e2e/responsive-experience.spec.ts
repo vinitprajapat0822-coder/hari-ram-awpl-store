@@ -97,6 +97,7 @@ test("product card add-to-cart labels stay readable and contained on phone and d
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
       await page.reload();
+      await expect(page.locator("html")).toHaveAttribute("lang", language);
 
       const grid = page.getByTestId("product-grid");
       const button = grid.locator(".product-card__cart-button:not(:disabled)").first();
