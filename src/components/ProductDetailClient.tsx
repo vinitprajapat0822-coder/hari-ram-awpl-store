@@ -32,7 +32,7 @@ function displayDate(value: string | null | undefined, lang: "en" | "hi"): strin
   if (!value) return lang === "hi" ? "दर्ज नहीं है" : "Not recorded";
   const parsed = new Date(value + "T00:00:00+05:30");
   if (Number.isNaN(parsed.getTime())) return lang === "hi" ? "दर्ज नहीं है" : "Not recorded";
-  return new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : "en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(parsed);
+  return new Intl.DateTimeFormat(lang === "hi" ? "hi-IN-u-nu-deva" : "en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(parsed);
 }
 
 export default function ProductDetailClient({ product }: Props) {
