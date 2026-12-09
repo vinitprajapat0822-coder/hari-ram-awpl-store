@@ -114,8 +114,6 @@ export default function Navbar() {
     setActiveHash(href === "/#catalogue" ? "#catalogue" : "");
   };
 
-  const activeLanguageLabel = t(lang === "en" ? "english" : "hindi");
-
   return (
     <>
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
@@ -160,8 +158,8 @@ export default function Navbar() {
               <span className="hidden sm:inline">{t("navSearch")}</span>
             </Link>
             <div role="group" aria-label={t("language")} className="language-switcher">
-              <button type="button" onClick={() => setLang("en")} aria-pressed={lang === "en"} aria-label={t("switchToEnglish")} title={activeLanguageLabel}>{lang === "hi" ? "अं" : "EN"}</button>
-              <button type="button" onClick={() => setLang("hi")} aria-pressed={lang === "hi"} aria-label={t("switchToHindi")} title={activeLanguageLabel}>{lang === "hi" ? "हि" : "HI"}</button>
+              <button type="button" onClick={() => setLang("en")} aria-pressed={lang === "en"} aria-label={(lang === "hi" ? "अं" : "EN") + " — " + t("switchToEnglish")} title={t("switchToEnglish")}>{lang === "hi" ? "अं" : "EN"}</button>
+              <button type="button" onClick={() => setLang("hi")} aria-pressed={lang === "hi"} aria-label={(lang === "hi" ? "हि" : "HI") + " — " + t("switchToHindi")} title={t("switchToHindi")}>{lang === "hi" ? "हि" : "HI"}</button>
             </div>
           </div>
         </div>
