@@ -23,7 +23,7 @@ export function formatPrice(price: number, lang: DisplayLanguage = "en") {
 
 export function formatPackSize(value: string | null | undefined, lang: DisplayLanguage = "en") {
   if (!value) return "";
-  if (lang === "en") return value.replace(/(\\d+)\\.0+(?=\\s)/g, "$1");
+  if (lang === "en") return value.replace(/(\d+)\.0+(?=\s)/g, "$1");
 
   const unitNames: Readonly<Record<string, string>> = {
     LTR: "लीटर", L: "लीटर", ML: "मिलीलीटर", GM: "ग्राम", GMS: "ग्राम",
