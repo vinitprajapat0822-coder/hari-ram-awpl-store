@@ -221,7 +221,8 @@ test("home, cart, profile, login, reset-password and product pages pass WCAG 2.1
 
 
 test("Hindi product localization preserves product brand, source description and pack size and switches back to English", async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem("lang", "hi"));
+  await page.goto("/");
+  await page.evaluate(() => window.localStorage.setItem("lang", "hi"));
   await page.goto("product/awpl-elite-charcoal-face-wash/");
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(page.getByRole("heading", { name: "चारकोल फेस वॉश", exact: true })).toBeVisible();

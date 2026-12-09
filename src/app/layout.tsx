@@ -41,7 +41,7 @@ const restoreLanguageScript = `(function(){try{var l=localStorage.getItem('lang'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${devanagari.variable}`}>
         <Script id="restore-language" strategy="beforeInteractive">{restoreLanguageScript}</Script>
         <svg
