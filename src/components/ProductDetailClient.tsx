@@ -128,7 +128,7 @@ export default function ProductDetailClient({ product }: Props) {
                 </div>
                 <div className="detail-fact">
                   <dt>{t("brandLabel")}</dt>
-                  <dd>{product.brand || t("notSpecified")}</dd>
+                  <dd>{(lang === "hi" ? product.brandHi : product.brand) || t("notSpecified")}</dd>
                 </div>
                 <div className="detail-fact">
                   <dt>{t("packSize")}</dt>
