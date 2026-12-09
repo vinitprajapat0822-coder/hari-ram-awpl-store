@@ -127,8 +127,9 @@ export default function StorefrontClient({
   };
 
   const selectSuggestion = (product: Product) => {
-    setSearch(product.name);
-    setDebouncedSearch(product.name);
+    const selectedName = lang === "hi" ? product.nameHi : product.name;
+    setSearch(selectedName);
+    setDebouncedSearch(selectedName);
     setSuggestionsOpen(false);
     setActiveSuggestion(0);
     router.push("/product/" + encodeURIComponent(product.id) + "/");
