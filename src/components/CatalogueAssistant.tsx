@@ -36,7 +36,7 @@ export default function CatalogueAssistant({ initialOpen = false }: { initialOpe
   }, [pathname]);
 
   const prompts = lang === "hi"
-    ? ["Jeeveda", "₹200 से कम के उत्पाद", "कौन-सी श्रेणियाँ हैं?", "ऑर्डर कैसे करें?"]
+    ? ["जीवेदा", "₹२०० से कम के उत्पाद", "कौन-सी श्रेणियाँ हैं?", "ऑर्डर कैसे करें?"]
     : [...suggestedPrompts];
 
   const categorySummary = useMemo(() => {
