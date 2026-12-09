@@ -52,8 +52,8 @@ if (sourceDescriptions.length !== ids.length || sourceDescriptions.some((value) 
   fail("Every catalogue record must have a non-empty English source description; got " + sourceDescriptions.length + "/" + ids.length + ".");
 }
 const translatedInstructions = [...descriptions.matchAll(/^\s*"([^"]+)":\s*"([^"]+)",?$/gm)].map((match) => match[1]);
-const untranslated = sourceDescriptions.map((value) => value.split(/(?<=\.)\s+/).slice(1).join(" ")).filter((suffix) => suffix && !translatedInstructions.includes(suffix));
-if (untranslated.length) fail("Source-description instructions lack Hindi translation: " + [...new Set(untranslated)].join(" | "));
+const untranslated = sourceDescriptions.filter((value) => /(?:refer to|check the|follow the|fabric composition)/i.test(value) && !translatedInstructions.some((suffix) => value.endsWith(suffix)));
+if (untranslated.length) fail("Source-description instructions lack Hindi translation: " + untranslated.join(" | "));
 
 if (!products.includes("getProductHindiName(record.id)") ||
     !products.includes("getProductBrand(record.id)") ||

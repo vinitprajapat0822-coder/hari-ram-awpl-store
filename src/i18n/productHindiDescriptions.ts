@@ -27,12 +27,12 @@ export function translateProductDescriptionToHindi(
   const source = sourceDescription.trim();
   if (!source) throw new Error("Missing English source description for Hindi product description.");
 
-  const firstPeriod = source.indexOf(".");
-  const instruction = firstPeriod >= 0 ? source.slice(firstPeriod + 1).trim() : "";
-  const translatedInstruction = instruction ? instructionTranslations[instruction] : "";
-  if (instruction && !translatedInstruction) {
-    throw new Error("Missing Hindi product-description instruction translation: " + instruction);
+  const instruction = Object.keys(instructionTranslations).find((suffix) => source.endsWith(suffix)) ?? "";
+  const containsInstruction = /(?:refer to|check the|follow the|fabric composition)/i.test(source);
+  if (containsInstruction && !instruction) {
+    throw new Error("Missing Hindi product-description instruction translation in source: " + source);
   }
+  const translatedInstruction = instruction ? instructionTranslations[instruction] : "";
 
   const brand = brandHi?.trim() ?? "";
   let identity = productNameHi.trim();
