@@ -37,8 +37,8 @@ export const products: Product[] = awplProducts.flatMap((record) => {
   const category = categoryNameBySlug.get(record.category);
   if (!category) return [];
 
-  const nameHi = record.nameHi?.trim() || translateProductNameToHindi(record.name);
-  const descriptionHi = record.descriptionHi?.trim() || translateProductDescriptionToHindi(nameHi, record.category, record.packSize ?? "");
+  const nameHi = translateProductNameToHindi(record.nameHi?.trim() || record.name);
+  const descriptionHi = translateProductNameToHindi(record.descriptionHi?.trim() || translateProductDescriptionToHindi(nameHi, record.category, record.packSize ?? ""));
 
   return [{
     id: record.id,
