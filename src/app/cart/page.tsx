@@ -80,7 +80,7 @@ export default function CartPage() {
                           <button type="button" onClick={() => updateQuantity(item.product.id, item.quantity - 1)} aria-label={t("decrease") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white">
                             <Minus size={13} aria-hidden="true" />
                           </button>
-                          <span className="min-w-6 text-center text-xs font-bold text-white" aria-live="polite">{item.quantity}</span>
+                          <span className="min-w-6 text-center text-xs font-bold text-white" aria-live="polite">{formatNumber(item.quantity)}</span>
                           <button type="button" onClick={() => updateQuantity(item.product.id, item.quantity + 1)} aria-label={t("increase") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white">
                             <Plus size={13} aria-hidden="true" />
                           </button>
