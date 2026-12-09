@@ -73,7 +73,7 @@ function ProductCard({ product }: Props) {
         onClick={handleAdd}
         aria-label={canOrder ? (added ? t("addedToCart") : inCart ? t("addAnother") : t("addToCart")) + " — " + productName : reviewLabel}
         disabled={!canOrder}
-        className={"product-card__cart-button flex min-h-11 w-full min-w-0 flex-nowrap items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-[clamp(10px,2.8vw,12px)] font-extrabold leading-none transition-all active:scale-[0.98] focus-visible:amber sm:px-3 sm:text-xs " + (added || inCart ? "border border-teal-200/25 bg-teal-200/[0.10] text-teal-100" : canOrder ? "btn-cyan" : "cursor-not-allowed border border-white/10 bg-white/[0.045] text-white/75")}
+        className={"product-card__cart-button flex min-h-11 w-full min-w-0 flex-nowrap items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[clamp(10px,2.8vw,12px)] font-extrabold leading-none transition-all active:scale-[0.98] focus-visible:amber sm:px-3 sm:text-xs " + (added || inCart ? "border border-teal-200/25 bg-teal-200/[0.10] text-teal-100" : canOrder ? "btn-cyan" : "cursor-not-allowed border border-white/10 bg-white/[0.045] text-white/75")}
       >
         {canOrder ? (
           <>
