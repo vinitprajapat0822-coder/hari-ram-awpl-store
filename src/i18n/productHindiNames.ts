@@ -152,6 +152,12 @@ export const productHindiNameById: Readonly<Record<string, string>> = {
   "awpl-oral-dentodoc": "डेंटोडॉक क्रीम",
 };
 
+export function getProductHindiName(productId: string): string {
+  const name = productHindiNameById[productId];
+  if (!name) throw new Error("Missing Hindi product name for ID: " + productId);
+  return name;
+}
+
 export type ProductBrand = { name: string; nameHi: string };
 
 const brandRules: ReadonlyArray<{ prefix: string; name: string; nameHi: string }> = [
