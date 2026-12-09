@@ -123,7 +123,10 @@ export function translateProductNameToHindi(name: string): string {
   for (const [source, target] of phraseMap.sort((a, b) => b[0].length - a[0].length)) {
     output = output.replace(new RegExp(source, "gi"), target);
   }
-  const unitNames: Record<string, string> = {\n    GMS: "ग्राम",\n    KG: "किलोग्राम",\n    KGS: "किलोग्राम",
+  const unitNames: Record<string, string> = {
+    GMS: "ग्राम",
+    KG: "किलोग्राम",
+    KGS: "किलोग्राम",
     GM: "ग्राम",
     ML: "मिलीलीटर",
     LTR: "लीटर",
