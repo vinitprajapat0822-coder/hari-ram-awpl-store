@@ -48,15 +48,8 @@ if (lookup.get("awpl-oral-dentodoc") !== "डेंटोडॉक क्री�
   fail("DentoDoc Cream has an incorrect Hindi name.");
 }
 
-if (!source.includes('nameHi: getProductHindiName(seed.id)')) {
-  fail("Imported AWPL seed records are not connected to the reviewed ID-based names.");
-}
-if (!source.includes('nameHi: getProductHindiName("awpl-herbal-hairdoc")') ||
-    !source.includes('nameHi: getProductHindiName("awpl-oral-dentodoc")')) {
-  fail("Legacy HairDoc/DentoDoc records are not connected to reviewed Hindi names.");
-}
-if (/nameHi:\s*"[A-Z]|descriptionHi:\s*"/.test(source)) {
-  fail("Stale hand-written Hindi fields remain in the AWPL source records.");
+if (/nameHi:|descriptionHi:/.test(source)) {
+  fail("Unreviewed duplicate Hindi fields remain in AWPL source data; names must come from the ID-based reviewed map.");
 }
 if (!productsSource.includes("getProductHindiName(record.id)") ||
     !productsSource.includes("translateProductDescriptionToHindi(nameHi")) {
