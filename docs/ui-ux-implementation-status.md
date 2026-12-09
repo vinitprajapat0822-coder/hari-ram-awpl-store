@@ -1,9 +1,8 @@
 # Responsive UI/UX implementation status
 
 **Project:** Hari Ram AWPL Store  
-**Release baseline:** Next.js 16 / React 19 migration merged to `main` at `5ac9c3a1092dcef65c3cd65b7ba619f1655be125`.  
-**Implementation branch:** `feat/responsive-experience-v2`  
-**Status:** Responsive implementation integrated with the Next.js 16 baseline; combined CI and deployment validation required before production.
+**Release baseline:** Next.js 16 / React 19 migration merged to main at `2135213fff85939168f3c454c8fcfc2bedb45093`.  
+**Status:** P0/P1 responsive release is integrated. P2 browser-resilience regression coverage is implemented; physical-device and business-owner checks remain open.
 
 ## Delivered changes
 
@@ -18,6 +17,9 @@
 | P1 | Respect reduced-motion and forced-colors browser preferences | CSS and accessibility tests |
 | P1 | Test widths 320, 360, 375, 390, 430, 600, 768, 900, 1024, 1280 and 1440 CSS px | Responsive Playwright matrix |
 | P1 | Enforce Lighthouse thresholds on mobile and desktop | Performance 90+, Accessibility/Best Practices/SEO 95+ |
+| P2 | Recover safely from malformed current-version localStorage state | Malformed-storage Playwright regression |
+| P2 | Keep already-open tabs synchronized when cart/profile state changes in another tab | Cross-tab storage-event Playwright regression |
+| P2 | Verify that keyboard navigation receives a visible focus indicator | Keyboard focus Playwright smoke test |
 
 ## Responsive behavior contract
 
@@ -28,29 +30,35 @@
 - Mobile inputs use a 16px font size to avoid automatic browser zoom.
 - Safe-area insets, dynamic viewport units, reduced-motion and forced-colors are supported.
 
-## Verified predecessor-run evidence
+## Verified release evidence
 
-The responsive branch's pre-integration mobile Lighthouse run recorded Performance 95, Accessibility 100, Best Practices 100 and SEO 100, with CLS 0 and LCP about 1.95s. The Next.js 16 migration branch's separate mobile audit recorded Performance 98, CLS 0 and LCP about 1.65s; its TypeScript, ESLint, production export and 30 Playwright tests passed.
+The production baseline at commit `2135213fff85939168f3c454c8fcfc2bedb45093` passed TypeScript, ESLint, production build, static export/basePath checks, catalogue and image URL audits, Playwright + axe, and mobile/desktop Lighthouse thresholds. Its GitHub Pages build and deploy jobs both completed successfully.
 
-Those are separate predecessor runs, not a substitute for the combined branch run. The current workflow re-checks all four categories on both mobile and desktop before merge.
+## Remaining human verification
 
-## Deliberate scope boundaries
+- Physical Android Chrome and iOS Safari checks, including safe areas, soft keyboards, browser navigation and device-specific rendering.
+- Complete keyboard-only traversal, 200% zoom/reflow and full TalkBack/VoiceOver testing.
+- Confirm the WhatsApp contact is owned and controlled by the intended seller.
+- Confirm seller identity, authorisation, fulfilment, current product labels/prices, returns/refunds, grievance route, privacy/data-retention terms and image/brand usage permissions.
+
+These checks require a physical device or the responsible business owner. They are deliberately not represented as complete through emulated Chromium or CI.
+
+## Deliberate product boundaries
 
 - This remains a catalogue and WhatsApp-enquiry storefront. It does not claim that an enquiry is a paid or accepted order.
 - No payment gateway, inventory backend, order database or seller admin panel has been added.
 - Product pricing remains listed MRP only; no DP/SP values or unsupported product claims are introduced.
-- Seller identity, seller authorisation, fulfilment, returns/refunds, privacy retention, contact ownership and product-image usage permissions still require owner verification.
-- No claim of 100% compatibility with every device/browser can be made from emulated Chromium viewports alone. Physical Android/iOS checks remain outstanding.
+- No claim of 100% compatibility with every device/browser or legal/business readiness is made from automated tests.
 
 ## Release validation
 
 1. TypeScript and ESLint.
 2. Production build and static export/basePath checks.
 3. Catalogue and product-image audit.
-4. Complete Playwright + axe suite.
+4. Complete Playwright + axe suite, including P2 storage and keyboard regressions.
 5. Lighthouse mobile and desktop thresholds: Performance ≥90; Accessibility, Best Practices and SEO ≥95.
-6. GitHub Pages deployment success and live URL smoke checks.
-7. Physical-device checks on Android and iOS, plus keyboard and 200% zoom review.
+6. GitHub Pages deployment success.
+7. Human physical-device and owner-verification checklist above.
 
 ## Traceability
 
@@ -59,5 +67,6 @@ Those are separate predecessor runs, not a substitute for the combined branch ru
 | P0 runtime and static export | Next.js 16 / React 19 | Typecheck, lint, build and export |
 | P1 responsive layout | Responsive CSS, navbar, cart | Responsive viewport matrix |
 | P1 discovery | Catalogue sort and Hindi suggestions | Sorting and language tests |
-| P1 accessibility | Focus, reduced motion, touch layout | axe + Lighthouse |
-| P1 performance/SEO | Static routes and Lighthouse gates | Mobile + desktop Lighthouse |
+| P1 accessibility | Focus, reduced motion, touch layout | axe + Lighthouse + keyboard focus smoke test |
+| P1 performance/SEO | Static routes and Lighthouse | Mobile + desktop Lighthouse |
+| P2 state resilience | Storage-envelope validation and storage-event rehydration | Malformed JSON + multi-tab E2E |
