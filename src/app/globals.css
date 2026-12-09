@@ -145,7 +145,12 @@ button, a { touch-action: manipulation; }
   border: 1px solid rgba(189,226,237,.1); border-radius: 17px;
   background: radial-gradient(circle at 50% 18%, rgba(102,234,215,.12), transparent 60%), linear-gradient(145deg, rgba(102,234,215,.065), rgba(134,169,255,.045) 60%, rgba(255,255,255,.018));
 }
-.product-card { min-height: 100%; transition: border-color 200ms ease, box-shadow 200ms ease; }
+.product-card { min-height: 100%; width: 100%; min-width: 0; transition: border-color 200ms ease, box-shadow 200ms ease; }
+.product-card-grid { display: grid !important; width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr) !important; }
+.product-card__cart-button { display: flex; width: 100% !important; min-width: 0; flex: 0 0 auto; box-sizing: border-box; }
+.product-card__cart-label { min-width: 0; flex: 1 1 auto; white-space: nowrap; }
+@media (min-width: 420px) { .product-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (min-width: 1024px) { .product-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
 .product-card:hover {
   border-color: rgba(151,234,222,.26);
   box-shadow: 0 24px 52px -30px rgba(0,0,0,.98), 0 0 24px -18px rgba(102,234,215,.38), inset 0 1px 0 rgba(255,255,255,.16);
