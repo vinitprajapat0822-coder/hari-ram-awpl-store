@@ -282,8 +282,8 @@ export default function LoginExperience() {
         <section className="auth-intro auth-entrance auth-entrance--left order-2 text-center lg:order-1 lg:text-left">
           <div className="auth-intro__eyebrow"><span /> {t("authIndependentStorefront")}</div>
           <h1 className="mt-3 text-3xl font-black leading-tight tracking-[-0.04em] text-white sm:text-4xl lg:text-[2.8rem]">
-            {t("authWelcomeTo")} <span className="auth-title-gradient">HARI RAM</span>
-            <span className="block text-white/75">AWPL {t("authStoreSuffix")}</span>
+            {t("authWelcomeTo")} <span className="auth-title-gradient">{lang === "hi" ? "हरि राम" : "HARI RAM"}</span>
+            <span className="block text-white/75">{lang === "hi" ? "ए.डब्ल्यू.पी.एल." : "AWPL"} {t("authStoreSuffix")}</span>
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-300/65 lg:mx-0">
             {t("authIntro")}
