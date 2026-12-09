@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import ProductArtwork from "@/components/ProductArtwork";
 import GlassCard from "@/components/GlassCard";
 import type { Product } from "@/data/products";
-import { formatPrice } from "@/lib/utils";
+import { formatNumber, formatPackSize, formatPrice } from "@/lib/utils";
 import { getWhatsAppUrl, useStore } from "@/store/useStore";
 import {
   ArrowLeft,
@@ -59,12 +59,12 @@ export default function ProductDetailClient({ product }: Props) {
         : t("stockNotSynced");
 
   const enquiryMessage = lang === "hi"
-    ? ["नमस्ते Hari Ram Store,", "मैं इस उत्पाद के बारे में पूछताछ करना चाहता/चाहती हूँ:", "उत्पाद: " + productName, "पैक आकार: " + (product.qty || t("notListed")), "सूचीबद्ध एमआरपी: " + formatPrice(product.mrp), t("confirmCurrentStockDelivery")].join("\n")
-    : ["Hello Hari Ram Store,", "I want to enquire about this product:", "Product: " + productName, "Pack size: " + (product.qty || "Not listed"), "Listed MRP: " + formatPrice(product.mrp), "Please confirm current MRP, stock availability and delivery before order."].join("\n");
+    ? ["नमस्ते हरि राम ए.डब्ल्यू.पी.एल. स्टोर,", "मैं इस उत्पाद के बारे में पूछताछ करना चाहता/चाहती हूँ:", "उत्पाद: " + productName, "पैक आकार: " + (formatPackSize(product.qty, lang) || t("notListed")), "सूचीबद्ध एमआरपी: " + formatPrice(product.mrp, lang), t("confirmCurrentStockDelivery")].join("\n")
+    : ["Hello Hari Ram AWPL Store,", "I want to enquire about this product:", "Product: " + productName, "Pack size: " + (product.qty || "Not listed"), "Listed MRP: " + formatPrice(product.mrp), "Please confirm current MRP, stock availability and delivery before order."].join("\n");
 
   const reviewMessage = lang === "hi"
-    ? ["नमस्ते Hari Ram Store,", "मैं इस उत्पाद के बारे में प्रतिक्रिया साझा करना चाहता/चाहती हूँ:", "उत्पाद: " + productName, "रेटिंग: " + reviewRating + "/5", "टिप्पणी: " + reviewComment.trim(), "प्रकाशित करने से पहले कृपया इस प्रतिक्रिया की समीक्षा करें।"].join("\n")
-    : ["Hello Hari Ram Store,", "I want to share feedback for:", "Product: " + productName, "Rating: " + reviewRating + "/5", "Comment: " + reviewComment.trim(), "Please review this feedback before publishing it."].join("\n");
+    ? ["नमस्ते हरि राम ए.डब्ल्यू.पी.एल. स्टोर,", "मैं इस उत्पाद के बारे में प्रतिक्रिया साझा करना चाहता/चाहती हूँ:", "उत्पाद: " + productName, "रेटिंग: " + formatNumber(reviewRating) + " / " + formatNumber(5), "टिप्पणी: " + reviewComment.trim(), "प्रकाशित करने से पहले कृपया इस प्रतिक्रिया की समीक्षा करें।"].join("\n")
+    : ["Hello Hari Ram AWPL Store,", "I want to share feedback for:", "Product: " + productName, "Rating: " + reviewRating + "/5", "Comment: " + reviewComment.trim(), "Please review this feedback before publishing it."].join("\n");
   const reviewUrl = reviewRating > 0 && reviewComment.trim()
     ? getWhatsAppUrl(reviewMessage)
     : null;
@@ -111,7 +111,7 @@ export default function ProductDetailClient({ product }: Props) {
                   <ShieldCheck size={13} aria-hidden="true" />
                   {product.image && product.imageStatus === "VERIFIED" ? t("officialProductImage") : t("illustrativeImage")}
                 </span>
-                <span className="text-[10px] font-medium text-white/35">{t("pack")} {product.qty || t("notListed")}</span>
+                <span className="text-[10px] font-medium text-white/35">{t("pack")} {formatPackSize(product.qty, lang) || t("notListed")}</span>
               </div>
             </GlassCard>
 
@@ -132,7 +132,7 @@ export default function ProductDetailClient({ product }: Props) {
                 </div>
                 <div className="detail-fact">
                   <dt>{t("packSize")}</dt>
-                  <dd>{product.qty || t("notListed")}</dd>
+                  <dd>{formatPackSize(product.qty, lang) || t("notListed")}</dd>
                 </div>
                 <div className="detail-fact">
                   <dt>{t("addedDate")}</dt>
@@ -179,7 +179,7 @@ export default function ProductDetailClient({ product }: Props) {
               <div className="my-5 rounded-2xl border border-white/[0.09] bg-white/[0.035] p-4">
                 <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/40">{t("priceInformation")}</p>
                 <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-2xl font-black tracking-tight text-white">{formatPrice(shownPrice)}</span>
+                  <span className="text-2xl font-black tracking-tight text-white">{formatPrice(shownPrice, lang)}</span>
                   <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/40">{t("listedMrpOnly")}</span>
                 </div>
                 <p className="mt-2 text-[11px] leading-5 text-white/45">
@@ -217,7 +217,7 @@ export default function ProductDetailClient({ product }: Props) {
                 <h2 className="text-sm font-extrabold text-white">{t("sellerStock")}</h2>
               </div>
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
-                <p className="text-sm font-bold text-white">Hari Ram AWPL {t("authStoreSuffix")}</p>
+                <p className="text-sm font-bold text-white">{lang === "hi" ? "हरि राम ए.डब्ल्यू.पी.एल." : "Hari Ram AWPL"} {t("authStoreSuffix")}</p>
                 <p className="mt-1 text-[11px] text-white/45">{t("storeOwnerNotListed")}</p>
                 <a href={sellerContactUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-teal-100 hover:text-white">
                   {t("contactSellerWhatsapp")} <ExternalLink size={13} aria-hidden="true" />
