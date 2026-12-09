@@ -26,12 +26,12 @@ export function formatPackSize(value: string | null | undefined, lang: DisplayLa
   if (lang === "en") return value;
 
   const translated = value
-    .replace(/\\bLTR\\b/gi, "लीटर")
-    .replace(/\\bML\\b/gi, "मिलीलीटर")
-    .replace(/\\bGM\\b/gi, "ग्राम")
-    .replace(/\\bNUMBER\\b/gi, "नग")
-    .replace(/\\bNOS?\\b/gi, "नग")
-    .replace(/\\bPCS?\\b/gi, "नग");
+    .replace(/\bLTR\b/gi, "लीटर")
+    .replace(/\bML\b/gi, "मिलीलीटर")
+    .replace(/\bGM\b/gi, "ग्राम")
+    .replace(/\bNUMBER\b/gi, "नग")
+    .replace(/\bNOS?\b/gi, "नग")
+    .replace(/\bPCS?\b/gi, "नग");
 
-  return translated.replace(/\\d/g, (digit) => devanagariDigits[Number(digit)]);
+  return translated.replace(/\d/g, (digit) => devanagariDigits[Number(digit)]);
 }
