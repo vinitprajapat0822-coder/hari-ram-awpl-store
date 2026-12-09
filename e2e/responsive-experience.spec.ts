@@ -98,6 +98,9 @@ test("product card add-to-cart labels stay readable and contained on phone and d
       await page.setViewportSize({ width, height: 900 });
       await page.reload();
       await expect(page.locator("html")).toHaveAttribute("lang", language);
+      const languageButtons = page.locator(".language-switcher button");
+      await expect(languageButtons.nth(0)).toHaveAccessibleName(new RegExp(language === "hi" ? "अं" : "EN"));
+      await expect(languageButtons.nth(1)).toHaveAccessibleName(new RegExp(language === "hi" ? "हि" : "HI"));
 
       const grid = page.getByTestId("product-grid");
       const button = grid.locator(".product-card__cart-button:not(:disabled)").first();
@@ -139,6 +142,7 @@ test("product card add-to-cart labels stay readable and contained on phone and d
       expect(layout!.language).toBe(language);
       expect(layout!.whiteSpace).toBe("nowrap");
       await expect(label).toHaveText(language === "hi" ? "कार्ट में जोड़ें" : "Add to cart");
+      expect(layout!.buttonWidth, `Cart button should have room for its label at ${width}px (${language})`).toBeGreaterThanOrEqual(80);
       expect(layout!.buttonLeft).toBeGreaterThanOrEqual(layout!.cardLeft - 1);
       expect(layout!.buttonRight).toBeLessThanOrEqual(layout!.cardRight + 1);
       expect(layout!.buttonScrollWidth).toBeLessThanOrEqual(layout!.buttonWidth + 1);
