@@ -136,11 +136,11 @@ export function translateProductNameToHindi(name: string): string {
     XS: "एक्स-स्मॉल",
     XL: "एक्स-लार्ज",
   };
-  output = output.replace(/(\d+(?:\.\d+)?)\s*(ML|GM|LTR|L|SPF|PA|XS|XL)\b/gi, (_match, amount: string, unit: string) => {
+  output = output.replace(/(\d+(?:\.\d+)?)\s*(KGS?|GMS?|ML|GM|LTR|L|SPF|PA|XS|XL|PCS?|NOS?)\b/gi, (_match, amount: string, unit: string) => {
     const localAmount = amount.replace(/\d/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
     return localAmount + " " + (unitNames[unit.toUpperCase()] ?? transliterateWord(unit));
   });
-  return output.replace(/[A-Za-z]+/g, (word) => transliterateWord(word));
+  return output.replace(/[A-Za-z]+/g, (word) => transliterateWord(word)).replace(/\d/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
 }
 export function translateProductDescriptionToHindi(nameHi: string, category: string, packSize: string): string {
   const pack = packSize ? ` पैक आकार: ${formatPackSize(packSize, "hi")}।` : "";
