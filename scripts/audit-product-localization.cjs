@@ -6,8 +6,8 @@ const source = read("src/data/awpl-products.ts");
 const namesSource = read("src/i18n/productHindiNames.ts");
 const productsSource = read("src/data/products.ts");
 const packFormatter = read("src/lib/utils.ts");
-const productIds = [...source.matchAll(/\\bid:\\s*"(awpl-[^"]+)"/g)].map((match) => match[1]);
-const entries = [...namesSource.matchAll(/^\\s*"(awpl-[^"]+)":\\s*"([^"]+)",?$/gm)];
+const productIds = [...source.matchAll(/\bid:\s*"(awpl-[^"]+)"/g)].map((match) => match[1]);
+const entries = [...namesSource.matchAll(/^\s*"(awpl-[^"]+)":\s*"([^"]+)",?$/gm)];
 const mappedIds = entries.map((match) => match[1]);
 const hindiValues = entries.map((match) => match[2]);
 
@@ -35,7 +35,7 @@ if (extra.length) fail("Hindi mappings with no product record: " + extra.join(",
 
 const latin = entries.filter((entry) => /[A-Za-z]/.test(entry[2])).map((entry) => entry[1] + " = " + entry[2]);
 if (latin.length) fail("Latin-script text remains in Hindi product names: " + latin.join(" | "));
-const empty = entries.filter((entry) => !entry[2].trim() || !/[\\u0900-\\u097F]/.test(entry[2]));
+const empty = entries.filter((entry) => !entry[2].trim() || !/[\u0900-\u097F]/.test(entry[2]));
 if (empty.length) fail("Empty or non-Devanagari Hindi product names: " + empty.map((entry) => entry[1]).join(", "));
 
 const lookup = new Map(entries.map((entry) => [entry[1], entry[2]]));
@@ -56,7 +56,7 @@ if (!source.includes('nameHi: getProductHindiName("awpl-herbal-hairdoc")') ||
     !source.includes('nameHi: getProductHindiName("awpl-oral-dentodoc")')) {
   fail("Legacy HairDoc/DentoDoc records are not connected to reviewed Hindi names.");
 }
-if (/nameHi:\\s*"[A-Z]|descriptionHi:\\s*"/.test(source)) {
+if (/nameHi:\s*"[A-Z]|descriptionHi:\s*"/.test(source)) {
   fail("Stale hand-written Hindi fields remain in the AWPL source records.");
 }
 if (!productsSource.includes("getProductHindiName(record.id)") ||
