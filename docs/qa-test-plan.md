@@ -1,6 +1,6 @@
 # Catalogue integration QA plan
 
-Scope: Hari Ram AWPL Store on branch `catalogue/category-master-foundation`.
+Scope: Hari Ram AWPL Store on the production `main` branch.
 
 ## Automated flows
 
@@ -13,7 +13,9 @@ Scope: Hari Ram AWPL Store on branch `catalogue/category-master-foundation`.
 | F05 | Cart | MRP total, SKU name and pack size, local persistence after reload |
 | F06 | Price review | Conflicting MRP item is visibly flagged and cannot be added |
 | F07 | Customer profile | Profile route, visible fields, accessible labels |
-| F08 | Accessibility/runtime | WCAG 2.1 A/AA axe scan on home/cart/profile; browser errors and HTTP 5xx fail tests |
+| F08 | Accessibility/runtime | WCAG 2.1 A/AA axe scan; browser errors and same-origin HTTP 4xx/5xx responses fail tests |
+| F09 | Responsive layout | 320–1440 CSS px viewport matrix; no horizontal overflow; 2/3/4-column product grid contract |
+| F10 | P2 browser resilience | Malformed JSON recovery, cross-tab localStorage rehydration and visible keyboard focus indicator |
 
 ## Edge cases
 
@@ -26,22 +28,28 @@ Scope: Hari Ram AWPL Store on branch `catalogue/category-master-foundation`.
 - Product requiring price review: F06.
 - Direct load of profile with the checkout query parameter: F07.
 - Keyboard and label semantics are checked through accessible roles/names and axe scan: F08.
+- Corrupt localStorage JSON is discarded, then the customer profile can be saved into a valid versioned envelope: F10.
+- An open cart tab receives the latest cart after a second tab changes the persisted store: F10.
+- Keyboard-triggered focus is visible on the first tabbable profile control: F10.
 
 ## Negative cases
 
 - Price-conflict product cannot be added to cart: F06.
 - Categories held for classification review show no items as orderable: F03.
-- Browser-side runtime errors and HTTP 5xx responses fail the suite: F08.
+- Browser-side runtime errors and same-origin HTTP 4xx/5xx responses fail the suite: F08.
+- Invalid persisted JSON or incompatible current-version state must not crash the storefront: F10.
 
 ## Manual checks still required
 
-- Test on a narrow physical Android viewport and a desktop viewport.
-- Confirm WhatsApp opens the intended adult/authorized business contact before any live use.
+- Test on physical Android Chrome and iOS Safari; verify safe areas, dynamic viewport and soft-keyboard behavior.
+- Complete keyboard-only walkthrough and 200% zoom/reflow review.
+- Complete TalkBack and VoiceOver screen-reader walkthroughs.
+- Confirm WhatsApp opens the intended adult/authorised business contact before any live use.
 - Confirm real-world stock, pack label and current MRP before accepting any order.
 - Review privacy notice, data retention and consent around locally stored customer name, phone and address.
-- Upload official images later and verify image authenticity/rights, alt text and crop.
-- Review all held or incomplete source categories with appropriate adult/authorized business and compliance support.
+- Verify product-image use permissions independently of product/image matching.
+- Review held or incomplete source categories with appropriate adult/authorised business and compliance support.
 
 ## Release gate
 
-Do not merge or deploy until typecheck, lint, production build and Playwright tests are green. Deployment remains blocked pending explicit user approval.
+Do not merge or deploy until typecheck, lint, production build, Playwright, accessibility and mobile/desktop Lighthouse thresholds are green. Production deployment must follow the reviewed pull request and owner approval for any business-facing disclosures or workflows.
