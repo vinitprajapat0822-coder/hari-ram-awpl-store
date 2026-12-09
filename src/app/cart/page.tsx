@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useStore, generateWhatsAppMessage, getWhatsAppUrl } from "@/store/useStore";
-import { formatPrice } from "@/lib/utils";
+import { formatPackSize, formatPrice } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
 import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingCart, Trash2, MessageCircle, Image as ImageIcon } from "lucide-react";
@@ -23,7 +23,7 @@ export default function CartPage() {
       router.push("/profile?from=checkout");
       return;
     }
-    const message = generateWhatsAppMessage(cart, user, total);
+    const message = generateWhatsAppMessage(cart, user, total, lang);
     window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
   };
 
@@ -69,8 +69,8 @@ export default function CartPage() {
                       <div className="min-w-0 flex-1 py-0.5">
                         <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.15em] text-teal-200/85">{categoryLabel(item.product.category)}</p>
                         <h2 className="line-clamp-2 text-sm font-bold leading-snug text-white">{name}</h2>
-                        <p className="mt-1 text-[11px] text-white/75">{item.product.qty}</p>
-                        <p className="mt-2 text-sm font-extrabold text-teal-100">{formatPrice(item.product.mrp * item.quantity)}</p>
+                        <p className="mt-1 text-[11px] text-white/75">{formatPackSize(item.product.qty, lang)}</p>
+                        <p className="mt-2 text-sm font-extrabold text-teal-100">{formatPrice(item.product.mrp * item.quantity, lang)}</p>
                       </div>
                       <div className="flex shrink-0 flex-col items-end justify-between">
                         <button type="button" onClick={() => removeFromCart(item.product.id)} aria-label={t("delete") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-xl text-white/75 transition-colors hover:bg-rose-400/10 hover:text-rose-300">
@@ -95,11 +95,11 @@ export default function CartPage() {
             <GlassCard className="rounded-[22px] p-5 lg:sticky lg:top-24">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-200/85">{t("orderSummary")}</p>
               <div className="mt-4 flex items-center justify-between text-sm text-white/85"><span>{t("items")}</span><span>{itemCount}</span></div>
-              <div className="mt-3 flex items-center justify-between text-sm text-white/85"><span>{t("subtotalMrp")}</span><span>{formatPrice(total)}</span></div>
+              <div className="mt-3 flex items-center justify-between text-sm text-white/85"><span>{t("subtotalMrp")}</span><span>{formatPrice(total, lang)}</span></div>
               <div className="my-4 border-t border-white/10" />
               <div className="flex items-end justify-between gap-3">
                 <span className="text-sm font-semibold text-white">{t("totalMrp")}</span>
-                <span className="text-xl font-black tracking-tight text-teal-100">{formatPrice(total)}</span>
+                <span className="text-xl font-black tracking-tight text-teal-100">{formatPrice(total, lang)}</span>
               </div>
               <button type="button" onClick={handleCheckout} className="btn-cyan focus-visible:amber mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm">
                 <MessageCircle size={18} aria-hidden="true" /> {t("continueWhatsApp")}
