@@ -8,6 +8,7 @@ import { products } from "@/data/products";
 import { getWhatsAppUrl } from "@/store/useStore";
 import { answerQuery, formatMrp, MAX_QUERY_LENGTH, suggestedPrompts, welcomeReply, type AssistantReply } from "@/lib/catalogue-assistant";
 import { useLanguage } from "@/i18n/useLanguage";
+import { formatPackSize, formatPrice } from "@/lib/utils";
 
 type Message =
   | { id: number; from: "user"; text: string }
@@ -106,7 +107,7 @@ export default function CatalogueAssistant({ initialOpen = false }: { initialOpe
   if (pathname === "/login" || pathname === "/reset-password") return null;
 
   const askStoreMessage = (question: string) => lang === "hi"
-    ? `नमस्ते Hari Ram Store, कैटलॉग के बारे में मेरा प्रश्न है: ${question || "कृपया मुझे उत्पाद की जानकारी दें।"}`
+    ? `नमस्ते हरि राम ए.डब्ल्यू.पी.एल. स्टोर, कैटलॉग के बारे में मेरा प्रश्न है: ${question || "कृपया मुझे उत्पाद की जानकारी दें।"}`
     : question
       ? `Hello, I have a question about the Hari Ram AWPL Store catalogue: ${question}`
       : "Hello, I have a question about the Hari Ram AWPL Store catalogue.";
@@ -158,7 +159,7 @@ export default function CatalogueAssistant({ initialOpen = false }: { initialOpe
                   <ul className="space-y-2">
                     {message.reply.products.map((product) => {
                       const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
-                      const price = lang === "hi" ? "एमआरपी ₹" + new Intl.NumberFormat("en-IN").format(product.mrp) + " (सूचीबद्ध)" : formatMrp(product);
+                      const price = lang === "hi" ? formatPrice(product.mrp, lang) + " (सूचीबद्ध)" : formatMrp(product);
                       return (
                         <li key={product.id}>
                           <Link
@@ -173,7 +174,7 @@ export default function CatalogueAssistant({ initialOpen = false }: { initialOpe
                             className="focus-visible:amber block min-h-11 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 hover:border-teal-200/30"
                           >
                             <span className="block text-xs font-semibold text-white">{name}</span>
-                            <span className="mt-1 block text-[11px] text-white/85">{product.qty || t("assistantPackPending")} · {price}</span>
+                            <span className="mt-1 block text-[11px] text-white/85">{formatPackSize(product.qty, lang) || t("assistantPackPending")} · {price}</span>
                           </Link>
                         </li>
                       );
