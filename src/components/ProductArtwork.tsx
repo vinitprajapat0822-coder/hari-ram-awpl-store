@@ -16,7 +16,7 @@ export default function ProductArtwork({ product }: Props) {
   const [imageFailed, setImageFailed] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const { lang, categoryLabel } = useLanguage();
-  const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+  const productName = product.name;
   const hasProductImage = Boolean(product.image) && product.imageStatus !== "MISSING" && product.imageStatus !== "MISMATCH" && !imageFailed;
 
   return (
