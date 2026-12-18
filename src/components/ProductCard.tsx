@@ -12,7 +12,7 @@ import { useLanguage } from "@/i18n/useLanguage";
 
 type Props = { product: Product; index?: number };
 
-function ProductCard({ product }: Props) {
+function ProductCard({ product, index = 0 }: Props) {
   // Keep each product card to one Zustand subscription instead of four.
   // Action functions are read at event time so they do not need subscriptions.
   const cartFlags = useStore((state) =>
@@ -54,7 +54,7 @@ function ProductCard({ product }: Props) {
       </button>
       <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="product-card__details block min-w-0 flex-1 rounded-xl focus-visible:amber">
         <div onPointerMove={handlePointerMove}>
-          <ProductArtwork product={product} showAttribution={false} />
+          <ProductArtwork product={product} showAttribution={false} priority={index === 0} />
         </div>
         <div className="flex min-w-0 flex-col px-1 pb-2">
           <p className="mb-2 truncate text-[9px] font-bold uppercase tracking-[0.16em] text-teal-100/85">{categoryLabel(product.category)}</p>
