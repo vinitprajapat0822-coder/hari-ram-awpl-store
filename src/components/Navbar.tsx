@@ -188,7 +188,7 @@ export default function Navbar() {
                     <Icon size={19} strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
                     {item.href === "/cart" && cartCount > 0 && (
                       <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-teal-200 px-1 text-[9px] font-extrabold text-slate-950">
-                        {cartCount > 99 ? "99+" : cartCount}
+                        {cartCount > 99 ? formatNumber(99) + "+" : formatNumber(cartCount)}
                       </span>
                     )}
                   </span>
