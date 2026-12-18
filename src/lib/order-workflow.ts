@@ -125,9 +125,10 @@ export type OrderStatus =
   | "DISPATCHED"
   | "DELIVERED";
 
-export type OrderActor = "system" | "seller";
+export type OrderActor = "system" | "seller" | "customer";
+type TransitionActor = Exclude<OrderActor, "customer">;
 
-type TransitionRules = Partial<Record<OrderStatus, readonly OrderActor[]>>;
+type TransitionRules = Partial<Record<OrderStatus, readonly TransitionActor[]>>;
 
 /**
  * Seller-reviewed lifecycle. Payment, cancellation and refund states are
