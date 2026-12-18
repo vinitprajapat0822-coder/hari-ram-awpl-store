@@ -5,7 +5,7 @@ import type {
   ProductMasterRecord,
   ProductMasterStatus,
 } from "./catalogue";
-import { translateProductDescriptionToHindi } from "@/i18n/productHindi";
+import { translateProductDescriptionToHindi, translateProductNameToHindi } from "@/i18n/productHindi";
 import { formatPackSize } from "@/lib/utils";
 
 export type Product = {
@@ -42,7 +42,7 @@ export const products: Product[] = awplProducts.flatMap((record) => {
   // Keep the legacy nameHi property as an English alias for persisted/older consumers.
   const nameHi = record.name;
   const rawHindiDescription = record.descriptionHi?.trim() ?? "";
-  const translatedNamePrefix = record.nameHi?.trim();
+  const translatedNamePrefix = record.nameHi?.trim() || translateProductNameToHindi(record.name);
   const hindiDescriptionWithoutTranslatedTitle = translatedNamePrefix && rawHindiDescription.startsWith(translatedNamePrefix)
     ? rawHindiDescription.slice(translatedNamePrefix.length).replace(/^\s*[।.!,:;–—-]\s*/, "").trim()
     : rawHindiDescription;
