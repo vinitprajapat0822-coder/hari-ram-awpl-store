@@ -33,8 +33,10 @@ test("home page adapts across narrow phones, tablets and wide desktop viewports"
       expect(dimensions.productColumns).toBe(4);
     } else if (width >= 600) {
       expect(dimensions.productColumns).toBe(3);
-    } else {
+    } else if (width >= 420) {
       expect(dimensions.productColumns).toBe(2);
+    } else {
+      expect(dimensions.productColumns).toBe(1);
     }
   }
 });
