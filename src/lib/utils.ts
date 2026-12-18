@@ -43,10 +43,10 @@ export function formatPackSize(value: string | null | undefined, lang: DisplayLa
   if (!raw) return "";
   if (lang === "en") return raw;
 
-  const match = /^(\\d+(?:\\.\\d+)?)\\s*(ML|MLS|GM|GMS|KG|KGS|LTR|LITRE|LITER|L|NUMBER|NOS|NO|PCS|PC|PCE)$/i.exec(raw);
+  const match = /^(\d+(?:\.\d+)?)\s*(ML|MLS|GM|GMS|KG|KGS|LTR|LITRE|LITER|L|NUMBER|NOS|NO|PCS|PC|PCE)$/i.exec(raw);
   if (!match) return raw;
 
-  const amount = match[1].replace(/\\d/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
+  const amount = match[1].replace(/\d/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
   const unit = hindiPackUnits[match[2].toUpperCase()];
   return unit ? amount + " " + unit : raw;
 }
