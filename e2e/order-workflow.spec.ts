@@ -5,8 +5,19 @@ import {
   MAX_ORDER_REQUEST_LINES,
   MAX_ORDER_REQUEST_QUANTITY,
   normalizeOrderRequestPayload,
+  OrderActor,
   OrderRequestValidationError,
 } from "@/lib/order-workflow";
+
+function captureValidationError(action: () => unknown): OrderRequestValidationError {
+  try {
+    action();
+  } catch (error) {
+    expect(error).toBeInstanceOf(OrderRequestValidationError);
+    return error as OrderRequestValidationError;
+  }
+  throw new Error("Expected an order request validation error.");
+}
 
 test("normalizes valid order lines and keeps only trusted input fields", () => {
   const payload = normalizeOrderRequestPayload({
@@ -42,18 +53,12 @@ test("accepts the maximum supported order-line count", () => {
 });
 
 test("rejects an empty order request", () => {
-  expect(() => normalizeOrderRequestPayload({ items: [] })).toThrow(
-    expect.objectContaining({ code: "INVALID_ITEMS" })
-  );
+  expect(captureValidationError(() => normalizeOrderRequestPayload({ items: [] })).code).toBe("INVALID_ITEMS");
 });
 
 test("rejects a missing items array and a non-object body", () => {
-  expect(() => normalizeOrderRequestPayload({})).toThrow(
-    expect.objectContaining({ code: "INVALID_ITEMS" })
-  );
-  expect(() => normalizeOrderRequestPayload(null)).toThrow(
-    expect.objectContaining({ code: "INVALID_REQUEST" })
-  );
+  expect(captureValidationError(() => normalizeOrderRequestPayload({})).code).toBe("INVALID_ITEMS");
+  expect(captureValidationError(() => normalizeOrderRequestPayload(null)).code).toBe("INVALID_REQUEST");
 });
 
 test("rejects more than the maximum order-line count", () => {
@@ -62,26 +67,24 @@ test("rejects more than the maximum order-line count", () => {
     quantity: 1,
   }));
 
-  expect(() => normalizeOrderRequestPayload({ items })).toThrow(
-    expect.objectContaining({ code: "TOO_MANY_ITEMS" })
-  );
+  expect(captureValidationError(() => normalizeOrderRequestPayload({ items })).code).toBe("TOO_MANY_ITEMS");
 });
 
 test("rejects missing, malformed and non-canonical product IDs", () => {
   for (const product_id of ["", " ", "../private", "AWPL-Product", "product/name"]) {
-    expect(() => normalizeOrderRequestPayload({
+    expect(captureValidationError(() => normalizeOrderRequestPayload({
       items: [{ product_id, quantity: 1 }],
-    })).toThrow(expect.objectContaining({ code: "INVALID_PRODUCT_ID" }));
+    })).code).toBe("INVALID_PRODUCT_ID");
   }
 });
 
 test("rejects duplicate product IDs rather than silently combining cart lines", () => {
-  expect(() => normalizeOrderRequestPayload({
+  expect(captureValidationError(() => normalizeOrderRequestPayload({
     items: [
       { product_id: "awpl-product-one", quantity: 1 },
       { product_id: "awpl-product-one", quantity: 2 },
     ],
-  })).toThrow(expect.objectContaining({ code: "DUPLICATE_PRODUCT_ID" }));
+  })).code).toBe("DUPLICATE_PRODUCT_ID");
 });
 
 test("accepts quantities from 1 through the configured maximum", () => {
@@ -107,9 +110,9 @@ test("rejects zero, negative, fractional, unsafe and excessive quantities", () =
   ];
 
   for (const quantity of invalidQuantities) {
-    expect(() => normalizeOrderRequestPayload({
+    expect(captureValidationError(() => normalizeOrderRequestPayload({
       items: [{ product_id: "awpl-product-one", quantity }],
-    })).toThrow(expect.objectContaining({ code: "INVALID_QUANTITY" }));
+    })).code).toBe("INVALID_QUANTITY");
   }
 });
 
@@ -150,7 +153,7 @@ test("terminal states cannot be reopened or changed without an approved transiti
 });
 
 test("a customer actor is not authorized to perform seller or system transitions", () => {
-  const customer = "customer" as "system" | "seller";
+  const customer: OrderActor = "customer";
   expect(canTransitionOrderStatus("SUBMITTED", "RECEIVED", customer)).toBe(false);
   expect(canTransitionOrderStatus("UNDER_REVIEW", "ACCEPTED", customer)).toBe(false);
 });
