@@ -228,9 +228,7 @@ export function generateWhatsAppMessage(
   lines.push("");
 
   cart.forEach((item, index) => {
-    const productName = isHindi
-      ? item.product.nameHi || item.product.name
-      : item.product.name;
+    const productName = item.product.name;
     const packSize = formatWhatsAppPackSize(item.product.qty, language);
     const lineTotal = item.product.mrp * item.quantity;
 
