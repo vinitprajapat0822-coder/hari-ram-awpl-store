@@ -40,7 +40,8 @@ const hindiPackUnits: Record<string, string> = {
 
 export function formatPackSize(value: string | null | undefined, lang: DisplayLanguage = "en") {
   const raw = value?.trim();
-  if (!raw || lang === "en") return raw || "—";
+  if (!raw) return "";
+  if (lang === "en") return raw;
 
   const match = /^(\\d+(?:\\.\\d+)?)\\s*(ML|MLS|GM|GMS|KG|KGS|LTR|LITRE|LITER|L|NUMBER|NOS|NO|PCS|PC|PCE)$/i.exec(raw);
   if (!match) return raw;
