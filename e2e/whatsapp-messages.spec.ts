@@ -41,6 +41,9 @@ test("cart creates separate English and Hindi WhatsApp enquiry messages", async 
   });
 
   await page.goto("cart/");
+  const hindiUiButton = page.locator(".language-switcher button").nth(1);
+  await hindiUiButton.click();
+  await expect(hindiUiButton).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("DEMO PRODUCT", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Send in English" }).click();
