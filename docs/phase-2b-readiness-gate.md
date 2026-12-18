@@ -41,7 +41,7 @@ Before any online transaction launch, have counsel map the actual business model
 
 Official sources:
 - Gazette notification, Consumer Protection (E-Commerce) (Amendment) Rules, 2026: https://egazette.gov.in/WriteReadData/2026/276125.pdf
-- Department of Consumer Affairs / Press Information Bureau announcement (10 September 2026): https://consumeraffairs.gov.in/public/upload/files/E%20Commerce%20Amendment%20Rules%202026_1789128659.pdf
+- Department of Consumer Affairs-hosted Gazette copy: https://consumeraffairs.gov.in/public/upload/files/E%20Commerce%20Amendment%20Rules%202026_1789128659.pdf
 
 Before the effective date, prepare a clause-by-clause applicability matrix that cites the official Gazette text, identifies the site component/process affected, assigns an owner and records the evidence of implementation. Do not use generic, unverified public policy text to satisfy an owner-disclosure requirement.
 
@@ -55,10 +55,14 @@ The Central Government's commencement notification dated **13 November 2025** us
 
 Do not state that the whole Act became operative at once in November 2025 or November 2026. Before collecting data through a new order flow, counsel must confirm the provisions and Rules actually in force on the launch date, including any later corrigenda, notifications and applicable transitional requirements.
 
-The Digital Personal Data Protection Rules, 2025 also use staged commencement. The MeitY publication page records publication on 14 November 2025: Rules 1, 2 and 17–21 commenced on publication; Rule 4 was scheduled one year later (**14 November 2026**); and Rules 3, 5–16, 22 and 23 were scheduled eighteen months later (**14 May 2027**). Review the 16 December 2025 corrigendum and any later instruments before relying on this schedule.\n\nDesign the future system to support clear notices, purpose limitation, data minimisation, secure handling, controlled processor/third-party sharing, retention and deletion workflows, user requests/withdrawal where applicable, and auditable incident handling. These are design controls to prepare for the applicable regime; this document does not certify that the current static site or any future provider configuration is compliant.
+The Digital Personal Data Protection Rules, 2025 also use staged commencement. The MeitY publication page records publication on 14 November 2025: Rules 1, 2 and 17–21 commenced on publication; Rule 4 was scheduled one year later (**14 November 2026**); and Rules 3, 5–16, 22 and 23 were scheduled eighteen months later (**14 May 2027**). Review the 16 December 2025 corrigendum and any later instruments before relying on this schedule.
+
+Design the future system to support clear notices, purpose limitation, data minimisation, secure handling, controlled processor/third-party sharing, retention and deletion workflows, user requests/withdrawal where applicable, and auditable incident handling. These are design controls to prepare for the applicable regime; this document does not certify that the current static site or any future provider configuration is compliant.
 
 Official source:
-- MeitY, Gazette notification on commencement of provisions of the Digital Personal Data Protection Act, 2023 (13 November 2025): https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf
+- MeitY, Gazette notification G.S.R. 843(E) on commencement of the Digital Personal Data Protection Act, 2023 (13 November 2025): https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf
+- MeitY, Digital Personal Data Protection Rules, 2025 (G.S.R. 846(E)): https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+- MeitY, enforcement timeline and corrigendum index: https://www.meity.gov.in/documents/act-and-policies/enforcement-timeline-for-the-dpdp-act-2025-gDOxUjMtQWa
 
 ### 3.3 FSSAI and food e-commerce role
 
