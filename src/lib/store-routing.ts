@@ -79,7 +79,7 @@ function isValidCoordinate(latitude: number, longitude: number): boolean {
 }
 
 function parseClock(value: string): number | null {
-  if (!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(value)) return null;
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return null;
   const [hours, minutes] = value.split(":").map(Number);
   return hours * 60 + minutes;
 }
