@@ -23,7 +23,7 @@ function ProductCard({ product, index = 0 }: Props) {
   const inCart = (cartFlags & 2) !== 0;
   const [added, setAdded] = useState(false);
   const { lang, t, categoryLabel } = useLanguage();
-  const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+  const productName = product.name;
   const productDescription = lang === "hi" && product.descriptionHi ? product.descriptionHi : product.description;
   const canOrder = product.status === "VERIFIED";
   const reviewLabel = product.status === "PRICE_REVIEW_REQUIRED" ? t("priceReviewRequired") : t("productDetailsReview");
@@ -63,7 +63,7 @@ function ProductCard({ product, index = 0 }: Props) {
         </div>
         <div className="mb-3 border-t border-white/[0.075] px-1 pt-3">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-            {product.status === "PRICE_REVIEW_REQUIRED" ? <p className="text-xs font-bold text-amber-200">{t("priceReviewRequired")}</p> : <span className="price-architecture__selling">{formatPrice(listedMrp)}</span>}
+            {product.status === "PRICE_REVIEW_REQUIRED" ? <p className="text-xs font-bold text-amber-200">{t("priceReviewRequired")}</p> : <span className="price-architecture__selling">{formatPrice(listedMrp, lang)}</span>}
           </div>
           <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.13em] text-white/75">{t("listedMrpOnly")}</p>
         </div>

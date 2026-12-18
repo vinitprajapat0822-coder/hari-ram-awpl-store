@@ -41,9 +41,12 @@ test("cart creates separate English and Hindi WhatsApp enquiry messages", async 
   });
 
   await page.goto("cart/");
+  const hindiUiButton = page.locator(".language-switcher button").nth(1);
+  await hindiUiButton.click();
+  await expect(hindiUiButton).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("DEMO PRODUCT", { exact: true })).toBeVisible();
 
-  await page.getByRole("button", { name: "Send in English" }).click();
+  await page.getByRole("button", { name: "अंग्रेज़ी में भेजें" }).click();
   const englishUrl = await page.evaluate(() =>
     (window as Window & { __lastWhatsAppUrl?: string }).__lastWhatsAppUrl ?? ""
   );
@@ -55,16 +58,16 @@ test("cart creates separate English and Hindi WhatsApp enquiry messages", async 
   expect(englishMessage).toContain("Test Customer");
   expect(englishMessage).toContain("enquiry only, not an order acceptance");
 
-  await page.getByRole("button", { name: "Send in Hindi" }).click();
+  await page.getByRole("button", { name: "हिंदी में भेजें" }).click();
   const hindiUrl = await page.evaluate(() =>
     (window as Window & { __lastWhatsAppUrl?: string }).__lastWhatsAppUrl ?? ""
   );
   const hindiMessage = new URL(hindiUrl).searchParams.get("text") ?? "";
   expect(hindiMessage).toContain("उत्पाद पूछताछ");
-  expect(hindiMessage).toContain("डेमो उत्पाद");
+  expect(hindiMessage).toContain("DEMO PRODUCT");
+  expect(hindiMessage).not.toContain("डेमो उत्पाद");
   expect(hindiMessage).toContain("१०० मिलीलीटर");
   expect(hindiMessage).toContain("कुल सूचीबद्ध एमआरपी");
   expect(hindiMessage).toContain("Test Customer");
   expect(hindiMessage).toContain("यह संदेश केवल पूछताछ है");
-  expect(hindiMessage).not.toContain("DEMO PRODUCT");
 });
