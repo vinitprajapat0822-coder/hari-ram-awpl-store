@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useStore, generateWhatsAppMessage, getWhatsAppUrl } from "@/store/useStore";
-import { formatPrice } from "@/lib/utils";
+import { formatPackSize, formatPrice } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
 import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingCart, Trash2, MessageCircle, Image as ImageIcon } from "lucide-react";
@@ -69,8 +69,8 @@ export default function CartPage() {
                       <div className="min-w-0 flex-1 py-0.5">
                         <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.15em] text-teal-200/85">{categoryLabel(item.product.category)}</p>
                         <h2 className="line-clamp-2 text-sm font-bold leading-snug text-white">{name}</h2>
-                        <p className="mt-1 text-[11px] text-white/75">{item.product.qty}</p>
-                        <p className="mt-2 text-sm font-extrabold text-teal-100">{formatPrice(item.product.mrp * item.quantity)}</p>
+                        <p className="mt-1 text-[11px] text-white/75">{formatPackSize(item.product.qty, lang) || t("notListed")}</p>
+                        <p className="mt-2 text-sm font-extrabold text-teal-100">{formatPrice(item.product.mrp * item.quantity, lang)}</p>
                       </div>
                       <div className="flex shrink-0 flex-col items-end justify-between">
                         <button type="button" onClick={() => removeFromCart(item.product.id)} aria-label={t("delete") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-xl text-white/75 transition-colors hover:bg-rose-400/10 hover:text-rose-300">
@@ -80,7 +80,7 @@ export default function CartPage() {
                           <button type="button" onClick={() => updateQuantity(item.product.id, item.quantity - 1)} aria-label={t("decrease") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white">
                             <Minus size={13} aria-hidden="true" />
                           </button>
-                          <span className="min-w-6 text-center text-xs font-bold text-white" aria-live="polite">{item.quantity}</span>
+                          <span className="min-w-6 text-center text-xs font-bold text-white" aria-live="polite">{formatNumber(item.quantity)}</span>
                           <button type="button" onClick={() => updateQuantity(item.product.id, item.quantity + 1)} aria-label={t("increase") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white">
                             <Plus size={13} aria-hidden="true" />
                           </button>
@@ -94,8 +94,8 @@ export default function CartPage() {
 
             <GlassCard className="rounded-[22px] p-5 lg:sticky lg:top-24">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-200/85">{t("orderSummary")}</p>
-              <div className="mt-4 flex items-center justify-between text-sm text-white/85"><span>{t("items")}</span><span>{itemCount}</span></div>
-              <div className="mt-3 flex items-center justify-between text-sm text-white/85"><span>{t("subtotalMrp")}</span><span>{formatPrice(total)}</span></div>
+              <div className="mt-4 flex items-center justify-between text-sm text-white/85"><span>{t("items")}</span><span>{formatNumber(itemCount)}</span></div>
+              <div className="mt-3 flex items-center justify-between text-sm text-white/85"><span>{t("subtotalMrp")}</span><span>{formatPrice(total, lang)}</span></div>
               <div className="my-4 border-t border-white/10" />
               <div className="flex items-end justify-between gap-3">
                 <span className="text-sm font-semibold text-white">{t("totalMrp")}</span>
