@@ -40,8 +40,8 @@ The Department of Consumer Affairs' 2026 amendment notification states that the 
 Before any online transaction launch, have counsel map the actual business model to the amended rules and verify the applicable requirements. The amendment addresses e-commerce disclosures and consumer-care/grievance handling, including seller/business identity and contact information, complaint acknowledgement and resolution expectations, convergence with the National Consumer Helpline, treatment and disclosure of sponsored/ranked listings, price-reduction representations and recurring dark-pattern review obligations. Do not assume every marketplace-specific provision applies identically to an independent inventory-led seller; document the classification and each applicable provision.
 
 Official sources:
-- Gazette notification, Consumer Protection (E-Commerce) (Amendment) Rules, 2026: https://egazette.gov.in/
-- Department of Consumer Affairs / Press Information Bureau announcement (10 September 2026): https://pib.gov.in/
+- Gazette notification, Consumer Protection (E-Commerce) (Amendment) Rules, 2026: https://egazette.gov.in/WriteReadData/2026/276125.pdf
+- Department of Consumer Affairs / Press Information Bureau announcement (10 September 2026): https://consumeraffairs.gov.in/public/upload/files/E%20Commerce%20Amendment%20Rules%202026_1789128659.pdf
 
 Before the effective date, prepare a clause-by-clause applicability matrix that cites the official Gazette text, identifies the site component/process affected, assigns an owner and records the evidence of implementation. Do not use generic, unverified public policy text to satisfy an owner-disclosure requirement.
 
@@ -58,7 +58,7 @@ Do not state that the whole Act became operative at once in November 2025 or Nov
 The Digital Personal Data Protection Rules, 2025 also use staged commencement. The MeitY publication page records publication on 14 November 2025: Rules 1, 2 and 17–21 commenced on publication; Rule 4 was scheduled one year later (**14 November 2026**); and Rules 3, 5–16, 22 and 23 were scheduled eighteen months later (**14 May 2027**). Review the 16 December 2025 corrigendum and any later instruments before relying on this schedule.\n\nDesign the future system to support clear notices, purpose limitation, data minimisation, secure handling, controlled processor/third-party sharing, retention and deletion workflows, user requests/withdrawal where applicable, and auditable incident handling. These are design controls to prepare for the applicable regime; this document does not certify that the current static site or any future provider configuration is compliant.
 
 Official source:
-- MeitY, Gazette notification on commencement of provisions of the Digital Personal Data Protection Act, 2023 (13 November 2025): https://www.meity.gov.in/
+- MeitY, Gazette notification on commencement of provisions of the Digital Personal Data Protection Act, 2023 (13 November 2025): https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf
 
 ### 3.3 FSSAI and food e-commerce role
 
@@ -67,14 +67,14 @@ FSSAI issued an order dated **18 March 2026** addressing licensing for e-commerc
 Do not assume that every AWPL product is a food product, that the storefront is automatically an e-commerce food business operator, or that a WhatsApp enquiry is equivalent to a website checkout. Classify each SKU from its actual label and legal category, map the actual facilitation/transaction flow, and obtain written role-specific guidance from the relevant FSSAI authority or qualified counsel before making any food product available for online transaction.
 
 Official source:
-- FSSAI order dated 18 March 2026 — e-commerce food business licensing: https://www.fssai.gov.in/
+- FSSAI order dated 18 March 2026 — e-commerce food business licensing: https://fssai.gov.in/upload/advisories/2026/03/69baca7e9787aCompliance%20Obligation%20ONDC%20Model.pdf
 
 ### 3.4 Direct selling and product/advertising claims
 
 Review the Consumer Protection (Direct Selling) Rules, 2021 together with the 2023 amendment and the actual contractual/operating arrangement. Do not infer direct-seller status or authorisation from a product catalogue, brand name or informal relationship. Do not publish unsupported health, therapeutic, ingredient, certification, stock, delivery, income or savings claims. Product statements must be traceable to the applicable product label, official source and an approved claim basis.
 
 Official starting point:
-- Department of Consumer Affairs — Direct Selling Rules and amendment: https://consumeraffairs.nic.in/
+- Department of Consumer Affairs — Direct Selling Rules and amendment: https://consumeraffairs.gov.in/public/upload/files/232214_1732704293.pdf and https://consumeraffairs.gov.in/public/upload/admin/cmsfiles/whatsnews/The_Consumer_Protection_Direct_Selling_Amendment_Rules%2C_2023_whatsnews.pdf
 
 ## 4. Dedicated backend environment and security-design gate
 
