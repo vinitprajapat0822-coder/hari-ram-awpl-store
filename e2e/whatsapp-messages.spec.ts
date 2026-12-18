@@ -46,7 +46,7 @@ test("cart creates separate English and Hindi WhatsApp enquiry messages", async 
   await expect(hindiUiButton).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("DEMO PRODUCT", { exact: true })).toBeVisible();
 
-  await page.getByRole("button", { name: "Send in English" }).click();
+  await page.getByRole("button", { name: "अंग्रेज़ी में भेजें" }).click();
   const englishUrl = await page.evaluate(() =>
     (window as Window & { __lastWhatsAppUrl?: string }).__lastWhatsAppUrl ?? ""
   );
@@ -58,7 +58,7 @@ test("cart creates separate English and Hindi WhatsApp enquiry messages", async 
   expect(englishMessage).toContain("Test Customer");
   expect(englishMessage).toContain("enquiry only, not an order acceptance");
 
-  await page.getByRole("button", { name: "Send in Hindi" }).click();
+  await page.getByRole("button", { name: "हिंदी में भेजें" }).click();
   const hindiUrl = await page.evaluate(() =>
     (window as Window & { __lastWhatsAppUrl?: string }).__lastWhatsAppUrl ?? ""
   );
