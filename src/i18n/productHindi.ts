@@ -1,3 +1,5 @@
+import { formatPackSize } from "@/lib/utils";
+
 const protectedBrands = [
   "ECO AROGYAM", "LITTLE PIE", "ASCLEPIUS", "BATHVEDA", "LIMFRESH", "TOSHINE",
   "HAIRDOC", "AYUCOCO", "JEEVEDA", "ORELLA", "NEBEL", "SNISS", "AWPL",
@@ -125,7 +127,7 @@ export function translateProductNameToHindi(name: string): string {
 }
 
 export function translateProductDescriptionToHindi(_productName: string, category: string, packSize: string): string {
-  const pack = packSize ? ` पैक आकार: ${packSize}।` : "";
+  const pack = packSize ? ` पैक आकार: ${formatPackSize(packSize, "hi")}।` : "";
   if (category === "jeeveda" || category === "food") {
     return `सामग्री, पोषण संबंधी जानकारी और भंडारण निर्देश पैक पर देखें।${pack}`;
   }
