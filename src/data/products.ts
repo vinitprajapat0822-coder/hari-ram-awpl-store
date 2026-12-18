@@ -6,6 +6,7 @@ import type {
   ProductMasterStatus,
 } from "./catalogue";
 import { translateProductDescriptionToHindi } from "@/i18n/productHindi";
+import { formatPackSize } from "@/lib/utils";
 
 export type Product = {
   id: string;
@@ -45,7 +46,10 @@ export const products: Product[] = awplProducts.flatMap((record) => {
   const hindiDescriptionWithoutTranslatedTitle = translatedNamePrefix && rawHindiDescription.startsWith(translatedNamePrefix)
     ? rawHindiDescription.slice(translatedNamePrefix.length).replace(/^\s*[।.!,:;–—-]\s*/, "").trim()
     : rawHindiDescription;
-  const descriptionHi = hindiDescriptionWithoutTranslatedTitle || translateProductDescriptionToHindi(record.name, record.category, record.packSize ?? "");
+  const localizedHindiDescription = record.packSize
+    ? hindiDescriptionWithoutTranslatedTitle.split(record.packSize).join(formatPackSize(record.packSize, "hi"))
+    : hindiDescriptionWithoutTranslatedTitle;
+  const descriptionHi = localizedHindiDescription || translateProductDescriptionToHindi(record.name, record.category, record.packSize ?? "");
 
   return [{
     id: record.id,
