@@ -79,12 +79,12 @@ function ProductCard({ product }: Props) {
         {canOrder ? (
           <>
             {added ? <Check size={14} className="shrink-0" aria-hidden="true" /> : <Plus size={14} className="shrink-0" aria-hidden="true" />}
-            <span className="product-card__cart-label min-w-0 flex-1 whitespace-nowrap text-center leading-none">
+            <span className="product-card__cart-label shrink-0 whitespace-nowrap text-center leading-none">
               {added ? t("addedToCart") : inCart ? t("addAnother") : t("addToCart")}
             </span>
           </>
         ) : (
-          <span className="product-card__cart-label min-w-0 flex-1 whitespace-nowrap text-center leading-none">
+          <span className="product-card__cart-label shrink-0 whitespace-nowrap text-center leading-none">
             {reviewLabel}
           </span>
         )}
