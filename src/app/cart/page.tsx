@@ -99,7 +99,7 @@ export default function CartPage() {
               <div className="my-4 border-t border-white/10" />
               <div className="flex items-end justify-between gap-3">
                 <span className="text-sm font-semibold text-white">{t("totalMrp")}</span>
-                <span className="text-xl font-black tracking-tight text-teal-100">{formatPrice(total)}</span>
+                <span className="text-xl font-black tracking-tight text-teal-100">{formatPrice(total, lang)}</span>
               </div>
               <div className="mt-5">
                 <p className="mb-2 text-xs font-semibold text-white/80">
