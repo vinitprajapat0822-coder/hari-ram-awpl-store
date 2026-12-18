@@ -38,6 +38,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [hindiTranslations, setHindiTranslations] = useState<HindiTranslations | null>(null);
   const hindiTranslationsRef = useRef<HindiTranslations | null>(null);
   const hindiLoadPromise = useRef<Promise<HindiTranslations> | null>(null);
+  const languageSelectionVersion = useRef(0);
   const [, startTransition] = useTransition();
   const pendingScrollRestore = useRef<PendingScrollRestore | null>(null);
   const pendingOverflowAnchor = useRef<{ root: string; body: string; scrollBehavior: string } | null>(null);
@@ -82,6 +83,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false;
     const restoreLanguage = async () => {
+      const restoreVersion = languageSelectionVersion.current;
       let savedLanguage: Language | null = null;
       try {
         const saved = window.localStorage.getItem("lang");
@@ -93,12 +95,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       if (savedLanguage === "hi") {
         try {
           await loadHindiTranslations();
-          if (cancelled) return;
+          if (cancelled || languageSelectionVersion.current !== restoreVersion) return;
           setLangState("hi");
         } catch {
           // Keep English available if the optional Hindi chunk cannot load.
         }
-      } else if (savedLanguage === "en") {
+      } else if (savedLanguage === "en" && languageSelectionVersion.current === restoreVersion) {
         setLangState("en");
       }
 
@@ -117,7 +119,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang, ready]);
 
   const setLang = useCallback((next: Language) => {
-    if (next === lang) return;
+    const selectionVersion = ++languageSelectionVersion.current;
+    if (next === lang) {
+      try { window.localStorage.setItem("lang", next); } catch { /* In-memory language still works. */ }
+      document.documentElement.lang = next;
+      document.documentElement.dataset.lang = next;
+      return;
+    }
+
     const applyLanguage = () => {
     const scrollY = window.scrollY;
     if (!pendingOverflowAnchor.current) {
@@ -156,7 +165,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     };
 
     if (next === "hi" && !hindiTranslationsRef.current) {
-      void loadHindiTranslations().then(applyLanguage).catch(() => undefined);
+      void loadHindiTranslations().then(() => {
+        if (languageSelectionVersion.current === selectionVersion) applyLanguage();
+      }).catch(() => undefined);
       return;
     }
     applyLanguage();
