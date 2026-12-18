@@ -17,7 +17,7 @@ type LocationState =
   | { status: "error"; message: string };
 
 export default function StoreFinderClient() {
-  const { t, lang, formatNumber } = useLanguage();
+  const { t, formatNumber } = useLanguage();
   const cart = useStore((state) => state.cart);
   const [location, setLocation] = useState<LocationState>({ status: "idle" });
 
