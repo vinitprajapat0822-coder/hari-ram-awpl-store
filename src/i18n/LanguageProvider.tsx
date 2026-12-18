@@ -95,8 +95,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       if (savedLanguage === "hi") {
         try {
           await loadHindiTranslations();
-          if (cancelled || languageSelectionVersion.current !== restoreVersion) return;
-          setLangState("hi");
+          if (!cancelled && languageSelectionVersion.current === restoreVersion) {
+            setLangState("hi");
+          }
         } catch {
           // Keep English available if the optional Hindi chunk cannot load.
         }
@@ -128,6 +129,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
 
     const applyLanguage = () => {
+    if (languageSelectionVersion.current !== selectionVersion) return;
+    document.documentElement.lang = next;
+    document.documentElement.dataset.lang = next;
     const scrollY = window.scrollY;
     if (!pendingOverflowAnchor.current) {
       pendingOverflowAnchor.current = {
