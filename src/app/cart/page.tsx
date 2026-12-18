@@ -57,7 +57,7 @@ export default function CartPage() {
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_290px]">
             <div className="space-y-3">
               {cart.map((item) => {
-                const name = lang === "hi" && item.product.nameHi ? item.product.nameHi : item.product.name;
+                const name = item.product.name;
                 return (
                   <GlassCard key={item.product.id} className="rounded-[22px] p-3.5 sm:p-4">
                     <div className="flex gap-3.5">
