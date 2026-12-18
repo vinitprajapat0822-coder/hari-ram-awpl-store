@@ -38,7 +38,7 @@ function displayDate(value: string | null | undefined, lang: "en" | "hi"): strin
 export default function ProductDetailClient({ product }: Props) {
   const addToCart = useStore((state) => state.addToCart);
   const { lang, t, categoryLabel } = useLanguage();
-  const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+  const productName = product.name;
   const productDescription = lang === "hi" && product.descriptionHi ? product.descriptionHi : product.description;
   const productCategory = product.category.trim().toLowerCase() === "apparels"
     ? t("categoryApparels")
