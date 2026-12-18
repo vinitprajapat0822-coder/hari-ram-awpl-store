@@ -113,9 +113,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [loadHindiTranslations]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready) {
+      delete document.documentElement.dataset.languageReady;
+      return;
+    }
     document.documentElement.lang = lang;
     document.documentElement.dataset.lang = lang;
+    document.documentElement.dataset.languageReady = "true";
     try { window.localStorage.setItem("lang", lang); } catch { /* In-memory language still works. */ }
   }, [lang, ready]);
 
