@@ -129,7 +129,7 @@ main, main > section, main > div, main article, main form { min-width: 0; }
   .search-shell input { min-width: 0; }
   input, textarea, select { font-size: 16px; }
   .product-card { border-radius: 1rem; }
-  .product-card > button {
+  .product-card > button[aria-pressed] {
     right: .625rem;
     top: .625rem;
     width: 2.75rem;
