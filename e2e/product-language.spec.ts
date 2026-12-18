@@ -15,6 +15,12 @@ test("Hindi mode keeps the canonical English product name and shows Hindi produc
   await expect(page.locator("main")).toContainText("२ लीटर");
   await expect(page.locator("main")).toContainText("₹६९९");
   await expect(page.locator("main")).not.toContainText("JEEVEDA चावल के चोकर का तेल");
+  const englishButton = page.locator(".language-switcher button").nth(0);
+  await englishButton.click();
+  await expect(englishButton).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("main h1")).toHaveText("JEEVEDA RICE BRAN OIL (2 LTR)");
+  await expect(page.locator("main")).toContainText("2 LTR");
+  await expect(page.locator("main")).toContainText("₹699");
 });
 
 test("catalogue product titles remain English while product descriptions switch to Hindi", async ({ page }) => {
@@ -36,6 +42,7 @@ test("Hindi language preference and switcher remain available on information rou
   const hindiButton = page.locator(".language-switcher button").nth(1);
   await hindiButton.click();
   await expect(hindiButton).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("lang"))).toBe("hi");
 
   for (const route of ["privacy/", "product-disclaimer/", productRoute]) {
     await page.goto(route);
