@@ -8,6 +8,7 @@ import { products } from "@/data/products";
 import { getWhatsAppUrl } from "@/store/useStore";
 import { answerQuery, formatMrp, MAX_QUERY_LENGTH, suggestedPrompts, welcomeReply, type AssistantReply } from "@/lib/catalogue-assistant";
 import { useLanguage } from "@/i18n/useLanguage";
+import { formatPackSize, formatPrice } from "@/lib/utils";
 
 type Message =
   | { id: number; from: "user"; text: string }
@@ -159,7 +160,7 @@ export default function CatalogueAssistant({ initialOpen = false }: { initialOpe
                     {message.reply.products.map((product) => {
                       const name = product.name;
                       const description = lang === "hi" ? product.descriptionHi : product.description;
-                      const price = lang === "hi" ? "एमआरपी ₹" + new Intl.NumberFormat("en-IN").format(product.mrp) + " (सूचीबद्ध)" : formatMrp(product);
+                      const price = lang === "hi" ? "एमआरपी " + formatPrice(product.mrp, lang) + " (सूचीबद्ध)" : formatMrp(product);
                       return (
                         <li key={product.id}>
                           <Link
@@ -175,7 +176,7 @@ export default function CatalogueAssistant({ initialOpen = false }: { initialOpe
                           >
                             <span className="block text-xs font-semibold text-white">{name}</span>
                             {description && <span className="mt-1 block text-[11px] leading-5 text-white/75">{description}</span>}
-                            <span className="mt-1 block text-[11px] text-white/85">{product.qty || t("assistantPackPending")} · {price}</span>
+                            <span className="mt-1 block text-[11px] text-white/85">{formatPackSize(product.qty, lang) || t("assistantPackPending")} · {price}</span>
                           </Link>
                         </li>
                       );
