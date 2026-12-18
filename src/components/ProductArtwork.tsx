@@ -10,9 +10,9 @@ function initialsFor(name: string): string {
   return words.slice(0, 2).map((word) => word.charAt(0)).join("").toUpperCase() || "AW";
 }
 
-type Props = { product: Product; showAttribution?: boolean };
+type Props = { product: Product; showAttribution?: boolean; priority?: boolean };
 
-export default function ProductArtwork({ product }: Props) {
+export default function ProductArtwork({ product, priority = false }: Props) {
   const [imageFailed, setImageFailed] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const { lang, categoryLabel } = useLanguage();
@@ -34,6 +34,7 @@ export default function ProductArtwork({ product }: Props) {
             width={600}
             height={600}
             unoptimized
+            loading={priority ? "eager" : "lazy"}
             sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 240px"
             className={"product-artwork__image" + (imageLoaded ? " is-loaded" : "")}
             onLoad={() => setImageLoaded(true)}
