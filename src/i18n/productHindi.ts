@@ -124,16 +124,16 @@ export function translateProductNameToHindi(name: string): string {
   return output.replace(/BRANDTOKEN(\d+)TOKEN/gi, (_, index: string) => preserved[Number(index)] ?? "");
 }
 
-export function translateProductDescriptionToHindi(nameHi: string, category: string, packSize: string): string {
+export function translateProductDescriptionToHindi(_productName: string, category: string, packSize: string): string {
   const pack = packSize ? ` पैक आकार: ${packSize}।` : "";
   if (category === "jeeveda" || category === "food") {
-    return `${nameHi}। सामग्री, पोषण संबंधी जानकारी और भंडारण निर्देश पैक पर देखें।${pack}`;
+    return `सामग्री, पोषण संबंधी जानकारी और भंडारण निर्देश पैक पर देखें।${pack}`;
   }
   if (category === "home-care") {
-    return `${nameHi}। उत्पाद का उपयोग पैक पर दिए निर्देशों और सावधानियों के अनुसार करें।${pack}`;
+    return `उत्पाद का उपयोग पैक पर दिए निर्देशों और सावधानियों के अनुसार करें।${pack}`;
   }
   if (category === "apparels") {
-    return `${nameHi}। कपड़े की संरचना और देखभाल संबंधी जानकारी उत्पाद लेबल पर दी गई है।`;
+    return "कपड़े की संरचना और देखभाल संबंधी जानकारी उत्पाद लेबल पर देखें।";
   }
-  return `${nameHi}। सामग्री, उपयोग संबंधी निर्देश और आवश्यक सावधानियाँ उत्पाद के लेबल पर पढ़ें।${pack}`;
+  return `उत्पाद की सामग्री, उपयोग संबंधी निर्देश और आवश्यक सावधानियाँ उत्पाद के लेबल पर पढ़ें।${pack}`;
 }
