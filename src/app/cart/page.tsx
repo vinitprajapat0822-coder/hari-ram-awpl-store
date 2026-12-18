@@ -17,13 +17,13 @@ export default function CartPage() {
   const router = useRouter();
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
 
-  const handleCheckout = () => {
+  const handleCheckout = (messageLanguage: "en" | "hi") => {
     if (cart.length === 0) return;
     if (!user.name.trim() || !user.phone.trim() || !user.address.trim()) {
       router.push("/profile?from=checkout");
       return;
     }
-    const message = generateWhatsAppMessage(cart, user, total);
+    const message = generateWhatsAppMessage(cart, user, total, messageLanguage);
     window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
   };
 
@@ -101,9 +101,21 @@ export default function CartPage() {
                 <span className="text-sm font-semibold text-white">{t("totalMrp")}</span>
                 <span className="text-xl font-black tracking-tight text-teal-100">{formatPrice(total)}</span>
               </div>
-              <button type="button" onClick={handleCheckout} className="btn-cyan focus-visible:amber mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm">
-                <MessageCircle size={18} aria-hidden="true" /> {t("continueWhatsApp")}
-              </button>
+              <div className="mt-5">
+                <p className="mb-2 text-xs font-semibold text-white/80">
+                  {lang === "hi" ? "WhatsApp संदेश की भाषा चुनें" : "Choose the WhatsApp message language"}
+                </p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <button type="button" onClick={() => handleCheckout("en")} className="btn-cyan focus-visible:amber flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm">
+                    <MessageCircle size={17} aria-hidden="true" />
+                    {lang === "hi" ? "अंग्रेज़ी में भेजें" : "Send in English"}
+                  </button>
+                  <button type="button" onClick={() => handleCheckout("hi")} className="btn-cyan focus-visible:amber flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm">
+                    <MessageCircle size={17} aria-hidden="true" />
+                    {lang === "hi" ? "हिंदी में भेजें" : "Send in Hindi"}
+                  </button>
+                </div>
+              </div>
               <p className="mt-3 flex items-start gap-2 text-[10px] leading-5 text-white/75">
                 <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-teal-200/85" aria-hidden="true" />
                 {t("stockConfirmation")}
