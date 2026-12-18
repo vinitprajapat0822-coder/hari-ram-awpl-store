@@ -23,7 +23,7 @@ function ProductCard({ product }: Props) {
   const inCart = (cartFlags & 2) !== 0;
   const [added, setAdded] = useState(false);
   const { lang, t, categoryLabel } = useLanguage();
-  const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+  const productName = product.name;
   const productDescription = lang === "hi" && product.descriptionHi ? product.descriptionHi : product.description;
   const canOrder = product.status === "VERIFIED";
   const reviewLabel = product.status === "PRICE_REVIEW_REQUIRED" ? t("priceReviewRequired") : t("productDetailsReview");
