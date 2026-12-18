@@ -15,7 +15,7 @@ import { ArrowRight, Search, X } from "lucide-react";
 import FeaturedProductCard from "@/components/FeaturedProductCard";
 import { useLanguage } from "@/i18n/useLanguage";
 import { rankProducts } from "@/lib/product-search";
-import { formatPrice } from "@/lib/utils";
+import { formatPackSize, formatPrice } from "@/lib/utils";
 
 type Props = {
   initialProducts: Product[];
@@ -127,8 +127,9 @@ export default function StorefrontClient({
   };
 
   const selectSuggestion = (product: Product) => {
-    setSearch(product.name);
-    setDebouncedSearch(product.name);
+    const selectedName = lang === "hi" ? product.nameHi : product.name;
+    setSearch(selectedName);
+    setDebouncedSearch(selectedName);
     setSuggestionsOpen(false);
     setActiveSuggestion(0);
     router.push("/product/" + encodeURIComponent(product.id) + "/");
@@ -199,9 +200,9 @@ export default function StorefrontClient({
                 <button id={"catalogue-search-option-" + index} key={product.id} type="button" role="option" aria-selected={activeSuggestion === index} onMouseDown={(event) => event.preventDefault()} onClick={() => selectSuggestion(product)} className={"flex min-h-14 w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors focus-visible:amber " + (activeSuggestion === index ? "bg-teal-200/10 text-white" : "text-white/85 hover:bg-white/[0.06]")}>
                   <span className="min-w-0">
                     <span className="block truncate text-xs font-bold">{lang === "hi" && product.nameHi ? product.nameHi : product.name}</span>
-                    <span className="mt-1 block truncate text-[10px] text-white/55">{categoryLabel(product.category)} · {product.qty || t("notListed")}</span>
+                    <span className="mt-1 block truncate text-[10px] text-white/55">{(lang === "hi" ? product.brandHi : product.brand) && !((lang === "hi" ? product.nameHi : product.name).toLocaleLowerCase().startsWith((lang === "hi" ? product.brandHi : product.brand)!.toLocaleLowerCase())) ? (lang === "hi" ? product.brandHi : product.brand) + " · " : ""}{categoryLabel(product.category)} · {formatPackSize(product.qty, lang) || t("notListed")}</span>
                   </span>
-                  <span className="shrink-0 text-xs font-extrabold text-teal-100">{formatPrice(product.mrp)}</span>
+                  <span className="shrink-0 text-xs font-extrabold text-teal-100">{formatPrice(product.mrp, lang)}</span>
                 </button>
               ))}
             </div>
@@ -249,7 +250,7 @@ export default function StorefrontClient({
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5" data-testid="product-grid">
+            <div className="product-card-grid grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5" data-testid="product-grid">
               {visibleProducts.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
             </div>
             {hasMore && (

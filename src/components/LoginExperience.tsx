@@ -118,7 +118,7 @@ function Character({ passwordFocus }: { passwordFocus: boolean }) {
 }
 
 export default function LoginExperience() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [mode, setMode] = useState<Mode>("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -282,8 +282,8 @@ export default function LoginExperience() {
         <section className="auth-intro auth-entrance auth-entrance--left order-2 text-center lg:order-1 lg:text-left">
           <div className="auth-intro__eyebrow"><span /> {t("authIndependentStorefront")}</div>
           <h1 className="mt-3 text-3xl font-black leading-tight tracking-[-0.04em] text-white sm:text-4xl lg:text-[2.8rem]">
-            {t("authWelcomeTo")} <span className="auth-title-gradient">HARI RAM</span>
-            <span className="block text-white/75">AWPL {t("authStoreSuffix")}</span>
+            {t("authWelcomeTo")} <span className="auth-title-gradient">{lang === "hi" ? "हरि राम" : "HARI RAM"}</span>
+            <span className="block text-white/75">{lang === "hi" ? "ए.डब्ल्यू.पी.एल." : "AWPL"} {t("authStoreSuffix")}</span>
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-300/65 lg:mx-0">
             {t("authIntro")}
@@ -315,7 +315,7 @@ export default function LoginExperience() {
               <>
                 <div className="mb-6 text-center">
                   <div className="auth-brand-icon"><ShieldCheck size={23} aria-hidden="true" /></div>
-                  <p className="auth-kicker mt-3">HARI RAM · {t("authCustomerAccount")}</p>
+                  <p className="auth-kicker mt-3">{lang === "hi" ? "हरि राम" : "HARI RAM"} · {t("authCustomerAccount")}</p>
                   <h2 className="mt-2 text-[1.7rem] font-extrabold tracking-tight text-white">
                     {mode === "login" ? t("welcomeBack") : mode === "register" ? t("createYourAccount") : t("resetYourPassword")}
                   </h2>

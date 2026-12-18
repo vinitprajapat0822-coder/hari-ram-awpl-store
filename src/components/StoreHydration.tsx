@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useStore } from "@/store/useStore";
 
 const STORE_KEY = "hari-ram-awpl-store";
-const STORE_VERSION = 4;
+const STORE_VERSION = 5;
 
 type RecordValue = Record<string, unknown>;
 

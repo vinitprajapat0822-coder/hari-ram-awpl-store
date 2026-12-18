@@ -7,7 +7,7 @@ import { useLanguage } from "@/i18n/useLanguage";
 type Props = { productCount: number; categoryCount: number; populatedCategoryCount: number; featuredCategories: string[] };
 
 export default function StorefrontHero({ productCount, categoryCount, populatedCategoryCount, featuredCategories }: Props) {
-  const { t, categoryLabel, formatNumber } = useLanguage();
+  const { lang, t, categoryLabel, formatNumber } = useLanguage();
 
   return (
     <section className="storefront-hero" aria-label={t("heroAria")}>
@@ -18,7 +18,7 @@ export default function StorefrontHero({ productCount, categoryCount, populatedC
         <div className="storefront-hero__copy motion-enter motion-enter--left">
           <div className="storefront-hero__eyebrow">
             <span className="storefront-hero__brand-mark">H</span>
-            <span>HARI RAM <i /> AWPL {t("authStoreSuffix").toUpperCase()}</span>
+            <span>{lang === "hi" ? "हरि राम" : "HARI RAM"} <i /> {lang === "hi" ? "ए.डब्ल्यू.पी.एल." : "AWPL"} {t("authStoreSuffix").toUpperCase()}</span>
             <span className="storefront-hero__eyebrow-tag"><Sparkles size={12} aria-hidden="true" />{t("heroEyebrow")}</span>
           </div>
           <h1 id="storefront-hero-title" aria-label={t("heroTitle")} className="storefront-hero__title">

@@ -33,7 +33,7 @@ test("malformed persisted JSON is recovered without breaking profile editing", a
   }, STORE_KEY)).toBe("Storage Recovery QA");
 
   const persisted = await page.evaluate((key) => JSON.parse(window.localStorage.getItem(key) ?? "null"), STORE_KEY);
-  expect(persisted.version).toBe(4);
+  expect(persisted.version).toBe(5);
   expect(persisted.state.user).toEqual({
     name: "Storage Recovery QA",
     phone: "9876543210",

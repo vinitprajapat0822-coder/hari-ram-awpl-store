@@ -61,7 +61,7 @@ export default function CategoryLandingClient({ categoryName, products, heldForR
           </section>
         ) : (
           <>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5" data-testid="category-product-grid" aria-label={categoryLabel(categoryName) + " " + t("productCatalogue")}>
+            <div className="product-card-grid grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5" data-testid="category-product-grid" aria-label={categoryLabel(categoryName) + " " + t("productCatalogue")}>
               {visibleProducts.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
             </div>
             {hasMore && (

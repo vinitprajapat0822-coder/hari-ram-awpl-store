@@ -6,10 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "npm run audit:product-localization && eslint .",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
-    "audit:catalogue": "node scripts/audit-catalogue.cjs --write"
+    "audit:catalogue": "node scripts/audit-catalogue.cjs --write",
+    "audit:product-localization": "node scripts/audit-product-localization.cjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
