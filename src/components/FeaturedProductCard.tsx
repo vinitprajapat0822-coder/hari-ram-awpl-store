@@ -8,7 +8,7 @@ import { useLanguage } from "@/i18n/useLanguage";
 
 export default function FeaturedProductCard({ product }: { product: Product }) {
   const { lang, t } = useLanguage();
-  const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+  const productName = product.name;
   const description = lang === "hi" && product.descriptionHi ? product.descriptionHi : product.description;
 
   return (
