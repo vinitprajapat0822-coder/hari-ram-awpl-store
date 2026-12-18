@@ -95,12 +95,25 @@ This branch does not add or activate:
 
 The old open PR #8 is historical implementation material only. It is not merged or used as a release baseline; its broad migration needs a fresh security review rather than blind reuse.
 
+## 7. Validation evidence — 18 December 2026
+
+The combined Phase 0–2A validation snapshot was checked on the validation-only branch at commit `b0c41ac3638691af6e0fbbee72753795432a9b6c`.
+
+- GitHub Actions run [#50322699756](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50322699756): **success**.
+- TypeScript, ESLint, production build and static-export/basePath verification: passed.
+- Product image HTTP/MIME audit: **0 failed checks**.
+- Playwright: **56 passed**.
+- Lighthouse mobile: Performance **98**, Accessibility **100**, Best Practices **100**, SEO **100**.
+- Lighthouse desktop: Performance **93**, Accessibility **96**, Best Practices **100**, SEO **100**.
+
+This evidence validates the combined code snapshot only. It does not mean PRs have been merged, does not enable customer order submission, and does not validate any live database integration. The Phase 2B prerequisites below remain open.
+
 ## 7. Completion ledger
 
 | Work item | Phase 2A status | Evidence |
 |---|---|---|
 | Whitelisted request payload contract | Implemented | `src/lib/order-workflow.ts` |
-| Input and state-transition tests | Added; CI pending | `e2e/order-workflow.spec.ts` |
+| Input and state-transition tests | Validated in the combined snapshot; 56 Playwright tests passed overall | `e2e/order-workflow.spec.ts`, run #50322699756 |
 | Backend/RLS architecture and release gates | Documented | This document |
 | Supabase migration and SQL RLS tests | Not started | Requires supported CLI and test database |
 | Seller console and customer order tracking | Not started | Requires approved backend and owner role model |
