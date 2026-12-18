@@ -94,6 +94,9 @@ test("add-to-cart labels stay on one line in English and Hindi on narrow phones"
   for (const width of [320, 360, 390]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("./");
+    // Wait until the provider has restored persisted language and attached
+    // its React handlers before switching languages on a narrow viewport.
+    await expect(page.locator("html")).toHaveAttribute("data-language-ready", "true");
 
     const englishButton = page.locator(".language-switcher button").nth(0);
     const hindiButton = page.locator(".language-switcher button").nth(1);
