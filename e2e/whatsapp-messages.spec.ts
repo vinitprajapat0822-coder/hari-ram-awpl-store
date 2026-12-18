@@ -61,10 +61,10 @@ test("cart creates separate English and Hindi WhatsApp enquiry messages", async 
   );
   const hindiMessage = new URL(hindiUrl).searchParams.get("text") ?? "";
   expect(hindiMessage).toContain("उत्पाद पूछताछ");
-  expect(hindiMessage).toContain("डेमो उत्पाद");
+  expect(hindiMessage).toContain("DEMO PRODUCT");
+  expect(hindiMessage).not.toContain("डेमो उत्पाद");
   expect(hindiMessage).toContain("१०० मिलीलीटर");
   expect(hindiMessage).toContain("कुल सूचीबद्ध एमआरपी");
   expect(hindiMessage).toContain("Test Customer");
   expect(hindiMessage).toContain("यह संदेश केवल पूछताछ है");
-  expect(hindiMessage).not.toContain("DEMO PRODUCT");
 });
