@@ -12,6 +12,8 @@ test("Hindi mode keeps the canonical English product name and shows Hindi produc
 
   await expect(page.locator("main h1")).toHaveText("JEEVEDA RICE BRAN OIL (2 LTR)");
   await expect(page.locator("main")).toContainText("सामग्री, पोषण संबंधी जानकारी");
+  await expect(page.locator("main")).toContainText("२ लीटर");
+  await expect(page.locator("main")).toContainText("₹६९९");
   await expect(page.locator("main")).not.toContainText("JEEVEDA चावल के चोकर का तेल");
 });
 
