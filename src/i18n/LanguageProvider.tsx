@@ -4,6 +4,7 @@ import { createContext, useCallback, useEffect, useMemo, useRef, useState, useTr
 import { usePathname } from "next/navigation";
 import { en, type TranslationKey } from "./en";
 import { hi } from "./hi";
+import { formatLocalizedNumber } from "@/lib/utils";
 
 export type Language = "en" | "hi";
 type LanguageContextValue = {
@@ -265,7 +266,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const key = categoryKeys[normalized] ?? categoryKeys[normalized.toLowerCase()];
     return key ? (lang === "hi" ? hi[key] : en[key]) : normalized;
   }, [lang]);
-  const formatNumber = useCallback((value: number) => new Intl.NumberFormat("en-IN").format(value), []);
+  const formatNumber = useCallback((value: number) => formatLocalizedNumber(value, lang), [lang]);
   const formatDate = useCallback((value: Date | string | number) =>
     new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : "en-IN", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(value)), [lang]);
   const value = useMemo(() => ({ lang, setLang, t, categoryLabel, formatNumber, formatDate, translateText }), [lang, setLang, t, categoryLabel, formatNumber, formatDate, translateText]);
