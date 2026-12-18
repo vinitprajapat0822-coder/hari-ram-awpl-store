@@ -162,6 +162,7 @@ export function canTransitionOrderStatus(
   next: OrderStatus,
   actor: OrderActor
 ): boolean {
+  if (actor === "customer") return false;
   return allowedTransitions[current][next]?.includes(actor) ?? false;
 }
 
