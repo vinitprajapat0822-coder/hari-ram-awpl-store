@@ -125,6 +125,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       try { window.localStorage.setItem("lang", next); } catch { /* In-memory language still works. */ }
       document.documentElement.lang = next;
       document.documentElement.dataset.lang = next;
+      // Queue the explicit choice even when this callback captured the same
+      // value: a saved-language restore may already have queued a competing
+      // state update that has not committed to this render yet.
+      startTransition(() => setLangState(next));
       return;
     }
 
