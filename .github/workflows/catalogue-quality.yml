@@ -102,39 +102,58 @@ jobs:
           CHROME_BIN="$(find "$HOME/.cache/ms-playwright" -type f -name chrome -perm -u+x | head -n 1)"
           test -n "$CHROME_BIN"
           echo "Using Chromium: $CHROME_BIN"
-          npm exec --yes --package=lighthouse@13.6.0 -- lighthouse \
-            http://127.0.0.1:4173/hari-ram-awpl-store/ \
-            --only-categories=performance,accessibility,best-practices,seo \
-            --output=json \
-            --output-path=.artifacts/lighthouse-mobile.json \
-            --chrome-path="$CHROME_BIN" \
-            --chrome-flags="--no-sandbox --headless --disable-dev-shm-usage"
+          for sample in 1 2 3; do
+            echo "Running mobile Lighthouse sample ${sample}/3"
+            npm exec --yes --package=lighthouse@13.6.0 -- lighthouse \
+              http://127.0.0.1:4173/hari-ram-awpl-store/ \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=json \
+              --output-path=".artifacts/lighthouse-mobile-${sample}.json" \
+              --chrome-path="$CHROME_BIN" \
+              --chrome-flags="--no-sandbox --headless --disable-dev-shm-usage"
+          done
           node <<'NODE'
           const fs = require("node:fs");
-          const report = JSON.parse(fs.readFileSync(".artifacts/lighthouse-mobile.json", "utf8"));
+          const reports = [1, 2, 3].map((sample) =>
+            JSON.parse(fs.readFileSync(`.artifacts/lighthouse-mobile-${sample}.json`, "utf8"))
+          );
           const categories = ["performance", "accessibility", "best-practices", "seo"];
+          const score = (report, name) => Math.round((report.categories[name]?.score ?? 0) * 100);
+          const median = (values) => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
+          const sampleScores = reports.map((report) =>
+            Object.fromEntries(categories.map((name) => [name, score(report, name)]))
+          );
           const scores = Object.fromEntries(categories.map((name) => [
             name,
-            Math.round((report.categories[name]?.score ?? 0) * 100),
+            median(sampleScores.map((sample) => sample[name])),
           ]));
-          const cls = report.audits["cumulative-layout-shift"].numericValue;
-          const lcp = report.audits["largest-contentful-paint"].numericValue;
+          const cls = median(reports.map((report) => report.audits["cumulative-layout-shift"].numericValue));
+          const lcp = median(reports.map((report) => report.audits["largest-contentful-paint"].numericValue));
+          const chosenIndex = reports
+            .map((report, index) => ({ index, delta: Math.abs(score(report, "performance") - scores.performance) }))
+            .sort((left, right) => left.delta - right.delta)[0].index;
+          fs.writeFileSync(".artifacts/lighthouse-mobile.json", JSON.stringify(reports[chosenIndex], null, 2));
           const metrics = {
-            formFactor: report.configSettings?.formFactor ?? "mobile",
+            formFactor: "mobile",
+            method: "median-of-3-sequential-runs",
             scores,
+            sampleScores,
+            performanceRange: {
+              min: Math.min(...sampleScores.map((sample) => sample.performance)),
+              max: Math.max(...sampleScores.map((sample) => sample.performance)),
+            },
             cls,
             lcpMs: lcp,
-            url: report.finalDisplayedUrl,
+            url: reports[chosenIndex].finalDisplayedUrl,
           };
           fs.writeFileSync(".artifacts/lighthouse-mobile-summary.json", JSON.stringify(metrics, null, 2));
           console.log("LIGHTHOUSE_MOBILE_METRICS=" + JSON.stringify(metrics));
           const thresholds = { performance: 90, accessibility: 95, "best-practices": 95, seo: 95 };
           const failed = Object.entries(thresholds).filter(([name, minimum]) => scores[name] < minimum);
           if (failed.length) {
-            console.error("Lighthouse mobile category thresholds not met: " + JSON.stringify(failed));
+            console.error("Median Lighthouse mobile category thresholds not met: " + JSON.stringify(failed));
             process.exit(1);
           }
-
           NODE
 
       - name: Lighthouse desktop audit of the production basePath preview
@@ -203,6 +222,9 @@ jobs:
           name: lighthouse-mobile-and-desktop-reports
           path: |
             .artifacts/lighthouse-mobile.json
+            .artifacts/lighthouse-mobile-1.json
+            .artifacts/lighthouse-mobile-2.json
+            .artifacts/lighthouse-mobile-3.json
             .artifacts/lighthouse-mobile-summary.json
             .artifacts/lighthouse-desktop.json
             .artifacts/lighthouse-desktop-summary.json
