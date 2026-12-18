@@ -43,7 +43,7 @@ export const products: Product[] = awplProducts.flatMap((record) => {
   const rawHindiDescription = record.descriptionHi?.trim() ?? "";
   const translatedNamePrefix = record.nameHi?.trim();
   const hindiDescriptionWithoutTranslatedTitle = translatedNamePrefix && rawHindiDescription.startsWith(translatedNamePrefix)
-    ? rawHindiDescription.slice(translatedNamePrefix.length).replace(/^\\s*[।.!,:;–—-]\\s*/, "").trim()
+    ? rawHindiDescription.slice(translatedNamePrefix.length).replace(/^\s*[।.!,:;–—-]\s*/, "").trim()
     : rawHindiDescription;
   const descriptionHi = hindiDescriptionWithoutTranslatedTitle || translateProductDescriptionToHindi(record.name, record.category, record.packSize ?? "");
 
