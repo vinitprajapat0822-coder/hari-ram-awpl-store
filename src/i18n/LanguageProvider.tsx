@@ -3,7 +3,8 @@
 import { createContext, useCallback, useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { en, type TranslationKey } from "./en";
-import { hi } from "./hi";
+type HindiTranslations = typeof import("./hi").hi;
+import { formatLocalizedNumber } from "@/lib/utils";
 
 export type Language = "en" | "hi";
 type LanguageContextValue = {
@@ -34,6 +35,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [lang, setLangState] = useState<Language>("en");
   const [ready, setReady] = useState(false);
+  const [hindiTranslations, setHindiTranslations] = useState<HindiTranslations | null>(null);
+  const hindiTranslationsRef = useRef<HindiTranslations | null>(null);
+  const hindiLoadPromise = useRef<Promise<HindiTranslations> | null>(null);
+  const languageSelectionVersion = useRef(0);
   const [, startTransition] = useTransition();
   const pendingScrollRestore = useRef<PendingScrollRestore | null>(null);
   const pendingOverflowAnchor = useRef<{ root: string; body: string; scrollBehavior: string } | null>(null);
@@ -41,6 +46,23 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const attributeState = useRef(new WeakMap<Element, Map<string, { source: string; rendered: string }>>());
   const translatedTextNodes = useRef(new Set<Text>());
   const translatedAttributeElements = useRef(new Set<Element>());
+
+  const loadHindiTranslations = useCallback((): Promise<HindiTranslations> => {
+    if (hindiTranslationsRef.current) return Promise.resolve(hindiTranslationsRef.current);
+    if (!hindiLoadPromise.current) {
+      hindiLoadPromise.current = import("./hi")
+        .then((module) => {
+          hindiTranslationsRef.current = module.hi;
+          setHindiTranslations(module.hi);
+          return module.hi;
+        })
+        .catch((error: unknown) => {
+          hindiLoadPromise.current = null;
+          throw error;
+        });
+    }
+    return hindiLoadPromise.current;
+  }, []);
 
   // A height reserve is needed only while the same route is being translated.
   // Clear it on route navigation so a previous long page cannot add blank space
@@ -59,18 +81,36 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   useEffect(() => {
-    let savedLanguage: Language | null = null;
-    try {
-      const saved = window.localStorage.getItem("lang");
-      if (saved === "hi" || saved === "en") savedLanguage = saved;
-    } catch {
-      // The default language remains available when storage is disabled.
-    }
-    queueMicrotask(() => {
-      if (savedLanguage) setLangState(savedLanguage);
-      setReady(true);
-    });
-  }, []);
+    let cancelled = false;
+    const restoreLanguage = async () => {
+      const restoreVersion = languageSelectionVersion.current;
+      let savedLanguage: Language | null = null;
+      try {
+        const saved = window.localStorage.getItem("lang");
+        if (saved === "hi" || saved === "en") savedLanguage = saved;
+      } catch {
+        // The default language remains available when storage is disabled.
+      }
+
+      if (savedLanguage === "hi") {
+        try {
+          await loadHindiTranslations();
+          if (!cancelled && languageSelectionVersion.current === restoreVersion) {
+            setLangState("hi");
+          }
+        } catch {
+          // Keep English available if the optional Hindi chunk cannot load.
+        }
+      } else if (savedLanguage === "en" && languageSelectionVersion.current === restoreVersion) {
+        setLangState("en");
+      }
+
+      if (!cancelled) setReady(true);
+    };
+
+    void restoreLanguage();
+    return () => { cancelled = true; };
+  }, [loadHindiTranslations]);
 
   useEffect(() => {
     if (!ready) return;
@@ -80,7 +120,18 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang, ready]);
 
   const setLang = useCallback((next: Language) => {
-    if (next === lang) return;
+    const selectionVersion = ++languageSelectionVersion.current;
+    if (next === lang) {
+      try { window.localStorage.setItem("lang", next); } catch { /* In-memory language still works. */ }
+      document.documentElement.lang = next;
+      document.documentElement.dataset.lang = next;
+      return;
+    }
+
+    const applyLanguage = () => {
+    if (languageSelectionVersion.current !== selectionVersion) return;
+    document.documentElement.lang = next;
+    document.documentElement.dataset.lang = next;
     const scrollY = window.scrollY;
     if (!pendingOverflowAnchor.current) {
       pendingOverflowAnchor.current = {
@@ -115,13 +166,23 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     };
     try { window.localStorage.setItem("lang", next); } catch { /* In-memory language still works. */ }
     startTransition(() => setLangState(next));
-  }, [lang, startTransition]);
+    };
+
+    if (next === "hi" && !hindiTranslationsRef.current) {
+      void loadHindiTranslations().then(() => {
+        if (languageSelectionVersion.current === selectionVersion) applyLanguage();
+      }).catch(() => undefined);
+      return;
+    }
+    applyLanguage();
+  }, [lang, startTransition, loadHindiTranslations]);
 
   const translationMap = useMemo(() => {
     const map = new Map<string, string>();
-    (Object.keys(en) as TranslationKey[]).forEach((key) => map.set(en[key], hi[key]));
+    if (!hindiTranslations) return map;
+    (Object.keys(en) as TranslationKey[]).forEach((key) => map.set(en[key], hindiTranslations[key]));
     return map;
-  }, []);
+  }, [hindiTranslations]);
 
   const translateText = useCallback((value: string) => {
     if (lang === "en") return value;
@@ -259,13 +320,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     return () => observer.disconnect();
   }, [lang, translationMap]);
 
-  const t = useCallback((key: TranslationKey) => lang === "hi" ? hi[key] : en[key], [lang]);
+  const t = useCallback((key: TranslationKey) => lang === "hi" ? (hindiTranslations?.[key] ?? en[key]) : en[key], [lang, hindiTranslations]);
   const categoryLabel = useCallback((category: string) => {
     const normalized = category.trim();
     const key = categoryKeys[normalized] ?? categoryKeys[normalized.toLowerCase()];
-    return key ? (lang === "hi" ? hi[key] : en[key]) : normalized;
-  }, [lang]);
-  const formatNumber = useCallback((value: number) => new Intl.NumberFormat("en-IN").format(value), []);
+    return key ? (lang === "hi" ? (hindiTranslations?.[key] ?? en[key]) : en[key]) : normalized;
+  }, [lang, hindiTranslations]);
+  const formatNumber = useCallback((value: number) => formatLocalizedNumber(value, lang), [lang]);
   const formatDate = useCallback((value: Date | string | number) =>
     new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : "en-IN", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(value)), [lang]);
   const value = useMemo(() => ({ lang, setLang, t, categoryLabel, formatNumber, formatDate, translateText }), [lang, setLang, t, categoryLabel, formatNumber, formatDate, translateText]);
