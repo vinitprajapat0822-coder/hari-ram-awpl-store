@@ -229,7 +229,7 @@ test("Hindi product localization preserves product brand, source description and
   await expect(page.getByText("एसएनआईएसएस एलीट", { exact: true })).toBeVisible();
   await expect(page.getByText("१०० मिलीलीटर", { exact: true }).first()).toBeVisible();
   await expect(page.getByText(
-    "एसएनआईएसएस एलीट चारकोल फेस वॉश, १०० मिलीलीटर। सामग्री और उपयोग के निर्देशों के लिए लेबल देखें।"
+    "एसएनआईएसएस एलीट चारकोल फेस वॉश, १०० मिलीलीटर। सामग्री और उपयोग के निर्देशों के लिए लेबल देखें।",
     { exact: true }
   )).toBeVisible();
 
