@@ -13,7 +13,7 @@ import { findNearestEligibleStores } from "@/lib/store-routing";
 type LocationState =
   | { status: "idle" }
   | { status: "loading" }
-  | { status: "ready"; latitude: number; longitude: number }
+  | { status: "ready"; latitude: number; longitude: number; checkedAtMs: number }
   | { status: "error"; message: string };
 
 export default function StoreFinderClient() {
@@ -38,7 +38,7 @@ export default function StoreFinderClient() {
       awplStoreRegistry,
       { latitude: location.latitude, longitude: location.longitude },
       requestedItems,
-      new Date(),
+      new Date(location.checkedAtMs),
       storeRoutingPolicy
     );
   }, [location, requestedItems]);
@@ -61,6 +61,7 @@ export default function StoreFinderClient() {
           status: "ready",
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
+          checkedAtMs: Date.now(),
         });
       },
       (error) => {
