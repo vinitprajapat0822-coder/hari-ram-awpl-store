@@ -97,23 +97,24 @@ The old open PR #8 is historical implementation material only. It is not merged 
 
 ## 7. Validation evidence — 18 December 2026
 
-The combined Phase 0–2A validation snapshot was checked on the validation-only branch at commit `b0c41ac3638691af6e0fbbee72753795432a9b6c`.
+The updated combined Phase 0–2A snapshot was checked on the validation-only branch at commit `979f9ccf2ddb236eb829378a6d7dc2c2fbd59fdb`.
 
-- GitHub Actions run [#50322699756](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50322699756): **success**.
-- TypeScript, ESLint, production build and static-export/basePath verification: passed.
-- Product image HTTP/MIME audit: **0 failed checks**.
+- Combined GitHub Actions run [#50326819503](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50326819503): **success**.
+- TypeScript, ESLint, production build, static-export/basePath checks and product image HTTP/MIME audit: passed; image audit had **0 failed checks**.
 - Playwright: **56 passed**.
-- Lighthouse mobile: Performance **98**, Accessibility **100**, Best Practices **100**, SEO **100**.
-- Lighthouse desktop: Performance **93**, Accessibility **96**, Best Practices **100**, SEO **100**.
+- Mobile Lighthouse: median Performance **98** across sequential samples **98/98/98**; Accessibility **100**, Best Practices **100**, SEO **100**.
+- Desktop Lighthouse: Performance **93**, Accessibility **96**, Best Practices **100**, SEO **100**.
 
-This evidence validates the combined code snapshot only. It does not mean PRs have been merged, does not enable customer order submission, and does not validate any live database integration. The Phase 2B prerequisites below remain open.
+The parent Phase 0 PR [#31](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/pull/31) also passed its refreshed head workflow [#50326773967](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50326773967): **39 Playwright tests passed**, mobile samples **82/98/98** (median **98**), and desktop Performance **92** with Accessibility **96**, Best Practices **100**, SEO **100**.
+
+The mobile workflow now uses a median of three sequential Lighthouse samples and retains the **90** Performance threshold. This reduces sensitivity to one noisy run without lowering the release requirement. These runs validate code snapshots only: they do not activate an order API, customer-data writes or a live database. Phase 2B prerequisites remain open.
 
 ## 7. Completion ledger
 
 | Work item | Phase 2A status | Evidence |
 |---|---|---|
 | Whitelisted request payload contract | Implemented | `src/lib/order-workflow.ts` |
-| Input and state-transition tests | Validated in the combined snapshot; 56 Playwright tests passed overall | `e2e/order-workflow.spec.ts`, run #50322699756 |
+| Input and state-transition tests | Validated in the combined snapshot; 56 Playwright tests passed overall | `e2e/order-workflow.spec.ts`, run #50326819503 |
 | Backend/RLS architecture and release gates | Documented | This document |
 | Supabase migration and SQL RLS tests | Not started | Requires supported CLI and test database |
 | Seller console and customer order tracking | Not started | Requires approved backend and owner role model |
