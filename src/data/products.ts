@@ -5,7 +5,7 @@ import type {
   ProductMasterRecord,
   ProductMasterStatus,
 } from "./catalogue";
-import { translateProductDescriptionToHindi, translateProductNameToHindi } from "@/i18n/productHindi";
+import { translateProductDescriptionToHindi } from "@/i18n/productHindi";
 
 export type Product = {
   id: string;
@@ -30,15 +30,22 @@ export type Product = {
 
 const categoryNameBySlug = new Map(catalogueCategories.map((category) => [category.slug, category.name]));
 
-/** Storefront-safe MRP-only catalogue; Hindi fields are populated for every displayed record. */
+/** Storefront-safe MRP-only catalogue; product names stay English and Hindi descriptions remain separate. */
 export const products: Product[] = awplProducts.flatMap((record) => {
   if (record.mrp === null) return [];
   if (record.category === "wellness" || record.category === "wellroot" || record.category === "agriculture" || record.category === "veterinary" || record.id === "awpl-baby-protein") return [];
   const category = categoryNameBySlug.get(record.category);
   if (!category) return [];
 
-  const nameHi = record.nameHi?.trim() || translateProductNameToHindi(record.name);
-  const descriptionHi = record.descriptionHi?.trim() || translateProductDescriptionToHindi(nameHi, record.category, record.packSize ?? "");
+  // Product titles are canonical English catalogue data in every UI language.
+  // Keep the legacy nameHi property as an English alias for persisted/older consumers.
+  const nameHi = record.name;
+  const rawHindiDescription = record.descriptionHi?.trim() ?? "";
+  const translatedNamePrefix = record.nameHi?.trim();
+  const hindiDescriptionWithoutTranslatedTitle = translatedNamePrefix && rawHindiDescription.startsWith(translatedNamePrefix)
+    ? rawHindiDescription.slice(translatedNamePrefix.length).replace(/^\\s*[।.!,:;–—-]\\s*/, "").trim()
+    : rawHindiDescription;
+  const descriptionHi = hindiDescriptionWithoutTranslatedTitle || translateProductDescriptionToHindi(record.name, record.category, record.packSize ?? "");
 
   return [{
     id: record.id,
