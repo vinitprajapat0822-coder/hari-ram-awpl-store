@@ -1,6 +1,6 @@
 # Phase 3E — Offline seller-contract boundary hardening
 
-**Status:** Implementation draft; CI validation pending.  
+**Status:** Implemented and CI-validated; offline contract-hardening slice complete.  
 **Parent:** PR #41, P3B environment preflight and threat-model draft.  
 **Scope:** Pure TypeScript contract validation and synthetic tests only.  
 **Production effect:** None. No database, API, Auth, customer data or seller access is enabled.
@@ -29,7 +29,7 @@ P3B still requires business-owner, environment-owner and security approval (G1�
 
 ## 4. Verification boundary
 
-The new tests are added to the existing Playwright suite. CI must still pass the repository's TypeScript, ESLint, production build/static export, catalogue audit, full Playwright and Lighthouse checks on the exact PR head before this phase can be marked complete.
+The new tests are added to the existing Playwright suite. Exact source head `9c5250a48c7fbf471a87649068822087df4a38e2` passed GitHub Actions run [#50454378184](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50454378184): install, catalogue generation, official-image discovery, image URL/MIME audit, TypeScript, ESLint, production build, static export/basePath checks, mobile/desktop Lighthouse and full Playwright/accessibility suite all passed. Playwright: **89 passed**. Mobile Lighthouse median: Performance **98**, Accessibility **100**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1802 ms**. Desktop Lighthouse: Performance **94**, Accessibility **96**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1658 ms**. The workflow's final threshold gate passed.
 
 These are domain/input-validation tests, not API authorization or database-security tests. They do not prove seller authentication, ownership, RLS, grants, idempotency, transaction atomicity or production readiness.
 
@@ -45,4 +45,4 @@ These are domain/input-validation tests, not API authorization or database-secur
 
 P3B G1 (verified business/seller process), G2 (approved dedicated test environment, region, quota, cost, backups and operational owner) and G3 (named security review and sign-off) remain open. The connected project is ACTIVE_HEALTHY, but active status alone is not permission to use it as an approved test or production backend. The threat model in PR #41 remains DRAFT / NOT APPROVED.
 
-**Current decision:** P3E can be validated as an offline contract-hardening slice. The real P3B backend and any phase requiring live order persistence remain blocked until G1–G3 close.
+**Completion decision:** P3E offline contract hardening is complete at the validated source tree above. This is not backend authorization evidence. The real P3B backend and any phase requiring live order persistence remain blocked until G1–G3 close.
