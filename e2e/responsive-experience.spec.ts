@@ -33,8 +33,10 @@ test("home page adapts across narrow phones, tablets and wide desktop viewports"
       expect(dimensions.productColumns).toBe(4);
     } else if (width >= 600) {
       expect(dimensions.productColumns).toBe(3);
-    } else {
+    } else if (width >= 420) {
       expect(dimensions.productColumns).toBe(2);
+    } else {
+      expect(dimensions.productColumns).toBe(1);
     }
   }
 });
@@ -84,5 +86,66 @@ test("catalogue sorting supports all visible sort modes", async ({ page }) => {
     await sort.selectOption(mode);
     await expect(sort).toHaveValue(mode);
     await expect(page.getByTestId("product-grid").locator("article").first()).toBeVisible();
+  }
+});
+
+
+test("add-to-cart labels stay on one line in English and Hindi on narrow phones", async ({ page }) => {
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("./");
+    // Wait until the provider has restored persisted language and attached
+    // its React handlers before switching languages on a narrow viewport.
+    await expect(page.locator("html")).toHaveAttribute("data-language-ready", "true");
+
+    const englishButton = page.locator(".language-switcher button").nth(0);
+    const hindiButton = page.locator(".language-switcher button").nth(1);
+    const addButton = page.locator('[data-testid="product-grid"] [data-testid="product-card-add"]:not(:disabled)').first();
+    const label = addButton.locator(".product-card__cart-label");
+
+    for (const language of ["en", "hi"] as const) {
+      if (language === "en") await englishButton.click();
+      else await hindiButton.click();
+
+      await expect(page.locator("html")).toHaveAttribute("lang", language);
+      await expect(addButton).toBeVisible();
+      await expect(label).toBeVisible();
+
+      const layout = await page.evaluate(() => {
+        const button = document.querySelector<HTMLButtonElement>(
+          '[data-testid="product-grid"] [data-testid="product-card-add"]:not(:disabled)'
+        );
+        const card = button?.closest("article");
+        const label = button?.querySelector<HTMLElement>(".product-card__cart-label");
+        if (!button || !card || !label) return null;
+
+        const buttonRect = button.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+        const labelStyle = getComputedStyle(label);
+
+        return {
+          buttonWidth: button.clientWidth,
+          buttonScrollWidth: button.scrollWidth,
+          buttonLeft: buttonRect.left,
+          buttonRight: buttonRect.right,
+          cardLeft: cardRect.left,
+          cardRight: cardRect.right,
+          labelWidth: label.clientWidth,
+          labelScrollWidth: label.scrollWidth,
+          labelHeight: label.getBoundingClientRect().height,
+          lineHeight: Number.parseFloat(labelStyle.lineHeight),
+          whiteSpace: labelStyle.whiteSpace,
+        };
+      });
+
+      expect(layout, "Add-to-cart layout should exist at " + width + "px").not.toBeNull();
+      expect(layout!.whiteSpace).toBe("nowrap");
+      expect(layout!.labelWidth).toBeGreaterThan(0);
+      expect(layout!.labelScrollWidth).toBeLessThanOrEqual(layout!.labelWidth + 1);
+      expect(layout!.labelHeight).toBeLessThanOrEqual(layout!.lineHeight + 1);
+      expect(layout!.buttonScrollWidth).toBeLessThanOrEqual(layout!.buttonWidth + 1);
+      expect(layout!.buttonLeft).toBeGreaterThanOrEqual(layout!.cardLeft - 1);
+      expect(layout!.buttonRight).toBeLessThanOrEqual(layout!.cardRight + 1);
+    }
   }
 });

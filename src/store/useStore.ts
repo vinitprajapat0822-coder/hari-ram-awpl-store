@@ -156,23 +156,115 @@ export const useStore = create<StoreState>()(
   )
 );
 
-export function generateWhatsAppMessage(cart: CartItem[], user: UserDetails, total: number) {
+export type WhatsAppMessageLanguage = "en" | "hi";
+
+function formatWhatsAppNumber(value: number, language: WhatsAppMessageLanguage) {
+  const locale = language === "hi" ? "hi-IN-u-nu-deva" : "en-IN";
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value);
+}
+
+function formatWhatsAppPrice(value: number, language: WhatsAppMessageLanguage) {
+  const locale = language === "hi" ? "hi-IN-u-nu-deva" : "en-IN";
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function formatWhatsAppPackSize(value: string, language: WhatsAppMessageLanguage) {
+  const packSize = value.trim();
+  if (!packSize) return language === "hi" ? "उपलब्ध नहीं" : "Not listed";
+  if (language === "en") return packSize;
+
+  const unitNames: Record<string, string> = {
+    LTR: "लीटर",
+    L: "लीटर",
+    ML: "मिलीलीटर",
+    GM: "ग्राम",
+    GMS: "ग्राम",
+    KG: "किलोग्राम",
+    KGS: "किलोग्राम",
+    NUMBER: "नग",
+    NO: "नग",
+    NOS: "नग",
+    UNIT: "इकाई",
+    UNITS: "इकाई",
+    PC: "नग",
+    PCS: "नग",
+  };
+
+  const devanagariDigits = "०१२३४५६७८९";
+  return packSize
+    .replace(/\bPACK\s+OF\s+(\d+)\b/gi, (_match, count: string) => count + " का पैक")
+    .replace(
+      /(\d+(?:\.\d+)?)\s*(LTR|ML|GMS?|KGS?|KG|L|NUMBER|NOS?|NO|UNITS?|UNIT|PCS?|PC)\b/gi,
+      (_match, amount: string, unit: string) => {
+        const normalizedAmount = String(Number(amount));
+        return normalizedAmount + " " + (unitNames[unit.toUpperCase()] ?? unit);
+      }
+    )
+    .replace(/\d/g, (digit) => devanagariDigits[Number(digit)]);
+}
+
+/**
+ * Build a customer-reviewed WhatsApp enquiry in the explicitly selected
+ * language. A WhatsApp enquiry is not an accepted or paid order.
+ */
+export function generateWhatsAppMessage(
+  cart: CartItem[],
+  user: UserDetails,
+  total: number,
+  language: WhatsAppMessageLanguage = "en"
+) {
+  const isHindi = language === "hi";
   const lines: string[] = [];
-  lines.push("*Hari Ram AWPL Store - New Order*");
+
+  lines.push(
+    isHindi
+      ? "*Hari Ram AWPL Store — उत्पाद पूछताछ*"
+      : "*Hari Ram AWPL Store — Product Enquiry*"
+  );
   lines.push("");
+
   cart.forEach((item, index) => {
+    const productName = item.product.name;
+    const packSize = formatWhatsAppPackSize(item.product.qty, language);
     const lineTotal = item.product.mrp * item.quantity;
-    lines.push(`${index + 1}. ${item.product.name} (${item.product.qty}) × ${item.quantity} = ₹${lineTotal.toLocaleString("en-IN")}`);
+
+    const itemNumber = formatWhatsAppNumber(index + 1, language);
+    const quantity = formatWhatsAppNumber(item.quantity, language);
+    const price = formatWhatsAppPrice(lineTotal, language);
+    lines.push(
+      isHindi
+        ? itemNumber + ". " + productName + " (" + packSize + ") × " + quantity + " = " + price
+        : itemNumber + ". " + productName + " (" + packSize + ") × " + quantity + " = " + price
+    );
   });
+
   lines.push("");
-  lines.push(`*Total (MRP):* ₹${total.toLocaleString("en-IN")}`);
+  lines.push(
+    isHindi
+      ? "*कुल सूचीबद्ध एमआरपी:* " + formatWhatsAppPrice(total, language)
+      : "*Total listed MRP:* " + formatWhatsAppPrice(total, language)
+  );
   lines.push("");
-  lines.push("*Customer Details*");
-  lines.push(`Name: ${user.name || "Not provided"}`);
-  lines.push(`Phone: ${user.phone || "Not provided"}`);
-  lines.push(`Address: ${user.address || "Not provided"}`);
+  lines.push(isHindi ? "*ग्राहक विवरण*" : "*Customer details*");
+  lines.push(isHindi ? "नाम: " + (user.name || "उपलब्ध नहीं") : "Name: " + (user.name || "Not provided"));
+  lines.push(isHindi ? "मोबाइल नंबर: " + (user.phone || "उपलब्ध नहीं") : "Phone: " + (user.phone || "Not provided"));
+  lines.push(isHindi ? "पता: " + (user.address || "उपलब्ध नहीं") : "Address: " + (user.address || "Not provided"));
   lines.push("");
-  lines.push("Please confirm stock, current MRP and delivery before accepting the order.");
+  lines.push(
+    isHindi
+      ? "कृपया ऑर्डर स्वीकार करने से पहले वर्तमान एमआरपी, उपलब्धता और डिलीवरी की पुष्टि करें।"
+      : "Please confirm the current MRP, availability and delivery before accepting an order."
+  );
+  lines.push(
+    isHindi
+      ? "यह संदेश केवल पूछताछ है, ऑर्डर की स्वीकृति नहीं।"
+      : "This message is an enquiry only, not an order acceptance."
+  );
+
   return lines.join("\n");
 }
 
