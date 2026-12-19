@@ -73,7 +73,7 @@ This validates a static synthetic preview only. It does not implement or validat
 | Item | State | Evidence / next action |
 |---|---|---|
 | P3A seller contracts | Implemented and validated | PR #37; run #50445942353 |
-| P3B trusted backend | Blocked | PR #38 readiness gates; connected Supabase project remains INACTIVE |
+| P3B trusted backend | Blocked | PR #41 records ACTIVE_HEALTHY and read-only preflight; G1 business, G2 environment approval and G3 security review remain open. No migrations, application tables, Edge Functions or live API exist |
 | P3C seller workspace prototype | Implemented and validated | PR #39; run #50448613323; 78 Playwright tests passed |
 | P3D customer status timeline preview | Implemented and CI-validated | Run #50449114820; 85 Playwright tests passed; mobile Performance median 98, desktop Performance 93 |
 | Live customer tracking | Not implemented | Requires approved backend and authorization design |
