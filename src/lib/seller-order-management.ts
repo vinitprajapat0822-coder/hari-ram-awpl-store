@@ -149,7 +149,7 @@ export function normalizeSellerQueueQuery(input: unknown): SellerQueueQuery {
     );
   }
 
-  const statuses = [...new Set(rawStatuses as OrderStatus[])];
+  const statuses = Array.from(new Set(rawStatuses as OrderStatus[]));
   const limit = input.limit === undefined ? DEFAULT_SELLER_QUEUE_PAGE_SIZE : input.limit;
   if (
     typeof limit !== "number" ||
