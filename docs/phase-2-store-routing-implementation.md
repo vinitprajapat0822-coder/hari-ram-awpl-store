@@ -1,7 +1,7 @@
 # Phase 2 — Store routing implementation ledger
 
 **Scope:** verified nearest eligible store foundation  
-**Status:** implementation candidate; CI pending  
+**Status:** implementation candidate; final stack validation pending after duplicate-SKU and invalid-metadata hardening  
 **Branch:** `catalogue/phase-2-store-routing`  
 **Parent:** Phase 2B readiness draft PR #35
 
@@ -9,6 +9,9 @@
 
 - A pure TypeScript eligibility engine calculates great-circle distance and ranks eligible locations.
 - Eligibility requires an active store, valid coordinates, current opening-hours match in the store's own IANA time zone, explicit order-accepting capacity, a fresh stock snapshot, sufficient quantity of every cart line, and owner-configured delivery-distance and stock-freshness limits.
+- Repeated lines for the same product ID are aggregated before stock validation, preventing duplicate cart lines from reusing the same available quantity.
+- Invalid current timestamps, invalid IANA time zones and malformed opening windows return distinct ineligibility reasons.
+- Eligible-store ties are deterministic by store ID after distance ordering.
 - The engine excludes stores that fail any of those conditions; nearest distance is not allowed to override missing stock or closed/capacity states.
 - The public static registry is intentionally empty until the owner supplies verified branch records.
 - The operational routing policy is intentionally `null` until the owner approves the maximum stock age and delivery-radius policy.
@@ -22,7 +25,9 @@
 - Exclusion of nearer stores missing one requested product.
 - Opening-hours and IANA time-zone evaluation.
 - Stock freshness, order-capacity and delivery-distance gates.
-- Invalid location, request and routing-policy rejection.
+- Invalid location, request, policy, current timestamp, time-zone and opening-hours rejection.
+- Duplicate cart SKU aggregation and safe-integer quantity overflow rejection.
+- Stable distance ordering for equal-distance stores.
 - Public route renders its truthful not-configured state in English and Hindi.
 - Location permission is not requested while verified store data is absent (button disabled).
 
@@ -40,3 +45,4 @@
 3. Opening hours and time zone for each branch.
 4. Actual capacity/accepting-orders signal and owner-approved service radius.
 5. Legal/privacy approval of location use and, if needed, a selected map/geocoding provider.
+6. Owner confirmation that the identified Supabase `hari-ram-awpl-store` project is intended for development/testing and approval of its region, billing and restoration. The connected project currently reports `INACTIVE`; no database changes have been made.
