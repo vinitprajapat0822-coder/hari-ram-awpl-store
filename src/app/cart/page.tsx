@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useStore, generateWhatsAppMessage, getWhatsAppUrl } from "@/store/useStore";
-import { formatPrice } from "@/lib/utils";
+import { formatPackSize, formatPrice } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
 import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingCart, Trash2, MessageCircle, Image as ImageIcon } from "lucide-react";
@@ -17,13 +17,13 @@ export default function CartPage() {
   const router = useRouter();
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
 
-  const handleCheckout = () => {
+  const handleCheckout = (messageLanguage: "en" | "hi") => {
     if (cart.length === 0) return;
     if (!user.name.trim() || !user.phone.trim() || !user.address.trim()) {
       router.push("/profile?from=checkout");
       return;
     }
-    const message = generateWhatsAppMessage(cart, user, total);
+    const message = generateWhatsAppMessage(cart, user, total, messageLanguage);
     window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
   };
 
@@ -57,7 +57,7 @@ export default function CartPage() {
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_290px]">
             <div className="space-y-3">
               {cart.map((item) => {
-                const name = lang === "hi" && item.product.nameHi ? item.product.nameHi : item.product.name;
+                const name = item.product.name;
                 return (
                   <GlassCard key={item.product.id} className="rounded-[22px] p-3.5 sm:p-4">
                     <div className="flex gap-3.5">
@@ -69,8 +69,8 @@ export default function CartPage() {
                       <div className="min-w-0 flex-1 py-0.5">
                         <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.15em] text-teal-200/85">{categoryLabel(item.product.category)}</p>
                         <h2 className="line-clamp-2 text-sm font-bold leading-snug text-white">{name}</h2>
-                        <p className="mt-1 text-[11px] text-white/75">{item.product.qty}</p>
-                        <p className="mt-2 text-sm font-extrabold text-teal-100">{formatPrice(item.product.mrp * item.quantity)}</p>
+                        <p className="mt-1 text-[11px] text-white/75">{formatPackSize(item.product.qty, lang) || t("notListed")}</p>
+                        <p className="mt-2 text-sm font-extrabold text-teal-100">{formatPrice(item.product.mrp * item.quantity, lang)}</p>
                       </div>
                       <div className="flex shrink-0 flex-col items-end justify-between">
                         <button type="button" onClick={() => removeFromCart(item.product.id)} aria-label={t("delete") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-xl text-white/75 transition-colors hover:bg-rose-400/10 hover:text-rose-300">
@@ -80,7 +80,7 @@ export default function CartPage() {
                           <button type="button" onClick={() => updateQuantity(item.product.id, item.quantity - 1)} aria-label={t("decrease") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white">
                             <Minus size={13} aria-hidden="true" />
                           </button>
-                          <span className="min-w-6 text-center text-xs font-bold text-white" aria-live="polite">{item.quantity}</span>
+                          <span className="min-w-6 text-center text-xs font-bold text-white" aria-live="polite">{formatNumber(item.quantity)}</span>
                           <button type="button" onClick={() => updateQuantity(item.product.id, item.quantity + 1)} aria-label={t("increase") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white">
                             <Plus size={13} aria-hidden="true" />
                           </button>
@@ -94,16 +94,28 @@ export default function CartPage() {
 
             <GlassCard className="rounded-[22px] p-5 lg:sticky lg:top-24">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-200/85">{t("orderSummary")}</p>
-              <div className="mt-4 flex items-center justify-between text-sm text-white/85"><span>{t("items")}</span><span>{itemCount}</span></div>
-              <div className="mt-3 flex items-center justify-between text-sm text-white/85"><span>{t("subtotalMrp")}</span><span>{formatPrice(total)}</span></div>
+              <div className="mt-4 flex items-center justify-between text-sm text-white/85"><span>{t("items")}</span><span>{formatNumber(itemCount)}</span></div>
+              <div className="mt-3 flex items-center justify-between text-sm text-white/85"><span>{t("subtotalMrp")}</span><span>{formatPrice(total, lang)}</span></div>
               <div className="my-4 border-t border-white/10" />
               <div className="flex items-end justify-between gap-3">
                 <span className="text-sm font-semibold text-white">{t("totalMrp")}</span>
-                <span className="text-xl font-black tracking-tight text-teal-100">{formatPrice(total)}</span>
+                <span className="text-xl font-black tracking-tight text-teal-100">{formatPrice(total, lang)}</span>
               </div>
-              <button type="button" onClick={handleCheckout} className="btn-cyan focus-visible:amber mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm">
-                <MessageCircle size={18} aria-hidden="true" /> {t("continueWhatsApp")}
-              </button>
+              <div className="mt-5">
+                <p className="mb-2 text-xs font-semibold text-white/80">
+                  {lang === "hi" ? "WhatsApp संदेश की भाषा चुनें" : "Choose the WhatsApp message language"}
+                </p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <button type="button" onClick={() => handleCheckout("en")} className="btn-cyan focus-visible:amber flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm">
+                    <MessageCircle size={17} aria-hidden="true" />
+                    {lang === "hi" ? "अंग्रेज़ी में भेजें" : "Send in English"}
+                  </button>
+                  <button type="button" onClick={() => handleCheckout("hi")} className="btn-cyan focus-visible:amber flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm">
+                    <MessageCircle size={17} aria-hidden="true" />
+                    {lang === "hi" ? "हिंदी में भेजें" : "Send in Hindi"}
+                  </button>
+                </div>
+              </div>
               <p className="mt-3 flex items-start gap-2 text-[10px] leading-5 text-white/75">
                 <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-teal-200/85" aria-hidden="true" />
                 {t("stockConfirmation")}
