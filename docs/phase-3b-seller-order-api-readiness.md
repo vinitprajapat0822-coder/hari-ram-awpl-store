@@ -143,8 +143,8 @@ No migration, function, UI or production endpoint should be implemented before P
 | Phase 2A request validator and state graph | Implemented in stack | src/lib/order-workflow.ts |
 | Phase 3A seller order-management contracts | Implemented and CI-validated | PR #37; run #50445942353; 73 Playwright tests passed |
 | P3B architecture handoff | Drafted in this document | Provider-neutral logical boundary, API proposal, transaction invariants and test matrix |
-| Project approval and active test database | Blocked | Current Supabase project reports INACTIVE; explicit owner/billing/region approval required |
-| Seller identity and business/legal evidence | Blocked | Owner evidence register remains open |
+| Supabase active-state preflight | Complete (read-only) | PR #41 records ACTIVE_HEALTHY, zero migrations/branches/Edge Functions/public application tables and two security-advisor warnings requiring platform-owner review; dedicated test purpose, region, cost, backup and operational-owner approval remain open |
+| Seller identity and business/legal evidence (G1) | Blocked | Owner evidence register remains open; active infrastructure does not supply seller/legal identity, authority, fulfilment, support, customer terms, product compliance or data-lifecycle decisions |
 | Migrations, RLS, backend APIs and seller UI | Not started | Begin only after gates P3B-G1 through P3B-G3 |
 | Production order acceptance | Not enabled | Separate pilot/release approval required |
 
