@@ -43,11 +43,13 @@ export type StoreIneligibilityReason =
   | "EMPTY_REQUEST"
   | "INVALID_REQUEST"
   | "INVALID_POLICY"
+  | "INVALID_CURRENT_TIME"
   | "INVALID_CUSTOMER_LOCATION"
   | "INACTIVE"
   | "INVALID_STORE_LOCATION"
   | "CAPACITY_UNAVAILABLE"
   | "INVALID_TIME_ZONE"
+  | "INVALID_OPENING_HOURS"
   | "CLOSED"
   | "STOCK_UNVERIFIED"
   | "STOCK_STALE"
@@ -108,16 +110,21 @@ function getStoreLocalTime(
   }
 }
 
-function isOpenAt(store: StoreRoutingRecord, instant: Date): boolean | null {
+function isOpenAt(
+  store: StoreRoutingRecord,
+  instant: Date
+): boolean | "INVALID_TIME_ZONE" | "INVALID_OPENING_HOURS" {
   const localTime = getStoreLocalTime(instant, store.timeZone);
-  if (!localTime) return null;
+  if (!localTime) return "INVALID_TIME_ZONE";
 
   const window = store.openingHours[localTime.weekday];
   if (!window) return false;
 
   const opensAt = parseClock(window.opensAt);
   const closesAt = parseClock(window.closesAt);
-  if (opensAt === null || closesAt === null || closesAt <= opensAt) return null;
+  if (opensAt === null || closesAt === null || closesAt <= opensAt) {
+    return "INVALID_OPENING_HOURS";
+  }
 
   return localTime.minuteOfDay >= opensAt && localTime.minuteOfDay < closesAt;
 }
@@ -156,13 +163,28 @@ export function evaluateStoreEligibility(
   policy: StoreRoutingPolicy
 ): StoreEligibilityResult {
   if (!requestedItems.length) return { eligible: false, reason: "EMPTY_REQUEST", distanceKm: null };
-  if (!requestedItems.every((item) =>
-    typeof item.productId === "string" &&
-    item.productId.length > 0 &&
-    Number.isSafeInteger(item.quantity) &&
-    item.quantity > 0
-  )) {
-    return { eligible: false, reason: "INVALID_REQUEST", distanceKm: null };
+  if (!Number.isFinite(now.getTime())) {
+    return { eligible: false, reason: "INVALID_CURRENT_TIME", distanceKm: null };
+  }
+
+  // Aggregate repeated SKU lines before checking inventory. Otherwise two
+  // duplicate lines could each pass against the same stock quantity.
+  const requestedQuantities = new Map<string, number>();
+  for (const item of requestedItems) {
+    if (
+      typeof item.productId !== "string" ||
+      item.productId.length === 0 ||
+      !Number.isSafeInteger(item.quantity) ||
+      item.quantity <= 0
+    ) {
+      return { eligible: false, reason: "INVALID_REQUEST", distanceKm: null };
+    }
+
+    const totalQuantity = (requestedQuantities.get(item.productId) ?? 0) + item.quantity;
+    if (!Number.isSafeInteger(totalQuantity)) {
+      return { eligible: false, reason: "INVALID_REQUEST", distanceKm: null };
+    }
+    requestedQuantities.set(item.productId, totalQuantity);
   }
   if (
     !Number.isFinite(policy.maxStockAgeMs) ||
@@ -192,7 +214,12 @@ export function evaluateStoreEligibility(
   }
 
   const openNow = isOpenAt(store, now);
-  if (openNow === null) return { eligible: false, reason: "INVALID_TIME_ZONE", distanceKm };
+  if (openNow === "INVALID_TIME_ZONE") {
+    return { eligible: false, reason: "INVALID_TIME_ZONE", distanceKm };
+  }
+  if (openNow === "INVALID_OPENING_HOURS") {
+    return { eligible: false, reason: "INVALID_OPENING_HOURS", distanceKm };
+  }
   if (!openNow) return { eligible: false, reason: "CLOSED", distanceKm };
 
   if (!store.stockVerifiedAt) {
@@ -206,9 +233,9 @@ export function evaluateStoreEligibility(
     return { eligible: false, reason: "STOCK_STALE", distanceKm };
   }
 
-  const hasAllRequestedStock = requestedItems.every((item) => {
-    const available = store.availableStockByProductId[item.productId];
-    return Number.isSafeInteger(available) && available >= item.quantity;
+  const hasAllRequestedStock = [...requestedQuantities].every(([productId, quantity]) => {
+    const available = store.availableStockByProductId[productId];
+    return Number.isSafeInteger(available) && available >= quantity;
   });
   if (!hasAllRequestedStock) {
     return { eligible: false, reason: "INSUFFICIENT_STOCK", distanceKm };
