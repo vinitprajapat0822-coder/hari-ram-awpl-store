@@ -210,7 +210,7 @@ export function normalizeSellerQueuePage(input: unknown): SellerQueuePage {
   if (!Array.isArray(input.items) || input.items.length > MAX_SELLER_QUEUE_PAGE_SIZE) {
     throw new SellerOrderContractError(
       "INVALID_QUEUE_ITEMS",
-      \`Seller queue response must contain an array of at most \${MAX_SELLER_QUEUE_PAGE_SIZE} items.\`,
+      `Seller queue response must contain an array of at most ${MAX_SELLER_QUEUE_PAGE_SIZE} items.`,
       "items"
     );
   }
@@ -242,7 +242,7 @@ export function normalizeSellerQueuePage(input: unknown): SellerQueuePage {
 
   const seenReferences = new Set<string>();
   const items = input.items.map((rawItem, index): SellerOrderQueueItem => {
-    const field = \`items[\${index}]\`;
+    const field = `items[${index}]`;
     if (!isRecord(rawItem)) {
       throw new SellerOrderContractError(
         "INVALID_QUEUE_ITEM",
@@ -259,7 +259,7 @@ export function normalizeSellerQueuePage(input: unknown): SellerQueuePage {
       throw new SellerOrderContractError(
         "INVALID_OPAQUE_REFERENCE",
         "Queue reference must be a bounded URL-safe opaque token.",
-        \`\${field}.opaqueReference\`
+        `${field}.opaqueReference`
       );
     }
 
@@ -267,7 +267,7 @@ export function normalizeSellerQueuePage(input: unknown): SellerQueuePage {
       throw new SellerOrderContractError(
         "DUPLICATE_OPAQUE_REFERENCE",
         "A seller queue page cannot contain duplicate references.",
-        \`\${field}.opaqueReference\`
+        `${field}.opaqueReference`
       );
     }
 
@@ -275,7 +275,7 @@ export function normalizeSellerQueuePage(input: unknown): SellerQueuePage {
       throw new SellerOrderContractError(
         "INVALID_SUBMITTED_AT",
         "submittedAt must be a valid ISO timestamp with an explicit timezone.",
-        \`\${field}.submittedAt\`
+        `${field}.submittedAt`
       );
     }
 
@@ -283,7 +283,7 @@ export function normalizeSellerQueuePage(input: unknown): SellerQueuePage {
       throw new SellerOrderContractError(
         "INVALID_STATUS_FILTER",
         "Queue item status must be a known order state.",
-        \`\${field}.status\`
+        `${field}.status`
       );
     }
 
@@ -295,8 +295,8 @@ export function normalizeSellerQueuePage(input: unknown): SellerQueuePage {
     ) {
       throw new SellerOrderContractError(
         "INVALID_ITEM_COUNT",
-        \`itemCount must be a whole number from 1 to \${MAX_ORDER_REQUEST_LINES}.\`,
-        \`\${field}.itemCount\`
+        `itemCount must be a whole number from 1 to ${MAX_ORDER_REQUEST_LINES}.`,
+        `${field}.itemCount`
       );
     }
 
@@ -308,7 +308,7 @@ export function normalizeSellerQueuePage(input: unknown): SellerQueuePage {
       throw new SellerOrderContractError(
         "INVALID_SUBTOTAL",
         "subtotalPaise must be a non-negative safe integer.",
-        \`\${field}.subtotalPaise\`
+        `${field}.subtotalPaise`
       );
     }
 
@@ -316,7 +316,7 @@ export function normalizeSellerQueuePage(input: unknown): SellerQueuePage {
       throw new SellerOrderContractError(
         "INVALID_CURRENCY",
         "Queue item currency must be INR.",
-        \`\${field}.currency\`
+        `${field}.currency`
       );
     }
 
@@ -328,7 +328,7 @@ export function normalizeSellerQueuePage(input: unknown): SellerQueuePage {
       throw new SellerOrderContractError(
         "INVALID_VERSION",
         "Queue item version must be a positive safe integer.",
-        \`\${field}.version\`
+        `${field}.version`
       );
     }
 
