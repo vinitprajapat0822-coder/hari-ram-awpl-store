@@ -1,6 +1,6 @@
 # Phase 3D — Customer request-status timeline preview
 
-**Status:** UI prototype; synthetic-only; CI validation pending.  
+**Status:** Implemented and CI-validated UI prototype; synthetic-only; draft PR.  
 **Parent:** Phase 3C seller workspace prototype PR #39.  
 **Route:** `/order-status-preview/` (not linked from storefront navigation).  
 **Production effect:** No live tracking, customer-data access or order processing is enabled.
@@ -47,17 +47,34 @@ Future live tracking requires authenticated ownership or a separate high-entropy
 
 ## 6. Release gate
 
-The prototype is complete only after TypeScript, ESLint, static production export, full Playwright suite and mobile/desktop Lighthouse thresholds pass on the exact P3D source tree.
+The prototype passed TypeScript, ESLint, static production export, the full Playwright suite and mobile/desktop Lighthouse thresholds. Evidence is recorded below.
 
 This does not close P3B. Real customer tracking remains blocked until owner, legal, seller authorization, database and security gates are approved.
 
-## 7. Completion ledger
+## 7. Validation evidence — 19 December 2026
+
+The exact P3D application/test tree at PR source head `240e6361eaccda01d8aaf3e582918b50fd37cbe8` was validated by commit `617991244bff074508a4aab392dd0ddbd10aa1b1`. The validation commit adds only `docs/phase-3d-validation-ref.md`; no application, component, route or test source differs from the PR source head.
+
+- GitHub Actions run [#50449114820](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50449114820): **success**.
+- Catalogue audit generation and official image discovery: passed.
+- Product image HTTP/MIME audit: passed.
+- TypeScript, ESLint, production build and static export/basePath checks: passed.
+- Playwright end-to-end and accessibility suite: **85 passed** (including all seven P3D tests).
+- Mobile Lighthouse: Performance median **98** (sample scores 75/98/98), Accessibility **100**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1803 ms**. The first performance sample was an outlier; the configured median-of-three gate passed.
+- Desktop Lighthouse: Performance **93**, Accessibility **96**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1698 ms**.
+- Final mobile/desktop Lighthouse threshold gate: passed.
+
+This validates the seven synthetic lifecycle examples, the request-received-versus-accepted wording, rejected-path history and responsive presentation. The final PR branch change after the tested source tree is only this documentation-only validation record.
+
+This validates a static synthetic preview only. It does not implement or validate live customer ownership checks, secure tracking references, backend authorization, database RLS, carrier integration or real shipment status.
+
+## 8. Completion ledger
 
 | Item | State | Evidence / next action |
 |---|---|---|
 | P3A seller contracts | Implemented and validated | PR #37; run #50445942353 |
 | P3B trusted backend | Blocked | PR #38 readiness gates; connected Supabase project remains INACTIVE |
 | P3C seller workspace prototype | Implemented and validated | PR #39; run #50448613323; 78 Playwright tests passed |
-| P3D customer status timeline preview | Implemented in this branch | Run full CI before marking validated |
+| P3D customer status timeline preview | Implemented and CI-validated | Run #50449114820; 85 Playwright tests passed; mobile Performance median 98, desktop Performance 93 |
 | Live customer tracking | Not implemented | Requires approved backend and authorization design |
 | Production order processing | Not enabled | Separate pilot/release approval required |
