@@ -53,7 +53,7 @@ const DEMO_ORDERS: readonly DemoOrder[] = [
     opaqueReference: "DEMO-2026-003",
     submittedAt: "2026-12-18T11:40:00.000Z",
     status: "ACCEPTED",
-    itemCount: 3,
+    itemCount: 2,
     subtotalPaise: 587500,
     currency: "INR",
     version: 3,
@@ -94,6 +94,16 @@ const DEMO_ORDERS: readonly DemoOrder[] = [
     currency: "INR",
     version: 5,
     lines: [{ productName: "Synthetic household product I", quantity: 1 }],
+  },
+  {
+    opaqueReference: "DEMO-2026-007",
+    submittedAt: "2026-12-15T07:45:00.000Z",
+    status: "SUBMITTED",
+    itemCount: 1,
+    subtotalPaise: 109900,
+    currency: "INR",
+    version: 1,
+    lines: [{ productName: "Synthetic daily-use product J", quantity: 1 }],
   },
 ];
 
@@ -170,7 +180,10 @@ export default function SellerWorkspacePreview() {
   ) ?? null;
 
   const awaitingReview = DEMO_ORDERS.filter(
-    (order) => order.status === "RECEIVED" || order.status === "UNDER_REVIEW"
+    (order) =>
+      order.status === "SUBMITTED" ||
+      order.status === "RECEIVED" ||
+      order.status === "UNDER_REVIEW"
   ).length;
   const accepted = DEMO_ORDERS.filter((order) => order.status === "ACCEPTED").length;
   const inFulfilment = DEMO_ORDERS.filter(
