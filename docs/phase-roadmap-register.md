@@ -1,0 +1,34 @@
+# Hari Ram AWPL Store — phase register
+
+**Register date:** 19 December 2026  
+**Purpose:** Count and status of phase labels that are explicitly defined in the current PR stack.  
+**Important:** This is a register of defined phases, not a claim that the entire future product roadmap has a fixed endpoint.
+
+| # | Phase | Primary record | Current status |
+|---:|---|---|---|
+| 1 | P0 — WhatsApp cart/performance foundation | PR #31 | Implemented in the product stack; not merged |
+| 2 | P1 — Hindi descriptions / English product names | PR #32 | Implemented in the product stack; not merged |
+| 3 | P2A — Seller-reviewed order-request contract | PR #33 | Domain contract and pure state policy implemented; no live order backend |
+| 4 | P2B — Readiness and compliance gate | PR #35 | Checklist documented; owner/legal/environment approvals still blocked |
+| 5 | P2C — Verified nearest-store routing foundation | PR #36 | Offline eligibility foundation and UI validated; live store data/policy remain unconfigured |
+| 6 | P3A — Seller order-management contracts | PR #37 | Typed contracts and synthetic tests implemented |
+| 7 | P3B — Seller order API/backend readiness | PR #38 and PR #41 | Architecture handoff, read-only preflight and threat-model draft recorded; backend implementation blocked by G1–G3 |
+| 8 | P3C — Synthetic seller workspace | PR #39 | Read-only demo prototype validated |
+| 9 | P3D — Synthetic customer status preview | PR #40 | Read-only demo timeline validated |
+| 10 | P3E — Offline contract boundary hardening | PR #42 | Exact defined CI slice passed |
+| 11 | P3F — Seller queue response contract | PR #44 | Exact defined CI slice passed |
+| 12 | P3G — Seller detail response contract | PR #47 | Exact defined CI slice passed |
+| 13 | P3H — Customer status response contract | PR #51 | Implementation and exact application/test-tree CI passed; draft pending release review |
+| 14 | P3I — Customer lookup security contract | This PR | Design contract and acceptance matrix documented; endpoint implementation not started |
+
+## Current count
+
+**14 phase labels are defined through P3I.** The repository does not contain an approved master roadmap that defines the final project phase or an agreed number of phases after P3I. Therefore, **14 is the current defined-phase count, not a verified final total for the whole project**. Any P3J/P4+ scope must be added only after its objective, dependencies and acceptance criteria are agreed.
+
+## Release and dependency rules
+
+- P2B and P3B remain blocked until the named business/legal, environment/operations and security approvals are evidence-backed.
+- ACTIVE_HEALTHY is a project-health state; it is not authorization to use the project as a test or production environment.
+- PRs remain draft/unmerged until the full approved product stack is reconciled, exact-head checks pass, and the owner authorizes the release.
+- Validation-only PRs are evidence mirrors and must never be merged.
+- No customer data, production order flow, public tracking or privileged backend may be enabled by documentation-only phases.
