@@ -110,6 +110,109 @@ test("routing rejects invalid coordinates, bad policies and empty carts", () => 
     .toMatchObject({ eligible: false, reason: "INVALID_POLICY" });
 });
 
+test("duplicate cart lines are aggregated before checking stock", () => {
+  const store = makeStore({
+    availableStockByProductId: { "test-product-a": 3 },
+  });
+
+  const overRequested = evaluateStoreEligibility(
+    store,
+    customer,
+    [
+      { productId: "test-product-a", quantity: 2 },
+      { productId: "test-product-a", quantity: 2 },
+    ],
+    now,
+    policy
+  );
+  expect(overRequested).toMatchObject({
+    eligible: false,
+    reason: "INSUFFICIENT_STOCK",
+  });
+
+  const exactlyAvailable = evaluateStoreEligibility(
+    makeStore({ availableStockByProductId: { "test-product-a": 4 } }),
+    customer,
+    [
+      { productId: "test-product-a", quantity: 2 },
+      { productId: "test-product-a", quantity: 2 },
+    ],
+    now,
+    policy
+  );
+  expect(exactlyAvailable.eligible).toBe(true);
+});
+
+test("invalid time zone, malformed opening hours and invalid evaluation time are distinguished", () => {
+  const request = [{ productId: "test-product-a", quantity: 1 }];
+
+  expect(evaluateStoreEligibility(
+    makeStore({ timeZone: "Not/A_Real_Zone" }),
+    customer,
+    request,
+    now,
+    policy
+  )).toMatchObject({ eligible: false, reason: "INVALID_TIME_ZONE" });
+
+  expect(evaluateStoreEligibility(
+    makeStore({
+      openingHours: {
+        sun: null,
+        mon: { opensAt: "18:00", closesAt: "09:00" },
+        tue: { opensAt: "09:00", closesAt: "18:00" },
+        wed: { opensAt: "09:00", closesAt: "18:00" },
+        thu: { opensAt: "09:00", closesAt: "18:00" },
+        fri: { opensAt: "09:00", closesAt: "18:00" },
+        sat: { opensAt: "09:00", closesAt: "18:00" },
+      },
+    }),
+    customer,
+    request,
+    now,
+    policy
+  )).toMatchObject({ eligible: false, reason: "INVALID_OPENING_HOURS" });
+
+  expect(evaluateStoreEligibility(
+    makeStore(),
+    customer,
+    request,
+    new Date("invalid"),
+    policy
+  )).toMatchObject({ eligible: false, reason: "INVALID_CURRENT_TIME" });
+});
+
+test("eligible stores are sorted by distance and then stable store ID", () => {
+  const sameDistanceB = makeStore({
+    id: "store-b",
+    latitude: 26.9200,
+    longitude: 75.7900,
+  });
+  const sameDistanceA = makeStore({
+    id: "store-a",
+    latitude: 26.9200,
+    longitude: 75.7900,
+  });
+  const farther = makeStore({
+    id: "store-farther",
+    latitude: 26.95,
+    longitude: 75.81,
+  });
+
+  const result = findNearestEligibleStores(
+    [farther, sameDistanceB, sameDistanceA],
+    customer,
+    [{ productId: "test-product-a", quantity: 1 }],
+    now,
+    policy
+  );
+
+  expect(result.map((store) => store.id)).toEqual([
+    "store-a",
+    "store-b",
+    "store-farther",
+  ]);
+});
+
 test("store finder route explains why live nearest-store results are unavailable", async ({ page }) => {
   await page.goto("stores/");
   await expect(page.getByRole("heading", { name: "Find an eligible store" })).toBeVisible();
