@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import {
+  normalizeSellerOrderDetailRecord,
   normalizeSellerQueuePage,
   MAX_SELLER_QUEUE_PAGE_SIZE,
   normalizeSellerOrderTransitionCommand,
@@ -143,6 +144,153 @@ test("seller queue response rejects duplicate opaque references", () => {
   expect(() => normalizeSellerQueuePage({
     items: [makeQueueItem(), makeQueueItem()],
     nextCursor: null,
+  })).toThrow(SellerOrderContractError);
+});
+
+test("seller order detail parser rebuilds an allow-listed snapshot", () => {
+  const detail = makeDetail() as OrderRequestDetailRecord & Record<string, unknown>;
+  const normalized = normalizeSellerOrderDetailRecord({
+    ...detail,
+    privateDebug: "must-not-propagate",
+    accessToken: "must-not-propagate",
+    customer: {
+      ...detail.customer,
+      email: "customer-private@example.invalid",
+      role: "owner",
+    },
+    items: detail.items.map((item) => ({
+      ...item,
+      internalCostPaise: 1,
+      supplierReference: "private-supplier-id",
+    })),
+  });
+
+  expect(normalized).toEqual({
+    id: "internal-db-id-0001",
+    opaqueReference: "cust-ref-9f2a8b7c6d5e4f3a",
+    submittedAt: "2026-12-19T04:00:00.000Z",
+    status: "RECEIVED",
+    version: 2,
+    subtotalPaise: 249900,
+    currency: "INR",
+    customer: {
+      name: "Synthetic Customer",
+      phone: "+910000000000",
+      deliveryAddress: "Synthetic Test Address, Jaipur",
+    },
+    items: [{
+      productId: "test-product-a",
+      productName: "Synthetic Product A",
+      packSize: "100 g",
+      quantity: 2,
+      unitMrpPaise: 124950,
+      lineTotalPaise: 249900,
+    }],
+  });
+
+  const serialized = JSON.stringify(normalized);
+  expect(serialized).not.toContain("privateDebug");
+  expect(serialized).not.toContain("accessToken");
+  expect(serialized).not.toContain("customer-private@example.invalid");
+  expect(serialized).not.toContain("internalCostPaise");
+  expect(serialized).not.toContain("private-supplier-id");
+});
+
+test("seller order detail parser validates required envelope, identity, status and currency", () => {
+  const valid = makeDetail();
+  expect(() => normalizeSellerOrderDetailRecord(null)).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({ ...valid, id: "" })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    opaqueReference: "bad-ref",
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    submittedAt: "2026-02-30T00:00:00Z",
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    status: "OWNER",
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    version: 0,
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    currency: "USD",
+  })).toThrow(SellerOrderContractError);
+});
+
+test("seller order detail parser validates customer fields and redacts unknown customer properties", () => {
+  const valid = makeDetail();
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    customer: { ...valid.customer, name: "  " },
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    customer: { ...valid.customer, phone: "bad\nphone" },
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    customer: { ...valid.customer, deliveryAddress: "x".repeat(501) },
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    customer: null,
+  })).toThrow(SellerOrderContractError);
+});
+
+test("seller order detail parser validates line counts, product identity and quantities", () => {
+  const valid = makeDetail();
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    items: [],
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    items: Array.from({ length: 51 }, () => valid.items[0]),
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    items: [{ ...valid.items[0], productId: "../private" }],
+  })).toThrow(SellerOrderContractError);
+  for (const quantity of [0, -1, 1.5, 100, Number.MAX_SAFE_INTEGER + 1]) {
+    expect(() => normalizeSellerOrderDetailRecord({
+      ...valid,
+      items: [{ ...valid.items[0], quantity }],
+    })).toThrow(SellerOrderContractError);
+  }
+});
+
+test("seller order detail parser enforces integer-paise line and subtotal arithmetic", () => {
+  const valid = makeDetail();
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    items: [{ ...valid.items[0], unitMrpPaise: -1 }],
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    items: [{ ...valid.items[0], unitMrpPaise: 124950.5 }],
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    items: [{ ...valid.items[0], lineTotalPaise: 249899 }],
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    items: [{
+      ...valid.items[0],
+      quantity: 99,
+      unitMrpPaise: Number.MAX_SAFE_INTEGER,
+      lineTotalPaise: Number.MAX_SAFE_INTEGER,
+    }],
+    subtotalPaise: Number.MAX_SAFE_INTEGER,
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerOrderDetailRecord({
+    ...valid,
+    subtotalPaise: 249901,
   })).toThrow(SellerOrderContractError);
 });
 

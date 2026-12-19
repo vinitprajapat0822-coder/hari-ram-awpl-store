@@ -1,6 +1,7 @@
 import {
   canTransitionOrderStatus,
   MAX_ORDER_REQUEST_LINES,
+  MAX_ORDER_REQUEST_QUANTITY,
   type OrderStatus,
 } from "@/lib/order-workflow";
 
@@ -114,7 +115,21 @@ export type SellerOrderContractErrorCode =
   | "INVALID_SUBTOTAL"
   | "INVALID_CURRENCY"
   | "DUPLICATE_OPAQUE_REFERENCE"
-  | "INVALID_NEXT_CURSOR";
+  | "INVALID_NEXT_CURSOR"
+  | "INVALID_DETAIL_RECORD"
+  | "INVALID_PRIVATE_ID"
+  | "INVALID_CUSTOMER"
+  | "INVALID_CUSTOMER_NAME"
+  | "INVALID_CUSTOMER_PHONE"
+  | "INVALID_CUSTOMER_ADDRESS"
+  | "INVALID_DETAIL_ITEMS"
+  | "INVALID_DETAIL_ITEM"
+  | "INVALID_PACK_SIZE"
+  | "INVALID_UNIT_PRICE"
+  | "INVALID_LINE_TOTAL"
+  | "INVALID_SUBTOTAL_MISMATCH"
+  | "INVALID_PRODUCT_ID"
+  | "INVALID_QUANTITY";
 
 export class SellerOrderContractError extends Error {
   readonly code: SellerOrderContractErrorCode;
@@ -348,6 +363,274 @@ export function normalizeSellerQueuePage(input: unknown): SellerQueuePage {
   return {
     items,
     nextCursor,
+  };
+}
+
+/**
+ * Validate a seller detail response returned by a trusted, already-authorized
+ * backend, then rebuild it from an explicit allow-list.
+ *
+ * Customer fields are intentionally present only in this detail DTO. This
+ * parser does not authorize the caller; the API must verify seller membership
+ * and request scope before sending this response.
+ */
+export function normalizeSellerOrderDetailRecord(input: unknown): OrderRequestDetailRecord {
+  if (!isRecord(input)) {
+    throw new SellerOrderContractError(
+      "INVALID_DETAIL_RECORD",
+      "Seller order detail must be an object.",
+      "response"
+    );
+  }
+
+  const normalizeText = (
+    value: unknown,
+    maximumLength: number,
+    code: SellerOrderContractErrorCode,
+    field: string
+  ): string => {
+    if (
+      typeof value !== "string" ||
+      value.length > maximumLength ||
+      /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(value)
+    ) {
+      throw new SellerOrderContractError(
+        code,
+        `${field} must be text of at most ${maximumLength} characters without control characters.`,
+        field
+      );
+    }
+    const normalized = value.trim().replace(/\s+/g, " ");
+    if (!normalized) {
+      throw new SellerOrderContractError(
+        code,
+        `${field} is required.`,
+        field
+      );
+    }
+    return normalized;
+  };
+
+  const id = normalizeText(input.id, 128, "INVALID_PRIVATE_ID", "id");
+  const opaqueReference = input.opaqueReference;
+  if (
+    typeof opaqueReference !== "string" ||
+    !/^[A-Za-z0-9_-]{16,256}$/.test(opaqueReference)
+  ) {
+    throw new SellerOrderContractError(
+      "INVALID_OPAQUE_REFERENCE",
+      "Detail reference must be a bounded URL-safe opaque token.",
+      "opaqueReference"
+    );
+  }
+
+  if (!isExplicitIsoInstant(input.submittedAt)) {
+    throw new SellerOrderContractError(
+      "INVALID_SUBMITTED_AT",
+      "submittedAt must be a valid ISO timestamp with an explicit timezone.",
+      "submittedAt"
+    );
+  }
+
+  if (!isOrderStatus(input.status)) {
+    throw new SellerOrderContractError(
+      "INVALID_STATUS_FILTER",
+      "Detail status must be a known order state.",
+      "status"
+    );
+  }
+
+  if (
+    typeof input.version !== "number" ||
+    !Number.isSafeInteger(input.version) ||
+    input.version < 1
+  ) {
+    throw new SellerOrderContractError(
+      "INVALID_VERSION",
+      "Detail version must be a positive safe integer.",
+      "version"
+    );
+  }
+
+  if (input.currency !== "INR") {
+    throw new SellerOrderContractError(
+      "INVALID_CURRENCY",
+      "Detail currency must be INR.",
+      "currency"
+    );
+  }
+
+  if (!isRecord(input.customer)) {
+    throw new SellerOrderContractError(
+      "INVALID_CUSTOMER",
+      "Customer detail must be an object.",
+      "customer"
+    );
+  }
+
+  const customerName = normalizeText(
+    input.customer.name,
+    120,
+    "INVALID_CUSTOMER_NAME",
+    "customer.name"
+  );
+  const customerPhone = normalizeText(
+    input.customer.phone,
+    32,
+    "INVALID_CUSTOMER_PHONE",
+    "customer.phone"
+  );
+  if (
+    !/^[+0-9(). -]{5,32}$/.test(customerPhone) ||
+    !/[0-9]/.test(customerPhone)
+  ) {
+    throw new SellerOrderContractError(
+      "INVALID_CUSTOMER_PHONE",
+      "customer.phone must contain 5–32 phone characters and at least one digit.",
+      "customer.phone"
+    );
+  }
+  const customerAddress = normalizeText(
+    input.customer.deliveryAddress,
+    500,
+    "INVALID_CUSTOMER_ADDRESS",
+    "customer.deliveryAddress"
+  );
+  const customer = {
+    name: customerName,
+    phone: customerPhone,
+    deliveryAddress: customerAddress,
+  };
+
+  if (
+    !Array.isArray(input.items) ||
+    input.items.length === 0 ||
+    input.items.length > MAX_ORDER_REQUEST_LINES
+  ) {
+    throw new SellerOrderContractError(
+      "INVALID_DETAIL_ITEMS",
+      `Detail must contain between 1 and ${MAX_ORDER_REQUEST_LINES} item lines.`,
+      "items"
+    );
+  }
+
+  let computedSubtotal = 0;
+  const items = input.items.map((rawItem, index): OrderRequestLineSnapshot => {
+    const field = `items[${index}]`;
+    if (!isRecord(rawItem)) {
+      throw new SellerOrderContractError(
+        "INVALID_DETAIL_ITEM",
+        "Each detail item must be an object.",
+        field
+      );
+    }
+
+    const productId = rawItem.productId;
+    if (
+      typeof productId !== "string" ||
+      !/^[a-z0-9][a-z0-9-]{0,99}$/.test(productId)
+    ) {
+      throw new SellerOrderContractError(
+        "INVALID_PRODUCT_ID",
+        "Detail productId must be a valid catalogue identifier.",
+        `${field}.productId`
+      );
+    }
+
+    const productName = normalizeText(
+      rawItem.productName,
+      180,
+      "INVALID_DETAIL_ITEM",
+      `${field}.productName`
+    );
+    const packSize = normalizeText(
+      rawItem.packSize,
+      80,
+      "INVALID_PACK_SIZE",
+      `${field}.packSize`
+    );
+
+    if (
+      typeof rawItem.quantity !== "number" ||
+      !Number.isSafeInteger(rawItem.quantity) ||
+      rawItem.quantity < 1 ||
+      rawItem.quantity > MAX_ORDER_REQUEST_QUANTITY
+    ) {
+      throw new SellerOrderContractError(
+        "INVALID_QUANTITY",
+        `Quantity must be a whole number from 1 to ${MAX_ORDER_REQUEST_QUANTITY}.`,
+        `${field}.quantity`
+      );
+    }
+
+    if (
+      typeof rawItem.unitMrpPaise !== "number" ||
+      !Number.isSafeInteger(rawItem.unitMrpPaise) ||
+      rawItem.unitMrpPaise < 0
+    ) {
+      throw new SellerOrderContractError(
+        "INVALID_UNIT_PRICE",
+        "unitMrpPaise must be a non-negative safe integer.",
+        `${field}.unitMrpPaise`
+      );
+    }
+
+    const expectedLineTotal = rawItem.unitMrpPaise * rawItem.quantity;
+    if (
+      !Number.isSafeInteger(expectedLineTotal) ||
+      typeof rawItem.lineTotalPaise !== "number" ||
+      !Number.isSafeInteger(rawItem.lineTotalPaise) ||
+      rawItem.lineTotalPaise !== expectedLineTotal
+    ) {
+      throw new SellerOrderContractError(
+        "INVALID_LINE_TOTAL",
+        "lineTotalPaise must equal unitMrpPaise multiplied by quantity.",
+        `${field}.lineTotalPaise`
+      );
+    }
+
+    computedSubtotal += expectedLineTotal;
+    if (!Number.isSafeInteger(computedSubtotal)) {
+      throw new SellerOrderContractError(
+        "INVALID_SUBTOTAL_MISMATCH",
+        "The detail subtotal exceeds the safe integer range.",
+        "subtotalPaise"
+      );
+    }
+
+    return {
+      productId,
+      productName,
+      packSize,
+      quantity: rawItem.quantity,
+      unitMrpPaise: rawItem.unitMrpPaise,
+      lineTotalPaise: expectedLineTotal,
+    };
+  });
+
+  if (
+    typeof input.subtotalPaise !== "number" ||
+    !Number.isSafeInteger(input.subtotalPaise) ||
+    input.subtotalPaise < 0 ||
+    input.subtotalPaise !== computedSubtotal
+  ) {
+    throw new SellerOrderContractError(
+      "INVALID_SUBTOTAL_MISMATCH",
+      "subtotalPaise must equal the sum of the validated line totals.",
+      "subtotalPaise"
+    );
+  }
+
+  return {
+    id,
+    opaqueReference,
+    submittedAt: input.submittedAt,
+    status: input.status,
+    version: input.version,
+    subtotalPaise: computedSubtotal,
+    currency: "INR",
+    customer,
+    items,
   };
 }
 
