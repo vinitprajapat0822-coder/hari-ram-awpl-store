@@ -100,6 +100,37 @@ test("seller queue query rejects unknown status, unzoned timestamps and oversize
     .toThrow(SellerOrderContractError);
 });
 
+test("seller queue query rejects impossible calendar dates and accepts leap-day instants", () => {
+  expect(normalizeSellerQueueQuery({
+    createdAfter: "2024-02-29T23:59:59Z",
+  }).createdAfter).toBe("2024-02-29T23:59:59Z");
+
+  const invalidInstants = [
+    "2026-02-29T00:00:00Z",
+    "2026-02-30T00:00:00Z",
+    "2026-04-31T12:00:00+05:30",
+    "2026-13-01T00:00:00Z",
+    "2026-12-19T24:00:00Z",
+    "2026-12-19T23:60:00Z",
+  ];
+
+  for (const createdAfter of invalidInstants) {
+    expect(() => normalizeSellerQueueQuery({ createdAfter }))
+      .toThrow(SellerOrderContractError);
+  }
+});
+
+test("seller queue query enforces cursor and page-size boundaries", () => {
+  expect(() => normalizeSellerQueueQuery({ cursor: "x".repeat(257) }))
+    .toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerQueueQuery({ cursor: "bad\nvalue" }))
+    .toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerQueueQuery({ limit: 0 }))
+    .toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerQueueQuery({ limit: 1.5 }))
+    .toThrow(SellerOrderContractError);
+});
+
 test("seller transition command strips client actor/owner fields", () => {
   const command = normalizeSellerOrderTransitionCommand({
     requestId: "request-internal-0001",
@@ -150,6 +181,39 @@ test("seller transition command rejects malformed identifiers, versions and reas
     nextStatus: "REJECTED",
     reason: "x".repeat(501),
   })).toThrow(SellerOrderContractError);
+});
+
+test("seller transition reason accepts the exact limit and omits blank text", () => {
+  const maxReason = "x".repeat(500);
+  expect(normalizeSellerOrderTransitionCommand({
+    requestId: "request-1",
+    expectedVersion: 1,
+    nextStatus: "UNDER_REVIEW",
+    reason: maxReason,
+  }).reason).toBe(maxReason);
+
+  expect(normalizeSellerOrderTransitionCommand({
+    requestId: "request-1",
+    expectedVersion: 1,
+    nextStatus: "UNDER_REVIEW",
+    reason: "   ",
+  })).not.toHaveProperty("reason");
+});
+
+test("seller transition reason rejects over-limit text and control characters", () => {
+  for (const reason of [
+    "x".repeat(501),
+    "reason\nforged audit line",
+    "reason\u0000suffix",
+    "reason\u007fsuffix",
+  ]) {
+    expect(() => normalizeSellerOrderTransitionCommand({
+      requestId: "request-1",
+      expectedVersion: 1,
+      nextStatus: "UNDER_REVIEW",
+      reason,
+    })).toThrow(SellerOrderContractError);
+  }
 });
 
 test("seller transition guard permits only the existing seller-reviewed state graph", () => {

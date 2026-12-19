@@ -21,7 +21,7 @@ Repository evidence at the parent revision:
 - Phase 2A (src/lib/order-workflow.ts) accepts only product IDs and quantities and defines the seller-reviewed state graph.
 - Phase 3A (src/lib/seller-order-management.ts) defines seller queue/detail/transition contracts, queue PII redaction, bounded query validation, command allow-listing and optimistic version field.
 - docs/order-platform-architecture.md, docs/phase-2-secure-order-requests.md, docs/phase-2b-readiness-gate.md and docs/business-information-requirements.md define the target boundaries and outstanding owner evidence.
-- The connected Supabase project hari-ram-awpl-store (ref arugzsebrhmkbswbrwtj) reports INACTIVE in the current project API response. Its owner, purpose, approved use, billing responsibility, region suitability and restoration authority have not been established in this work.
+- Historical environment discovery found the connected `hari-ram-awpl-store` project paused. This was superseded by the 19 December 2026 PR #41 P3B-ENV-1 read-only preflight: the project now reports `ACTIVE_HEALTHY` on PostgreSQL 17.11 in `ap-northeast-1`, with no migrations, branches, Edge Functions, public application tables/views or public RLS policies. Project owner, dedicated test purpose, region suitability, quota, billing, backup/recovery and operational approval remain unconfirmed.
 
 Accepted technical constraints:
 1. Keep the public catalogue static unless a separately approved hosting change is made.
@@ -37,7 +37,7 @@ Accepted technical constraints:
 | Decision | Required decision/evidence | Current state |
 |---|---|---|
 | Backend provider | Supabase Edge Functions/private PostgreSQL or another maintained server runtime; compare cost, operations, region and access controls | Not approved |
-| Supabase environment | Owner confirms purpose, project authority, billing owner, region, backup/restore and incident owner; dedicated test environment must be active | Blocked — connected project is INACTIVE |
+| Supabase environment | Owner confirms purpose, project authority, billing owner, region, backup/restore and incident owner; dedicated test environment must be active | Project ACTIVE_HEALTHY; approval remains blocked until G2 owner evidence and a dedicated test-environment decision are recorded |
 | Seller identity | Exact seller/legal-entity identity and authority to operate the store | Owner evidence required |
 | Seller authorisation | Trusted source of seller membership and permission; separate from customer sign-in and never based on client-editable user metadata | Not approved |
 | Fulfilment policy | Stock owner, final price confirmation, service coverage, dispatch/delivery and failed-delivery handling | Owner evidence required |
