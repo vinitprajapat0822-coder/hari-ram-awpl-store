@@ -337,7 +337,7 @@ export function normalizeSellerOrderTransitionCommand(
     ) {
       throw new SellerOrderContractError(
         "INVALID_REASON",
-        \`reason must be text of at most \${MAX_SELLER_ACTION_REASON_LENGTH} characters without control characters.\`,
+        "reason must be text of at most " + MAX_SELLER_ACTION_REASON_LENGTH + " characters without control characters.",
         "reason"
       );
     }
