@@ -1,6 +1,6 @@
 # Phase 3H — Customer status response contract
 
-**Status:** Implementation draft; exact-head CI validation pending.  
+**Status:** Implementation and exact application/test-tree CI validation complete; draft pending human review and wider release gates.  
 **Parent:** PR #47, P3G seller order-detail response contract.  
 **Scope:** Offline validation and data minimisation for a future customer status-history response.  
 **Production effect:** None. No public tracking endpoint, database lookup, customer identity flow or live shipment data is enabled.
@@ -51,6 +51,6 @@ No customer PII, delivery address, item list, seller identity, carrier URL, prec
 
 ## 6. Verification boundary
 
-The exact PR head must pass TypeScript, ESLint, production build/static export, catalogue and product-image audits, Playwright/accessibility and mobile/desktop Lighthouse thresholds. Until the exact-head run passes, P3H remains incomplete.
+**Validation — PASS:** GitHub Actions run [#50518991287](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50518991287) completed successfully on validation mirror commit `1966d0fcffa5cd1a3a0834474ed68dbe5d1f63cf`. Every required job step passed: TypeScript, ESLint, production build, static export/basePath checks, catalogue and official-image discovery/HTTP/MIME audits, Playwright/accessibility, and mobile/desktop Lighthouse thresholds. The mirror adds documentation only; its application and test tree matches product PR #51 source head `a1dabaa378dd11ad7d71b3af329a2f16a6f5a31c`. No application/test source changed between the tested tree and PR #51's product head. P3H implementation and its defined offline CI slice are complete; keep the PR draft/unmerged pending human review and the wider release gates.
 
 P3B G1 business-owner evidence, G2 dedicated test-environment approval and G3 named security review remain open. P3H does not unblock live customer tracking or order processing.
