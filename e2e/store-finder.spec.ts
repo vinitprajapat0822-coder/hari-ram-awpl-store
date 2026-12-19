@@ -162,7 +162,7 @@ test("invalid time zone, malformed opening hours and invalid evaluation time are
         tue: { opensAt: "09:00", closesAt: "18:00" },
         wed: { opensAt: "09:00", closesAt: "18:00" },
         thu: { opensAt: "09:00", closesAt: "18:00" },
-        fri: { opensAt: "09:00", closesAt: "18:00" },
+        fri: { opensAt: "18:00", closesAt: "09:00" },
         sat: { opensAt: "09:00", closesAt: "18:00" },
       },
     }),
