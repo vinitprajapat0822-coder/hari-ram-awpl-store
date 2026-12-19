@@ -6,7 +6,7 @@ test("seller workspace preview is explicitly synthetic and has no live seller ac
   await expect(page.getByRole("heading", { name: "Order review workspace" })).toBeVisible();
   await expect(page.getByText("DEMO DATA ONLY — NOT A LIVE ORDER SYSTEM")).toBeVisible();
   await expect(page.getByText(/There is no seller sign-in, backend connection, customer information or order processing/)).toBeVisible();
-  await expect(page.getByTestId("seller-demo-order")).toHaveCount(6);
+  await expect(page.getByTestId("seller-demo-order")).toHaveCount(7);
   await expect(page.getByRole("button", { name: /Accept order|Reject order|Dispatch order|Mark delivered/i })).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
@@ -57,4 +57,12 @@ test("seller workspace preview has no horizontal overflow on phone, tablet and d
       "Horizontal overflow at viewport width " + width + "px"
     ).toBeLessThanOrEqual(dimensions.viewport + 1);
   }
+});
+
+test("seller workspace preview can filter the submitted pre-review state", async ({ page }) => {
+  await page.goto("seller-preview/");
+  await page.getByRole("button", { name: "Submitted", exact: true }).click();
+
+  await expect(page.getByTestId("seller-demo-order")).toHaveCount(1);
+  await expect(page.getByText("DEMO-2026-007")).toBeVisible();
 });
