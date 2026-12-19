@@ -13,10 +13,8 @@ import {
   ShieldAlert,
   Truck,
 } from "lucide-react";
-import type {
-  OrderStatus,
-  SellerOrderQueueItem,
-} from "@/lib/seller-order-management";
+import type { OrderStatus } from "@/lib/order-workflow";
+import type { SellerOrderQueueItem } from "@/lib/seller-order-management";
 
 type PreviewLine = {
   productName: string;
