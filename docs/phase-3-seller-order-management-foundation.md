@@ -1,6 +1,6 @@
 # Phase 3A — Seller order-management contract foundation
 
-**Status:** Draft implementation slice; synthetic-only.  
+**Status:** P3A implementation and CI validation complete; synthetic-only; draft PR.  
 **Branch:** `feat/phase-3-seller-order-management-foundation`  
 **Parent:** Phase 2 routing PR #36.  
 **Production effect:** None.
@@ -29,6 +29,18 @@ This slice establishes a backend-independent TypeScript contract for the eventua
 
 Source: `src/lib/seller-order-management.ts`  
 Tests: `e2e/seller-order-management.spec.ts`
+
+## 2A. P3A validation evidence
+
+The P3A source head `28ac4365da2c52b5fe3222a7e4cf71576151df56` is the direct parent of validation commit `5ecf71a956403f3653c7e4f6269c39ebec19de9b`. The validation ref adds only `docs/phase-3a-validation-ref.md`; no application or test source differs from the PR head.
+
+- GitHub Actions run: [#50445942353](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50445942353) — **success**.
+- TypeScript, ESLint, production build, static export/basePath checks, catalogue image HTTP/MIME audit and final Lighthouse thresholds: passed.
+- Playwright end-to-end and accessibility suite: **73 passed**.
+- Mobile Lighthouse: Performance median **98** (97/98/98), Accessibility **100**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1802 ms**.
+- Desktop Lighthouse: Performance **94**, Accessibility **96**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1647 ms**.
+
+This validates the P3A contract code on the same source tree. It does not validate live Supabase authorization, RLS, database transactions or seller authentication; those remain P3B gates.
 
 ## 3. Security and data boundaries
 
@@ -77,7 +89,7 @@ Only after those gates are approved should P3B add migrations against a dedicate
 
 ## 6. Acceptance and release discipline
 
-- Typecheck, lint, production build/static export, complete Playwright suite and Lighthouse gates must pass on the exact P3A head.
+- Validation passed on the exact P3A source tree via a validation ref whose only additional commit adds a documentation marker; the run reported TypeScript, ESLint, production build/static export, image audits, Lighthouse thresholds and 73 Playwright tests green.
 - Tests must prove redaction, bounded filters, safe input normalization, actor-field stripping and invalid transition rejection.
 - Passing unit/browser tests does not prove database RLS security or seller authorization.
 - Keep this PR draft and stacked on PR #36. Do not merge PR #31–#37 individually.
@@ -91,7 +103,7 @@ Only after those gates are approved should P3B add migrations against a dedicate
 | P2 source/test foundation | Validated | PR #36 exact source/test head run #50444573857; latest docs-only head run #50444933440 |
 | P2 live store routing | Blocked | Verified branches, stock source, opening hours, capacity and approved policy required |
 | P2B readiness documentation | Draft complete | PR #35; owner/legal/environment gates remain |
-| P3A seller order-management contracts | Implemented in draft | This PR; full CI pending |
+| P3A seller order-management contracts | Implemented and CI-validated | PR source head `28ac4365da2c52b5fe3222a7e4cf71576151df56`; validation run [#50445942353](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50445942353); 73 Playwright tests passed |
 | P3B database + seller dashboard | Not started | Dedicated approved test environment and owner/security gates required |
 | Production orders/customer-data writes | Not enabled | Explicitly excluded |
 
