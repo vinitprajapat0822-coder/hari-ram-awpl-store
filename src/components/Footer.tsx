@@ -10,6 +10,7 @@ export default function Footer() {
     { href: "/about", label: t("footerAbout") },
     { href: "/privacy", label: t("footerPrivacy") },
     { href: "/product-disclaimer", label: t("footerProducts") },
+    { href: "/stores", label: t("footerFindStore") },
   ];
   return (
     <footer className="content-auto mx-auto mt-16 w-full max-w-6xl px-4 pb-28 sm:px-6 md:pb-10">
