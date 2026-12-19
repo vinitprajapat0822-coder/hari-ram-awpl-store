@@ -12,7 +12,7 @@ Prepare the visual and interaction layer for a future seller-reviewed request qu
 ## 2. Included
 
 - Responsive seller request overview with summary metrics.
-- Read-only synthetic request queue with status filters and reference search.
+- Read-only synthetic request queue with status complete status filters and reference search.
 - Synthetic detail panel containing only fabricated product-line examples and subtotal values.
 - Explicit demo-only warning; all sample references are prefixed with `DEMO-`.
 - Page metadata uses `noindex,nofollow`.
@@ -39,7 +39,7 @@ The future operational console must be a separate reviewed implementation. It ma
 | Requirement | Component | Verification |
 |---|---|---|
 | P3C-01 Clear demo-only status | `SellerWorkspacePreview` banner and route metadata | Demo warning and noindex test |
-| P3C-02 Queue summary and read-only list | Synthetic fixture read model | Six fixture rows visible |
+| P3C-02 Queue summary and read-only list | Synthetic fixture read model | Seven fixture rows visible |
 | P3C-03 Status filters and reference search | Local component state only | Filter/search test |
 | P3C-04 Redacted synthetic details | Detail preview without customer fields | Detail/redaction test |
 | P3C-05 Small-screen layout | Responsive Tailwind layout | 320/390/768/1440 px overflow test |
@@ -59,7 +59,7 @@ The exact P3C application/test tree at PR source head `729292da68bf8a1117c9d3673
 - Catalogue audit generation and official image discovery: passed.
 - Product image HTTP/MIME audit: passed.
 - TypeScript, ESLint, production build and static export/basePath checks: passed.
-- Playwright end-to-end and accessibility suite: **77 passed** (including four P3C tests).
+- Playwright end-to-end and accessibility suite: **77 passed** (including five P3C tests).
 - Mobile Lighthouse: Performance median **98** (98/98/98), Accessibility **100**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1802 ms**.
 - Desktop Lighthouse: Performance **94**, Accessibility **96**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1679 ms**.
 - Final mobile/desktop Lighthouse threshold gate: passed.
