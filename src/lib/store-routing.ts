@@ -229,7 +229,7 @@ export function evaluateStoreEligibility(
   // designator; parsing a timezone-less string would vary by client locale.
   const hasExplicitTimeZone =
     typeof store.stockVerifiedAt === "string" &&
-    /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$/.test(store.stockVerifiedAt);
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(store.stockVerifiedAt);
   const stockTimestamp = hasExplicitTimeZone ? Date.parse(store.stockVerifiedAt) : NaN;
   if (!Number.isFinite(stockTimestamp) || stockTimestamp > now.getTime()) {
     return { eligible: false, reason: "STOCK_TIMESTAMP_INVALID", distanceKm };
