@@ -332,11 +332,12 @@ export function normalizeSellerOrderTransitionCommand(
   if (input.reason !== undefined) {
     if (
       typeof input.reason !== "string" ||
-      input.reason.trim().length > MAX_SELLER_ACTION_REASON_LENGTH
+      input.reason.length > MAX_SELLER_ACTION_REASON_LENGTH ||
+      /[\u0000-\u001f\u007f]/.test(input.reason)
     ) {
       throw new SellerOrderContractError(
         "INVALID_REASON",
-        `reason must be text of at most ${MAX_SELLER_ACTION_REASON_LENGTH} characters.`,
+        \`reason must be text of at most \${MAX_SELLER_ACTION_REASON_LENGTH} characters without control characters.\`,
         "reason"
       );
     }
