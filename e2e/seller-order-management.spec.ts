@@ -541,7 +541,7 @@ test("customer status response accepts valid rejected and delivered terminal pat
     ],
   });
   expect(rejected.status).toBe("REJECTED");
-  expect(rejected.history.at(-1)?.status).toBe("REJECTED");
+  expect(rejected.history[rejected.history.length - 1]?.status).toBe("REJECTED");
 
   const delivered = normalizeCustomerOrderStatusResponse({
     reference: "public-reference-delivered-001",
