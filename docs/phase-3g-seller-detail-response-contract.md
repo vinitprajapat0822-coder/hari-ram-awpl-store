@@ -13,7 +13,7 @@ The Phase 3A detail type contains customer contact/address fields and immutable 
 
 - Add `normalizeSellerOrderDetailRecord(input: unknown)`.
 - Rebuild the detail response from an allow-list: private internal ID, opaque reference, submission timestamp, known status, positive version, INR currency, the three approved customer detail fields and approved product-line snapshot fields.
-- Bound customer name/phone/address, product name/pack size, item count and quantity; normalize whitespace and reject control characters.
+- Bound customer name/phone/address, product name/pack size, item count and quantity; normalize whitespace and reject control characters. Phone values must use a bounded phone-character set and contain at least one digit.
 - Validate all amounts as safe integer paise; each line total must equal unit MRP × quantity, with overflow protection.
 - Require the subtotal to equal the sum of validated line totals.
 - Drop unrecognized fields including tokens, debug properties, internal cost and supplier references.
