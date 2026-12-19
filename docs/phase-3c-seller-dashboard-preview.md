@@ -12,7 +12,7 @@ Prepare the visual and interaction layer for a future seller-reviewed request qu
 ## 2. Included
 
 - Responsive seller request overview with summary metrics.
-- Read-only synthetic request queue with status complete status filters and reference search.
+- Read-only synthetic request queue with complete status filters and reference search.
 - Synthetic detail panel containing only fabricated product-line examples and subtotal values.
 - Explicit demo-only warning; all sample references are prefixed with `DEMO-`.
 - Page metadata uses `noindex,nofollow`.
