@@ -468,15 +468,38 @@ export function normalizeSellerOrderDetailRecord(input: unknown): OrderRequestDe
     );
   }
 
+  const customerName = normalizeText(
+    input.customer.name,
+    120,
+    "INVALID_CUSTOMER_NAME",
+    "customer.name"
+  );
+  const customerPhone = normalizeText(
+    input.customer.phone,
+    32,
+    "INVALID_CUSTOMER_PHONE",
+    "customer.phone"
+  );
+  if (
+    !/^[+0-9(). -]{5,32}$/.test(customerPhone) ||
+    !/[0-9]/.test(customerPhone)
+  ) {
+    throw new SellerOrderContractError(
+      "INVALID_CUSTOMER_PHONE",
+      "customer.phone must contain 5–32 phone characters and at least one digit.",
+      "customer.phone"
+    );
+  }
+  const customerAddress = normalizeText(
+    input.customer.deliveryAddress,
+    500,
+    "INVALID_CUSTOMER_ADDRESS",
+    "customer.deliveryAddress"
+  );
   const customer = {
-    name: normalizeText(input.customer.name, 120, "INVALID_CUSTOMER_NAME", "customer.name"),
-    phone: normalizeText(input.customer.phone, 32, "INVALID_CUSTOMER_PHONE", "customer.phone"),
-    deliveryAddress: normalizeText(
-      input.customer.deliveryAddress,
-      500,
-      "INVALID_CUSTOMER_ADDRESS",
-      "customer.deliveryAddress"
-    ),
+    name: customerName,
+    phone: customerPhone,
+    deliveryAddress: customerAddress,
   };
 
   if (
