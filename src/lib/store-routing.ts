@@ -117,7 +117,7 @@ function isOpenAt(
   const localTime = getStoreLocalTime(instant, store.timeZone);
   if (!localTime) return "INVALID_TIME_ZONE";
 
-  const window = store.openingHours[localTime.weekday];
+  const window = store.openingHours?.[localTime.weekday];
   if (!window) return false;
 
   const opensAt = parseClock(window.opensAt);
@@ -225,7 +225,12 @@ export function evaluateStoreEligibility(
   if (!store.stockVerifiedAt) {
     return { eligible: false, reason: "STOCK_UNVERIFIED", distanceKm };
   }
-  const stockTimestamp = Date.parse(store.stockVerifiedAt);
+  // Inventory verification timestamps must carry an explicit UTC/offset
+  // designator; parsing a timezone-less string would vary by client locale.
+  const hasExplicitTimeZone =
+    typeof store.stockVerifiedAt === "string" &&
+    /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$/.test(store.stockVerifiedAt);
+  const stockTimestamp = hasExplicitTimeZone ? Date.parse(store.stockVerifiedAt) : NaN;
   if (!Number.isFinite(stockTimestamp) || stockTimestamp > now.getTime()) {
     return { eligible: false, reason: "STOCK_TIMESTAMP_INVALID", distanceKm };
   }
@@ -234,7 +239,7 @@ export function evaluateStoreEligibility(
   }
 
   const hasAllRequestedStock = Array.from(requestedQuantities.entries()).every(([productId, quantity]) => {
-    const available = store.availableStockByProductId[productId];
+    const available = store.availableStockByProductId?.[productId];
     return Number.isSafeInteger(available) && available >= quantity;
   });
   if (!hasAllRequestedStock) {
