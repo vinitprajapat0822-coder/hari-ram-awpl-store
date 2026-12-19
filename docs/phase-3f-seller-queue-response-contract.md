@@ -1,6 +1,6 @@
 # Phase 3F — Seller queue response-contract hardening
 
-**Status:** Implementation draft; exact-head CI validation pending.  
+**Status:** Implemented and CI-validated; offline response-contract slice complete.  
 **Parent:** PR #42, validated Phase 3E offline contract hardening.  
 **Scope:** Runtime validation and data minimisation for seller queue response payloads.  
 **Production effect:** None. No backend/API/database, customer data or seller access is enabled.
@@ -45,6 +45,6 @@ The opaque-reference format check validates bounded URL-safe syntax only. It can
 
 ## 6. Verification boundary
 
-The repository's exact-head CI must pass TypeScript, ESLint, build/static export, catalogue and product-image audits, Playwright/accessibility and mobile/desktop Lighthouse. Until that run succeeds, P3F remains incomplete.
+Exact corrected product source head `e8131d69b16e369361d8b34d1ff028aba1bc2663` passed full GitHub Actions run [#50455785871](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50455785871), triggered by validation-only PR #46. TypeScript, ESLint, production build/static export, catalogue generation, official-image discovery, image URL/MIME audit, full Playwright/accessibility and mobile/desktop Lighthouse all passed. Playwright: **94 passed**. Mobile Lighthouse median: Performance **98**, Accessibility **100**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1802 ms** (all three performance samples scored 98). Desktop Lighthouse: Performance **93**, Accessibility **96**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1782 ms**. The final workflow threshold gate passed.
 
 P3B G1 business-owner evidence, G2 dedicated test-environment approval and G3 security review remain open. This phase may be completed independently as an offline data-contract guard, but it does not unblock a real seller portal or order backend.
