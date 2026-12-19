@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import {
   normalizeSellerOrderDetailRecord,
+  normalizeCustomerOrderStatusResponse,
   normalizeSellerQueuePage,
   MAX_SELLER_QUEUE_PAGE_SIZE,
   normalizeSellerOrderTransitionCommand,
@@ -481,4 +482,143 @@ test("seller transition guard permits only the existing seller-reviewed state gr
   expect(isSellerOrderTransitionAllowed("SUBMITTED", "ACCEPTED")).toBe(false);
   expect(isSellerOrderTransitionAllowed("REJECTED", "RECEIVED")).toBe(false);
   expect(isSellerOrderTransitionAllowed("DELIVERED", "DISPATCHED")).toBe(false);
+});
+
+
+test("customer status response rebuilds a public allow-list and removes private fields", () => {
+  const normalized = normalizeCustomerOrderStatusResponse({
+    reference: "public-reference-9f2a8b7c6d5e4f3a",
+    status: "ACCEPTED",
+    history: [
+      { status: "SUBMITTED", occurredAt: "2026-12-19T04:00:00.000Z", debug: "drop" },
+      { status: "RECEIVED", occurredAt: "2026-12-19T04:01:00.000Z" },
+      { status: "UNDER_REVIEW", occurredAt: "2026-12-19T04:02:00.000Z" },
+      { status: "ACCEPTED", occurredAt: "2026-12-19T04:03:00.000Z" },
+    ],
+    customer: { name: "private synthetic name", phone: "+910000000000" },
+    deliveryAddress: "private synthetic address",
+    internalId: "database-row-id",
+    sellerId: "seller-private-id",
+    carrierTrackingUrl: "https://invalid.example/track",
+    deliveryEta: "tomorrow",
+    accessToken: "must-not-propagate",
+  });
+
+  expect(normalized).toEqual({
+    reference: "public-reference-9f2a8b7c6d5e4f3a",
+    status: "ACCEPTED",
+    history: [
+      { status: "SUBMITTED", occurredAt: "2026-12-19T04:00:00.000Z" },
+      { status: "RECEIVED", occurredAt: "2026-12-19T04:01:00.000Z" },
+      { status: "UNDER_REVIEW", occurredAt: "2026-12-19T04:02:00.000Z" },
+      { status: "ACCEPTED", occurredAt: "2026-12-19T04:03:00.000Z" },
+    ],
+  });
+  const serialized = JSON.stringify(normalized);
+  for (const forbidden of [
+    "private synthetic name",
+    "+910000000000",
+    "private synthetic address",
+    "database-row-id",
+    "seller-private-id",
+    "carrierTrackingUrl",
+    "deliveryEta",
+    "accessToken",
+  ]) {
+    expect(serialized).not.toContain(forbidden);
+  }
+});
+
+test("customer status response accepts valid rejected and delivered terminal paths", () => {
+  const rejected = normalizeCustomerOrderStatusResponse({
+    reference: "public-reference-rejected-001",
+    status: "REJECTED",
+    history: [
+      { status: "SUBMITTED", occurredAt: "2026-12-19T04:00:00Z" },
+      { status: "RECEIVED", occurredAt: "2026-12-19T04:01:00Z" },
+      { status: "UNDER_REVIEW", occurredAt: "2026-12-19T04:02:00Z" },
+      { status: "REJECTED", occurredAt: "2026-12-19T04:03:00Z" },
+    ],
+  });
+  expect(rejected.status).toBe("REJECTED");
+  expect(rejected.history.at(-1)?.status).toBe("REJECTED");
+
+  const delivered = normalizeCustomerOrderStatusResponse({
+    reference: "public-reference-delivered-001",
+    status: "DELIVERED",
+    history: [
+      { status: "SUBMITTED", occurredAt: "2026-12-19T04:00:00Z" },
+      { status: "RECEIVED", occurredAt: "2026-12-19T04:01:00Z" },
+      { status: "UNDER_REVIEW", occurredAt: "2026-12-19T04:02:00Z" },
+      { status: "ACCEPTED", occurredAt: "2026-12-19T04:03:00Z" },
+      { status: "DISPATCHED", occurredAt: "2026-12-19T04:04:00Z" },
+      { status: "DELIVERED", occurredAt: "2026-12-19T04:05:00Z" },
+    ],
+  });
+  expect(delivered.status).toBe("DELIVERED");
+});
+
+test("customer status response rejects malformed envelope, reference and status", () => {
+  const valid = {
+    reference: "public-reference-9f2a8b7c6d5e4f3a",
+    status: "SUBMITTED",
+    history: [{ status: "SUBMITTED", occurredAt: "2026-12-19T04:00:00Z" }],
+  };
+  expect(() => normalizeCustomerOrderStatusResponse(null)).toThrow(SellerOrderContractError);
+  expect(() => normalizeCustomerOrderStatusResponse({ ...valid, reference: "short" }))
+    .toThrow(SellerOrderContractError);
+  expect(() => normalizeCustomerOrderStatusResponse({ ...valid, status: "OWNER" }))
+    .toThrow(SellerOrderContractError);
+  expect(() => normalizeCustomerOrderStatusResponse({ ...valid, history: [] }))
+    .toThrow(SellerOrderContractError);
+  expect(() => normalizeCustomerOrderStatusResponse({ ...valid, history: Array(8).fill(valid.history[0]) }))
+    .toThrow(SellerOrderContractError);
+});
+
+test("customer status response rejects invalid timestamps and impossible calendar dates", () => {
+  const base = {
+    reference: "public-reference-9f2a8b7c6d5e4f3a",
+    status: "SUBMITTED",
+    history: [{ status: "SUBMITTED", occurredAt: "2026-12-19T04:00:00Z" }],
+  };
+  for (const occurredAt of [
+    "2026-02-30T04:00:00Z",
+    "2026-12-19T04:00:00",
+    "not-a-date",
+  ]) {
+    expect(() => normalizeCustomerOrderStatusResponse({
+      ...base,
+      history: [{ status: "SUBMITTED", occurredAt }],
+    })).toThrow(SellerOrderContractError);
+  }
+});
+
+test("customer status response enforces lifecycle order, strict chronology and current-state consistency", () => {
+  const reference = "public-reference-9f2a8b7c6d5e4f3a";
+  const submitted = { status: "SUBMITTED", occurredAt: "2026-12-19T04:00:00Z" };
+  const received = { status: "RECEIVED", occurredAt: "2026-12-19T04:01:00Z" };
+  const review = { status: "UNDER_REVIEW", occurredAt: "2026-12-19T04:02:00Z" };
+
+  const invalidHistories = [
+    [received],
+    [submitted, { status: "ACCEPTED", occurredAt: "2026-12-19T04:01:00Z" }],
+    [submitted, received, { status: "DISPATCHED", occurredAt: "2026-12-19T04:02:00Z" }],
+    [submitted, received, review, { status: "REJECTED", occurredAt: "2026-12-19T04:03:00Z" }, { status: "DISPATCHED", occurredAt: "2026-12-19T04:04:00Z" }],
+    [submitted, { ...received, occurredAt: submitted.occurredAt }],
+    [submitted, { ...received, occurredAt: "2026-12-19T03:59:00Z" }],
+  ];
+
+  for (const history of invalidHistories) {
+    expect(() => normalizeCustomerOrderStatusResponse({
+      reference,
+      status: history[history.length - 1].status,
+      history,
+    })).toThrow(SellerOrderContractError);
+  }
+
+  expect(() => normalizeCustomerOrderStatusResponse({
+    reference,
+    status: "RECEIVED",
+    history: [submitted],
+  })).toThrow(SellerOrderContractError);
 });
