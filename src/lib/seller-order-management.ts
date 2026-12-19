@@ -129,7 +129,12 @@ export type SellerOrderContractErrorCode =
   | "INVALID_LINE_TOTAL"
   | "INVALID_SUBTOTAL_MISMATCH"
   | "INVALID_PRODUCT_ID"
-  | "INVALID_QUANTITY";
+  | "INVALID_QUANTITY"
+  | "INVALID_CUSTOMER_STATUS_RESPONSE"
+  | "INVALID_STATUS_HISTORY"
+  | "INVALID_STATUS_EVENT"
+  | "INVALID_STATUS_SEQUENCE"
+  | "INVALID_STATUS_TIMESTAMP";
 
 export class SellerOrderContractError extends Error {
   readonly code: SellerOrderContractErrorCode;
@@ -817,4 +822,131 @@ export function isSellerOrderTransitionAllowed(
   nextStatus: OrderStatus
 ): boolean {
   return canTransitionOrderStatus(currentStatus, nextStatus, "seller");
+}
+
+
+/** Public, data-minimised customer status history response. No customer PII. */
+export type CustomerOrderStatusHistoryEvent = {
+  status: OrderStatus;
+  occurredAt: string;
+};
+
+export type CustomerOrderStatusResponse = {
+  reference: string;
+  status: OrderStatus;
+  history: CustomerOrderStatusHistoryEvent[];
+};
+
+/**
+ * Validate an untrusted customer status response and rebuild a public allow-list.
+ * The endpoint must separately prove possession/ownership, rate-limit lookups,
+ * and enforce backend access controls. This parser is not an authentication
+ * mechanism and intentionally excludes customer details, items, seller data,
+ * internal IDs, delivery location and carrier/ETA fields.
+ */
+export function normalizeCustomerOrderStatusResponse(
+  input: unknown
+): CustomerOrderStatusResponse {
+  if (!isRecord(input)) {
+    throw new SellerOrderContractError(
+      "INVALID_CUSTOMER_STATUS_RESPONSE",
+      "Customer status response must be an object.",
+      "response"
+    );
+  }
+
+  const reference = input.reference;
+  if (
+    typeof reference !== "string" ||
+    !/^[A-Za-z0-9_-]{16,256}$/.test(reference)
+  ) {
+    throw new SellerOrderContractError(
+      "INVALID_OPAQUE_REFERENCE",
+      "Customer status reference must be a bounded high-entropy URL-safe token.",
+      "reference"
+    );
+  }
+
+  if (!isOrderStatus(input.status)) {
+    throw new SellerOrderContractError(
+      "INVALID_STATUS_FILTER",
+      "Customer status must be a known order state.",
+      "status"
+    );
+  }
+
+  if (
+    !Array.isArray(input.history) ||
+    input.history.length < 1 ||
+    input.history.length > ORDER_STATUSES.length
+  ) {
+    throw new SellerOrderContractError(
+      "INVALID_STATUS_HISTORY",
+      `Status history must contain between 1 and ${ORDER_STATUSES.length} events.`,
+      "history"
+    );
+  }
+
+  const history = input.history.map((rawEvent, index): CustomerOrderStatusHistoryEvent => {
+    const field = `history[${index}]`;
+    if (!isRecord(rawEvent) || !isOrderStatus(rawEvent.status)) {
+      throw new SellerOrderContractError(
+        "INVALID_STATUS_EVENT",
+        "Each history event must contain a known status.",
+        field
+      );
+    }
+
+    if (!isExplicitIsoInstant(rawEvent.occurredAt)) {
+      throw new SellerOrderContractError(
+        "INVALID_STATUS_TIMESTAMP",
+        "Each event timestamp must be a valid ISO instant with an explicit timezone.",
+        `${field}.occurredAt`
+      );
+    }
+
+    return {
+      status: rawEvent.status,
+      occurredAt: rawEvent.occurredAt,
+    };
+  });
+
+  if (history[0].status !== "SUBMITTED") {
+    throw new SellerOrderContractError(
+      "INVALID_STATUS_SEQUENCE",
+      "Status history must begin with SUBMITTED.",
+      "history[0].status"
+    );
+  }
+
+  for (let index = 1; index < history.length; index += 1) {
+    const previous = history[index - 1];
+    const current = history[index];
+    const actor = previous.status === "SUBMITTED" ? "system" : "seller";
+    if (
+      Date.parse(current.occurredAt) <= Date.parse(previous.occurredAt) ||
+      !canTransitionOrderStatus(previous.status, current.status, actor)
+    ) {
+      throw new SellerOrderContractError(
+        "INVALID_STATUS_SEQUENCE",
+        "History must follow the approved lifecycle in strictly increasing timestamp order.",
+        `history[${index}]`
+      );
+    }
+  }
+
+  const latest = history[history.length - 1];
+  if (latest.status !== input.status) {
+    throw new SellerOrderContractError(
+      "INVALID_STATUS_SEQUENCE",
+      "The latest history event must match the current status.",
+      "status"
+    );
+  }
+
+  return {
+    reference,
+    status: input.status,
+    history,
+  };
 }
