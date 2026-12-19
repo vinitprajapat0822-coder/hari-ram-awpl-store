@@ -109,6 +109,7 @@ const DEMO_ORDERS: readonly DemoOrder[] = [
 
 const STATUS_FILTERS: Array<{ value: "ALL" | OrderStatus; label: string }> = [
   { value: "ALL", label: "All requests" },
+  { value: "SUBMITTED", label: "Submitted" },
   { value: "RECEIVED", label: "Received" },
   { value: "UNDER_REVIEW", label: "Under review" },
   { value: "ACCEPTED", label: "Accepted" },
