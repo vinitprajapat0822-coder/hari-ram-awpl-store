@@ -11,7 +11,7 @@
 - Customer sign-in uses a browser-side Supabase Auth client when the public project URL/key are configured.
 - The existing customer login is not seller authentication and is not evidence of an administrator role.
 - Phase 2A supplies a pure request payload validator and seller-reviewed status-transition policy. It does not persist orders.
-- The connected `hari-ram-awpl-store` Supabase project is currently `INACTIVE`. Its development/test purpose, owner approval, billing responsibility and region suitability have not been confirmed.
+- The connected `hari-ram-awpl-store` Supabase project now reports `ACTIVE_HEALTHY` (19 December 2026 read-only preflight). It has no application tables, migrations, Edge Functions, development branches or public RLS policies. Its development/test purpose, owner approval, billing responsibility, quota/backup posture and region suitability have not been confirmed.
 - No order API, private order database, seller console or customer order writes are active.
 
 ## 2. P3A scope delivered
