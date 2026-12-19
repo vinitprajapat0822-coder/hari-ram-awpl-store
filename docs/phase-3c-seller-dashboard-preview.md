@@ -12,7 +12,7 @@ Prepare the visual and interaction layer for a future seller-reviewed request qu
 ## 2. Included
 
 - Responsive seller request overview with summary metrics.
-- Read-only synthetic request queue with complete status filters and reference search.
+- Read-only synthetic request queue with filters covering all seven order states and reference search.
 - Synthetic detail panel containing only fabricated product-line examples and subtotal values.
 - Explicit demo-only warning; all sample references are prefixed with `DEMO-`.
 - Page metadata uses `noindex,nofollow`.
@@ -53,18 +53,18 @@ This does not close P3B. Real seller operations remain blocked until the owner, 
 
 ## 7. Validation evidence — 19 December 2026
 
-The exact P3C application/test tree at PR source head `729292da68bf8a1117c9d367340fd0efc4bd968b` was validated by commit `464f97d084fd4452ecda875f31356afe3e9906f2`. The validation commit adds only `docs/phase-3c-validation-ref.md`; no application or test source differs from the PR source head.
+The final P3C application/test source tree at PR source head `bb0d6edb32aca856dbe4219270c25aa94510269d` was validated by commit `d099f30dbf963f2926bca0ed35672f87c7212f86`. The validation commit adds only `docs/phase-3c-validation-ref.md`; no application, component, route or test source differs from the PR source head.
 
-- GitHub Actions run [#50448182645](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50448182645): **success**.
+- GitHub Actions run [#50448613323](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50448613323): **success**.
 - Catalogue audit generation and official image discovery: passed.
 - Product image HTTP/MIME audit: passed.
 - TypeScript, ESLint, production build and static export/basePath checks: passed.
-- Playwright end-to-end and accessibility suite: **77 passed** (including five P3C tests).
+- Playwright end-to-end and accessibility suite: **78 passed** (including all five P3C tests).
 - Mobile Lighthouse: Performance median **98** (98/98/98), Accessibility **100**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1802 ms**.
-- Desktop Lighthouse: Performance **94**, Accessibility **96**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1679 ms**.
+- Desktop Lighthouse: Performance **94**, Accessibility **96**, Best Practices **100**, SEO **100**, CLS **0**, LCP **1636 ms**.
 - Final mobile/desktop Lighthouse threshold gate: passed.
 
-The later PR-tip commit that records this evidence changes documentation only. No UI, application or test files changed after the validated source snapshot.
+This validates the final seven-state filter, seven synthetic sample rows, redacted demo detail panel and responsive layout. The final PR source tree was tested before this evidence section was updated; the only later change on the PR branch is this documentation-only validation record.
 
 This validates a public, static, synthetic-only preview. It does not validate or implement real seller authentication, backend authorisation, database RLS, live order processing or production operations.
 
