@@ -1,7 +1,7 @@
 # Phase 2 — Store routing implementation ledger
 
 **Scope:** verified nearest eligible store foundation  
-**Status:** implementation candidate; final stack validation pending after duplicate-SKU and invalid-metadata hardening  
+**Status:** implementation foundation CI-validated on 19 December 2026; live activation remains owner-blocked  
 **Branch:** `catalogue/phase-2-store-routing`  
 **Parent:** Phase 2B readiness draft PR #35
 
@@ -30,6 +30,17 @@
 - Stable distance ordering for equal-distance stores.
 - Public route renders its truthful not-configured state in English and Hindi.
 - Location permission is not requested while verified store data is absent (button disabled).
+
+## Latest validation evidence — 19 December 2026
+
+Exact source/test head `4c3fa3b85710729cff12d697c0969bc3a393ac8d` passed GitHub Actions run [#50444573857](https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/actions/runs/50444573857).
+
+- TypeScript, ESLint, production build and static export/basePath checks passed.
+- Product image HTTP/MIME audit: 147 unique image URLs checked; 0 failures.
+- Playwright: **67 passed**; browser console errors: 0; HTTP response errors: 0.
+- Mobile Lighthouse: Performance median **98** across 3 samples (96/98/98); Accessibility 100, Best Practices 100, SEO 100; CLS 0; LCP 1,802 ms.
+- Desktop Lighthouse: Performance 93, Accessibility 96, Best Practices 100, SEO 100; CLS 0; LCP 1,705 ms.
+- The commit updating this ledger is documentation-only; no routing code or tests changed after the validated source/test head.
 
 ## Explicit exclusions
 
