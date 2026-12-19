@@ -1,5 +1,6 @@
 import {
   canTransitionOrderStatus,
+  MAX_ORDER_REQUEST_LINES,
   type OrderStatus,
 } from "@/lib/order-workflow";
 
@@ -103,7 +104,17 @@ export type SellerOrderContractErrorCode =
   | "INVALID_REQUEST_ID"
   | "INVALID_VERSION"
   | "INVALID_NEXT_STATUS"
-  | "INVALID_REASON";
+  | "INVALID_REASON"
+  | "INVALID_RESPONSE"
+  | "INVALID_QUEUE_ITEMS"
+  | "INVALID_QUEUE_ITEM"
+  | "INVALID_OPAQUE_REFERENCE"
+  | "INVALID_SUBMITTED_AT"
+  | "INVALID_ITEM_COUNT"
+  | "INVALID_SUBTOTAL"
+  | "INVALID_CURRENCY"
+  | "DUPLICATE_OPAQUE_REFERENCE"
+  | "INVALID_NEXT_CURSOR";
 
 export class SellerOrderContractError extends Error {
   readonly code: SellerOrderContractErrorCode;
@@ -178,6 +189,166 @@ function isExplicitIsoInstant(value: unknown): value is string {
   }
 
   return Number.isFinite(Date.parse(value));
+}
+
+/**
+ * Validate an untrusted seller-queue API response and rebuild a minimal DTO.
+ *
+ * Extra response properties are intentionally discarded so accidental PII,
+ * internal IDs or backend-only fields cannot flow into the seller queue UI.
+ * This is client-side shape validation only; it does not authenticate a seller
+ * or replace backend authorization/RLS.
+ */
+export function normalizeSellerQueuePage(input: unknown): SellerQueuePage {
+  if (!isRecord(input)) {
+    throw new SellerOrderContractError(
+      "INVALID_RESPONSE",
+      "Seller queue response must be an object.",
+      "response"
+    );
+  }
+
+  if (!Array.isArray(input.items) || input.items.length > MAX_SELLER_QUEUE_PAGE_SIZE) {
+    throw new SellerOrderContractError(
+      "INVALID_QUEUE_ITEMS",
+      `Seller queue response must contain an array of at most ${MAX_SELLER_QUEUE_PAGE_SIZE} items.`,
+      "items"
+    );
+  }
+
+  if (!Object.prototype.hasOwnProperty.call(input, "nextCursor")) {
+    throw new SellerOrderContractError(
+      "INVALID_NEXT_CURSOR",
+      "Seller queue response must include nextCursor as a token or null.",
+      "nextCursor"
+    );
+  }
+
+  const nextCursor = input.nextCursor;
+  if (
+    nextCursor !== null &&
+    (
+      typeof nextCursor !== "string" ||
+      nextCursor.trim().length === 0 ||
+      nextCursor.length > 256 ||
+      /[\u0000-\u001f\u007f]/.test(nextCursor)
+    )
+  ) {
+    throw new SellerOrderContractError(
+      "INVALID_NEXT_CURSOR",
+      "nextCursor must be null or a non-empty opaque token of at most 256 characters.",
+      "nextCursor"
+    );
+  }
+
+  const seenReferences = new Set<string>();
+  const items = input.items.map((rawItem, index): SellerOrderQueueItem => {
+    const field = `items[${index}]`;
+    if (!isRecord(rawItem)) {
+      throw new SellerOrderContractError(
+        "INVALID_QUEUE_ITEM",
+        "Each seller queue item must be an object.",
+        field
+      );
+    }
+
+    const opaqueReference = rawItem.opaqueReference;
+    if (
+      typeof opaqueReference !== "string" ||
+      !/^[A-Za-z0-9_-]{16,256}$/.test(opaqueReference)
+    ) {
+      throw new SellerOrderContractError(
+        "INVALID_OPAQUE_REFERENCE",
+        "Queue reference must be a bounded URL-safe opaque token.",
+        `${field}.opaqueReference`
+      );
+    }
+
+    if (seenReferences.has(opaqueReference)) {
+      throw new SellerOrderContractError(
+        "DUPLICATE_OPAQUE_REFERENCE",
+        "A seller queue page cannot contain duplicate references.",
+        `${field}.opaqueReference`
+      );
+    }
+
+    if (!isExplicitIsoInstant(rawItem.submittedAt)) {
+      throw new SellerOrderContractError(
+        "INVALID_SUBMITTED_AT",
+        "submittedAt must be a valid ISO timestamp with an explicit timezone.",
+        `${field}.submittedAt`
+      );
+    }
+
+    if (!isOrderStatus(rawItem.status)) {
+      throw new SellerOrderContractError(
+        "INVALID_STATUS_FILTER",
+        "Queue item status must be a known order state.",
+        `${field}.status`
+      );
+    }
+
+    if (
+      typeof rawItem.itemCount !== "number" ||
+      !Number.isSafeInteger(rawItem.itemCount) ||
+      rawItem.itemCount < 1 ||
+      rawItem.itemCount > MAX_ORDER_REQUEST_LINES
+    ) {
+      throw new SellerOrderContractError(
+        "INVALID_ITEM_COUNT",
+        `itemCount must be a whole number from 1 to ${MAX_ORDER_REQUEST_LINES}.`,
+        `${field}.itemCount`
+      );
+    }
+
+    if (
+      typeof rawItem.subtotalPaise !== "number" ||
+      !Number.isSafeInteger(rawItem.subtotalPaise) ||
+      rawItem.subtotalPaise < 0
+    ) {
+      throw new SellerOrderContractError(
+        "INVALID_SUBTOTAL",
+        "subtotalPaise must be a non-negative safe integer.",
+        `${field}.subtotalPaise`
+      );
+    }
+
+    if (rawItem.currency !== "INR") {
+      throw new SellerOrderContractError(
+        "INVALID_CURRENCY",
+        "Queue item currency must be INR.",
+        `${field}.currency`
+      );
+    }
+
+    if (
+      typeof rawItem.version !== "number" ||
+      !Number.isSafeInteger(rawItem.version) ||
+      rawItem.version < 1
+    ) {
+      throw new SellerOrderContractError(
+        "INVALID_VERSION",
+        "Queue item version must be a positive safe integer.",
+        `${field}.version`
+      );
+    }
+
+    seenReferences.add(opaqueReference);
+    return {
+      opaqueReference,
+      submittedAt: rawItem.submittedAt,
+      status: rawItem.status,
+      itemCount: rawItem.itemCount,
+      subtotalPaise: rawItem.subtotalPaise,
+      currency: "INR",
+      version: rawItem.version,
+    };
+  });
+
+  return {
+    items,
+    nextCursor,
+  };
 }
 
 /** Whitelist query fields and reject broad/ambiguous page requests. */

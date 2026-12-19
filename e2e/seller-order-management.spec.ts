@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 import {
+  normalizeSellerQueuePage,
+  MAX_SELLER_QUEUE_PAGE_SIZE,
   normalizeSellerOrderTransitionCommand,
   normalizeSellerQueueQuery,
   isSellerOrderTransitionAllowed,
@@ -35,6 +37,114 @@ function makeDetail(overrides: Partial<OrderRequestDetailRecord> = {}): OrderReq
     ...overrides,
   };
 }
+
+function makeQueueItem(overrides: Record<string, unknown> = {}) {
+  return {
+    opaqueReference: "cust-ref-9f2a8b7c6d5e4f3a",
+    submittedAt: "2026-12-19T04:00:00.000Z",
+    status: "RECEIVED",
+    itemCount: 2,
+    subtotalPaise: 249900,
+    currency: "INR",
+    version: 3,
+    ...overrides,
+  };
+}
+
+test("seller queue response rebuilds a minimal DTO and drops unexpected PII fields", () => {
+  const payload = normalizeSellerQueuePage({
+    items: [
+      makeQueueItem({
+        id: "internal-db-id",
+        customer: {
+          name: "Sensitive Synthetic Name",
+          phone: "+910000000000",
+          address: "Synthetic Private Address",
+        },
+        sellerEmail: "private@example.invalid",
+        accessToken: "must-not-propagate",
+      }),
+    ],
+    nextCursor: "opaque-next-page-token",
+    debug: { serverTrace: "must-not-propagate" },
+  });
+
+  expect(payload).toEqual({
+    items: [{
+      opaqueReference: "cust-ref-9f2a8b7c6d5e4f3a",
+      submittedAt: "2026-12-19T04:00:00.000Z",
+      status: "RECEIVED",
+      itemCount: 2,
+      subtotalPaise: 249900,
+      currency: "INR",
+      version: 3,
+    }],
+    nextCursor: "opaque-next-page-token",
+  });
+  const serialized = JSON.stringify(payload);
+  expect(serialized).not.toContain("Sensitive Synthetic Name");
+  expect(serialized).not.toContain("+910000000000");
+  expect(serialized).not.toContain("Synthetic Private Address");
+  expect(serialized).not.toContain("private@example.invalid");
+  expect(serialized).not.toContain("accessToken");
+  expect(serialized).not.toContain("internal-db-id");
+});
+
+test("seller queue response accepts an empty terminal page", () => {
+  expect(normalizeSellerQueuePage({ items: [], nextCursor: null })).toEqual({
+    items: [],
+    nextCursor: null,
+  });
+});
+
+test("seller queue response rejects invalid envelopes and cursors", () => {
+  expect(() => normalizeSellerQueuePage(null)).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerQueuePage({ items: [] })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerQueuePage({
+    items: [],
+    nextCursor: "x".repeat(257),
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerQueuePage({
+    items: [],
+    nextCursor: "invalid\ncursor",
+  })).toThrow(SellerOrderContractError);
+  expect(() => normalizeSellerQueuePage({
+    items: Array.from({ length: MAX_SELLER_QUEUE_PAGE_SIZE + 1 }, () => makeQueueItem()),
+    nextCursor: null,
+  })).toThrow(SellerOrderContractError);
+});
+
+test("seller queue response rejects malformed rows and unsafe numeric values", () => {
+  const invalidRows = [
+    makeQueueItem({ opaqueReference: "too-short" }),
+    makeQueueItem({ opaqueReference: "contains space in reference" }),
+    makeQueueItem({ submittedAt: "2026-02-30T00:00:00Z" }),
+    makeQueueItem({ status: "OWNER" }),
+    makeQueueItem({ itemCount: 0 }),
+    makeQueueItem({ itemCount: MAX_SELLER_QUEUE_PAGE_SIZE + 1 }),
+    makeQueueItem({ itemCount: 1.5 }),
+    makeQueueItem({ subtotalPaise: -1 }),
+    makeQueueItem({ subtotalPaise: 1.25 }),
+    makeQueueItem({ subtotalPaise: Number.MAX_SAFE_INTEGER + 1 }),
+    makeQueueItem({ currency: "USD" }),
+    makeQueueItem({ version: 0 }),
+    makeQueueItem({ version: 1.5 }),
+  ];
+
+  for (const item of invalidRows) {
+    expect(() => normalizeSellerQueuePage({
+      items: [item],
+      nextCursor: null,
+    })).toThrow(SellerOrderContractError);
+  }
+});
+
+test("seller queue response rejects duplicate opaque references", () => {
+  expect(() => normalizeSellerQueuePage({
+    items: [makeQueueItem(), makeQueueItem()],
+    nextCursor: null,
+  })).toThrow(SellerOrderContractError);
+});
 
 test("seller queue projection redacts contact details and internal database ID", () => {
   const detail = makeDetail();
