@@ -233,7 +233,7 @@ export function evaluateStoreEligibility(
     return { eligible: false, reason: "STOCK_STALE", distanceKm };
   }
 
-  const hasAllRequestedStock = [...requestedQuantities].every(([productId, quantity]) => {
+  const hasAllRequestedStock = Array.from(requestedQuantities.entries()).every(([productId, quantity]) => {
     const available = store.availableStockByProductId[productId];
     return Number.isSafeInteger(available) && available >= quantity;
   });
