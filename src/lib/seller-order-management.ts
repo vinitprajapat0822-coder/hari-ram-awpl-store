@@ -127,7 +127,9 @@ export type SellerOrderContractErrorCode =
   | "INVALID_PACK_SIZE"
   | "INVALID_UNIT_PRICE"
   | "INVALID_LINE_TOTAL"
-  | "INVALID_SUBTOTAL_MISMATCH";
+  | "INVALID_SUBTOTAL_MISMATCH"
+  | "INVALID_PRODUCT_ID"
+  | "INVALID_QUANTITY";
 
 export class SellerOrderContractError extends Error {
   readonly code: SellerOrderContractErrorCode;
