@@ -394,7 +394,7 @@ export function normalizeSellerOrderDetailRecord(input: unknown): OrderRequestDe
     ) {
       throw new SellerOrderContractError(
         code,
-        \`\${field} must be text of at most \${maximumLength} characters without control characters.\`,
+        `${field} must be text of at most ${maximumLength} characters without control characters.`,
         field
       );
     }
@@ -402,7 +402,7 @@ export function normalizeSellerOrderDetailRecord(input: unknown): OrderRequestDe
     if (!normalized) {
       throw new SellerOrderContractError(
         code,
-        \`\${field} is required.\`,
+        `${field} is required.`,
         field
       );
     }
@@ -484,14 +484,14 @@ export function normalizeSellerOrderDetailRecord(input: unknown): OrderRequestDe
   ) {
     throw new SellerOrderContractError(
       "INVALID_DETAIL_ITEMS",
-      \`Detail must contain between 1 and \${MAX_ORDER_REQUEST_LINES} item lines.\`,
+      `Detail must contain between 1 and ${MAX_ORDER_REQUEST_LINES} item lines.`,
       "items"
     );
   }
 
   let computedSubtotal = 0;
   const items = input.items.map((rawItem, index): OrderRequestLineSnapshot => {
-    const field = \`items[\${index}]\`;
+    const field = `items[${index}]`;
     if (!isRecord(rawItem)) {
       throw new SellerOrderContractError(
         "INVALID_DETAIL_ITEM",
@@ -508,7 +508,7 @@ export function normalizeSellerOrderDetailRecord(input: unknown): OrderRequestDe
       throw new SellerOrderContractError(
         "INVALID_PRODUCT_ID",
         "Detail productId must be a valid catalogue identifier.",
-        \`\${field}.productId\`
+        `${field}.productId`
       );
     }
 
@@ -516,13 +516,13 @@ export function normalizeSellerOrderDetailRecord(input: unknown): OrderRequestDe
       rawItem.productName,
       180,
       "INVALID_DETAIL_ITEM",
-      \`\${field}.productName\`
+      `${field}.productName`
     );
     const packSize = normalizeText(
       rawItem.packSize,
       80,
       "INVALID_PACK_SIZE",
-      \`\${field}.packSize\`
+      `${field}.packSize`
     );
 
     if (
@@ -533,8 +533,8 @@ export function normalizeSellerOrderDetailRecord(input: unknown): OrderRequestDe
     ) {
       throw new SellerOrderContractError(
         "INVALID_QUANTITY",
-        \`Quantity must be a whole number from 1 to \${MAX_ORDER_REQUEST_QUANTITY}.\`,
-        \`\${field}.quantity\`
+        `Quantity must be a whole number from 1 to ${MAX_ORDER_REQUEST_QUANTITY}.`,
+        `${field}.quantity`
       );
     }
 
@@ -546,7 +546,7 @@ export function normalizeSellerOrderDetailRecord(input: unknown): OrderRequestDe
       throw new SellerOrderContractError(
         "INVALID_UNIT_PRICE",
         "unitMrpPaise must be a non-negative safe integer.",
-        \`\${field}.unitMrpPaise\`
+        `${field}.unitMrpPaise`
       );
     }
 
@@ -560,7 +560,7 @@ export function normalizeSellerOrderDetailRecord(input: unknown): OrderRequestDe
       throw new SellerOrderContractError(
         "INVALID_LINE_TOTAL",
         "lineTotalPaise must equal unitMrpPaise multiplied by quantity.",
-        \`\${field}.lineTotalPaise\`
+        `${field}.lineTotalPaise`
       );
     }
 
