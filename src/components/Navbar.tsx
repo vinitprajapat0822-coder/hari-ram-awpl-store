@@ -29,7 +29,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const cartCount = useStore((state) => state.getCartCount());
   const wishlistCount = useStore((state) => state.wishlistIds.length);
-  const { lang, setLang, t } = useLanguage();
+  const { lang, setLang, t, formatNumber } = useLanguage();
   const [activeHash, setActiveHash] = useState("");
   const dockRef = useRef<HTMLElement | null>(null);
   const dockCacheRef = useRef<DockCacheEntry[]>([]);
@@ -140,7 +140,7 @@ export default function Navbar() {
                     {t(item.key)}
                     {item.href === "/cart" && cartCount > 0 && (
                       <span className="ml-1 rounded-full bg-teal-200 px-1.5 py-0.5 text-[9px] font-extrabold text-slate-950">
-                        {cartCount > 99 ? "99+" : cartCount}
+                        {cartCount > 99 ? formatNumber(99) + "+" : formatNumber(cartCount)}
                       </span>
                     )}
                   </Link>
@@ -150,9 +150,9 @@ export default function Navbar() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <Link href="/wishlist/" prefetch={false} aria-label={t("wishlist") + " (" + wishlistCount + ")"} title={t("wishlist")} className="header-search-link focus-visible:amber relative">
+            <Link href="/wishlist/" prefetch={false} aria-label={t("wishlist") + " (" + formatNumber(wishlistCount) + ")"} title={t("wishlist")} className="header-search-link focus-visible:amber relative">
               <Heart size={17} aria-hidden="true" />
-              {wishlistCount > 0 && <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-teal-200 px-1 text-[9px] font-extrabold text-slate-950">{wishlistCount > 99 ? "99+" : wishlistCount}</span>}
+              {wishlistCount > 0 && <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-teal-200 px-1 text-[9px] font-extrabold text-slate-950">{wishlistCount > 99 ? formatNumber(99) + "+" : formatNumber(wishlistCount)}</span>}
               <span className="hidden sm:inline">{t("wishlist")}</span>
             </Link>
             <Link href="/#catalogue" prefetch={false} onClick={() => handleNavigation("/#catalogue")} className="header-search-link focus-visible:amber" aria-label={t("searchCatalogue")}>
@@ -188,7 +188,7 @@ export default function Navbar() {
                     <Icon size={19} strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
                     {item.href === "/cart" && cartCount > 0 && (
                       <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-teal-200 px-1 text-[9px] font-extrabold text-slate-950">
-                        {cartCount > 99 ? "99+" : cartCount}
+                        {cartCount > 99 ? formatNumber(99) + "+" : formatNumber(cartCount)}
                       </span>
                     )}
                   </span>
