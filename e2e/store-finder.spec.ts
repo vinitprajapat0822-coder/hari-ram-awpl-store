@@ -213,6 +213,57 @@ test("eligible stores are sorted by distance and then stable store ID", () => {
   ]);
 });
 
+test("stock snapshots require an explicit timezone and cannot be future-dated", () => {
+  const request = [{ productId: "test-product-a", quantity: 1 }];
+
+  for (const stockVerifiedAt of [
+    "2026-12-18T04:55:00",
+    "2026-12-18T05:30:00.000Z",
+  ]) {
+    const result = evaluateStoreEligibility(
+      makeStore({ stockVerifiedAt }),
+      customer,
+      request,
+      now,
+      policy
+    );
+    expect(result).toMatchObject({
+      eligible: false,
+      reason: "STOCK_TIMESTAMP_INVALID",
+    });
+  }
+});
+
+test("missing runtime opening-hours or inventory objects fail closed", () => {
+  const request = [{ productId: "test-product-a", quantity: 1 }];
+
+  const missingHours = evaluateStoreEligibility(
+    makeStore({ openingHours: undefined as unknown as StoreRoutingRecord["openingHours"] }),
+    customer,
+    request,
+    now,
+    policy
+  );
+  expect(missingHours).toMatchObject({
+    eligible: false,
+    reason: "CLOSED",
+  });
+
+  const missingInventory = evaluateStoreEligibility(
+    makeStore({
+      availableStockByProductId: undefined as unknown as Readonly<Record<string, number>>,
+    }),
+    customer,
+    request,
+    now,
+    policy
+  );
+  expect(missingInventory).toMatchObject({
+    eligible: false,
+    reason: "INSUFFICIENT_STOCK",
+  });
+});
+
 test("store finder route explains why live nearest-store results are unavailable", async ({ page }) => {
   await page.goto("stores/");
   await expect(page.getByRole("heading", { name: "Find an eligible store" })).toBeVisible();
