@@ -1,6 +1,6 @@
 # Phase 2B readiness gate — seller-reviewed order requests
 
-**As-of date:** 18 December 2026  
+**As-of date:** 19 December 2026  
 **Status:** PREPARATORY DOCUMENTATION ONLY — Phase 2B is blocked  
 **Stack position:** Documentation-only follow-up to PR #33 (Phase 2A)  
 **Production effect:** None. This document does not create or enable an order API, database schema, Supabase migration, Edge Function, seller dashboard, customer-data write, or production deployment.
@@ -47,15 +47,13 @@ Before the effective date, prepare a clause-by-clause applicability matrix that 
 
 ### 3.2 Digital Personal Data Protection Act, 2023 — staged commencement
 
-The Central Government's commencement notification dated **13 November 2025** uses a staged timeline. As reflected in that notification:
+The Central Government's commencement notification dated **13 November 2025** uses a staged timeline. As of **19 December 2026**, the notification's one-year tranche — Sections 6(9) and 27(1)(d) — reached its commencement date on **13 November 2026**. The larger group of operational provisions, including Sections 3–17 and most of the remaining substantive provisions listed in the notification, is scheduled to commence eighteen months after publication — **13 May 2027**. Certain institutional and enabling provisions commenced on publication.
 
-- Certain institutional and enabling provisions commenced on publication.
-- Sections 6(9) and 27(1)(d) were scheduled to commence one year after publication — **13 November 2026**.
-- The larger group of operational provisions, including Sections 3–17 and most of the remaining substantive provisions listed in the notification, was scheduled to commence eighteen months after publication — **13 May 2027**.
+This is a date-based reading of the published commencement notification, not a determination of how any provision applies to this business. Confirm the current law and any later instruments with qualified counsel before launch.
 
 Do not state that the whole Act became operative at once in November 2025 or November 2026. Before collecting data through a new order flow, counsel must confirm the provisions and Rules actually in force on the launch date, including any later corrigenda, notifications and applicable transitional requirements.
 
-The Digital Personal Data Protection Rules, 2025 also use staged commencement. The MeitY publication page records publication on 14 November 2025: Rules 1, 2 and 17–21 commenced on publication; Rule 4 was scheduled one year later (**14 November 2026**); and Rules 3, 5–16, 22 and 23 were scheduled eighteen months later (**14 May 2027**). Review the 16 December 2025 corrigendum and any later instruments before relying on this schedule.
+The Digital Personal Data Protection Rules, 2025 also use staged commencement. The MeitY publication page records publication on 14 November 2025: Rules 1, 2 and 17–21 commenced on publication; Rule 4 reached its one-year commencement date on **14 November 2026**; and Rules 3, 5–16, 22 and 23 are scheduled to commence eighteen months after publication (**14 May 2027**). Review the 16 December 2025 corrigendum and any later instruments before relying on this schedule.
 
 Design the future system to support clear notices, purpose limitation, data minimisation, secure handling, controlled processor/third-party sharing, retention and deletion workflows, user requests/withdrawal where applicable, and auditable incident handling. These are design controls to prepare for the applicable regime; this document does not certify that the current static site or any future provider configuration is compliant.
 
@@ -82,7 +80,9 @@ Official starting point:
 
 ## 4. Dedicated backend environment and security-design gate
 
-Before writing a migration or deploying a function, the project owner must explicitly approve and provision a **dedicated development/test Supabase project**. Record the project owner, region, billing responsibility, access method, backup/restore arrangement, retention/deletion approach and incident contact. Do not use production customer data for testing. Use synthetic fixtures only.
+Before writing a migration or deploying a function, the project owner must explicitly approve and make available an **active, dedicated development/test Supabase project**. Record the project owner, region, billing responsibility, access method, backup/restore arrangement, retention/deletion approach and incident contact. Do not use production customer data for testing. Use synthetic fixtures only.
+
+**Environment discovery — 19 December 2026:** the connected Supabase account lists a project named `hari-ram-awpl-store` in region `ap-northeast-1`, but `get_project` reports its status as **INACTIVE**. The project API returned no Edge Functions and no development branches; the migration-list request timed out. This does not establish whether the project is intended for development or production, whether its region is appropriate, or who approved its use. No SQL, migration, deployment, restore, branch creation, or project-state mutation was performed. Treat this project only as a candidate until the owner confirms its purpose, cost/billing responsibility, region, and explicit authorization; database work must wait until it reports `ACTIVE_HEALTHY` and the owner has approved the environment.
 
 The backend design must be reviewed and approved before implementation. At minimum:
 
@@ -137,7 +137,8 @@ A passing unit or Playwright suite alone is not proof of database security. The 
 | Phase 1 Hindi product descriptions and English product names | Implemented in stack; combined snapshot passed | PR #32; branch is 3 commits behind PR #31 and needs sync + its own target-branch validation |
 | Phase 2A request contract and pure state policy | Implemented in stack; combined snapshot passed | PR #33; branch is 3 commits behind PR #32 and needs sync + its own target-branch validation |
 | Combined Phase 0–2A validation | Passed | PR #34; run #50326831706 (pull-request event) on commit `979f9ccf2ddb236eb829378a6d7dc2c2fbd59fdb`; PR #34 reports 56 Playwright tests and Lighthouse gates passed |
-| Phase 2B readiness requirements | Documented here | Owner evidence, legal applicability review and dedicated test project remain blocked |
+| Phase 2B readiness requirements | Documented here; legal dates rechecked 19 Dec 2026 | Owner evidence and legal applicability review remain blocked; candidate Supabase project is INACTIVE and not approved for use |
+| Supabase development/test environment | Candidate found, not ready | `hari-ram-awpl-store` project is INACTIVE; confirm owner, purpose, region and billing; restore/reactivate only after explicit approval, then verify `ACTIVE_HEALTHY` and backup/security posture |
 | Backend schema, migration, Edge Function/API, seller dashboard | Not started | Do not implement until Sections 2–4 are approved |
 | Live customer-data writes or production deployment | Not performed | Explicitly out of scope for this PR |
 
