@@ -4,19 +4,20 @@ import { useState } from "react";
 import Image from "next/image";
 import type { Product } from "@/data/products";
 import { useLanguage } from "@/i18n/useLanguage";
+import { formatPackSize } from "@/lib/utils";
 
 function initialsFor(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
   return words.slice(0, 2).map((word) => word.charAt(0)).join("").toUpperCase() || "AW";
 }
 
-type Props = { product: Product; showAttribution?: boolean };
+type Props = { product: Product; showAttribution?: boolean; priority?: boolean };
 
-export default function ProductArtwork({ product }: Props) {
+export default function ProductArtwork({ product, priority = false }: Props) {
   const [imageFailed, setImageFailed] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const { lang, categoryLabel } = useLanguage();
-  const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+  const productName = product.name;
   const hasProductImage = Boolean(product.image) && product.imageStatus !== "MISSING" && product.imageStatus !== "MISMATCH" && !imageFailed;
 
   return (
@@ -34,6 +35,7 @@ export default function ProductArtwork({ product }: Props) {
             width={600}
             height={600}
             unoptimized
+            loading={priority ? "eager" : "lazy"}
             sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 240px"
             className={"product-artwork__image" + (imageLoaded ? " is-loaded" : "")}
             onLoad={() => setImageLoaded(true)}
@@ -46,7 +48,7 @@ export default function ProductArtwork({ product }: Props) {
           ? (imageFailed ? "छवि उपलब्ध नहीं" : product.imageStatus === "VERIFIED" ? "उत्पाद/पैक का मिलान सत्यापित" : product.image ? "छवि का मिलान समीक्षा में" : "उत्पाद छवि उपलब्ध नहीं")
           : (imageFailed ? "Image unavailable" : product.imageStatus === "MISMATCH" ? "Image/pack mismatch — hidden pending replacement" : product.imageStatus === "VERIFIED" ? "SKU/pack match verified" : product.image ? "Image match pending review" : "No product image")}
       </span>
-      <span className="product-artwork__pack">{lang === "hi" ? "पैक आकार" : "Pack size"}: {product.qty || "—"}</span>
+      <span className="product-artwork__pack">{lang === "hi" ? "पैक आकार" : "Pack size"}: {formatPackSize(product.qty, lang) || "—"}</span>
     </div>
   );
 }

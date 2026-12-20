@@ -1487,7 +1487,8 @@ input, textarea, select { border-radius: var(--radius-input); }
   outline-offset: 2px !important;
 }
 
-body { font-family: var(--font-inter), var(--font-devanagari), sans-serif; }
+body { font-family: var(--font-inter), sans-serif; }
+html[lang="hi"] body { font-family: var(--font-inter), var(--font-devanagari), sans-serif; }
 
 
 /* Final storefront performance and accessibility overrides. */
@@ -1589,4 +1590,17 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+
+/* Give product actions adequate room on compact phones. */
+.storefront-product-grid { grid-template-columns: minmax(0, 1fr) !important; }
+@media (min-width: 420px) {
+  .storefront-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 600px) {
+  .storefront-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 1024px) {
+  .storefront-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }
