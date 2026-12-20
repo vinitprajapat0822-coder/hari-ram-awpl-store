@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 const SITE_URL = "https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const informationalRoutes = ["", "about/", "privacy/", "product-disclaimer/"];
+  const informationalRoutes = ["", "about/", "privacy/", "product-disclaimer/", "stores/"];
   const pages: MetadataRoute.Sitemap = informationalRoutes.map((route) => ({
     url: SITE_URL + "/" + route,
     changeFrequency: route === "" ? "weekly" : "monthly",
