@@ -116,6 +116,8 @@ test("rejects malformed references, snapshot versions and timestamps", () => {
   expect(() => evaluateInventorySnapshot(makeSnapshot({ observedAt: "not-a-date" }))).toThrow(InventorySnapshotValidationError);
   expect(() => evaluateInventorySnapshot(makeSnapshot({ observedAt: "2026-02-30T09:55:00.000Z" }))).toThrow(InventorySnapshotValidationError);
   expect(() => evaluateInventorySnapshot(makeSnapshot({ observedAt: "2026-12-20T09:55:00+15:00" }))).toThrow(InventorySnapshotValidationError);
+  expect(() => evaluateInventorySnapshot(makeSnapshot({ observedAt: "2023-02-29T09:55:00.000Z" }))).toThrow(InventorySnapshotValidationError);
+  expect(() => evaluateInventorySnapshot(makeSnapshot({ observedAt: "2024-02-29T09:55:00.000Z" }))).not.toThrow();
 });
 
 test("rejects a future observation timestamp", () => {
