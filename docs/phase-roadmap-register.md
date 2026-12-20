@@ -20,17 +20,19 @@
 | 12 | P3G — Seller detail response contract | PR #47 | Exact defined CI slice passed |
 | 13 | P3H — Customer status response contract | PR #51 | Implementation and exact application/test-tree CI passed; draft pending release review |
 | 14 | P3I — Customer lookup security contract | PR #53 | Design contract complete; validation mirror CI run #50577726915 passed on an application/test tree identical to PR #53 (only one validation-marker document differs); product PR remains draft/unmerged |
-| 15 | P3J — Tracking credential lifecycle and customer recovery contract | This PR | Documentation-only contract drafted; review and CI pending; no operational credential/recovery flow |
+| 15 | P3J — Tracking credential lifecycle and customer recovery contract | PR #55 | Documentation/design contract complete; exact-tree validation mirror CI run #50579568059 passed; product PR remains draft/unmerged |
+| 16 | P3K — Customer notification, consent and delivery contract | This PR | Documentation-only contract drafted; CI and human approvals pending; WhatsApp automation explicitly blocked pending G1 eligibility classification |
 
 ## Current count
 
-**15 phase labels are now defined through P3J.** This is the current defined-phase count, not a final project total. The repository still has no approved master roadmap that defines the final phase or number of phases after P3J. Any P3K/P4+ scope must be added only after its objective, dependencies and acceptance criteria are agreed.
+**16 phase labels are now defined through P3K.** This is the current defined-phase count, not a final project total. The repository still has no approved master roadmap that defines the final phase or number of phases after P3K. Any P3L/P4+ scope must be added only after its objective, dependencies and acceptance criteria are agreed.
 
 ## Release and dependency rules
 
 - P2B and P3B remain blocked until named business/legal, environment/operations and security approvals are evidence-backed.
+- WhatsApp Business messaging remains blocked until G1 classifies the actual business model, each product category, territory, recipient age and permitted messaging channel against current Meta policy. No workaround for prohibited business models or products is permitted.
 - ACTIVE_HEALTHY is a project-health state; it is not authorization to use the project as a test or production environment.
 - PRs remain draft/unmerged until the full approved product stack is reconciled, exact-head checks pass, and the owner authorizes the release.
 - Validation-only PRs are evidence mirrors and must never be merged.
-- No customer data, production order flow, public tracking or privileged backend may be enabled by documentation-only phases.
-- P3I and P3J are security design contracts, not live customer tracking or recovery features.
+- No customer data, production order flow, public tracking, outbound messaging or privileged backend may be enabled by documentation-only phases.
+- P3I, P3J and P3K are security/privacy design contracts, not live customer tracking, recovery or notification features.
