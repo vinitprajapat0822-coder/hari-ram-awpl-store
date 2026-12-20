@@ -4,6 +4,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Product } from "@/data/products";
 import { storefrontConfig } from "@/data/storefront-config";
+import { formatPrice, type PriceLocale } from "@/lib/utils";
 
 export type CartItem = { product: Product; quantity: number };
 export type UserDetails = { name: string; phone: string; address: string };
@@ -156,26 +157,56 @@ export const useStore = create<StoreState>()(
   )
 );
 
-export function generateWhatsAppMessage(cart: CartItem[], user: UserDetails, total: number) {
+export function generateWhatsAppMessage(
+  cart: CartItem[],
+  user: UserDetails,
+  total: number,
+  locale: PriceLocale = "en",
+) {
+  const isHindi = locale === "hi";
+  const numberLocale = isHindi ? "hi-IN" : "en-IN";
+  const numberFormatter = new Intl.NumberFormat(numberLocale);
   const lines: string[] = [];
-  lines.push("*Hari Ram AWPL Store - New Order*");
+
+  lines.push(isHindi
+    ? "*Hari Ram AWPL Store - उत्पाद पूछताछ*"
+    : "*Hari Ram AWPL Store - Product Enquiry*");
   lines.push("");
+  lines.push(isHindi ? "*उत्पाद विवरण*" : "*Product details*");
+
   cart.forEach((item, index) => {
+    const productName = isHindi && item.product.nameHi
+      ? item.product.nameHi
+      : item.product.name;
+    const packSize = item.product.qty || (isHindi ? "उल्लेखित नहीं" : "Not listed");
     const lineTotal = item.product.mrp * item.quantity;
-    lines.push(`${index + 1}. ${item.product.name} (${item.product.qty}) × ${item.quantity} = ₹${lineTotal.toLocaleString("en-IN")}`);
+
+    lines.push(`${numberFormatter.format(index + 1)}. ${productName}`);
+    lines.push(`   ${isHindi ? "पैक आकार" : "Pack size"}: ${packSize}`);
+    lines.push(`   ${isHindi ? "मात्रा" : "Quantity"}: ${numberFormatter.format(item.quantity)}`);
+    lines.push(`   ${isHindi ? "कुल" : "Line total"}: ${formatPrice(lineTotal, locale)}`);
   });
+
   lines.push("");
-  lines.push(`*Total (MRP):* ₹${total.toLocaleString("en-IN")}`);
+  lines.push(isHindi
+    ? `*कुल (एमआरपी):* ${formatPrice(total, locale)}`
+    : `*Total (MRP):* ${formatPrice(total, locale)}`);
   lines.push("");
-  lines.push("*Customer Details*");
-  lines.push(`Name: ${user.name || "Not provided"}`);
-  lines.push(`Phone: ${user.phone || "Not provided"}`);
-  lines.push(`Address: ${user.address || "Not provided"}`);
+  lines.push(isHindi ? "*ग्राहक का विवरण*" : "*Customer details*");
+  lines.push(`${isHindi ? "नाम" : "Name"}: ${user.name || (isHindi ? "उपलब्ध नहीं" : "Not provided")}`);
+  lines.push(`${isHindi ? "फ़ोन" : "Phone"}: ${user.phone || (isHindi ? "उपलब्ध नहीं" : "Not provided")}`);
+  lines.push(`${isHindi ? "पता" : "Address"}: ${user.address || (isHindi ? "उपलब्ध नहीं" : "Not provided")}`);
   lines.push("");
-  lines.push("Please confirm stock, current MRP and delivery before accepting the order.");
+  lines.push(isHindi
+    ? "ऑर्डर स्वीकार करने से पहले कृपया स्टॉक, वर्तमान एमआरपी और डिलीवरी की पुष्टि करें।"
+    : "Please confirm stock, current MRP and delivery before accepting an order.");
+  lines.push("");
+  lines.push(isHindi
+    ? "नोट: यह केवल एक पूछताछ है, ऑर्डर की स्वीकृति नहीं।"
+    : "Note: This is an enquiry only, not order acceptance.");
+
   return lines.join("\n");
 }
-
 export function getWhatsAppUrl(message: string) {
   const phone = storefrontConfig.whatsapp.number;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
