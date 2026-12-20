@@ -116,3 +116,32 @@ html:not([data-lg-scrolling]) .lg-glass.lg-glass--host[data-lg-refract]:not([dat
     saturate(var(--lg-saturate))
     brightness(var(--lg-brightness));
 }
+
+
+/* Keep the glass language on compact devices without the expensive refraction pass. */
+@media (max-width: 767px) {
+  html:not([data-lg-scrolling]) .lg-glass[data-lg-refract]:not([data-lg-offscreen]) {
+    filter: none;
+  }
+
+  html:not([data-lg-scrolling]) .lg-glass.lg-glass--host[data-lg-refract]:not([data-lg-offscreen])::before {
+    filter: none;
+    -webkit-backdrop-filter: blur(12px) saturate(1.12);
+    backdrop-filter: blur(12px) saturate(1.12);
+  }
+
+  .mobile-dock {
+    -webkit-backdrop-filter: blur(14px) saturate(1.12);
+    backdrop-filter: blur(14px) saturate(1.12);
+  }
+
+  .featured-glass-shell::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .storefront-hero__glow {
+    filter: none;
+    opacity: .42;
+  }
+}
