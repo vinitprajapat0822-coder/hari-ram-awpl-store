@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/i18n/useLanguage";
+import Navbar from "@/components/Navbar";
 
 type StaticInfoKind = "about" | "privacy" | "product";
 
@@ -9,7 +10,9 @@ export default function StaticInfoPage({ kind }: { kind: StaticInfoKind }) {
   const { t } = useLanguage();
 
   return (
-    <main className="mx-auto min-h-[65vh] max-w-3xl px-4 pb-16 pt-10 sm:px-6">
+    <>
+      <Navbar />
+      <main className="mx-auto min-h-[65vh] max-w-3xl px-4 pb-16 pt-10 sm:px-6">
       <Link href="/" className="text-xs font-semibold text-teal-100/70 hover:text-teal-50">
         {t("pageBackToCatalogue")}
       </Link>
@@ -62,6 +65,7 @@ export default function StaticInfoPage({ kind }: { kind: StaticInfoKind }) {
           </>
         )}
       </section>
-    </main>
+      </main>
+    </>
   );
 }
