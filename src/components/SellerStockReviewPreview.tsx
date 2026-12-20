@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -103,14 +103,11 @@ export default function SellerStockReviewPreview() {
     availability: availability[`${selectedReference}:${line.productId}`] ?? "UNCHECKED",
   }));
 
-  const evaluation = useMemo(
-    () => evaluateSellerStockReview({
-      currentStatus: "UNDER_REVIEW",
-      items: reviewItems,
-      packLabelAndMrpVerified,
-    }),
-    [selectedReference, availability, packLabelAndMrpVerified]
-  );
+  const evaluation = evaluateSellerStockReview({
+    currentStatus: "UNDER_REVIEW",
+    items: reviewItems,
+    packLabelAndMrpVerified,
+  });
 
   function updateAvailability(productId: string, next: StockAvailability) {
     setAvailability((current) => ({
