@@ -23,7 +23,7 @@
 | 15 | P3J — Tracking credential lifecycle and customer recovery contract | PR #55 | Documentation/design contract complete; exact-tree validation mirror CI run #50579568059 passed; product PR remains draft/unmerged |
 | 16 | P3K — Customer notification, consent and delivery contract | PR #57 | Documentation-only contract complete; exact-tree validation mirror CI run #50580071551 passed; product PR remains draft/unmerged; WhatsApp eligibility still requires G1 classification |
 | 17 | P3L — Seller stock confirmation and order-decision preview | PR #59 | Pure decision policy and synthetic preview validated by exact-head workflow #50581055769 and updated-head run #50581511016; product PR remains draft/unmerged; no live inventory or order updates |
-| 18 | P3M — Inventory snapshot and atomic reservation contract | This PR | Pure ATP evaluator, freshness validation, concurrency/reservation design and tests added; exact-head CI pending; no inventory provider or reservation writes |
+| 18 | P3M — Inventory snapshot and atomic reservation contract | PR #61 | Pure ATP evaluator, freshness validation, concurrency/reservation design and tests passed exact-head workflow #50582139102; draft/unmerged; no inventory provider or reservation writes |
 
 ## Current count
 
