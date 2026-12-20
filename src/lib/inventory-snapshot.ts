@@ -111,7 +111,10 @@ function parseZonedInstant(value: unknown): number | null {
     return null;
   }
 
-  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  // setUTCFullYear avoids Date.UTC's special 1900 offset for years 0–99.
+  const calendarDate = new Date(0);
+  calendarDate.setUTCFullYear(year, month, 0);
+  const daysInMonth = calendarDate.getUTCDate();
   if (day < 1 || day > daysInMonth) {
     return null;
   }
