@@ -22,7 +22,7 @@
 | 14 | P3I — Customer lookup security contract | PR #53 | Design contract complete; validation mirror CI run #50577726915 passed on an application/test tree identical to PR #53 (only one validation-marker document differs); product PR remains draft/unmerged |
 | 15 | P3J — Tracking credential lifecycle and customer recovery contract | PR #55 | Documentation/design contract complete; exact-tree validation mirror CI run #50579568059 passed; product PR remains draft/unmerged |
 | 16 | P3K — Customer notification, consent and delivery contract | PR #57 | Documentation-only contract complete; exact-tree validation mirror CI run #50580071551 passed; product PR remains draft/unmerged; WhatsApp eligibility still requires G1 classification |
-| 17 | P3L — Seller stock confirmation and order-decision preview | This PR | Pure decision policy, synthetic interactive preview and acceptance tests added; exact-head CI pending; no live inventory or order updates |
+| 17 | P3L — Seller stock confirmation and order-decision preview | PR #59 | Pure decision policy, synthetic interactive preview and acceptance tests validated by exact-tree workflow #50581055769; product PR remains draft/unmerged; no live inventory or order updates |
 
 ## Current count
 
