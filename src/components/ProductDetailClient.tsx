@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import ProductArtwork from "@/components/ProductArtwork";
 import GlassCard from "@/components/GlassCard";
 import type { Product } from "@/data/products";
-import { formatPrice } from "@/lib/utils";
+import { formatPackSize, formatPrice } from "@/lib/utils";
 import { getWhatsAppUrl, useStore } from "@/store/useStore";
 import {
   ArrowLeft,
@@ -38,7 +38,7 @@ function displayDate(value: string | null | undefined, lang: "en" | "hi"): strin
 export default function ProductDetailClient({ product }: Props) {
   const addToCart = useStore((state) => state.addToCart);
   const { lang, t, categoryLabel } = useLanguage();
-  const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+  const productName = product.name;
   const productDescription = lang === "hi" && product.descriptionHi ? product.descriptionHi : product.description;
   const productCategory = product.category.trim().toLowerCase() === "apparels"
     ? t("categoryApparels")
@@ -59,8 +59,8 @@ export default function ProductDetailClient({ product }: Props) {
         : t("stockNotSynced");
 
   const enquiryMessage = lang === "hi"
-    ? ["नमस्ते Hari Ram Store,", "मैं इस उत्पाद के बारे में पूछताछ करना चाहता/चाहती हूँ:", "उत्पाद: " + productName, "पैक आकार: " + (product.qty || t("notListed")), "सूचीबद्ध एमआरपी: " + formatPrice(product.mrp), t("confirmCurrentStockDelivery")].join("\n")
-    : ["Hello Hari Ram Store,", "I want to enquire about this product:", "Product: " + productName, "Pack size: " + (product.qty || "Not listed"), "Listed MRP: " + formatPrice(product.mrp), "Please confirm current MRP, stock availability and delivery before order."].join("\n");
+    ? ["नमस्ते Hari Ram Store,", "मैं इस उत्पाद के बारे में पूछताछ करना चाहता/चाहती हूँ:", "उत्पाद: " + productName, "पैक आकार: " + (formatPackSize(product.qty, lang) || t("notListed")), "सूचीबद्ध एमआरपी: " + formatPrice(product.mrp, lang), t("confirmCurrentStockDelivery")].join("\n")
+    : ["Hello Hari Ram Store,", "I want to enquire about this product:", "Product: " + productName, "Pack size: " + (product.qty || "Not listed"), "Listed MRP: " + formatPrice(product.mrp, lang), "Please confirm current MRP, stock availability and delivery before order."].join("\n");
 
   const reviewMessage = lang === "hi"
     ? ["नमस्ते Hari Ram Store,", "मैं इस उत्पाद के बारे में प्रतिक्रिया साझा करना चाहता/चाहती हूँ:", "उत्पाद: " + productName, "रेटिंग: " + reviewRating + "/5", "टिप्पणी: " + reviewComment.trim(), "प्रकाशित करने से पहले कृपया इस प्रतिक्रिया की समीक्षा करें।"].join("\n")
@@ -111,7 +111,7 @@ export default function ProductDetailClient({ product }: Props) {
                   <ShieldCheck size={13} aria-hidden="true" />
                   {product.image && product.imageStatus === "VERIFIED" ? t("officialProductImage") : t("illustrativeImage")}
                 </span>
-                <span className="text-[10px] font-medium text-white/35">{t("pack")} {product.qty || t("notListed")}</span>
+                <span className="text-[10px] font-medium text-white/35">{t("pack")} {formatPackSize(product.qty, lang) || t("notListed")}</span>
               </div>
             </GlassCard>
 
@@ -132,7 +132,7 @@ export default function ProductDetailClient({ product }: Props) {
                 </div>
                 <div className="detail-fact">
                   <dt>{t("packSize")}</dt>
-                  <dd>{product.qty || t("notListed")}</dd>
+                  <dd>{formatPackSize(product.qty, lang) || t("notListed")}</dd>
                 </div>
                 <div className="detail-fact">
                   <dt>{t("addedDate")}</dt>
@@ -179,7 +179,7 @@ export default function ProductDetailClient({ product }: Props) {
               <div className="my-5 rounded-2xl border border-white/[0.09] bg-white/[0.035] p-4">
                 <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/40">{t("priceInformation")}</p>
                 <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-2xl font-black tracking-tight text-white">{formatPrice(shownPrice)}</span>
+                  <span className="text-2xl font-black tracking-tight text-white">{formatPrice(shownPrice, lang)}</span>
                   <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/40">{t("listedMrpOnly")}</span>
                 </div>
                 <p className="mt-2 text-[11px] leading-5 text-white/45">
