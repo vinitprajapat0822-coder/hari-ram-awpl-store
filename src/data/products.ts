@@ -5,12 +5,18 @@ import type {
   ProductMasterRecord,
   ProductMasterStatus,
 } from "./catalogue";
-import { translateProductDescriptionToHindi, translateProductNameToHindi } from "@/i18n/productHindi";
+import {
+  getTranslationStatus,
+  translateProductDescriptionToHindi,
+  translateProductNameToHindi,
+  type TranslationStatus,
+} from "@/i18n/productHindi";
 
 export type Product = {
   id: string;
   name: string;
   nameHi: string;
+  translationStatus?: TranslationStatus;
   brand?: string | null;
   category: string;
   subcategory?: string | null;
@@ -37,13 +43,17 @@ export const products: Product[] = awplProducts.flatMap((record) => {
   const category = categoryNameBySlug.get(record.category);
   if (!category) return [];
 
+  const generatedNameHi = !record.nameHi?.trim();
+  const generatedDescriptionHi = !record.descriptionHi?.trim();
   const nameHi = record.nameHi?.trim() || translateProductNameToHindi(record.name);
   const descriptionHi = record.descriptionHi?.trim() || translateProductDescriptionToHindi(nameHi, record.category, record.packSize ?? "");
+  const translationStatus = getTranslationStatus(generatedNameHi || generatedDescriptionHi);
 
   return [{
     id: record.id,
     name: record.name,
     nameHi,
+    translationStatus,
     brand: record.brand ?? null,
     category,
     subcategory: record.subcategory ?? null,
