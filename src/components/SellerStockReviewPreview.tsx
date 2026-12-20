@@ -5,7 +5,6 @@ import { useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
-  ClipboardCheck,
   PackageCheck,
   ShieldAlert,
   XCircle,
