@@ -1,6 +1,6 @@
 # Phase 3M — Inventory snapshot and atomic reservation contract
 
-**Status:** Pure inventory-snapshot evaluator and design contract added; exact-head CI and human review pending.  
+**Status:** Pure inventory-snapshot evaluator and design contract validated by exact-head workflow #50582139102; human review and G1/G2/G3 approvals remain pending.  
 **Parent:** Phase 3L seller stock-confirmation and order-decision preview (PR #59).  
 **Goal:** Define how the trusted backend calculates sellable quantity, rejects stale stock and reserves every order line atomically before accepting a real seller-reviewed order.  
 **Production effect:** None. No inventory provider, stock record, reservation, API, database object, migration, seller credential, customer data or deployment is created.
@@ -155,4 +155,4 @@ P2B/P3B approvals remain open. The current Supabase project's `ACTIVE_HEALTHY` s
 - No customer data, real order or seller account.
 - No production deployment or PR merge.
 
-**Completion statement:** P3M adds a deterministic stock-snapshot evaluation rule and documents the atomic reservation requirements. It does not read or mutate real inventory. Live order acceptance remains blocked until P2B/P3B G1/G2/G3 approvals and the trusted backend are complete.
+**Completion statement:** P3M's offline contract scope is implemented and exact-head CI validated by workflow #50582139102. It adds a deterministic stock-snapshot evaluation rule and documents atomic reservation requirements. It does not read or mutate real inventory. Live order acceptance remains blocked until P2B/P3B G1/G2/G3 approvals and the trusted backend are complete.
