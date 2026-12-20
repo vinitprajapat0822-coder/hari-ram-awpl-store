@@ -1,7 +1,7 @@
 # Hari Ram AWPL Store — phase register
 
-**Register date:** 19 December 2026  
-**Purpose:** Count and status of phase labels that are explicitly defined in the current PR stack.  
+**Register date:** 20 December 2026  
+**Purpose:** Count and status of phase labels explicitly defined in the current PR stack.  
 **Important:** This is a register of defined phases, not a claim that the entire future product roadmap has a fixed endpoint.
 
 | # | Phase | Primary record | Current status |
@@ -19,16 +19,18 @@
 | 11 | P3F — Seller queue response contract | PR #44 | Exact defined CI slice passed |
 | 12 | P3G — Seller detail response contract | PR #47 | Exact defined CI slice passed |
 | 13 | P3H — Customer status response contract | PR #51 | Implementation and exact application/test-tree CI passed; draft pending release review |
-| 14 | P3I — Customer lookup security contract | This PR | Design contract and acceptance matrix documented; endpoint implementation not started |
+| 14 | P3I — Customer lookup security contract | PR #53 | Design contract complete; validation mirror CI run #50577726915 passed on an application/test tree identical to PR #53 (only one validation-marker document differs); product PR remains draft/unmerged |
+| 15 | P3J — Tracking credential lifecycle and customer recovery contract | This PR | Documentation-only contract drafted; review and CI pending; no operational credential/recovery flow |
 
 ## Current count
 
-**14 phase labels are defined through P3I.** The repository does not contain an approved master roadmap that defines the final project phase or an agreed number of phases after P3I. Therefore, **14 is the current defined-phase count, not a verified final total for the whole project**. Any P3J/P4+ scope must be added only after its objective, dependencies and acceptance criteria are agreed.
+**15 phase labels are now defined through P3J.** This is the current defined-phase count, not a final project total. The repository still has no approved master roadmap that defines the final phase or number of phases after P3J. Any P3K/P4+ scope must be added only after its objective, dependencies and acceptance criteria are agreed.
 
 ## Release and dependency rules
 
-- P2B and P3B remain blocked until the named business/legal, environment/operations and security approvals are evidence-backed.
+- P2B and P3B remain blocked until named business/legal, environment/operations and security approvals are evidence-backed.
 - ACTIVE_HEALTHY is a project-health state; it is not authorization to use the project as a test or production environment.
 - PRs remain draft/unmerged until the full approved product stack is reconciled, exact-head checks pass, and the owner authorizes the release.
 - Validation-only PRs are evidence mirrors and must never be merged.
 - No customer data, production order flow, public tracking or privileged backend may be enabled by documentation-only phases.
+- P3I and P3J are security design contracts, not live customer tracking or recovery features.
