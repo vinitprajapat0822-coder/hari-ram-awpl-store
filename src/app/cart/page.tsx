@@ -36,7 +36,7 @@ export default function CartPage() {
     const selectedDemoStore = mockStores.find((store) => store.id === selectedStoreId && store.isMock);
     const labels = whatsappLang === "hi" ? hi : en;
     const storeContext = selectedDemoStore
-      ? "\\n\\n" + labels.demoStoreEnquiryLabel + ": " + selectedDemoStore.name + " (" + selectedDemoStore.city + ")\\n" + labels.demoStoreEnquiryDisclaimer
+      ? "\n\n" + labels.demoStoreEnquiryLabel + ": " + selectedDemoStore.name + " (" + selectedDemoStore.city + ")\n" + labels.demoStoreEnquiryDisclaimer
       : "";
     window.open(getWhatsAppUrl(baseMessage + storeContext), "_blank", "noopener,noreferrer");
   };
