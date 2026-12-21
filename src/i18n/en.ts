@@ -458,7 +458,7 @@ export const en = {
   pincodeLabel: "PIN code",
   pincodePlaceholder: "6-digit PIN code",
   addressLabel: "Locality / address (optional)",
-  addressPlaceholder: "Area or locality",
+  locationAddressPlaceholder: "Area or locality",
   saveLocation: "Save location",
   clearLocation: "Clear saved location",
   savedLocationLabel: "Saved location",

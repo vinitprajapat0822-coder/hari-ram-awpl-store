@@ -460,7 +460,7 @@ export const hi: { [K in keyof typeof en]: string } = {
   pincodeLabel: "पिन कोड",
   pincodePlaceholder: "6 अंकों का पिन कोड",
   addressLabel: "इलाका / पता (वैकल्पिक)",
-  addressPlaceholder: "क्षेत्र या इलाका",
+  locationAddressPlaceholder: "क्षेत्र या इलाका",
   saveLocation: "लोकेशन सहेजें",
   clearLocation: "सहेजी गई लोकेशन हटाएँ",
   savedLocationLabel: "सहेजी गई लोकेशन",

@@ -146,7 +146,7 @@ export default function LocationPicker() {
             </div>
             <label className="block text-xs font-semibold text-white/80">
               {t("addressLabel")}
-              <input id="location-address" value={address} onChange={(event) => setAddress(event.target.value)} autoComplete="address-line1" placeholder={t("addressPlaceholder")} maxLength={160} className="mt-1.5 min-h-11 w-full rounded-xl border border-white/10 bg-slate-950/50 px-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-teal-100/40" />
+              <input id="location-address" value={address} onChange={(event) => setAddress(event.target.value)} autoComplete="address-line1" placeholder={t("locationAddressPlaceholder")} maxLength={160} className="mt-1.5 min-h-11 w-full rounded-xl border border-white/10 bg-slate-950/50 px-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-teal-100/40" />
             </label>
             <button type="submit" className="btn-cyan flex min-h-11 w-full items-center justify-center rounded-xl px-4 py-2.5 text-xs font-extrabold focus-visible:amber">{t("saveLocation")}</button>
           </form>

@@ -62,7 +62,7 @@ test("nearest-store card switches all new labels between English and Hindi", asy
 
 test("permission denial leaves manual fallback available", async ({ page, context }) => {
   await context.grantPermissions(["geolocation"]);
-  await page.setGeolocation({ latitude: 0, longitude: 0 });
+  await context.setGeolocation({ latitude: 0, longitude: 0 });
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "geolocation", {
       configurable: true,
