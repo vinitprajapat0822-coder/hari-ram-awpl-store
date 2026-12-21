@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useStore, generateWhatsAppMessage, getWhatsAppUrl } from "@/store/useStore";
@@ -16,6 +17,8 @@ export default function CartPage() {
   const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const router = useRouter();
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
+  const [whatsappLangOverride, setWhatsappLangOverride] = useState<"en" | "hi" | null>(null);
+  const whatsappLang = whatsappLangOverride ?? lang;
 
   const handleCheckout = () => {
     if (cart.length === 0) return;
@@ -23,7 +26,7 @@ export default function CartPage() {
       router.push("/profile?from=checkout");
       return;
     }
-    const message = generateWhatsAppMessage(cart, user, total, lang);
+    const message = generateWhatsAppMessage(cart, user, total, whatsappLang);
     window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
   };
 
@@ -63,7 +66,7 @@ export default function CartPage() {
                     <div className="flex gap-3.5">
                       <div className="product-media h-20 w-20 shrink-0 rounded-[22px] sm:h-24 sm:w-24">
                         {item.product.image && item.product.imageStatus !== "MISSING" ? (
-                          <Image src={item.product.image} alt={name + (lang === "hi" ? " उत्पाद छवि" : " product image")} width={176} height={176} sizes="(max-width: 640px) 80px, 96px" className="h-full w-full object-contain p-2" />
+                          <Image src={item.product.image} alt={name + " " + t("productImageAlt")} width={176} height={176} sizes="(max-width: 640px) 80px, 96px" className="h-full w-full object-contain p-2" />
                         ) : <ImageIcon size={23} className="text-teal-100/75" aria-hidden="true" />}
                       </div>
                       <div className="min-w-0 flex-1 py-0.5">
@@ -80,7 +83,7 @@ export default function CartPage() {
                           <button type="button" onClick={() => updateQuantity(item.product.id, item.quantity - 1)} aria-label={t("decrease") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white">
                             <Minus size={13} aria-hidden="true" />
                           </button>
-                          <span className="min-w-6 text-center text-xs font-bold text-white" aria-live="polite">{item.quantity}</span>
+                          <span className="min-w-6 text-center text-xs font-bold text-white" aria-live="polite">{formatNumber(item.quantity)}</span>
                           <button type="button" onClick={() => updateQuantity(item.product.id, item.quantity + 1)} aria-label={t("increase") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white">
                             <Plus size={13} aria-hidden="true" />
                           </button>
@@ -100,6 +103,14 @@ export default function CartPage() {
               <div className="flex items-end justify-between gap-3">
                 <span className="text-sm font-semibold text-white">{t("totalMrp")}</span>
                 <span className="text-xl font-black tracking-tight text-teal-100">{formatPrice(total, lang)}</span>
+              </div>
+              <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.035] p-3">
+                <p className="text-xs font-semibold text-white/90">{t("whatsappLanguage")}</p>
+                <div role="group" aria-label={t("whatsappLanguage")} className="mt-2 grid grid-cols-2 gap-2">
+                  <button type="button" aria-pressed={whatsappLang === "en"} onClick={() => { setWhatsappLangOverride("en"); }} className={"min-h-11 rounded-lg border px-3 text-xs font-bold transition-colors focus-visible:amber " + (whatsappLang === "en" ? "border-teal-100/35 bg-teal-100/10 text-teal-50" : "border-white/10 bg-white/[0.035] text-white/75")}>{t("english")}</button>
+                  <button type="button" aria-pressed={whatsappLang === "hi"} onClick={() => { setWhatsappLangOverride("hi"); }} className={"min-h-11 rounded-lg border px-3 text-xs font-bold transition-colors focus-visible:amber " + (whatsappLang === "hi" ? "border-teal-100/35 bg-teal-100/10 text-teal-50" : "border-white/10 bg-white/[0.035] text-white/75")}>{t("hindi")}</button>
+                </div>
+                <p className="mt-2 text-[10px] leading-5 text-white/60">{t("whatsappLanguageHint")}</p>
               </div>
               <button type="button" onClick={handleCheckout} className="btn-cyan focus-visible:amber mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm">
                 <MessageCircle size={18} aria-hidden="true" /> {t("continueWhatsApp")}

@@ -54,7 +54,7 @@ export default function ResetPasswordForm() {
       setNotice(t("passwordUpdatedNotice"));
       window.setTimeout(() => router.replace("/login/"), 1200);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : t("passwordUpdateFailed"));
+      setError(t("passwordUpdateFailed"));
     } finally {
       setBusy(false);
     }

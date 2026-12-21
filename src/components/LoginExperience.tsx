@@ -141,7 +141,7 @@ export default function LoginExperience() {
     try {
       const supabase = getSupabaseBrowserClient();
       void supabase.auth.getSession().then(({ data, error: sessionError }) => {
-        if (sessionError) setError(sessionError.message);
+        if (sessionError) setError(t("authCouldNotComplete"));
         if (data.session?.user.email) setAuthenticatedEmail(data.session.user.email);
       });
       const { data } = supabase.auth.onAuthStateChange((_event, session) => {

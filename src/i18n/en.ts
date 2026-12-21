@@ -431,6 +431,18 @@ export const en = {
   language: "Language",
   switchToEnglish: "Switch language to English",
   switchToHindi: "Switch language to Hindi",
+  productLabel: "Product",
+  productDescriptionUnavailable: "Open the product page for the available description.",
+  productImageAlt: "product image",
+  translationPending: "Translation pending",
+  whatsappLanguage: "WhatsApp message language",
+  whatsappLanguageHint: "Choose the language used in the enquiry message. This does not change the page language.",
+  enquiryOnlyDisclaimer: "Note: This is an enquiry only, not order acceptance.",
+  sortProducts: "Sort products",
+  sortRecommended: "Recommended",
+  sortNameAsc: "Name: A to Z",
+  sortPriceAsc: "Price: Low to high",
+  sortPriceDesc: "Price: High to low",
 } as const;
 
 export type TranslationKey = keyof typeof en;

@@ -201,7 +201,7 @@ export default function StorefrontClient({
                     <span className="block truncate text-xs font-bold">{lang === "hi" && product.nameHi ? product.nameHi : product.name}</span>
                     <span className="mt-1 block truncate text-[10px] text-white/55">{categoryLabel(product.category)} · {product.qty || t("notListed")}</span>
                   </span>
-                  <span className="shrink-0 text-xs font-extrabold text-teal-100">{formatPrice(product.mrp)}</span>
+                  <span className="shrink-0 text-xs font-extrabold text-teal-100">{formatPrice(product.mrp, lang)}</span>
                 </button>
               ))}
             </div>
@@ -221,7 +221,7 @@ export default function StorefrontClient({
           </p>
           <div className="flex flex-wrap items-center justify-end gap-2">
             <label htmlFor="catalogue-sort" className="sr-only">
-              {lang === "hi" ? "उत्पाद क्रमबद्ध करें" : "Sort products"}
+              {t("sortProducts")}
             </label>
             <select
               id="catalogue-sort"
@@ -232,10 +232,10 @@ export default function StorefrontClient({
               }}
               className="min-h-11 max-w-full rounded-xl border border-white/10 bg-[#0a1b27] px-3 text-xs font-semibold text-white focus-visible:amber"
             >
-              <option value="recommended">{lang === "hi" ? "अनुशंसित" : "Recommended"}</option>
-              <option value="name-asc">{lang === "hi" ? "नाम: अ से ज्ञ" : "Name: A to Z"}</option>
-              <option value="price-asc">{lang === "hi" ? "कीमत: कम से अधिक" : "Price: Low to high"}</option>
-              <option value="price-desc">{lang === "hi" ? "कीमत: अधिक से कम" : "Price: High to low"}</option>
+              <option value="recommended">{t("sortRecommended")}</option>
+              <option value="name-asc">{t("sortNameAsc")}</option>
+              <option value="price-asc">{t("sortPriceAsc")}</option>
+              <option value="price-desc">{t("sortPriceDesc")}</option>
             </select>
             {(search || activeCategory !== "All") && <button type="button" onClick={clearFilters} className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-teal-100 hover:text-teal-50 focus-visible:amber">{t("clearFilters")} <X size={13} aria-hidden="true" /></button>}
           </div>

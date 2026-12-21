@@ -28,10 +28,10 @@ type Props = {
   product: Product;
 };
 
-function displayDate(value: string | null | undefined, lang: "en" | "hi"): string {
-  if (!value) return lang === "hi" ? "दर्ज नहीं है" : "Not recorded";
+function displayDate(value: string | null | undefined, lang: "en" | "hi", notRecordedLabel: string): string {
+  if (!value) return notRecordedLabel;
   const parsed = new Date(value + "T00:00:00+05:30");
-  if (Number.isNaN(parsed.getTime())) return lang === "hi" ? "दर्ज नहीं है" : "Not recorded";
+  if (Number.isNaN(parsed.getTime())) return notRecordedLabel;
   return new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : "en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(parsed);
 }
 
@@ -58,19 +58,30 @@ export default function ProductDetailClient({ product }: Props) {
         ? t("availabilityReview")
         : t("stockNotSynced");
 
-  const enquiryMessage = lang === "hi"
-    ? ["नमस्ते Hari Ram Store,", "मैं इस उत्पाद के बारे में पूछताछ करना चाहता/चाहती हूँ:", "उत्पाद: " + productName, "पैक आकार: " + (product.qty || t("notListed")), "सूचीबद्ध एमआरपी: " + formatPrice(product.mrp), t("confirmCurrentStockDelivery")].join("\n")
-    : ["Hello Hari Ram Store,", "I want to enquire about this product:", "Product: " + productName, "Pack size: " + (product.qty || "Not listed"), "Listed MRP: " + formatPrice(product.mrp), "Please confirm current MRP, stock availability and delivery before order."].join("\n");
+  const enquiryMessage = [
+    t("helloStore"),
+    t("enquireProduct"),
+    t("productLabel") + ": " + productName,
+    t("packSize") + ": " + (product.qty || t("notListed")),
+    t("mrp") + ": " + formatPrice(product.mrp, lang),
+    t("confirmCurrentStockDelivery"),
+    t("enquiryOnlyDisclaimer"),
+  ].join("\n");
 
-  const reviewMessage = lang === "hi"
-    ? ["नमस्ते Hari Ram Store,", "मैं इस उत्पाद के बारे में प्रतिक्रिया साझा करना चाहता/चाहती हूँ:", "उत्पाद: " + productName, "रेटिंग: " + reviewRating + "/5", "टिप्पणी: " + reviewComment.trim(), "प्रकाशित करने से पहले कृपया इस प्रतिक्रिया की समीक्षा करें।"].join("\n")
-    : ["Hello Hari Ram Store,", "I want to share feedback for:", "Product: " + productName, "Rating: " + reviewRating + "/5", "Comment: " + reviewComment.trim(), "Please review this feedback before publishing it."].join("\n");
+  const reviewMessage = [
+    t("helloStore"),
+    t("feedbackForProduct"),
+    t("productLabel") + ": " + productName,
+    t("rateStars") + ": " + reviewRating + "/5",
+    t("yourComment") + ": " + reviewComment.trim(),
+    t("reviewFeedbackBeforePublishing"),
+  ].join("\n");
   const reviewUrl = reviewRating > 0 && reviewComment.trim()
     ? getWhatsAppUrl(reviewMessage)
     : null;
 
   const sellerContactUrl = getWhatsAppUrl(enquiryMessage);
-  const verifiedDate = displayDate(product.lastVerifiedAt, lang);
+  const verifiedDate = displayDate(product.lastVerifiedAt, lang, t("notRecorded"));
   const officialSource = product.productSource?.sourceUrl
     || product.priceEvidence?.sourceUrl
     || null;
@@ -161,6 +172,11 @@ export default function ProductDetailClient({ product }: Props) {
                     {t("productDetailsReview")}
                   </span>
                 )}
+                {product.translationStatus === "pending" && (
+                  <span className="rounded-full border border-amber-200/20 bg-amber-200/[0.07] px-2.5 py-1.5 text-[9px] font-bold text-amber-100/90">
+                    {t("translationPending")}
+                  </span>
+                )}
               </div>
 
               <h1 className="text-[clamp(1.5rem,4vw,2.25rem)] font-black leading-tight tracking-[-0.04em] text-white">
@@ -179,7 +195,7 @@ export default function ProductDetailClient({ product }: Props) {
               <div className="my-5 rounded-2xl border border-white/[0.09] bg-white/[0.035] p-4">
                 <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/40">{t("priceInformation")}</p>
                 <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-2xl font-black tracking-tight text-white">{formatPrice(shownPrice)}</span>
+                  <span className="text-2xl font-black tracking-tight text-white">{formatPrice(shownPrice, lang)}</span>
                   <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/40">{t("listedMrpOnly")}</span>
                 </div>
                 <p className="mt-2 text-[11px] leading-5 text-white/45">

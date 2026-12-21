@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import "@zakisheriff/liquid-glass/styles.css";
 import "./liquid-glass-theme.css";
@@ -37,13 +36,11 @@ export const metadata: Metadata = {
 
 const basePath = "/hari-ram-awpl-store";
 
-const restoreLanguageScript = `(function(){try{var l=localStorage.getItem('lang');if(l==='hi'||l==='en'){document.documentElement.lang=l;}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className={`${inter.variable} ${devanagari.variable}`}>
-        <Script id="restore-language" strategy="beforeInteractive">{restoreLanguageScript}</Script>
         <svg
           aria-hidden="true"
           className="crystal-refraction-defs"
