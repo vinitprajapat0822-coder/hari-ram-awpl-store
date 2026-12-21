@@ -66,7 +66,7 @@ export default function CartPage() {
                     <div className="flex gap-3.5">
                       <div className="product-media h-20 w-20 shrink-0 rounded-[22px] sm:h-24 sm:w-24">
                         {item.product.image && item.product.imageStatus !== "MISSING" ? (
-                          <Image src={item.product.image} alt={name + (lang === "hi" ? " उत्पाद छवि" : " product image")} width={176} height={176} sizes="(max-width: 640px) 80px, 96px" className="h-full w-full object-contain p-2" />
+                          <Image src={item.product.image} alt={name + " " + t("productImageAlt")} width={176} height={176} sizes="(max-width: 640px) 80px, 96px" className="h-full w-full object-contain p-2" />
                         ) : <ImageIcon size={23} className="text-teal-100/75" aria-hidden="true" />}
                       </div>
                       <div className="min-w-0 flex-1 py-0.5">

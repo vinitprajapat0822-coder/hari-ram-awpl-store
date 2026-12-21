@@ -28,10 +28,10 @@ type Props = {
   product: Product;
 };
 
-function displayDate(value: string | null | undefined, lang: "en" | "hi"): string {
-  if (!value) return lang === "hi" ? "दर्ज नहीं है" : "Not recorded";
+function displayDate(value: string | null | undefined, lang: "en" | "hi", notRecordedLabel: string): string {
+  if (!value) return notRecordedLabel;
   const parsed = new Date(value + "T00:00:00+05:30");
-  if (Number.isNaN(parsed.getTime())) return lang === "hi" ? "दर्ज नहीं है" : "Not recorded";
+  if (Number.isNaN(parsed.getTime())) return notRecordedLabel;
   return new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : "en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(parsed);
 }
 
@@ -81,7 +81,7 @@ export default function ProductDetailClient({ product }: Props) {
     : null;
 
   const sellerContactUrl = getWhatsAppUrl(enquiryMessage);
-  const verifiedDate = displayDate(product.lastVerifiedAt, lang);
+  const verifiedDate = displayDate(product.lastVerifiedAt, lang, t("notRecorded"));
   const officialSource = product.productSource?.sourceUrl
     || product.priceEvidence?.sourceUrl
     || null;

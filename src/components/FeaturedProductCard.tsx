@@ -47,7 +47,7 @@ export default function FeaturedProductCard({ product }: { product: Product }) {
             {product.translationStatus === "pending" && <span className="mt-2 inline-flex rounded-full border border-amber-200/20 bg-amber-200/[0.07] px-2 py-1 text-[9px] font-semibold text-amber-100/90">{t("translationPending")}</span>}
             <h2 className="mt-2 text-lg font-extrabold leading-snug text-[#EAF6F5] sm:text-xl">{productName}</h2>
             <p className="mt-2 line-clamp-3 text-xs leading-6 text-[#C2D8D8]/85">
-              {description || (lang === "hi" ? "उत्पाद विवरण के लिए उत्पाद पृष्ठ देखें।" : "Open the product page for available details.")}
+              {description || t("productDescriptionUnavailable")}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="text-[11px] text-[#C2D8D8]/85">{t("pack")} {product.qty || "—"}</span>

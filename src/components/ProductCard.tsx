@@ -60,7 +60,7 @@ function ProductCard({ product }: Props) {
           <p className="mb-2 truncate text-[9px] font-bold uppercase tracking-[0.16em] text-teal-100/85">{categoryLabel(product.category)}</p>
           {product.translationStatus === "pending" && <span className="mb-1 inline-flex w-fit rounded-full border border-amber-200/20 bg-amber-200/[0.07] px-2 py-1 text-[9px] font-semibold text-amber-100/90">{t("translationPending")}</span>}
           <h3 className="mb-2 line-clamp-2 min-h-[2.6em] text-[12px] font-bold leading-[1.3] text-white sm:text-sm">{productName}</h3>
-          <p className="line-clamp-2 min-h-[2.7em] text-[11px] leading-relaxed text-slate-200/85">{productDescription || (lang === "hi" ? "उत्पाद विवरण के लिए उत्पाद खोलें।" : "Open product for available details and store confirmation.")}</p>
+          <p className="line-clamp-2 min-h-[2.7em] text-[11px] leading-relaxed text-slate-200/85">{productDescription || t("productDescriptionUnavailable")}</p>
         </div>
         <div className="mb-3 border-t border-white/[0.075] px-1 pt-3">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">

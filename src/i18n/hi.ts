@@ -434,6 +434,8 @@ export const hi: { [K in keyof typeof en]: string } = {
   switchToEnglish: "अंग्रेज़ी भाषा चुनें",
   switchToHindi: "हिंदी भाषा चुनें",
   productLabel: "उत्पाद",
+  productDescriptionUnavailable: "उपलब्ध विवरण देखने के लिए उत्पाद पृष्ठ खोलें।",
+  productImageAlt: "उत्पाद छवि",
   translationPending: "अनुवाद लंबित",
   whatsappLanguage: "WhatsApp संदेश की भाषा",
   whatsappLanguageHint: "पूछताछ संदेश की भाषा चुनें। इससे पृष्ठ की भाषा नहीं बदलेगी।",
