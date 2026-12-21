@@ -55,6 +55,7 @@ test("nearest-store card switches all new labels between English and Hindi", asy
   await expect(storeCard.getByRole("heading", { name: "नज़दीकी डेमो स्टोर" })).toBeVisible();
   await expect(storeCard.getByText("डेमो / मॉक", { exact: true }).first()).toBeVisible();
   await expect(storeCard).toContainText("सत्यापित आउटलेट");
+  await expect(storeCard.getByTestId("nearest-store").first()).toContainText("डेमो स्टोर");
   await switcher.nth(0).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(storeCard.getByRole("heading", { name: "Nearest demo stores" })).toBeVisible();
@@ -75,6 +76,41 @@ test("permission denial leaves manual fallback available", async ({ page, contex
   });
   await page.goto(APP + "/cart/");
   await page.getByRole("button", { name: "Use my current location", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("Location permission was denied");
+  await expect(page.locator('[data-testid="location-picker"] [role="alert"]')).toContainText("Location permission was denied");
   await expect(page.locator("#location-city")).toBeVisible();
+});
+
+
+test("selected demo store is included in WhatsApp enquiry as a mock reference", async ({ page }) => {
+  await page.addInitScript(() => {
+    const exposedWindow = window as Window & { __openedEnquiryUrl?: string | null };
+    exposedWindow.__openedEnquiryUrl = null;
+    window.open = ((url?: string | URL) => {
+      exposedWindow.__openedEnquiryUrl = String(url ?? "");
+      return null;
+    }) as typeof window.open;
+  });
+
+  const productId = "awpl-apparels-asclepius-women-saree-crape";
+  await page.goto(APP + "/product/" + productId + "/");
+  await page.getByRole("button", { name: "Add to cart", exact: true }).click();
+
+  await page.goto(APP + "/profile/");
+  await page.locator("#profile-name").fill("Test Customer");
+  await page.locator("#profile-phone").fill("9876543210");
+  await page.locator("#profile-address").fill("Jaipur, Rajasthan");
+  await page.getByRole("button", { name: "Save details", exact: true }).click();
+
+  await page.goto(APP + "/cart/");
+  await saveJaipurLocation(page);
+  await page.getByTestId("nearest-store").first().getByTestId("select-demo-store").click();
+  await page.getByRole("button", { name: "Continue on WhatsApp", exact: true }).click();
+
+  const message = await page.evaluate(() => {
+    const raw = (window as Window & { __openedEnquiryUrl?: string | null }).__openedEnquiryUrl;
+    return raw ? new URL(raw).searchParams.get("text") : null;
+  });
+  expect(message).toContain("Selected demo store reference");
+  expect(message).toContain("Demo Store");
+  expect(message).toContain("mock reference only");
 });

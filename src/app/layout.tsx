@@ -8,7 +8,6 @@ import StoreHydration from "@/components/StoreHydration";
 import Footer from "@/components/Footer";
 import DeferredCatalogueAssistant from "@/components/DeferredCatalogueAssistant";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
-import { LocationProvider } from "@/providers/LocationProvider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: true });
 // Hindi glyphs load on demand; avoid preloading a second font for the default English view.
@@ -81,12 +80,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           aria-hidden="true"
         />
         <LanguageProvider>
-          <LocationProvider>
-            <StoreHydration />
-            {children}
-            <Footer />
-            <DeferredCatalogueAssistant />
-          </LocationProvider>
+          <StoreHydration />
+          {children}
+          <Footer />
+          <DeferredCatalogueAssistant />
         </LanguageProvider>
       </body>
     </html>

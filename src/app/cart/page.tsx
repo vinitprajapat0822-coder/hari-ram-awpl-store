@@ -11,13 +11,13 @@ import GlassCard from "@/components/GlassCard";
 import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingCart, Trash2, MessageCircle, Image as ImageIcon } from "lucide-react";
 import { useLanguage } from "@/i18n/useLanguage";
 import StoreAvailabilityCard from "@/components/StoreAvailabilityCard";
-import { useLocation } from "@/providers/LocationProvider";
+import { LocationProvider, useLocation } from "@/providers/LocationProvider";
 import { mockStores } from "@/data/mockStores";
 import { getLocalizedStoreLabels } from "@/lib/stores/labels";
 import { en } from "@/i18n/en";
 import { hi } from "@/i18n/hi";
 
-export default function CartPage() {
+function CartContent() {
   const { cart, user, updateQuantity, removeFromCart, getCartTotal } = useStore();
   const total = getCartTotal();
   const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -139,5 +139,13 @@ export default function CartPage() {
         )}
       </div>
     </main>
+  );
+}
+
+export default function CartPage() {
+  return (
+    <LocationProvider>
+      <CartContent />
+    </LocationProvider>
   );
 }
