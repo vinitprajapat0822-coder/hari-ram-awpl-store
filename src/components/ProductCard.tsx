@@ -48,7 +48,7 @@ function ProductCard({ product }: Props) {
   const handleWishlistToggle = () => useStore.getState().toggleWishlist(product.id);
 
   return (
-    <article role="group" aria-label={(lang === "hi" ? "उत्पाद " : "Product ") + productName} className="catalogue-card product-card relative flex h-full flex-col rounded-[22px] p-3 sm:p-4">
+    <article role="group" aria-label={t("productLabel") + " " + productName} className="catalogue-card product-card relative flex h-full flex-col rounded-[22px] p-3 sm:p-4">
       <button type="button" onClick={handleWishlistToggle} aria-pressed={isSaved} aria-label={(isSaved ? t("removeFromWishlist") : t("addToWishlist")) + " — " + productName} title={isSaved ? t("removeFromWishlist") : t("addToWishlist")} className="absolute right-5 top-5 z-20 grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-slate-950/75 text-white shadow-lg backdrop-blur-md transition-colors hover:border-rose-200/35 hover:text-rose-200 focus-visible:amber">
         <Heart size={17} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
       </button>
@@ -58,12 +58,13 @@ function ProductCard({ product }: Props) {
         </div>
         <div className="flex min-w-0 flex-col px-1 pb-2">
           <p className="mb-2 truncate text-[9px] font-bold uppercase tracking-[0.16em] text-teal-100/85">{categoryLabel(product.category)}</p>
+          {product.translationStatus === "pending" && <span className="mb-1 inline-flex w-fit rounded-full border border-amber-200/20 bg-amber-200/[0.07] px-2 py-1 text-[9px] font-semibold text-amber-100/90">{t("translationPending")}</span>}
           <h3 className="mb-2 line-clamp-2 min-h-[2.6em] text-[12px] font-bold leading-[1.3] text-white sm:text-sm">{productName}</h3>
           <p className="line-clamp-2 min-h-[2.7em] text-[11px] leading-relaxed text-slate-200/85">{productDescription || (lang === "hi" ? "उत्पाद विवरण के लिए उत्पाद खोलें।" : "Open product for available details and store confirmation.")}</p>
         </div>
         <div className="mb-3 border-t border-white/[0.075] px-1 pt-3">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-            {product.status === "PRICE_REVIEW_REQUIRED" ? <p className="text-xs font-bold text-amber-200">{t("priceReviewRequired")}</p> : <span className="price-architecture__selling">{formatPrice(listedMrp)}</span>}
+            {product.status === "PRICE_REVIEW_REQUIRED" ? <p className="text-xs font-bold text-amber-200">{t("priceReviewRequired")}</p> : <span className="price-architecture__selling">{formatPrice(listedMrp, lang)}</span>}
           </div>
           <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.13em] text-white/75">{t("listedMrpOnly")}</p>
         </div>
