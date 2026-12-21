@@ -17,12 +17,8 @@ export default function CartPage() {
   const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const router = useRouter();
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
-  const [whatsappLang, setWhatsappLang] = useState<"en" | "hi">(lang);
-  const [whatsappLangCustom, setWhatsappLangCustom] = useState(false);
-
-  useEffect(() => {
-    if (!whatsappLangCustom) setWhatsappLang(lang);
-  }, [lang, whatsappLangCustom]);
+  const [whatsappLangOverride, setWhatsappLangOverride] = useState<"en" | "hi" | null>(null);
+  const whatsappLang = whatsappLangOverride ?? lang;
 
   const handleCheckout = () => {
     if (cart.length === 0) return;
@@ -111,8 +107,8 @@ export default function CartPage() {
               <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.035] p-3">
                 <p className="text-xs font-semibold text-white/90">{t("whatsappLanguage")}</p>
                 <div role="group" aria-label={t("whatsappLanguage")} className="mt-2 grid grid-cols-2 gap-2">
-                  <button type="button" aria-pressed={whatsappLang === "en"} onClick={() => { setWhatsappLangCustom(true); setWhatsappLang("en"); }} className={"min-h-11 rounded-lg border px-3 text-xs font-bold transition-colors focus-visible:amber " + (whatsappLang === "en" ? "border-teal-100/35 bg-teal-100/10 text-teal-50" : "border-white/10 bg-white/[0.035] text-white/75")}>{t("english")}</button>
-                  <button type="button" aria-pressed={whatsappLang === "hi"} onClick={() => { setWhatsappLangCustom(true); setWhatsappLang("hi"); }} className={"min-h-11 rounded-lg border px-3 text-xs font-bold transition-colors focus-visible:amber " + (whatsappLang === "hi" ? "border-teal-100/35 bg-teal-100/10 text-teal-50" : "border-white/10 bg-white/[0.035] text-white/75")}>{t("hindi")}</button>
+                  <button type="button" aria-pressed={whatsappLang === "en"} onClick={() => { setWhatsappLangOverride("en"); }} className={"min-h-11 rounded-lg border px-3 text-xs font-bold transition-colors focus-visible:amber " + (whatsappLang === "en" ? "border-teal-100/35 bg-teal-100/10 text-teal-50" : "border-white/10 bg-white/[0.035] text-white/75")}>{t("english")}</button>
+                  <button type="button" aria-pressed={whatsappLang === "hi"} onClick={() => { setWhatsappLangOverride("hi"); }} className={"min-h-11 rounded-lg border px-3 text-xs font-bold transition-colors focus-visible:amber " + (whatsappLang === "hi" ? "border-teal-100/35 bg-teal-100/10 text-teal-50" : "border-white/10 bg-white/[0.035] text-white/75")}>{t("hindi")}</button>
                 </div>
                 <p className="mt-2 text-[10px] leading-5 text-white/60">{t("whatsappLanguageHint")}</p>
               </div>
