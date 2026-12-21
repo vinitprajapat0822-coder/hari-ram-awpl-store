@@ -13,6 +13,7 @@ import { useLanguage } from "@/i18n/useLanguage";
 import StoreAvailabilityCard from "@/components/StoreAvailabilityCard";
 import { useLocation } from "@/providers/LocationProvider";
 import { mockStores } from "@/data/mockStores";
+import { getLocalizedStoreLabels } from "@/lib/stores/labels";
 import { en } from "@/i18n/en";
 import { hi } from "@/i18n/hi";
 
@@ -35,8 +36,9 @@ export default function CartPage() {
     const baseMessage = generateWhatsAppMessage(cart, user, total, whatsappLang);
     const selectedDemoStore = mockStores.find((store) => store.id === selectedStoreId && store.isMock);
     const labels = whatsappLang === "hi" ? hi : en;
-    const storeContext = selectedDemoStore
-      ? "\n\n" + labels.demoStoreEnquiryLabel + ": " + selectedDemoStore.name + " (" + selectedDemoStore.city + ")\n" + labels.demoStoreEnquiryDisclaimer
+    const selectedStoreLabels = selectedDemoStore ? getLocalizedStoreLabels(selectedDemoStore, whatsappLang) : null;
+    const storeContext = selectedStoreLabels
+      ? "\n\n" + labels.demoStoreEnquiryLabel + ": " + selectedStoreLabels.name + " (" + selectedStoreLabels.city + ", " + selectedStoreLabels.state + ")\n" + labels.demoStoreEnquiryDisclaimer
       : "";
     window.open(getWhatsAppUrl(baseMessage + storeContext), "_blank", "noopener,noreferrer");
   };

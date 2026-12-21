@@ -485,6 +485,23 @@ export const en = {
   capacityPriorityNote: "Ranking uses a placeholder capacity score only. It does not represent stock, inventory or order-handling capacity.",
   demoStoreEnquiryLabel: "Selected demo store reference",
   demoStoreEnquiryDisclaimer: "This is a mock reference only, not a verified store selection or stock confirmation.",
+  demoStoreAName: "Demo Store A",
+  demoStoreBName: "Demo Store B",
+  demoStoreCName: "Demo Store C",
+  demoStoreDName: "Demo Store D",
+  demoStoreEName: "Demo Store E",
+  demoStoreFName: "Demo Store F",
+  demoStoreGName: "Demo Store G",
+  cityJaipur: "Jaipur",
+  cityDelhi: "Delhi",
+  cityMumbai: "Mumbai",
+  cityBengaluru: "Bengaluru",
+  cityHyderabad: "Hyderabad",
+  stateRajasthan: "Rajasthan",
+  stateDelhi: "Delhi",
+  stateMaharashtra: "Maharashtra",
+  stateKarnataka: "Karnataka",
+  stateTelangana: "Telangana",
 } as const;
 
 export type TranslationKey = keyof typeof en;

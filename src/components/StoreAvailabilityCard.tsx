@@ -8,6 +8,7 @@ import { useLanguage } from "@/i18n/useLanguage";
 import { useLocation } from "@/providers/LocationProvider";
 import { mockStores } from "@/data/mockStores";
 import { findNearestStores } from "@/lib/stores/nearest";
+import { getLocalizedStoreLabels } from "@/lib/stores/labels";
 
 export default function StoreAvailabilityCard() {
   const { lang, t } = useLanguage();
@@ -53,14 +54,15 @@ export default function StoreAvailabilityCard() {
 
           {stores.map((store, index) => {
             const selected = store.id === selectedStoreId;
+            const storeLabels = getLocalizedStoreLabels(store, lang);
             return (
               <article key={store.id} data-testid="nearest-store" className={"rounded-xl border p-3 " + (selected ? "border-teal-100/30 bg-teal-100/[0.055]" : "border-white/10 bg-white/[0.025]")}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-start gap-2.5">
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-teal-100/80"><StoreIcon size={16} aria-hidden="true" /></span>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-white">{store.name}</p>
-                      <p className="mt-0.5 text-[10px] text-white/60">{store.city}, {store.state}</p>
+                      <p className="text-xs font-bold text-white">{storeLabels.name}</p>
+                      <p className="mt-0.5 text-[10px] text-white/60">{storeLabels.city}, {storeLabels.state}</p>
                       <p className="mt-1 text-[10px] text-white/50">{t("mockAddressPlaceholder")}</p>
                     </div>
                   </div>
