@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const APP = "/hari-ram-awpl-store";
-const PRODUCT_ID = "awpl-apparels-asclepius-women-saree";
+const PRODUCT_ID = "awpl-apparels-asclepius-women-saree-crape";
 
 test("English/Hindi toggle works on home, product detail and cart", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
