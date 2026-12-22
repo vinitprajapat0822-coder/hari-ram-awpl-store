@@ -225,10 +225,29 @@ export default function StoreDashboardPage() {
   };
 
   const updateRiderDraft = (id: string, key: keyof RiderDraft, value: string) => {
-    setRiderDrafts((current) => ({ ...current, [id]: { riderName: "", riderPhone: "", vehicleDetails: "", ...current[id], [key]: value } }));
+    setRiderDrafts((current) => {
+      const existing = current[id];
+      return {
+        ...current,
+        [id]: {
+          riderName: key === "riderName" ? value : existing?.riderName ?? "",
+          riderPhone: key === "riderPhone" ? value : existing?.riderPhone ?? "",
+          vehicleDetails: key === "vehicleDetails" ? value : existing?.vehicleDetails ?? "",
+        },
+      };
+    });
   };
   const updateCompletionDraft = (id: string, key: keyof CompletionDraft, value: string) => {
-    setCompletionDrafts((current) => ({ ...current, [id]: { deliveryOtp: "", deliveryNote: "", ...current[id], [key]: value } }));
+    setCompletionDrafts((current) => {
+      const existing = current[id];
+      return {
+        ...current,
+        [id]: {
+          deliveryOtp: key === "deliveryOtp" ? value : existing?.deliveryOtp ?? "",
+          deliveryNote: key === "deliveryNote" ? value : existing?.deliveryNote ?? "",
+        },
+      };
+    });
   };
 
   const notificationLinks = (order: OrderRecord, event: "assigned" | "out" | "delivered") => {
