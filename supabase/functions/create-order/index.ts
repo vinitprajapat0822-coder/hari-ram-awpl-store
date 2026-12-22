@@ -1,23 +1,83 @@
 /* eslint-disable import/no-unresolved */
-// @ts-ignore -- the Deno runtime resolves npm: specifiers for Supabase Edge Functions.
-import { createClient } from "npm:@supabase/supabase-js@2";
+// @ts-ignore -- Supabase Edge Runtime resolves npm: package imports.
+import { withSupabase } from "npm:@supabase/server@1";
 
 declare const Deno: {
-  env: { get(name: string): string | undefined };
   serve(handler: (request: Request) => Response | Promise<Response>): void;
 };
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Content-Type": "application/json",
+type DbError = { code?: string; message?: string } | null;
+type DbResult<T> = { data: T | null; error: DbError };
+
+type PersistedOrderRow = {
+  id: string;
+  order_code: string;
+  customer_id: string;
+  customer_name: string;
+  customer_phone: string;
+  delivery_address: string;
+  store_id: string | null;
+  mrp_total: number;
+  status: "pending";
+  language: "en" | "hi";
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
 };
 
-type ItemInput = { productId: string; productName: string; packSize: string; qty: number; unitMrp: number; };
+type HistoryRow = {
+  id: string;
+  order_id: string;
+  status: "pending";
+  note: string | null;
+  changed_by: string | null;
+  created_at: string;
+};
+
+type InsertSingleQuery<T> = {
+  select(columns: string): {
+    single(): Promise<DbResult<T>>;
+  };
+};
+
+type DeleteQuery = {
+  eq(column: string, value: string): Promise<DbResult<unknown>>;
+};
+
+type HistoryQuery = {
+  eq(column: string, value: string): {
+    order(column: string, options: { ascending: boolean }): Promise<DbResult<HistoryRow[]>>;
+  };
+};
+
+type AdminClient = {
+  from(table: "orders"): {
+    insert(values: Record<string, unknown>): InsertSingleQuery<PersistedOrderRow>;
+    delete(): DeleteQuery;
+  };
+  from(table: "order_items"): {
+    insert(values: Record<string, unknown>[]): Promise<DbResult<unknown>>;
+  };
+  from(table: "order_status_history"): {
+    select(columns: string): HistoryQuery;
+  };
+};
+
+type SupabaseUserContext = {
+  jwtClaims?: { sub?: string };
+  supabaseAdmin: unknown;
+};
+
+type ItemInput = {
+  productId: string;
+  productName: string;
+  packSize: string;
+  qty: number;
+  unitMrp: number;
+};
 
 function json(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), { status, headers: corsHeaders });
+  return Response.json(body, { status });
 }
 
 function makeOrderCode() {
@@ -30,94 +90,130 @@ function validText(value: unknown, max: number): value is string {
   return typeof value === "string" && value.trim().length > 0 && value.trim().length <= max;
 }
 
-Deno.serve(async (request) => {
-  if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+// The wrapper validates the caller's user JWT, handles CORS/preflight, and
+// supplies a user-scoped client plus a server-only admin client. The platform
+// verify_jwt check is disabled in config.toml so this SDK performs validation.
+Deno.serve(withSupabase(
+  { auth: "user" },
+  async (request: Request, ctx: SupabaseUserContext) => {
+    if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
 
-  const authorization = request.headers.get("Authorization") ?? "";
-  const accessToken = authorization.replace(/^Bearer\s+/i, "");
-  if (!accessToken || accessToken === authorization) return json({ error: "Sign-in is required to persist an order." }, 401);
+    const customerId = ctx.jwtClaims?.sub;
+    if (!customerId) return json({ error: "A verified customer session is required." }, 401);
 
-  const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  // Supabase injects current secret keys as a JSON map. The legacy
-  // SERVICE_ROLE_KEY fallback is retained only for older projects.
-  let secretKey: string | undefined;
-  const secretKeysJson = Deno.env.get("SUPABASE_SECRET_KEYS");
-  if (secretKeysJson) {
+    const admin = ctx.supabaseAdmin as AdminClient;
+
+    let body: {
+      customerName?: unknown;
+      customerPhone?: unknown;
+      deliveryAddress?: unknown;
+      language?: unknown;
+      items?: unknown;
+      demoStoreReference?: unknown;
+    };
     try {
-      const secretKeys = JSON.parse(secretKeysJson) as Record<string, string>;
-      secretKey = secretKeys.default;
+      body = await request.json();
     } catch {
-      return json({ error: "The server-side Supabase secret-key map is invalid." }, 503);
+      return json({ error: "Invalid JSON body." }, 400);
     }
-  }
-  secretKey = secretKey ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!supabaseUrl || !secretKey) return json({ error: "Order persistence is not configured on the server." }, 503);
 
-  const admin = createClient(supabaseUrl, secretKey, { auth: { persistSession: false, autoRefreshToken: false } });
-  const { data: authData, error: authError } = await admin.auth.getUser(accessToken);
-  if (authError || !authData.user) return json({ error: "The customer session could not be verified." }, 401);
-
-  let body: { customerName?: unknown; customerPhone?: unknown; deliveryAddress?: unknown; language?: unknown; items?: unknown; demoStoreReference?: unknown; };
-  try { body = await request.json(); } catch { return json({ error: "Invalid JSON body." }, 400); }
-
-  if (!validText(body.customerName, 120) || !validText(body.customerPhone, 32)
-    || !validText(body.deliveryAddress, 500) || (body.language !== "en" && body.language !== "hi")
-    || !Array.isArray(body.items) || body.items.length < 1 || body.items.length > 40) {
-    return json({ error: "Customer details or cart items are invalid." }, 400);
-  }
-
-  const items: ItemInput[] = [];
-  for (const candidate of body.items) {
-    const item = candidate as Partial<ItemInput>;
-    if (!validText(item.productId, 120) || !validText(item.productName, 180)
-      || typeof item.packSize !== "string" || item.packSize.length > 100
-      || !Number.isInteger(item.qty) || (item.qty as number) < 1 || (item.qty as number) > 99
-      || typeof item.unitMrp !== "number" || !Number.isFinite(item.unitMrp)
-      || item.unitMrp < 0 || item.unitMrp > 10000000) {
-      return json({ error: "One or more order items are invalid." }, 400);
+    if (!validText(body.customerName, 120)
+      || !validText(body.customerPhone, 32)
+      || !validText(body.deliveryAddress, 500)
+      || (body.language !== "en" && body.language !== "hi")
+      || !Array.isArray(body.items)
+      || body.items.length < 1
+      || body.items.length > 40) {
+      return json({ error: "Customer details or cart items are invalid." }, 400);
     }
-    items.push({ productId: item.productId, productName: item.productName.trim(), packSize: item.packSize, qty: item.qty as number, unitMrp: item.unitMrp });
-  }
 
-  const total = items.reduce((sum, item) => sum + item.qty * item.unitMrp, 0);
-  if (!Number.isFinite(total) || total > 100000000) return json({ error: "Order total is invalid." }, 400);
+    const items: ItemInput[] = [];
+    for (const candidate of body.items) {
+      const item = candidate as Partial<ItemInput>;
+      if (!validText(item.productId, 120)
+        || !validText(item.productName, 180)
+        || typeof item.packSize !== "string"
+        || item.packSize.length > 100
+        || !Number.isInteger(item.qty)
+        || (item.qty as number) < 1
+        || (item.qty as number) > 99
+        || typeof item.unitMrp !== "number"
+        || !Number.isFinite(item.unitMrp)
+        || item.unitMrp < 0
+        || item.unitMrp > 10000000) {
+        return json({ error: "One or more order items are invalid." }, 400);
+      }
 
-  const demoStoreReference = typeof body.demoStoreReference === "string" ? body.demoStoreReference.slice(0, 180) : "";
-  const notes = demoStoreReference ? "Demo store reference only (not a verified outlet or assignment): " + demoStoreReference : null;
-
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    const orderCode = makeOrderCode();
-    const { data: order, error: orderError } = await admin.from("orders").insert({
-      order_code: orderCode,
-      customer_id: authData.user.id,
-      customer_name: body.customerName.trim(),
-      customer_phone: body.customerPhone.trim(),
-      delivery_address: body.deliveryAddress.trim(),
-      store_id: null,
-      mrp_total: total,
-      status: "pending",
-      language: body.language,
-      notes,
-    }).select("id, order_code, customer_id, customer_name, customer_phone, delivery_address, store_id, mrp_total, status, language, notes, created_at, updated_at").single();
-
-    if (orderError?.code === "23505") continue;
-    if (orderError || !order) return json({ error: "The order request could not be saved." }, 500);
-
-    const rows = items.map((item) => ({
-      order_id: order.id, product_id: item.productId, product_name: item.productName,
-      pack_size: item.packSize, qty: item.qty, unit_mrp: item.unitMrp,
-    }));
-    const { error: itemsError } = await admin.from("order_items").insert(rows);
-    if (itemsError) {
-      await admin.from("orders").delete().eq("id", order.id);
-      return json({ error: "The order items could not be saved; no order was retained." }, 500);
+      items.push({
+        productId: item.productId,
+        productName: item.productName.trim(),
+        packSize: item.packSize,
+        qty: item.qty as number,
+        unitMrp: item.unitMrp,
+      });
     }
-    const { data: history } = await admin.from("order_status_history")
-      .select("id, order_id, status, note, changed_by, created_at")
-      .eq("order_id", order.id)
-      .order("created_at", { ascending: true });
-    return json({ order: { ...order, order_items: rows, order_status_history: history ?? [], mode: "persisted" } }, 201);
-  }
-  return json({ error: "A unique order code could not be allocated. Please retry." }, 503);
-});
+
+    const total = items.reduce((sum, item) => sum + item.qty * item.unitMrp, 0);
+    if (!Number.isFinite(total) || total > 100000000) {
+      return json({ error: "Order total is invalid." }, 400);
+    }
+
+    const demoStoreReference = typeof body.demoStoreReference === "string"
+      ? body.demoStoreReference.slice(0, 180)
+      : "";
+    const notes = demoStoreReference
+      ? "Demo store reference only (not a verified outlet or assignment): " + demoStoreReference
+      : null;
+
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const orderCode = makeOrderCode();
+      const { data: order, error: orderError } = await admin.from("orders").insert({
+        order_code: orderCode,
+        customer_id: customerId,
+        customer_name: body.customerName.trim(),
+        customer_phone: body.customerPhone.trim(),
+        delivery_address: body.deliveryAddress.trim(),
+        store_id: null,
+        mrp_total: total,
+        status: "pending",
+        language: body.language,
+        notes,
+      }).select("id, order_code, customer_id, customer_name, customer_phone, delivery_address, store_id, mrp_total, status, language, notes, created_at, updated_at").single();
+
+      if (orderError?.code === "23505") continue;
+      if (orderError || !order) {
+        return json({ error: "The order request could not be saved." }, 500);
+      }
+
+      const rows = items.map((item) => ({
+        order_id: order.id,
+        product_id: item.productId,
+        product_name: item.productName,
+        pack_size: item.packSize,
+        qty: item.qty,
+        unit_mrp: item.unitMrp,
+      }));
+      const { error: itemsError } = await admin.from("order_items").insert(rows);
+      if (itemsError) {
+        await admin.from("orders").delete().eq("id", order.id);
+        return json({ error: "The order items could not be saved; no order was retained." }, 500);
+      }
+
+      const { data: history } = await admin.from("order_status_history")
+        .select("id, order_id, status, note, changed_by, created_at")
+        .eq("order_id", order.id)
+        .order("created_at", { ascending: true });
+
+      return json({
+        order: {
+          ...order,
+          order_items: rows,
+          order_status_history: history ?? [],
+          mode: "persisted",
+        },
+      }, 201);
+    }
+
+    return json({ error: "A unique order code could not be allocated. Please retry." }, 503);
+  },
+));

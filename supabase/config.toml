@@ -1,2 +1,3 @@
 [functions.create-order]
-verify_jwt = true
+# The @supabase/server wrapper validates the incoming user JWT.
+verify_jwt = false

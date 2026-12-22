@@ -1,6 +1,6 @@
 # Phase 3 Supabase setup
 
-The Phase 3 storefront keeps GitHub Pages static. It uses the browser's public/anon key only; privileged order creation runs in the Supabase Edge Function.
+The storefront is a GitHub Pages static export. It uses only the public/publishable key in browser code. Privileged order creation is handled by the Supabase Edge Function.
 
 ## 1. Apply the database migration
 
@@ -21,9 +21,9 @@ The migration intentionally does not seed the Phase 2 demo stores. Add only veri
 supabase functions deploy create-order
 \`\`\`
 
-The function reads the current Supabase-managed `SUPABASE_SECRET_KEYS` JSON map and uses its `default` key. Older projects are supported through the injected legacy `SUPABASE_SERVICE_ROLE_KEY`. Confirm the managed keys are present in Edge Functions > Secrets. Do not create a custom secret with the reserved `SUPABASE_` prefix. Never add a secret key to GitHub Pages, a `NEXT_PUBLIC_*` variable, source code, or the browser.
+The function uses \`@supabase/server\` with \`auth: "user"\`. The wrapper validates the signed-in customer's JWT and supplies the privileged database client from Supabase-managed server environment configuration. The function does not read, hardcode, or return the secret key.
 
-The function requires a valid signed-in Supabase user. Without the public project URL/key, a signed-in session, or the deployed function, the storefront deliberately falls back to a clearly marked browser-local demo request.
+Do not add any Supabase secret key to GitHub Pages, a \`NEXT_PUBLIC_*\` variable, source code, or browser storage. The browser must use only a publishable key (or the legacy public anon key while migrating). The secret key remains server-side and is managed by Supabase.
 
 ## 3. Configure the storefront
 
