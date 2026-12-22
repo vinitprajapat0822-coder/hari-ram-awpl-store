@@ -21,7 +21,7 @@ The migration intentionally does not seed the Phase 2 demo stores. Add only veri
 supabase functions deploy create-order
 \`\`\`
 
-The function requires a server-side secret key. Set \`SUPABASE_SECRET_KEY\` (or the legacy \`SUPABASE_SERVICE_ROLE_KEY\`) in Supabase Edge Function secrets. Never add this key to GitHub Pages, a \`NEXT_PUBLIC_*\` variable, source code, or the browser.
+The function reads the current Supabase-managed `SUPABASE_SECRET_KEYS` JSON map and uses its `default` key. Older projects are supported through the injected legacy `SUPABASE_SERVICE_ROLE_KEY`. Confirm the managed keys are present in Edge Functions > Secrets. Do not create a custom secret with the reserved `SUPABASE_` prefix. Never add a secret key to GitHub Pages, a `NEXT_PUBLIC_*` variable, source code, or the browser.
 
 The function requires a valid signed-in Supabase user. Without the public project URL/key, a signed-in session, or the deployed function, the storefront deliberately falls back to a clearly marked browser-local demo request.
 
