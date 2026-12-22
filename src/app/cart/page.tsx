@@ -17,6 +17,7 @@ import { mockStores } from "@/data/mockStores";
 import { getLocalizedStoreLabels } from "@/lib/stores/labels";
 import { en } from "@/i18n/en";
 import { hi } from "@/i18n/hi";
+import { isSikarServiceable } from "@/config/pilot";
 
 function CartContent() {
   const { cart, user, updateQuantity, removeFromCart, getCartTotal } = useStore();
@@ -27,6 +28,8 @@ function CartContent() {
   const { selectedStoreId } = useLocation();
   const [whatsappLangOverride, setWhatsappLangOverride] = useState<"en" | "hi" | null>(null);
   const whatsappLang = whatsappLangOverride ?? lang;
+  const hasDeliveryAddress = Boolean(user.address.trim());
+  const inSikarPilot = isSikarServiceable(user.address);
 
   const handleCheckout = () => {
     if (cart.length === 0) return;
@@ -64,6 +67,19 @@ function CartContent() {
         </div>
 
         <StoreAvailabilityCard />
+        <div data-testid="cart-pilot-notices" className="mb-4 space-y-2">
+          <div data-testid="cart-cod-only-notice" className="rounded-xl border border-teal-100/20 bg-teal-100/[0.06] p-3">
+            <span className="inline-flex rounded-full border border-teal-100/25 bg-teal-100/10 px-2.5 py-1 text-[10px] font-extrabold text-teal-50">{t("paymentCodOnlyLabel")}</span>
+            <p className="mt-2 text-xs font-semibold leading-5 text-white">{t("paymentCodDirectSeller")}</p>
+          </div>
+          {hasDeliveryAddress && (
+            <p data-testid="cart-sikar-pilot-notice" className="rounded-xl border border-amber-100/20 bg-amber-100/[0.05] p-3 text-xs leading-5 text-amber-50/90">
+              <strong className="mr-1">{t("sikarPilotTitle")}:</strong>{inSikarPilot ? t("sikarServiceableNotice") : t("sikarOutsideAreaNotice")}
+            </p>
+          )}
+          <p className="text-[10px] leading-5 text-white/65">{t("sikarStockConfirmNotice")}</p>
+          <p className="text-[10px] leading-5 text-white/55">{t("sikarStoreLocationPending")}</p>
+        </div>
 
         {cart.length === 0 ? (
           <GlassCard className="rounded-[22px] px-6 py-12 text-center sm:py-16">

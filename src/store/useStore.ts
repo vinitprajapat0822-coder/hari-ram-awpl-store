@@ -192,6 +192,10 @@ export function generateWhatsAppMessage(
     ? `*कुल (एमआरपी):* ${formatPrice(total, locale)}`
     : `*Total (MRP):* ${formatPrice(total, locale)}`);
   lines.push("");
+  lines.push(isHindi
+    ? "*भुगतान:* Cash on Delivery (Direct to Seller) — सीधे सेलर को भुगतान करें।"
+    : "*Payment:* Cash on Delivery (Direct to Seller)");
+  lines.push("");
   lines.push(isHindi ? "*ग्राहक का विवरण*" : "*Customer details*");
   lines.push(`${isHindi ? "नाम" : "Name"}: ${user.name || (isHindi ? "उपलब्ध नहीं" : "Not provided")}`);
   lines.push(`${isHindi ? "फ़ोन" : "Phone"}: ${user.phone || (isHindi ? "उपलब्ध नहीं" : "Not provided")}`);

@@ -337,6 +337,10 @@ export default function StoreDashboardPage() {
           </div>
           <div className="mt-3 space-y-2">{(order.order_items ?? []).map((item, index) => <div key={item.id ?? item.product_id + index} className="flex min-w-0 justify-between gap-3 text-xs text-white/80"><span className="min-w-0 break-words">{item.product_name} · {item.pack_size} × {item.qty}</span><span className="shrink-0">{new Intl.NumberFormat(lang === "hi" ? "hi-IN" : "en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(item.unit_mrp * item.qty)}</span></div>)}</div>
           <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3"><span className="text-xs text-white/70">{t("totalMrp")}</span><strong className="text-base text-teal-100">{new Intl.NumberFormat(lang === "hi" ? "hi-IN" : "en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(order.mrp_total)}</strong></div>
+          <div data-testid="dashboard-cod-payment-method" className="mt-3 rounded-xl border border-teal-100/15 bg-teal-100/[0.05] p-3">
+            <p className="text-[10px] font-bold uppercase tracking-wide text-teal-100/70">{t("paymentMethod")}</p>
+            <p className="mt-1 text-xs font-semibold leading-5 text-white">{t("paymentCodDirectSeller")}</p>
+          </div>
           {renderActions(order)}
           {(order.order_status_history ?? []).length > 0 && <details className="mt-4 border-t border-white/10 pt-3">
             <summary className="min-h-10 cursor-pointer pt-2 text-xs font-semibold text-white/80">{t("orderHistory")}</summary>

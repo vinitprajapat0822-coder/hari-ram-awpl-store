@@ -45,6 +45,13 @@ export default function OrdersPage() {
 
         {state === "ready" && order && (
           <div className="min-w-0 space-y-4">
+            <div data-testid="order-cod-payment-method" className="rounded-xl border border-teal-100/20 bg-teal-100/[0.06] p-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-teal-100/75">{t("paymentMethod")}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <span className="rounded-full border border-teal-100/25 bg-teal-100/10 px-2.5 py-1 text-[10px] font-extrabold text-teal-50">{t("paymentCodOnlyLabel")}</span>
+                <strong className="text-xs leading-5 text-white">{t("paymentCodDirectSeller")}</strong>
+              </div>
+            </div>
             <OrderTrackingTimeline order={order} />
             <DeliveryMapPreview order={order} />
             <GlassCard className="min-w-0 rounded-[22px] p-5 sm:p-6">
