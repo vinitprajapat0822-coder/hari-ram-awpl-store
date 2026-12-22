@@ -39,7 +39,19 @@ Deno.serve(async (request) => {
   if (!accessToken || accessToken === authorization) return json({ error: "Sign-in is required to persist an order." }, 401);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const secretKey = Deno.env.get("SUPABASE_SECRET_KEY") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  // Supabase injects current secret keys as a JSON map. The legacy
+  // SERVICE_ROLE_KEY fallback is retained only for older projects.
+  let secretKey: string | undefined;
+  const secretKeysJson = Deno.env.get("SUPABASE_SECRET_KEYS");
+  if (secretKeysJson) {
+    try {
+      const secretKeys = JSON.parse(secretKeysJson) as Record<string, string>;
+      secretKey = secretKeys.default;
+    } catch {
+      return json({ error: "The server-side Supabase secret-key map is invalid." }, 503);
+    }
+  }
+  secretKey = secretKey ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !secretKey) return json({ error: "Order persistence is not configured on the server." }, 503);
 
   const admin = createClient(supabaseUrl, secretKey, { auth: { persistSession: false, autoRefreshToken: false } });
