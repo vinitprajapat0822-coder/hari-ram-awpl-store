@@ -610,6 +610,17 @@ export const en = {
   deliveryFallbackAdapterNotConfigured: "The partner-specific booking adapter is not configured. Continue with manual rider assignment.",
   deliveryFallbackBookingFailed: "The external booking request failed. Continue with manual rider assignment.",
   deliveryFallbackHelp: "The store must assign the rider and record delivery updates. No partner booking is active.",
+
+  paymentMethod: "Payment method",
+  paymentCodOnlyLabel: "COD Only",
+  paymentCodDirectSeller: "Cash on Delivery (Direct to Seller)",
+  sikarPilotTitle: "Sikar Pilot — Rajasthan",
+  sikarServiceableNotice: "Your address matches the Sikar pilot area. The seller will confirm stock and exact delivery details before dispatch.",
+  sikarOutsideAreaNotice: "Hyperlocal delivery is currently piloting in Sikar, Rajasthan only. You can still send a WhatsApp enquiry; the seller will confirm available options.",
+  sikarStockConfirmNotice: "AWPL products can be requested in the Sikar pilot area. The seller must confirm stock before dispatch.",
+  sikarStoreLocationPending: "The Sikar outlet address and coordinates are awaiting owner confirmation. No verified outlet location is published yet.",
+  sikarAddressHint: "Include Sikar / सीकर or a PIN beginning with 332 in your delivery address to help identify the pilot area.",
+
 }
 
 export type TranslationKey = keyof typeof en;

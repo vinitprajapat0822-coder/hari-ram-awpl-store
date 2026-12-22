@@ -11,6 +11,7 @@ import { mockStores } from "@/data/mockStores";
 import { getLocalizedStoreLabels } from "@/lib/stores/labels";
 import { en } from "@/i18n/en";
 import { hi } from "@/i18n/hi";
+import { isSikarServiceable } from "@/config/pilot";
 
 type Props = {
   cart: CartItem[];
@@ -25,6 +26,8 @@ export default function CartOrderRequest({ cart, user, total, language, selected
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const hasDeliveryAddress = Boolean(user.address.trim());
+  const inSikarPilot = isSikarServiceable(user.address);
 
   const handleRequest = async () => {
     if (submitting || cart.length === 0) return;
@@ -88,6 +91,11 @@ export default function CartOrderRequest({ cart, user, total, language, selected
 
   return (
     <div className="mt-3">
+      <div data-testid="order-request-cod-notice" className="mb-3 rounded-xl border border-teal-100/20 bg-teal-100/[0.06] p-3">
+        <span className="inline-flex rounded-full border border-teal-100/25 bg-teal-100/10 px-2.5 py-1 text-[10px] font-extrabold text-teal-50">{t("paymentCodOnlyLabel")}</span>
+        <p className="mt-2 text-xs font-semibold leading-5 text-white">{t("paymentCodDirectSeller")}</p>
+        {hasDeliveryAddress && <p data-testid="order-request-sikar-notice" className="mt-2 text-[10px] leading-5 text-amber-50/85">{inSikarPilot ? t("sikarServiceableNotice") : t("sikarOutsideAreaNotice")}</p>}
+      </div>
       <button
         type="button"
         onClick={handleRequest}
