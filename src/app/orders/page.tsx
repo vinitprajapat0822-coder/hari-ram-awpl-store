@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, MapPin, Store } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -9,18 +8,20 @@ import OrderTrackingTimeline from "@/components/OrderTrackingTimeline";
 import { useLanguage } from "@/i18n/useLanguage";
 import { useOrderTracking } from "@/lib/orders/useOrderTracking";
 
+function getOrderCodeFromLocation(): string | null {
+  if (typeof window === "undefined") return null;
+  const value = new URLSearchParams(window.location.search).get("code")?.trim().toUpperCase() ?? "";
+  return /^AWPL-[A-Z0-9]{6}$/.test(value) || /^AWPL-DEMO\d{2}$/.test(value) ? value : null;
+}
+
 export default function OrdersPage() {
   const { t, lang } = useLanguage();
-  const [code, setCode] = useState<string | null>(null);
+  const code = getOrderCodeFromLocation();
   const { order, state } = useOrderTracking(code);
   const currency = new Intl.NumberFormat(lang === "hi" ? "hi-IN" : "en-IN", {
     style: "currency", currency: "INR", maximumFractionDigits: 2,
   });
 
-  useEffect(() => {
-    const value = new URLSearchParams(window.location.search).get("code")?.trim().toUpperCase() ?? "";
-    setCode(/^AWPL-[A-Z0-9]{6}$/.test(value) || /^AWPL-DEMO\d{2}$/.test(value) ? value : null);
-  }, []);
 
   return (
     <main className="min-h-screen overflow-x-clip pb-28 md:pb-16">
