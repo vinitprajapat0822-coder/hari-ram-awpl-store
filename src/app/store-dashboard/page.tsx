@@ -104,7 +104,6 @@ export default function StoreDashboardPage() {
   const [storeId, setStoreId] = useState<string | null>(null);
   const [queueFilter, setQueueFilter] = useState<QueueFilter>("all");
   const [queueSearch, setQueueSearch] = useState("");
-  const [riderMemoryVersion, setRiderMemoryVersion] = useState(0);
   const [error, setError] = useState("");
   const [savingId, setSavingId] = useState<string | null>(null);
   const [riderDrafts, setRiderDrafts] = useState<Record<string, RiderDraft>>({});
@@ -214,7 +213,6 @@ export default function StoreDashboardPage() {
       return;
     }
     recordFrequentRider(storeId, draft);
-    setRiderMemoryVersion((version) => version + 1);
     void saveOrderPatch(order, manualDeliveryProvider.assignRider({
       ...draft, assignedAt: new Date().toISOString(),
     }), "Manual rider assigned by store.");
@@ -286,7 +284,7 @@ export default function StoreDashboardPage() {
         <h3 className="flex items-center gap-2 text-sm font-bold text-white"><Bike size={15} aria-hidden="true" />{t("deliveryRiderAssignment")}</h3>
         {!order.rider_assigned_at ? (
           <>
-          <FrequentRiderPicker storeId={storeId} refreshToken={riderMemoryVersion} onSelect={(rider) => {
+          <FrequentRiderPicker storeId={storeId} onSelect={(rider) => {
             setRiderDrafts((current) => ({ ...current, [order.id]: rider }));
           }} />
           <form data-testid="rider-assignment-form" className="mt-3 grid gap-3 sm:grid-cols-2" onSubmit={(event) => { event.preventDefault(); assignRider(order); }}>

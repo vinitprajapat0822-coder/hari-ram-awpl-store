@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 // @ts-ignore -- Supabase Edge Runtime resolves npm: package imports.
 import { withSupabase } from "npm:@supabase/server@1";
 

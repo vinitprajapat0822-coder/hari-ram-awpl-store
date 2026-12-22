@@ -18,7 +18,7 @@ import { getLocalizedStoreLabels } from "@/lib/stores/labels";
 import { en } from "@/i18n/en";
 import { hi } from "@/i18n/hi";
 import { isSikarServiceable } from "@/config/pilot";
-import AddressLandmarkComposer, { type AddressLabel } from "@/components/cart/AddressLandmarkComposer";
+import AddressLandmarkComposer, { useAddressLandmarkDraft } from "@/components/cart/AddressLandmarkComposer";
 
 function CartContent() {
   const { cart, user, updateQuantity, removeFromCart, getCartTotal } = useStore();
@@ -28,8 +28,7 @@ function CartContent() {
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
   const { selectedStoreId } = useLocation();
   const [whatsappLangOverride, setWhatsappLangOverride] = useState<"en" | "hi" | null>(null);
-  const [landmark, setLandmark] = useState("");
-  const [addressLabel, setAddressLabel] = useState<AddressLabel>("home");
+  const { landmark, addressLabel } = useAddressLandmarkDraft();
   const whatsappLang = whatsappLangOverride ?? lang;
   const hasDeliveryAddress = Boolean(user.address.trim());
   const inSikarPilot = isSikarServiceable(user.address);
@@ -150,7 +149,7 @@ function CartContent() {
               <button type="button" onClick={handleCheckout} className="btn-cyan focus-visible:amber mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm">
                 <MessageCircle size={18} aria-hidden="true" /> {t("continueWhatsApp")}
               </button>
-              <AddressLandmarkComposer onLandmarkChange={setLandmark} onAddressLabelChange={setAddressLabel} />
+              <AddressLandmarkComposer />
               <CartOrderRequest cart={cart} user={user} total={total} language={whatsappLang} selectedStoreId={selectedStoreId} landmark={landmark} addressLabel={addressLabel} />
               <p className="mt-3 flex items-start gap-2 text-[10px] leading-5 text-white/75">
                 <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-teal-200/85" aria-hidden="true" />

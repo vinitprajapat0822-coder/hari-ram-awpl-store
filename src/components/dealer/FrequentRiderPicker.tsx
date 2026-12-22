@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { Bike, UserRound } from "lucide-react";
 import { useLanguage } from "@/i18n/useLanguage";
 
@@ -8,9 +8,41 @@ export type FrequentRider = { riderName: string; riderPhone: string; vehicleDeta
 
 const MAX_SAVED_RIDERS = 5;
 const STORAGE_PREFIX = "hari-ram-frequent-riders-v1:";
+const CHANGE_EVENT = "hari-ram-frequent-riders-updated";
 
 function storageKey(storeId: string | null) {
   return STORAGE_PREFIX + (storeId && /^[0-9a-f-]{36}$/i.test(storeId) ? storeId : "demo");
+}
+
+function subscribeRiderMemory(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(CHANGE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(CHANGE_EVENT, callback);
+  };
+}
+
+function readRiderSnapshot(key: string) {
+  try {
+    return window.localStorage.getItem(key) ?? "[]";
+  } catch {
+    return "[]";
+  }
+}
+
+function parseRiders(raw: string): FrequentRider[] {
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((entry): entry is FrequentRider =>
+      Boolean(entry && typeof entry === "object"
+        && typeof entry.riderName === "string"
+        && typeof entry.riderPhone === "string"
+        && typeof entry.vehicleDetails === "string"),
+    ).slice(0, MAX_SAVED_RIDERS) : [];
+  } catch {
+    return [];
+  }
 }
 
 export function recordFrequentRider(storeId: string | null, rider: FrequentRider) {
@@ -20,36 +52,31 @@ export function recordFrequentRider(storeId: string | null, rider: FrequentRider
   if (!name || phone.replace(/\D/g, "").length < 10 || !vehicle || typeof window === "undefined") return;
   try {
     const key = storageKey(storeId);
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(key) ?? "[]");
-    const saved = Array.isArray(parsed) ? parsed as FrequentRider[] : [];
+    const saved = parseRiders(window.localStorage.getItem(key) ?? "[]");
     const withoutDuplicate = saved.filter((entry) =>
       !(entry.riderName === name && entry.riderPhone === phone && entry.vehicleDetails === vehicle),
     );
-    window.localStorage.setItem(key, JSON.stringify([{ riderName: name, riderPhone: phone, vehicleDetails: vehicle }, ...withoutDuplicate].slice(0, MAX_SAVED_RIDERS)));
+    window.localStorage.setItem(key, JSON.stringify([
+      { riderName: name, riderPhone: phone, vehicleDetails: vehicle },
+      ...withoutDuplicate,
+    ].slice(0, MAX_SAVED_RIDERS)));
+    window.dispatchEvent(new Event(CHANGE_EVENT));
   } catch {
-    // Rider assignment works even when the browser blocks local persistence.
+    // Rider assignment works even when local persistence is disabled.
   }
 }
 
-type Props = { storeId: string | null; onSelect: (rider: FrequentRider) => void; refreshToken?: number };
+type Props = { storeId: string | null; onSelect: (rider: FrequentRider) => void };
 
-export default function FrequentRiderPicker({ storeId, onSelect, refreshToken = 0 }: Props) {
+export default function FrequentRiderPicker({ storeId, onSelect }: Props) {
   const { t } = useLanguage();
-  const [riders, setRiders] = useState<FrequentRider[]>([]);
-
-  useEffect(() => {
-    try {
-      const parsed: unknown = JSON.parse(window.localStorage.getItem(storageKey(storeId)) ?? "[]");
-      setRiders(Array.isArray(parsed) ? parsed.filter((entry): entry is FrequentRider =>
-        Boolean(entry && typeof entry === "object"
-          && typeof entry.riderName === "string"
-          && typeof entry.riderPhone === "string"
-          && typeof entry.vehicleDetails === "string"),
-      ).slice(0, MAX_SAVED_RIDERS) : []);
-    } catch {
-      setRiders([]);
-    }
-  }, [storeId, refreshToken]);
+  const key = storageKey(storeId);
+  const raw = useSyncExternalStore(
+    subscribeRiderMemory,
+    () => readRiderSnapshot(key),
+    () => "[]",
+  );
+  const riders = useMemo(() => parseRiders(raw), [raw]);
 
   return (
     <div data-testid="frequent-rider-picker" className="mt-3 rounded-xl border border-white/10 bg-black/15 p-3 sm:col-span-2">
