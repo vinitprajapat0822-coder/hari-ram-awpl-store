@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, MapPin, Store } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
+import DeliveryMapPreview from "@/components/DeliveryMapPreview";
 import OrderTrackingTimeline from "@/components/OrderTrackingTimeline";
 import { useLanguage } from "@/i18n/useLanguage";
 import { useOrderTracking } from "@/lib/orders/useOrderTracking";
@@ -21,7 +22,6 @@ export default function OrdersPage() {
   const currency = new Intl.NumberFormat(lang === "hi" ? "hi-IN" : "en-IN", {
     style: "currency", currency: "INR", maximumFractionDigits: 2,
   });
-
 
   return (
     <main className="min-h-screen overflow-x-clip pb-28 md:pb-16">
@@ -46,6 +46,7 @@ export default function OrdersPage() {
         {state === "ready" && order && (
           <div className="min-w-0 space-y-4">
             <OrderTrackingTimeline order={order} />
+            <DeliveryMapPreview order={order} />
             <GlassCard className="min-w-0 rounded-[22px] p-5 sm:p-6">
               <h2 className="text-base font-extrabold text-white">{t("orderDetails")}</h2>
               <div className="mt-4 divide-y divide-white/10">

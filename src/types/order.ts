@@ -27,6 +27,13 @@ export interface OrderRecord {
   delivery_provider?: string | null; rider_name?: string | null; rider_phone?: string | null;
   vehicle_details?: string | null; delivery_otp?: string | null; delivery_note?: string | null;
   rider_assigned_at?: string | null; out_for_delivery_at?: string | null; delivered_at?: string | null;
+  /** Optional route coordinates. They are display-only unless verified by the server. */
+  pickup_latitude?: number | null;
+  pickup_longitude?: number | null;
+  dropoff_latitude?: number | null;
+  dropoff_longitude?: number | null;
+  coordinates_verified?: boolean | null;
+  coordinates_are_demo?: boolean | null;
   created_at: string; updated_at: string; order_items: OrderItemRecord[];
   order_status_history: OrderStatusHistoryRecord[]; mode?: "demo" | "persisted";
 }
