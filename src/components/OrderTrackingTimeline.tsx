@@ -29,7 +29,7 @@ const STEPS: Array<{
 
 const STATUS_TITLE: Record<OrderStatus, "statusPending" | "statusConfirmed" | "statusPacked" | "statusReadyForPickup" | "statusOutForDelivery" | "statusDelivered" | "statusCancelled"> = {
   pending: "statusPending",
-  confirmed: "statusConfirmed,
+  confirmed: "statusConfirmed",
   packed: "statusPacked",
   ready_for_pickup: "statusReadyForPickup",
   out_for_delivery: "statusOutForDelivery",
