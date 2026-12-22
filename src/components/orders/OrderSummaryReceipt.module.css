@@ -1,0 +1,52 @@
+.printRoot {
+  min-width: 0;
+  overflow: visible;
+}
+.receiptCard {
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 20px;
+  background: rgba(255,255,255,.04);
+  padding: 18px;
+}
+.receiptRows {
+  display: grid;
+  gap: 10px;
+}
+.receiptLine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.screenActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  :global(html), :global(body) { overflow: visible !important; background: #fff !important; }
+  :global(body *) { visibility: hidden !important; }
+  :global(nav), :global(header), :global(.mobile-dock), :global(.no-print) { display: none !important; }
+  .printRoot, .printRoot * { visibility: visible !important; }
+  .printRoot {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .receiptCard {
+    overflow: visible !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    padding: 8mm !important;
+    break-inside: avoid;
+  }
+  .receiptCard :global(*) { color: #111827 !important; }
+  .screenActions { display: none !important; }
+}

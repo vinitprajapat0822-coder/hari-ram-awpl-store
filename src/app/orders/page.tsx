@@ -6,6 +6,8 @@ import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
 import DeliveryMapPreview from "@/components/DeliveryMapPreview";
 import OrderTrackingTimeline from "@/components/OrderTrackingTimeline";
+import OrderSummaryReceipt from "@/components/orders/OrderSummaryReceipt";
+import QuickReorderBar from "@/components/orders/QuickReorderBar";
 import { useLanguage } from "@/i18n/useLanguage";
 import { useOrderTracking } from "@/lib/orders/useOrderTracking";
 
@@ -52,6 +54,8 @@ export default function OrdersPage() {
                 <strong className="text-xs leading-5 text-white">{t("paymentCodDirectSeller")}</strong>
               </div>
             </div>
+            <OrderSummaryReceipt order={order} />
+            <QuickReorderBar order={order} />
             <OrderTrackingTimeline order={order} />
             <DeliveryMapPreview order={order} />
             <GlassCard className="min-w-0 rounded-[22px] p-5 sm:p-6">
