@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { isSikarServiceable } from "../src/config/pilot";
 
 const APP = "/hari-ram-awpl-store";
-const PRODUCT_ID = "awpl-apparels-asclepius-women-saree";
+const PRODUCT_ID = "awpl-apparels-asclepius-women-saree-crape";
 
 async function addProductAndProfile(
   page: import("@playwright/test").Page,
