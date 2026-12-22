@@ -102,7 +102,7 @@ test("customer tracking displays rider info and delivery timestamps in EN and HI
   await page.locator(".language-switcher button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(page.getByTestId("rider-info-card")).toContainText("राइडर की जानकारी");
-  await expect(page.getByTestId("rider-info-card")).toContainText("डेमो राइडर");
+  await expect(page.getByTestId("rider-info-card")).toContainText("Demo Rider");
   await expect(page.getByTestId("rider-info-card")).toContainText("वाहन का विवरण");
 });
 

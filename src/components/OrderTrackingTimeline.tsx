@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2, ClipboardCheck, Package, PackageCheck, Store, Truck,
-  XCircle, Copy, MessageCircle, ShoppingBag, Truck, Phone, type LucideIcon,
+  XCircle, Copy, MessageCircle, ShoppingBag, Phone, type LucideIcon,
 } from "lucide-react";
 import type { OrderRecord, OrderStatus } from "@/types/order";
 import { useLanguage } from "@/i18n/useLanguage";
