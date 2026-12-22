@@ -77,14 +77,12 @@ export function useOrderTracking(orderCode: string | null) {
 
   useEffect(() => {
     let disposed = false;
-    setOrder(null);
-    setState(orderCode ? "loading" : "missing");
     if (!orderCode) return () => { disposed = true; };
 
     const safeRefresh = async () => {
       if (!disposed) await refresh();
     };
-    void safeRefresh();
+    void Promise.resolve().then(safeRefresh);
     const polling = window.setInterval(() => { void safeRefresh(); }, 15000);
     let cleanupRealtime: (() => void) | null = null;
 
