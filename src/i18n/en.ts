@@ -508,6 +508,7 @@ export const en = {
   requestOrderDemoNotice: "DEMO ONLY — this request is stored only in this browser and has not been sent to a store.",
   orderCode: "Order request code",
   orderTracking: "Order status",
+  orders: "Orders",
   viewOrderStatus: "View order status",
   orderLookupHelp: "Enter an order code from your request confirmation.",
   orderNotFound: "No order was found for this code in this account or this browser.",

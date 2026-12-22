@@ -510,6 +510,7 @@ export const hi: { [K in keyof typeof en]: string } = {
   requestOrderDemoNotice: "केवल डेमो — यह अनुरोध केवल इसी ब्राउज़र में सहेजा गया है, किसी स्टोर को नहीं भेजा गया।",
   orderCode: "ऑर्डर अनुरोध कोड",
   orderTracking: "ऑर्डर की स्थिति",
+  orders: "ऑर्डर",
   viewOrderStatus: "ऑर्डर की स्थिति देखें",
   orderLookupHelp: "अनुरोध की पुष्टि में मिला ऑर्डर कोड दर्ज करें।",
   orderNotFound: "इस खाते या ब्राउज़र में इस कोड का ऑर्डर नहीं मिला।",
