@@ -1,3 +1,11 @@
 [functions.create-order]
 # The @supabase/server wrapper validates the incoming user JWT.
 verify_jwt = false
+
+[functions.book-delivery]
+# JWT is verified by the @supabase/server user wrapper; it validates store_id too.
+verify_jwt = false
+
+[functions.delivery-webhook]
+# Provider events are authenticated with the configured HMAC secret.
+verify_jwt = false

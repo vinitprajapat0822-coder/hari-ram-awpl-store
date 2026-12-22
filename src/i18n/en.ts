@@ -593,6 +593,23 @@ export const en = {
   deliveredMetadata: "Delivered",
   deliveryProviderManual: "Manual delivery",
   deliveryManualDisclaimer: "The store records these delivery updates manually. No delivery partner API or live rider tracking is connected.",
-} as const;
+
+  deliveryMapPreview: "Delivery route preview",
+  deliveryRouteDescription: "Store pickup to customer drop-off. This is a route preview, not rider GPS or a live ETA.",
+  deliveryFromStore: "From store",
+  deliveryToDropoff: "To customer",
+  deliveryDemoPreview: "Demo / Preview",
+  deliveryInteractiveMap: "Verified delivery route map",
+  deliveryMapDemoDisclaimer: "Demo / unverified coordinates only. No interactive map is loaded and no live rider location is shown.",
+  deliveryProviderPorterEnterprise: "Porter Enterprise",
+  deliveryProviderShiprocketQuick: "Shiprocket Quick",
+  deliveryProviderBorzo: "Borzo",
+  deliveryFallbackManualTitle: "Manual delivery fallback",
+  deliveryFallbackCredentialsMissing: "Partner credentials are not configured. Continue with manual rider assignment.",
+  deliveryFallbackRulesNotMatched: "The distance or package weight is outside the configured service rules. Continue manually.",
+  deliveryFallbackAdapterNotConfigured: "The partner-specific booking adapter is not configured. Continue with manual rider assignment.",
+  deliveryFallbackBookingFailed: "The external booking request failed. Continue with manual rider assignment.",
+  deliveryFallbackHelp: "The store must assign the rider and record delivery updates. No partner booking is active.",
+}
 
 export type TranslationKey = keyof typeof en;
