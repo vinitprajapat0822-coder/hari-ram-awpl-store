@@ -27,7 +27,7 @@ test("Cart request creates a demo-safe order status record and bilingual WhatsAp
   await expect(page.getByRole("button", { name: "Request Order", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Request Order", exact: true }).click();
 
-  await expect(page).toHaveURL(/\/orders\?code=AWPL-/);
+  await expect(page).toHaveURL(/\/orders\/\?code=AWPL-/);
   await expect(page.getByText("Order request code", { exact: true })).toBeVisible();
   await expect(page.getByText(/^AWPL-[A-Z0-9]{6}$/)).toBeVisible();
   await expect(page.getByText("DEMO ONLY. This is a local example", { exact: false })).toBeVisible();
@@ -72,7 +72,7 @@ test("Store dashboard action labels switch between English and Hindi", async ({ 
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(page.getByRole("heading", { name: "स्टोर ऑर्डर डैशबोर्ड" })).toBeVisible();
   const firstOrder = page.getByTestId("dashboard-order").filter({ hasText: "AWPL-DEMO01" });
-  await expect(firstOrder.getByRole("button", { name: "स्वीकार करें", exact: false })).toBeVisible();
-  await firstOrder.getByRole("button", { name: "स्वीकार करें", exact: false }).click();
+  await expect(firstOrder.getByRole("button", { name: "स्वीकार करें", exact: true })).toBeVisible();
+  await firstOrder.getByRole("button", { name: "स्वीकार करें", exact: true }).click();
   await expect(firstOrder.getByTestId("order-status")).toHaveText("स्वीकृत");
 });
