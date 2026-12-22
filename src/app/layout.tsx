@@ -80,10 +80,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           aria-hidden="true"
         />
         <LanguageProvider>
-            <StoreHydration />
-            {children}
-            <Footer />
-            <DeferredCatalogueAssistant />
+          <StoreHydration />
+          {children}
+          <Footer />
+          <DeferredCatalogueAssistant />
         </LanguageProvider>
       </body>
     </html>

@@ -10,13 +10,20 @@ import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
 import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingCart, Trash2, MessageCircle, Image as ImageIcon } from "lucide-react";
 import { useLanguage } from "@/i18n/useLanguage";
+import StoreAvailabilityCard from "@/components/StoreAvailabilityCard";
+import { LocationProvider, useLocation } from "@/providers/LocationProvider";
+import { mockStores } from "@/data/mockStores";
+import { getLocalizedStoreLabels } from "@/lib/stores/labels";
+import { en } from "@/i18n/en";
+import { hi } from "@/i18n/hi";
 
-export default function CartPage() {
+function CartContent() {
   const { cart, user, updateQuantity, removeFromCart, getCartTotal } = useStore();
   const total = getCartTotal();
   const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const router = useRouter();
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
+  const { selectedStoreId } = useLocation();
   const [whatsappLangOverride, setWhatsappLangOverride] = useState<"en" | "hi" | null>(null);
   const whatsappLang = whatsappLangOverride ?? lang;
 
@@ -26,8 +33,14 @@ export default function CartPage() {
       router.push("/profile?from=checkout");
       return;
     }
-    const message = generateWhatsAppMessage(cart, user, total, whatsappLang);
-    window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
+    const baseMessage = generateWhatsAppMessage(cart, user, total, whatsappLang);
+    const selectedDemoStore = mockStores.find((store) => store.id === selectedStoreId && store.isMock);
+    const labels = whatsappLang === "hi" ? hi : en;
+    const selectedStoreLabels = selectedDemoStore ? getLocalizedStoreLabels(selectedDemoStore, whatsappLang) : null;
+    const storeContext = selectedStoreLabels
+      ? "\n\n" + labels.demoStoreEnquiryLabel + ": " + selectedStoreLabels.name + " (" + selectedStoreLabels.city + ", " + selectedStoreLabels.state + ")\n" + labels.demoStoreEnquiryDisclaimer
+      : "";
+    window.open(getWhatsAppUrl(baseMessage + storeContext), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -48,6 +61,8 @@ export default function CartPage() {
             <ShoppingCart size={21} aria-hidden="true" />
           </span>
         </div>
+
+        <StoreAvailabilityCard />
 
         {cart.length === 0 ? (
           <GlassCard className="rounded-[22px] px-6 py-12 text-center sm:py-16">
@@ -124,5 +139,13 @@ export default function CartPage() {
         )}
       </div>
     </main>
+  );
+}
+
+export default function CartPage() {
+  return (
+    <LocationProvider>
+      <CartContent />
+    </LocationProvider>
   );
 }
