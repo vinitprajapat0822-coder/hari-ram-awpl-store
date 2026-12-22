@@ -56,6 +56,7 @@ export interface OrderRecord {
   delivery_address: string;
   store_id: string | null;
   store_name?: string | null;
+  store_address?: string | null;
   mrp_total: number;
   status: OrderStatus;
   language: OrderLanguage;
