@@ -60,7 +60,7 @@ test("active demo tracking renders all six timeline stages and order details", a
   for (const status of ["pending", "confirmed", "packed", "ready_for_pickup", "out_for_delivery", "delivered"]) {
     await expect(page.getByTestId("timeline-step-" + status)).toBeVisible();
   }
-  await expect(page.getByText("Asclepius Women Saree Crape")).toBeVisible();
+  await expect(page.getByText("Asclepius Women Saree Crape").last()).toBeVisible();
   await expect(page.getByText("DEMO ADDRESS, Jaipur")).toBeVisible();
   await expect(page.getByText("Not assigned", { exact: true })).toBeVisible();
   await expect(page.getByText("DEMO ONLY", { exact: false }).first()).toBeVisible();
