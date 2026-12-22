@@ -11,6 +11,7 @@ import GlassCard from "@/components/GlassCard";
 import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingCart, Trash2, MessageCircle, Image as ImageIcon } from "lucide-react";
 import { useLanguage } from "@/i18n/useLanguage";
 import StoreAvailabilityCard from "@/components/StoreAvailabilityCard";
+import CartOrderRequest from "@/components/CartOrderRequest";
 import { LocationProvider, useLocation } from "@/providers/LocationProvider";
 import { mockStores } from "@/data/mockStores";
 import { getLocalizedStoreLabels } from "@/lib/stores/labels";
@@ -130,6 +131,7 @@ function CartContent() {
               <button type="button" onClick={handleCheckout} className="btn-cyan focus-visible:amber mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm">
                 <MessageCircle size={18} aria-hidden="true" /> {t("continueWhatsApp")}
               </button>
+              <CartOrderRequest cart={cart} user={user} total={total} language={whatsappLang} selectedStoreId={selectedStoreId} />
               <p className="mt-3 flex items-start gap-2 text-[10px] leading-5 text-white/75">
                 <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-teal-200/85" aria-hidden="true" />
                 {t("stockConfirmation")}
