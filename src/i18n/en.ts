@@ -571,6 +571,28 @@ export const en = {
   reorder: "Reorder",
   reorderAdded: "Available catalogue items were added to your Cart.",
   reorderUnavailable: "No items from this order are currently available in the verified catalogue.",
+
+  deliveryRiderAssignment: "Manual rider assignment",
+  riderName: "Rider name",
+  riderPhone: "Rider phone",
+  vehicleDetails: "Vehicle details",
+  assignRider: "Assign Rider",
+  riderAssignedAt: "Rider assigned",
+  markOutForDelivery: "Mark Out for Delivery",
+  deliveryCompletion: "Delivery completion",
+  deliveryOtpOptional: "Delivery OTP (optional)",
+  deliveryNoteOptional: "Delivery note / photo reference (optional)",
+  markDelivered: "Mark Delivered",
+  deliveryMarkedDelivered: "Delivery marked as completed",
+  notifyCustomer: "Notify customer on WhatsApp",
+  deliveryRiderRequired: "Enter the rider name, a valid phone number and vehicle details before assigning.",
+  deliveryAssignBeforeDispatch: "Assign a rider before marking this order out for delivery.",
+  riderInfo: "Rider information",
+  riderAssignedMetadata: "Rider assigned",
+  outForDeliveryMetadata: "Out for delivery",
+  deliveredMetadata: "Delivered",
+  deliveryProviderManual: "Manual delivery",
+  deliveryManualDisclaimer: "The store records these delivery updates manually. No delivery partner API or live rider tracking is connected.",
 } as const;
 
 export type TranslationKey = keyof typeof en;

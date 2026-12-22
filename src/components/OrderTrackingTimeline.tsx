@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2, ClipboardCheck, Package, PackageCheck, Store, Truck,
-  XCircle, Copy, MessageCircle, ShoppingBag, type LucideIcon,
+  XCircle, Copy, MessageCircle, ShoppingBag, Truck, Phone, type LucideIcon,
 } from "lucide-react";
 import type { OrderRecord, OrderStatus } from "@/types/order";
 import { useLanguage } from "@/i18n/useLanguage";
@@ -130,7 +130,10 @@ export default function OrderTrackingTimeline({ order }: Props) {
             const current = order.status !== "cancelled" && index === currentIndex;
             const Icon = complete ? CheckCircle2 : step.Icon;
             const entry = history.find((item) => item.status === step.status);
-            const timestamp = entry?.created_at ?? (step.status === "pending" ? order.created_at : null);
+            const deliveryTimestamp = step.status === "out_for_delivery"
+              ? order.out_for_delivery_at
+              : step.status === "delivered" ? order.delivered_at : null;
+            const timestamp = entry?.created_at ?? deliveryTimestamp ?? (step.status === "pending" ? order.created_at : null);
             return (
               <motion.li
                 key={step.status}
@@ -181,6 +184,21 @@ export default function OrderTrackingTimeline({ order }: Props) {
           </AnimatePresence>
         </ol>
       </div>
+
+
+      {order.rider_name && (
+        <div data-testid="rider-info-card" className="glass-card rounded-[22px] p-5 sm:p-6">
+          <h2 className="flex items-center gap-2 text-base font-extrabold text-white"><Truck size={16} className="text-teal-100" aria-hidden="true" />{t("riderInfo")}</h2>
+          <div className="mt-4 grid min-w-0 gap-3 sm:grid-cols-2">
+            <div className="min-w-0"><p className="text-[10px] text-white/55">{t("riderName")}</p><p className="mt-1 break-words text-sm font-bold text-white">{order.rider_name}</p></div>
+            {order.rider_phone && <div className="min-w-0"><p className="text-[10px] text-white/55">{t("riderPhone")}</p><a href={`tel:${order.rider_phone.replace(/[^0-9+]/g, "")}`} className="focus-visible:amber mt-1 inline-flex min-h-8 items-center gap-2 break-all text-sm font-semibold text-teal-100 underline underline-offset-2"><Phone size={13} aria-hidden="true" />{order.rider_phone}</a></div>}
+            {order.vehicle_details && <div className="min-w-0 sm:col-span-2"><p className="text-[10px] text-white/55">{t("vehicleDetails")}</p><p className="mt-1 break-words text-sm text-white/85">{order.vehicle_details}</p></div>}
+            {order.rider_assigned_at && <div className="min-w-0 sm:col-span-2"><p className="text-[10px] text-white/55">{t("riderAssignedMetadata")}</p><p className="mt-1 text-xs text-white/75">{formatDate(order.rider_assigned_at)}</p></div>}
+            {order.delivery_note && <div className="min-w-0 sm:col-span-2"><p className="text-[10px] text-white/55">{t("deliveryNoteOptional")}</p><p className="mt-1 break-words text-sm leading-5 text-white/80">{order.delivery_note}</p></div>}
+          </div>
+          <p className="mt-4 border-t border-white/10 pt-3 text-[10px] leading-5 text-white/50">{t("deliveryManualDisclaimer")}</p>
+        </div>
+      )}
 
       <div className="grid gap-2 sm:grid-cols-3">
         <a href={getWhatsAppUrl(supportMessage)} target="_blank" rel="noopener noreferrer" data-testid="tracking-support" className="focus-visible:amber inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-teal-100/25 bg-teal-100/10 px-3 py-3 text-xs font-bold text-teal-50 transition-colors hover:bg-teal-100/15">
