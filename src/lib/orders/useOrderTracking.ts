@@ -77,7 +77,15 @@ export function useOrderTracking(orderCode: string | null) {
 
   useEffect(() => {
     let disposed = false;
-    if (!orderCode) return () => { disposed = true; };
+    if (!orderCode) {
+      void Promise.resolve().then(() => {
+        if (!disposed) {
+          setOrder(null);
+          setState("missing");
+        }
+      });
+      return () => { disposed = true; };
+    }
 
     const safeRefresh = async () => {
       if (!disposed) await refresh();
