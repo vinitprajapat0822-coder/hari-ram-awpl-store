@@ -143,7 +143,7 @@ test("Cart address type and landmark appear on separate EN/HI WhatsApp lines", a
   await expect(page.getByTestId("address-landmark-composer")).toBeVisible();
   await page.getByTestId("address-tag-shop").click();
   await page.getByTestId("address-landmark-input").fill("Behind City School");
-  await page.getByRole("button", { name: "Continue on WhatsApp", exact: true }).click();
+  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
 
   let messages = await readWhatsAppMessages(page);
   expect(messages.some((message) =>
@@ -154,7 +154,7 @@ test("Cart address type and landmark appear on separate EN/HI WhatsApp lines", a
 
   await page.locator(".language-switcher button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
-  await page.getByRole("button", { name: "WhatsApp पर आगे बढ़ें", exact: true }).click();
+  await page.getByRole("button", { name: "WhatsApp पर ऑर्डर भेजें", exact: true }).click();
   messages = await readWhatsAppMessages(page);
   expect(messages.some((message) =>
     message.includes("Cash on Delivery (Direct to Seller)")
