@@ -7,7 +7,7 @@ This release configures a Sikar, Rajasthan pilot only. Payment is COD only and i
 1. **Confirm the real outlet location**
    - Replace `PILOT_STORE_ADDRESS` and `PILOT_STORE_COORDINATES` in `src/config/pilot.ts` only with the actual outlet address and owner-verified coordinates.
    - Confirm that the outlet is inside the Sikar pilot area. Until then, keep both values `null`; the application marks its location as awaiting owner confirmation.
-   - Verify that the existing WhatsApp destination in `src/data/storefront-config.ts` belongs to and is authorised by the main seller. Its current repository status is `OWNER_CONFIRMATION_REQUIRED`; do not treat it as verified until confirmed.
+   - Add `NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER` as a GitHub repository Actions Variable using the seller-authorised destination in international format with the India country prefix. Do not put the destination in source files, README, public documentation or UI copy. `NEXT_PUBLIC_` values are included in the public client build and are not secrets; they are kept out of visible copy and must be sourced from deployment configuration only.
 
 2. **Link Supabase and apply existing order/delivery migrations once**
    ```sh

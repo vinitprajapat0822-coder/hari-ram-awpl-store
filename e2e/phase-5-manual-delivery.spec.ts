@@ -66,7 +66,7 @@ test("demo dashboard assigns a rider and completes the delivery lifecycle", asyn
 
   await card.getByLabel("Rider name").fill("Demo Rider");
   await card.getByLabel("Rider phone").fill("9876543210");
-  await card.getByLabel("Vehicle details").fill("Blue delivery scooter");
+  await card.getByLabel("Vehicle / Bike Number Plate").fill("Blue delivery scooter");
   await card.getByRole("button", { name: "Assign Rider", exact: true }).click();
   await expect(card).toContainText("Demo Rider");
   await expect(card.getByTestId("delivery-notifications-assigned")).toBeVisible();
@@ -103,7 +103,7 @@ test("customer tracking displays rider info and delivery timestamps in EN and HI
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(page.getByTestId("rider-info-card")).toContainText("राइडर की जानकारी");
   await expect(page.getByTestId("rider-info-card")).toContainText("Demo Rider");
-  await expect(page.getByTestId("rider-info-card")).toContainText("वाहन का विवरण");
+  await expect(page.getByTestId("rider-info-card")).toContainText("वाहन / बाइक नंबर प्लेट");
 });
 
 test("375px customer tracking has no horizontal overflow with rider details", async ({ page }) => {

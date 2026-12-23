@@ -4,7 +4,7 @@ export const PILOT_STATE = "Rajasthan" as const;
 export const PAYMENT_MODE = "cod_only" as const;
 export const FULFILLMENT_MODE = "manual_seller_rider" as const;
 
-/** No physical outlet address or coordinates are published until owner verification. */
+/** Public customer configuration. Internal sourcing-store details and seller contact data are never exported here. */
 export const PILOT_STORE_ADDRESS: string | null = null;
 export const PILOT_STORE_COORDINATES: { latitude: number; longitude: number } | null = null;
 export const PILOT_STORE_LOCATION_STATUS = "awaiting_owner_confirmation" as const;

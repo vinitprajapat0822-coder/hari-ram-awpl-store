@@ -173,9 +173,15 @@ export default function OrderTrackingTimeline({ order }: Props) {
       )}
 
       <div className="grid gap-2 sm:grid-cols-2">
-        <a href={getWhatsAppUrl(supportMessage)} target="_blank" rel="noopener noreferrer" data-testid="tracking-support" className="focus-visible:amber inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-teal-100/25 bg-teal-100/10 px-3 py-3 text-xs font-bold text-teal-50 transition-colors hover:bg-teal-100/15">
-          <MessageCircle size={15} aria-hidden="true" />{t("contactSupport")}
-        </a>
+        {getWhatsAppUrl(supportMessage) ? (
+          <a href={getWhatsAppUrl(supportMessage) ?? "#"} target="_blank" rel="noopener noreferrer" data-testid="tracking-support" className="focus-visible:amber inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-teal-100/25 bg-teal-100/10 px-3 py-3 text-xs font-bold text-teal-50 transition-colors hover:bg-teal-100/15">
+            <MessageCircle size={15} aria-hidden="true" />{t("contactSupport")}
+          </a>
+        ) : (
+          <button type="button" data-testid="tracking-support-unconfigured" onClick={() => setFeedback(t("whatsappDestinationUnavailable"))} className="focus-visible:amber inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-teal-100/25 bg-teal-100/10 px-3 py-3 text-xs font-bold text-teal-50 transition-colors hover:bg-teal-100/15">
+            <MessageCircle size={15} aria-hidden="true" />{t("contactSupport")}
+          </button>
+        )}
         <button type="button" onClick={shareTrackingLink} className="focus-visible:amber inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.045] px-3 py-3 text-xs font-bold text-white/85 transition-colors hover:bg-white/10">
           <Copy size={15} aria-hidden="true" />{t("shareTrackingLink")}
         </button>

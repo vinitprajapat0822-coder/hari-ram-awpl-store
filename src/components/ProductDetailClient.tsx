@@ -214,7 +214,7 @@ export default function ProductDetailClient({ product }: Props) {
                   {added ? t("addedToCart") : t("addToCart")}
                 </button>
                 <a
-                  href={sellerContactUrl}
+                  href={sellerContactUrl ?? undefined}
                   target="_blank"
                   rel="noreferrer"
                   className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-teal-100/20 bg-teal-100/[0.06] px-4 py-3 text-sm font-bold text-teal-100 transition-colors hover:bg-teal-100/[0.11]"
@@ -235,7 +235,7 @@ export default function ProductDetailClient({ product }: Props) {
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
                 <p className="text-sm font-bold text-white">Hari Ram AWPL {t("authStoreSuffix")}</p>
                 <p className="mt-1 text-[11px] text-white/45">{t("storeOwnerNotListed")}</p>
-                <a href={sellerContactUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-teal-100 hover:text-white">
+                <a href={sellerContactUrl ?? undefined} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-teal-100 hover:text-white">
                   {t("contactSellerWhatsapp")} <ExternalLink size={13} aria-hidden="true" />
                 </a>
               </div>

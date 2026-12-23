@@ -3,7 +3,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Product } from "@/data/products";
-import { storefrontConfig } from "@/data/storefront-config";
 import { formatPrice, type PriceLocale } from "@/lib/utils";
 
 export type CartItem = { product: Product; quantity: number };
@@ -197,6 +196,10 @@ export function generateWhatsAppMessage(
     ? "*भुगतान: Cash on Delivery (Direct to Seller) — सीधे सेलर को भुगतान करें।*"
     : "*Payment: Cash on Delivery (Direct to Seller)*");
   lines.push("");
+  lines.push(isHindi
+    ? "*पायलट क्षेत्र:* सीकर, राजस्थान (332 PIN से शुरू)"
+    : "*Pilot area:* Sikar, Rajasthan (PIN prefix 332)");
+  lines.push("");
   lines.push(isHindi ? "*ग्राहक का विवरण*" : "*Customer details*");
   lines.push(`${isHindi ? "नाम" : "Name"}: ${user.name || (isHindi ? "उपलब्ध नहीं" : "Not provided")}`);
   lines.push(`${isHindi ? "फ़ोन" : "Phone"}: ${user.phone || (isHindi ? "उपलब्ध नहीं" : "Not provided")}`);
@@ -222,7 +225,16 @@ export function generateWhatsAppMessage(
 
   return lines.join("\n");
 }
-export function getWhatsAppUrl(message: string) {
-  const phone = storefrontConfig.whatsapp.number;
+function normalizeSellerWhatsAppNumber(value: string | undefined): string | null {
+  let digits = (value ?? "").replace(/[^0-9]/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  if (digits.startsWith("91")) digits = digits.slice(2);
+  digits = digits.replace(/^0+/, "");
+  return /^[6-9][0-9]{9}$/.test(digits) ? "91" + digits : null;
+}
+
+export function getWhatsAppUrl(message: string): string | null {
+  const phone = normalizeSellerWhatsAppNumber(process.env.NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER);
+  if (!phone) return null;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }

@@ -182,7 +182,7 @@ export default function CatalogueAssistant({ initialOpen = false }: { initialOpe
                 )}
                 {message.reply.products.length > 0 && <p className="text-[10px] leading-5 text-white/85">{lang === "hi" ? t("assistantProductMrpNoticeHindi") : t("assistantMrpNotice")}</p>}
                 {message.reply.offerStore && (
-                  <a href={getWhatsAppUrl(askStoreMessage(message.question))} target="_blank" rel="noopener noreferrer" className="focus-visible:amber inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-teal-100/90 hover:text-teal-50">
+                  <a href={getWhatsAppUrl(askStoreMessage(message.question)) ?? undefined} target="_blank" rel="noopener noreferrer" className="focus-visible:amber inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-teal-100/90 hover:text-teal-50">
                     {lang === "hi" ? t("assistantOpenWhatsappHindi") : t("assistantAskStoreWhatsapp")}
                     <ExternalLink size={12} aria-hidden="true" />
                   </a>

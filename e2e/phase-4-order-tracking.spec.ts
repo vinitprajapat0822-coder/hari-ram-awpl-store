@@ -62,7 +62,7 @@ test("active demo tracking renders all six timeline stages and order details", a
   }
   await expect(page.getByText("Asclepius Women Saree Crape").last()).toBeVisible();
   await expect(page.getByText("DEMO ADDRESS, Jaipur").last()).toBeVisible();
-  await expect(page.getByText("Not assigned", { exact: true })).toBeVisible();
+  await expect(page.getByTestId("tracking-header")).toContainText("No store has accepted this request");
   await expect(page.getByText("DEMO ONLY", { exact: false }).first()).toBeVisible();
 });
 

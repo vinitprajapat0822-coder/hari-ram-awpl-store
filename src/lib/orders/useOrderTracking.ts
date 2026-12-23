@@ -51,7 +51,7 @@ export function useOrderTracking(orderCode: string | null) {
       }
       const { data, error } = await supabase
         .from("orders")
-        .select("*, order_items(*), stores(name, address), order_status_history(*)")
+        .select("*, order_items(*), order_status_history(*)")
         .eq("order_code", orderCode)
         .maybeSingle();
       if (error) throw error;
@@ -60,13 +60,10 @@ export function useOrderTracking(orderCode: string | null) {
         setState("missing");
         return;
       }
-      const raw = data as unknown as Record<string, unknown>;
-      const relation = raw.stores as { name?: string; address?: string } | Array<{ name?: string; address?: string }> | null;
-      const store = Array.isArray(relation) ? relation[0] : relation;
       setOrder({
-        ...(raw as unknown as OrderRecord),
-        store_name: store?.name ?? null,
-        store_address: store?.address ?? null,
+        ...(data as unknown as OrderRecord),
+        store_name: null,
+        store_address: null,
         mode: "persisted",
       });
       setState("ready");

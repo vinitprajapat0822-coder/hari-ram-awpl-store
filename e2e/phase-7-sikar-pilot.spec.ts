@@ -81,18 +81,19 @@ test("Non-Sikar address gets a polite warning but WhatsApp enquiry remains enabl
   await page.goto(APP + "/cart/");
 
   await expect(page.getByTestId("cart-sikar-pilot-notice")).toContainText("currently piloting in Sikar, Rajasthan only");
-  const whatsappButton = page.getByRole("button", { name: "Continue on WhatsApp", exact: true });
+  const whatsappButton = page.getByRole("button", { name: "Send Order on WhatsApp", exact: true });
   await expect(whatsappButton).toBeEnabled();
-  await expect(page.getByRole("button", { name: "Request Order", exact: true })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Send Order on WhatsApp", exact: true })).toBeEnabled();
 
   await whatsappButton.click();
   let messages = await capturedMessages(page);
   expect(messages.some((message) => message.includes("Payment: Cash on Delivery (Direct to Seller)"))).toBe(true);
 
+  await page.goto(APP + "/cart/");
   await page.locator(".language-switcher button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(page.getByTestId("cart-sikar-pilot-notice")).toContainText("पायलट अभी केवल सीकर");
-  await page.getByRole("button", { name: "WhatsApp पर आगे बढ़ें", exact: true }).click();
+  await page.getByRole("button", { name: "WhatsApp पर ऑर्डर भेजें", exact: true }).click();
   messages = await capturedMessages(page);
   expect(messages.some((message) => message.includes("Cash on Delivery (Direct to Seller)")
     && message.includes("सीधे सेलर को भुगतान करें"))).toBe(true);
@@ -111,7 +112,7 @@ test("Order tracking displays payment method and direct-to-seller COD copy in EN
   await addProductAndProfile(page, "Sikar, Rajasthan 332001");
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(APP + "/cart/");
-  await page.getByRole("button", { name: "Request Order", exact: true }).click();
+  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
 
   await expect(page).toHaveURL(/\/orders\/\?code=AWPL-/);
   const payment = page.getByTestId("order-cod-payment-method");

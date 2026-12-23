@@ -104,7 +104,7 @@ test("selected demo store is included in WhatsApp enquiry as a mock reference", 
   await page.goto(APP + "/cart/");
   await saveJaipurLocation(page);
   await page.getByTestId("nearest-store").first().getByTestId("select-demo-store").click();
-  await page.getByRole("button", { name: "Continue on WhatsApp", exact: true }).click();
+  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
 
   const message = await page.evaluate(() => {
     const raw = (window as Window & { __openedEnquiryUrl?: string | null }).__openedEnquiryUrl;
