@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
 import OrderTrackingTimeline from "@/components/OrderTrackingTimeline";
+import DeliveryMapPreview from "@/components/DeliveryMapPreview";
 import OrderSummaryReceipt from "@/components/orders/OrderSummaryReceipt";
 import QuickReorderBar from "@/components/orders/QuickReorderBar";
 import { useLanguage } from "@/i18n/useLanguage";
@@ -56,6 +57,7 @@ export default function OrdersPage() {
             <OrderSummaryReceipt order={order} />
             <QuickReorderBar order={order} />
             <OrderTrackingTimeline order={order} />
+            <DeliveryMapPreview order={order} />
             <GlassCard className="min-w-0 rounded-[22px] p-5 sm:p-6">
               <h2 className="text-base font-extrabold text-white">{t("orderDetails")}</h2>
               <div className="mt-4 divide-y divide-white/10">
