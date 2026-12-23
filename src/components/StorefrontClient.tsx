@@ -169,7 +169,7 @@ export default function StorefrontClient({
 
   return (
     <main className="min-h-screen pb-28 md:pb-16">
-      <section className="content-auto mx-auto max-w-6xl px-4 pb-5 pt-5 sm:px-6 sm:pt-7">
+      <section className="mx-auto max-w-6xl px-4 pb-5 pt-5 sm:px-6 sm:pt-7">
         <StorefrontHero productCount={productCount} categoryCount={categoryCount} populatedCategoryCount={populatedCategoryCount} featuredCategories={featuredCategories} />
       </section>
       <section className="content-auto mx-auto max-w-6xl px-4 pb-5 pt-1 sm:px-6" aria-label={t("featuredPick")}>
