@@ -32,6 +32,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+// The app is exported beneath the repository basePath on GitHub Pages.
 test("mobile floating glass capsule has exactly four customer tabs and no horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("./");
