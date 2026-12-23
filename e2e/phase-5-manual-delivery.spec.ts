@@ -91,9 +91,13 @@ test("demo dashboard assigns a rider and completes the delivery lifecycle", asyn
   await expect(card.getByTestId("delivery-notifications-delivered")).toBeVisible();
 
   expect(orderPatches.some((patch) =>
+    patch.rider_name === "Demo Rider" && patch.rider_phone === "9876543210"
+    && patch.vehicle_details === "Blue delivery scooter",
+  )).toBe(true);
+  expect(orderPatches.some((patch) =>
     patch.status === "delivered"
-    && patch.rider_name === "Demo Rider"
-    && String(patch.delivery_note ?? "").includes("DEMO PHOTO REFERENCE"),
+    && String(patch.delivery_note ?? "").includes("DEMO PHOTO REFERENCE")
+    && patch.delivery_otp === "4321",
   )).toBe(true);
 });
 
