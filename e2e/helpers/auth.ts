@@ -102,10 +102,17 @@ function makeFakeSession(storeId?: string) {
   };
 }
 
+const corsHeaders = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET,POST,PATCH,OPTIONS",
+  "access-control-allow-headers": "apikey,authorization,content-type,prefer,range,x-client-info",
+  "access-control-expose-headers": "content-range,content-location",
+};
+
 async function fulfilRows(route: Route, rows: Record<string, unknown>[]) {
   await route.fulfill({
     status: 200,
-    headers: { "content-type": "application/json", "content-range": `0-${Math.max(0, rows.length - 1)}/${rows.length}` },
+    headers: { ...corsHeaders, "content-type": "application/json", "content-range": `0-${Math.max(0, rows.length - 1)}/${rows.length}` },
     body: JSON.stringify(rows),
   });
 }
@@ -121,11 +128,19 @@ export async function seedAuthenticatedSession(page: Page, options: SeedSessionO
   // Keep the existing order-service demo fallback deterministic; no real order or
   // external Supabase write is made by the UI tests.
   await page.route("**/functions/v1/create-order**", async (route) => {
-    await route.fulfill({ status: 503, headers: { "content-type": "application/json" }, body: JSON.stringify({ message: "Phase 9 mocked order service" }) });
+    if (route.request().method() === "OPTIONS") {
+      await route.fulfill({ status: 204, headers: corsHeaders, body: "" });
+      return;
+    }
+    await route.fulfill({ status: 503, headers: { ...corsHeaders, "content-type": "application/json" }, body: JSON.stringify({ message: "Phase 9 mocked order service" }) });
   });
 
   await page.route("**/rest/v1/orders**", async (route) => {
     const method = route.request().method();
+    if (method === "OPTIONS") {
+      await route.fulfill({ status: 204, headers: corsHeaders, body: "" });
+      return;
+    }
     if (method === "PATCH") {
       const body = route.request().postDataJSON() as Record<string, unknown>;
       const id = route.request().url().match(/[?&]id=eq\.([^&]+)/)?.[1] ?? "phase9-mock-order";
@@ -137,7 +152,7 @@ export async function seedAuthenticatedSession(page: Page, options: SeedSessionO
       return;
     }
     if (method === "POST") {
-      await route.fulfill({ status: 201, headers: { "content-type": "application/json" }, body: JSON.stringify({ id: "phase9-created-order" }) });
+      await route.fulfill({ status: 201, headers: { ...corsHeaders, "content-type": "application/json" }, body: JSON.stringify({ id: "phase9-created-order" }) });
       return;
     }
     const stored = await page.evaluate(() => {
@@ -158,15 +173,19 @@ export async function seedAuthenticatedSession(page: Page, options: SeedSessionO
 
   await page.route("**/rest/v1/enquiries**", async (route) => {
     const method = route.request().method();
+    if (method === "OPTIONS") {
+      await route.fulfill({ status: 204, headers: corsHeaders, body: "" });
+      return;
+    }
     if (method === "PATCH") {
-      await route.fulfill({ status: 204, body: "" });
+      await route.fulfill({ status: 204, headers: corsHeaders, body: "" });
       return;
     }
     if (method === "POST") {
       const payload = route.request().postDataJSON() as Record<string, unknown>;
       await route.fulfill({
         status: 201,
-        headers: { "content-type": "application/json" },
+        headers: { ...corsHeaders, "content-type": "application/json" },
         body: JSON.stringify({ id: "phase9-created-enquiry", enquiry_code: "ENQ-A1B2C3", ...payload }),
       });
       return;
