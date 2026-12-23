@@ -153,7 +153,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         if (pendingScrollRestore.current !== snapshot) return;
         restoreVisualAnchor();
         frames += 1;
-        if (frames < 60) {
+        if (frames < 240) {
           requestAnimationFrame(keepAnchorStable);
           return;
         }
