@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { seedDealerSession } from "./helpers/auth";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, extname } from "node:path";
 
@@ -23,82 +24,6 @@ function collectTextFiles(root: string, excluded: Set<string>, output: string[] 
     }
   }
   return output;
-}
-
-async function seedDealerSession(page: Page) {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!supabaseUrl) throw new Error("Phase 9 Playwright Supabase URL is missing.");
-  const projectRef = new URL(supabaseUrl).hostname.split(".")[0];
-  const userId = "11111111-2222-4333-8444-555555555555";
-  const storeId = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
-  const expiresAt = Math.floor(Date.now() / 1000) + 3600;
-  const mockUser = {
-    id: userId,
-    aud: "authenticated",
-    role: "authenticated",
-    email: "phase9-dealer@example.test",
-    email_confirmed_at: new Date().toISOString(),
-    phone: "",
-    app_metadata: { provider: "email", providers: ["email"], store_id: storeId },
-    user_metadata: { full_name: "Phase 9 Test Dealer" },
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  };
-  const encode = (value: unknown) => btoa(unescape(encodeURIComponent(JSON.stringify(value))))
-    .replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
-  const accessToken = encode({ alg: "none", typ: "JWT" }) + "." + encode({
-    sub: userId,
-    aud: "authenticated",
-    role: "authenticated",
-    email: mockUser.email,
-    app_metadata: mockUser.app_metadata,
-    user_metadata: mockUser.user_metadata,
-    exp: expiresAt,
-    iat: expiresAt - 3600,
-    iss: supabaseUrl + "/auth/v1",
-  }) + ".phase9-test-signature";
-
-  await page.route("**/rest/v1/orders**", async (route) => {
-    await route.fulfill({
-      status: 200,
-      headers: { "content-type": "application/json", "content-range": "0-0/0" },
-      body: "[]",
-    });
-  });
-  await page.route("**/rest/v1/enquiries**", async (route) => {
-    await route.fulfill({
-      status: 200,
-      headers: { "content-type": "application/json", "content-range": "0-0/1" },
-      body: JSON.stringify([{
-        id: "bbbbbbbb-cccc-4ddd-8eee-ffffffffffff",
-        enquiry_code: "ENQ-A1B2C3",
-        customer_id: userId,
-        customer_name: "Phase 9 Test Customer",
-        customer_phone: "9000000000",
-        product_id: "phase9-test-product",
-        topic: "Product information",
-        message: "Test enquiry inbox item.",
-        language: "en",
-        status: "new",
-        created_at: new Date().toISOString(),
-      }]),
-    });
-  });
-  await page.addInitScript(({ storageKey, session }) => {
-    window.localStorage.setItem("hr-auth-remember", "true");
-    window.localStorage.setItem(storageKey, JSON.stringify(session));
-    window.sessionStorage.setItem("hari-ram-startup-glow-seen-v1", "1");
-  }, {
-    storageKey: "sb-" + projectRef + "-auth-token",
-    session: {
-      access_token: accessToken,
-      refresh_token: "phase9-playwright-refresh-token",
-      token_type: "bearer",
-      expires_in: 3600,
-      expires_at: expiresAt,
-      user: mockUser,
-    },
-  });
 }
 
 test.beforeEach(async ({ page }) => {
@@ -201,7 +126,21 @@ test("seller WhatsApp destination is absent from source, docs and public DOM", a
 });
 
 test("dealer Orders and Enquiries dashboard modes switch independently", async ({ page }) => {
-  await seedDealerSession(page);
+  await seedDealerSession(page, {
+    orders: [],
+    enquiries: [{
+      id: "bbbbbbbb-cccc-4ddd-8eee-ffffffffffff",
+      enquiry_code: "ENQ-A1B2C3",
+      customer_name: "Phase 9 Test Customer",
+      customer_phone: "9000000000",
+      product_id: "phase9-test-product",
+      topic: "Product information",
+      message: "Test enquiry inbox item.",
+      language: "en",
+      status: "new",
+      created_at: new Date().toISOString(),
+    }],
+  });
   await page.goto("store-dashboard/");
   const switcher = page.getByTestId("dealer-dashboard-mode-switch");
   await expect(switcher).toBeVisible();
