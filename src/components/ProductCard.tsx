@@ -9,6 +9,8 @@ import { formatPrice } from "@/lib/utils";
 import ProductArtwork from "./ProductArtwork";
 import { Check, Heart, Plus } from "lucide-react";
 import { useLanguage } from "@/i18n/useLanguage";
+import ProductCard3D from "@/components/products/ProductCard3D";
+import { useAuthGate } from "@/components/auth/AuthGateProvider";
 
 type Props = { product: Product; index?: number };
 
@@ -23,6 +25,7 @@ function ProductCard({ product }: Props) {
   const inCart = (cartFlags & 2) !== 0;
   const [added, setAdded] = useState(false);
   const { lang, t, categoryLabel } = useLanguage();
+  const { user: authUser, openAuthGate } = useAuthGate();
   const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
   const productDescription = lang === "hi" && product.descriptionHi ? product.descriptionHi : product.description;
   const canOrder = product.status === "VERIFIED";
@@ -30,6 +33,7 @@ function ProductCard({ product }: Props) {
   const listedMrp = Number.isFinite(product.mrp) && product.mrp > 0 ? product.mrp : 0;
 
   const handleAdd = () => {
+    if (!authUser) { openAuthGate("checkout"); return; }
     if (!canOrder) return;
     useStore.getState().addToCart(product);
     setAdded(true);
@@ -45,9 +49,13 @@ function ProductCard({ product }: Props) {
     event.currentTarget.style.setProperty("--ripple-y", y + "%");
   };
 
-  const handleWishlistToggle = () => useStore.getState().toggleWishlist(product.id);
+  const handleWishlistToggle = () => {
+    if (!authUser) { openAuthGate("protected"); return; }
+    useStore.getState().toggleWishlist(product.id);
+  };
 
   return (
+    <ProductCard3D>
     <article role="group" aria-label={t("productLabel") + " " + productName} className="catalogue-card product-card relative flex h-full flex-col rounded-[22px] p-3 sm:p-4">
       <button type="button" onClick={handleWishlistToggle} aria-pressed={isSaved} aria-label={(isSaved ? t("removeFromWishlist") : t("addToWishlist")) + " — " + productName} title={isSaved ? t("removeFromWishlist") : t("addToWishlist")} className="absolute right-5 top-5 z-20 grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-slate-950/75 text-white shadow-lg backdrop-blur-md transition-colors hover:border-rose-200/35 hover:text-rose-200 focus-visible:amber">
         <Heart size={17} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
@@ -79,6 +87,7 @@ function ProductCard({ product }: Props) {
         {canOrder ? added ? <><Check size={14} aria-hidden="true" />{t("addedToCart")}</> : inCart ? <><Plus size={14} aria-hidden="true" />{t("addAnother")}</> : <><Plus size={14} aria-hidden="true" />{t("addToCart")}</> : reviewLabel}
       </button>
     </article>
+    </ProductCard3D>
   );
 }
 
