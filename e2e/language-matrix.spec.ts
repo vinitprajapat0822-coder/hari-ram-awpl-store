@@ -88,6 +88,11 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
     browserErrors.length = 0;
     await page.goto(APP + route);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    // The login page asynchronously swaps to the signed-in account card when
+    // the seeded Supabase session resolves; wait for that final layout first.
+    if (route === "/login") {
+      await expect(page.getByText("phase9-user@example.test", { exact: true })).toBeVisible();
+    }
     // Let font swaps and images in the active viewport settle before recording scrollY.
     await page.evaluate(async () => {
       await document.fonts.ready;
