@@ -10,6 +10,8 @@ export interface CreateOrderItemInput {
 export interface CreateOrderRequestInput {
   customerName: string; customerPhone: string; deliveryAddress: string; language: OrderLanguage;
   items: CreateOrderItemInput[]; demoStoreReference?: string | null;
+  deliveryLandmark?: string | null;
+  deliveryAddressLabel?: "home" | "shop" | "office" | null;
 }
 export interface OrderItemRecord {
   id?: string; order_id?: string; product_id: string; product_name: string;

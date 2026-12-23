@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 // @ts-ignore -- Supabase Edge Runtime resolves npm: package imports.
 import { withSupabase } from "npm:@supabase/server@1";
 
@@ -110,6 +109,8 @@ Deno.serve(withSupabase(
       language?: unknown;
       items?: unknown;
       demoStoreReference?: unknown;
+      deliveryLandmark?: unknown;
+      deliveryAddressLabel?: unknown;
     };
     try {
       body = await request.json();
@@ -161,9 +162,16 @@ Deno.serve(withSupabase(
     const demoStoreReference = typeof body.demoStoreReference === "string"
       ? body.demoStoreReference.slice(0, 180)
       : "";
-    const notes = demoStoreReference
-      ? "Demo store reference only (not a verified outlet or assignment): " + demoStoreReference
-      : null;
+    const deliveryLandmark = typeof body.deliveryLandmark === "string" ? body.deliveryLandmark.trim().replace(/[\r\n]+/g, " ").slice(0, 120) : "";
+    const deliveryAddressLabel = body.deliveryAddressLabel === "home" || body.deliveryAddressLabel === "shop" || body.deliveryAddressLabel === "office"
+      ? body.deliveryAddressLabel
+      : "";
+    const noteLines = [
+      demoStoreReference ? "Demo store reference only (not a verified outlet or assignment): " + demoStoreReference : "",
+      deliveryAddressLabel ? "Address type: " + deliveryAddressLabel : "",
+      deliveryLandmark ? "Landmark: " + deliveryLandmark : "",
+    ].filter(Boolean);
+    const notes = noteLines.length ? noteLines.join("\n") : null;
 
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const orderCode = makeOrderCode();

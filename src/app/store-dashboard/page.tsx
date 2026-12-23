@@ -9,11 +9,15 @@ import { useLanguage } from "@/i18n/useLanguage";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { manualDeliveryProvider } from "@/lib/delivery/manualProvider";
 import type { DeliveryOrderPatch, OrderRecord, OrderStatus } from "@/types/order";
+import DealerStatsStrip from "@/components/dealer/DealerStatsStrip";
+import OrderQueueFilters, { type QueueFilter } from "@/components/dealer/OrderQueueFilters";
+import FrequentRiderPicker, { recordFrequentRider } from "@/components/dealer/FrequentRiderPicker";
+import DispatchSlipActions from "@/components/dealer/DispatchSlipActions";
 
 type DashboardMode = "checking" | "demo" | "live" | "role-required" | "error";
 type RiderDraft = { riderName: string; riderPhone: string; vehicleDetails: string };
 type CompletionDraft = { deliveryOtp: string; deliveryNote: string };
-const ACTIVE_STATUSES: OrderStatus[] = ["pending", "confirmed", "packed", "ready_for_pickup", "out_for_delivery"];
+const DASHBOARD_STATUSES: OrderStatus[] = ["pending", "confirmed", "packed", "ready_for_pickup", "out_for_delivery", "delivered", "cancelled"];
 const DEMO_STORAGE_KEY = "hari-ram-store-dashboard-demo-v1";
 const TRACKING_STORAGE_KEY = "hari-ram-orders-v1";
 
@@ -97,6 +101,9 @@ export default function StoreDashboardPage() {
   const [mode, setMode] = useState<DashboardMode>("checking");
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [storeName, setStoreName] = useState("");
+  const [storeId, setStoreId] = useState<string | null>(null);
+  const [queueFilter, setQueueFilter] = useState<QueueFilter>("all");
+  const [queueSearch, setQueueSearch] = useState("");
   const [error, setError] = useState("");
   const [savingId, setSavingId] = useState<string | null>(null);
   const [riderDrafts, setRiderDrafts] = useState<Record<string, RiderDraft>>({});
@@ -108,7 +115,7 @@ export default function StoreDashboardPage() {
       const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL
         && (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY));
       if (!configured) {
-        if (active) { setOrders(readDemoOrders()); setMode("demo"); }
+        if (active) { setStoreId(null); setOrders(readDemoOrders()); setMode("demo"); }
         return;
       }
       try {
@@ -117,19 +124,20 @@ export default function StoreDashboardPage() {
         if (authError) throw authError;
         const session = authData.session;
         if (!session) {
-          if (active) { setOrders(readDemoOrders()); setMode("demo"); }
+          if (active) { setStoreId(null); setOrders(readDemoOrders()); setMode("demo"); }
           return;
         }
         const storeId = session.user.app_metadata?.store_id;
         if (typeof storeId !== "string" || !/^[0-9a-f-]{36}$/i.test(storeId)) {
-          if (active) { setOrders([]); setMode("role-required"); }
+          if (active) { setStoreId(null); setOrders([]); setMode("role-required"); }
           return;
         }
         const { data, error: queryError } = await supabase.from("orders")
           .select("*, order_items(*), stores!inner(name), order_status_history(*)")
-          .eq("store_id", storeId).in("status", ACTIVE_STATUSES).order("created_at", { ascending: false });
+          .eq("store_id", storeId).in("status", DASHBOARD_STATUSES).order("created_at", { ascending: false }).limit(100);
         if (queryError) throw queryError;
         if (!active) return;
+        setStoreId(storeId);
         setOrders((data ?? []) as unknown as OrderRecord[]);
         const store = (data?.[0] as { stores?: { name?: string } } | undefined)?.stores;
         setStoreName(store?.name ?? "");
@@ -204,6 +212,7 @@ export default function StoreDashboardPage() {
       setError(t("deliveryRiderRequired"));
       return;
     }
+    recordFrequentRider(storeId, draft);
     void saveOrderPatch(order, manualDeliveryProvider.assignRider({
       ...draft, assignedAt: new Date().toISOString(),
     }), "Manual rider assigned by store.");
@@ -274,12 +283,17 @@ export default function StoreDashboardPage() {
       {order.status === "ready_for_pickup" && <div className="rounded-xl border border-white/10 bg-white/[0.035] p-3 sm:p-4">
         <h3 className="flex items-center gap-2 text-sm font-bold text-white"><Bike size={15} aria-hidden="true" />{t("deliveryRiderAssignment")}</h3>
         {!order.rider_assigned_at ? (
+          <>
+          <FrequentRiderPicker storeId={storeId} onSelect={(rider) => {
+            setRiderDrafts((current) => ({ ...current, [order.id]: rider }));
+          }} />
           <form data-testid="rider-assignment-form" className="mt-3 grid gap-3 sm:grid-cols-2" onSubmit={(event) => { event.preventDefault(); assignRider(order); }}>
             <label className="grid gap-1 text-xs text-white/75">{t("riderName")}<input required value={riderDrafts[order.id]?.riderName ?? ""} onChange={(event) => updateRiderDraft(order.id, "riderName", event.target.value)} className="min-h-11 min-w-0 rounded-lg border border-white/15 bg-black/20 px-3 text-sm text-white outline-none focus:border-teal-200/60" /></label>
             <label className="grid gap-1 text-xs text-white/75">{t("riderPhone")}<input required type="tel" inputMode="tel" value={riderDrafts[order.id]?.riderPhone ?? ""} onChange={(event) => updateRiderDraft(order.id, "riderPhone", event.target.value)} className="min-h-11 min-w-0 rounded-lg border border-white/15 bg-black/20 px-3 text-sm text-white outline-none focus:border-teal-200/60" /></label>
             <label className="grid gap-1 text-xs text-white/75 sm:col-span-2">{t("vehicleDetails")}<input required value={riderDrafts[order.id]?.vehicleDetails ?? ""} onChange={(event) => updateRiderDraft(order.id, "vehicleDetails", event.target.value)} className="min-h-11 min-w-0 rounded-lg border border-white/15 bg-black/20 px-3 text-sm text-white outline-none focus:border-teal-200/60" /></label>
             <button type="submit" disabled={savingId === order.id} className="min-h-11 rounded-xl bg-teal-200/15 px-4 text-xs font-extrabold text-teal-50 disabled:opacity-50 sm:col-span-2"><Bike size={14} className="mr-1 inline" aria-hidden="true" />{t("assignRider")}</button>
           </form>
+          </>
         ) : <div className="mt-3">
           <p className="break-words text-xs text-white/75">{order.rider_name} · {order.rider_phone} · {order.vehicle_details}</p>
           <p className="mt-1 text-[10px] text-white/50">{t("riderAssignedAt")}: {formatDate(order.rider_assigned_at)}</p>
@@ -309,6 +323,16 @@ export default function StoreDashboardPage() {
   );
 
   const labelStatus = (status: OrderStatus) => t(statusTranslationKey(status));
+  const searchTerm = queueSearch.trim().toLocaleLowerCase("en-IN");
+  const searchDigits = searchTerm.replace(/\D/g, "");
+  const visibleOrders = orders.filter((order) => {
+    if (queueFilter !== "all" && order.status !== queueFilter) return false;
+    if (!searchTerm) return true;
+    const codeMatch = order.order_code.toLocaleLowerCase("en-IN").includes(searchTerm);
+    const phoneDigits = order.customer_phone.replace(/\D/g, "");
+    const phoneMatch = searchDigits.length >= 2 && phoneDigits.endsWith(searchDigits);
+    return codeMatch || phoneMatch;
+  });
 
   return <main className="min-h-screen overflow-x-clip pb-28 md:pb-16">
     <Navbar />
@@ -325,8 +349,11 @@ export default function StoreDashboardPage() {
       {mode === "role-required" && <GlassCard className="rounded-[22px] p-5 text-sm leading-6 text-white/80">{t("storeDashboardRoleRequired")}</GlassCard>}
       {mode === "error" && <GlassCard role="alert" className="rounded-[22px] p-5 text-sm text-rose-100">{error || t("storeDashboardError")}</GlassCard>}
       {error && mode !== "error" && <p role="alert" className="mb-4 text-xs text-rose-200">{error}</p>}
-      {(mode === "demo" || mode === "live") && <section aria-label={t("orders")} className="space-y-3">
-        {orders.length === 0 ? <GlassCard className="rounded-[22px] p-7 text-center text-sm text-white/75">{t("noActiveOrders")}</GlassCard> : orders.map((order) => <GlassCard key={order.id} data-testid="dashboard-order" className="min-w-0 rounded-[22px] p-4 sm:p-5">
+      {(mode === "demo" || mode === "live") && <>
+        <DealerStatsStrip orders={orders} />
+        <OrderQueueFilters filter={queueFilter} query={queueSearch} onFilterChange={setQueueFilter} onQueryChange={setQueueSearch} />
+        <section aria-label={t("orders")} className="space-y-3">
+        {orders.length === 0 ? <GlassCard className="rounded-[22px] p-7 text-center text-sm text-white/75">{t("noActiveOrders")}</GlassCard> : visibleOrders.length === 0 ? <GlassCard data-testid="queue-no-results" className="rounded-[22px] p-7 text-center text-sm text-white/75">{t("dealerNoOrdersMatch")}</GlassCard> : visibleOrders.map((order) => <GlassCard key={order.id} data-testid="dashboard-order" className="min-w-0 rounded-[22px] p-4 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-[0.14em] text-teal-200/80">{t("orderCode")}</p><h2 className="mt-1 break-all text-base font-extrabold text-white">{order.order_code}</h2><p className="mt-1 text-xs text-white/75">{t("orderRequestedAt")}: {formatDate(order.created_at)}</p></div>
             <span data-testid="order-status" className="rounded-full border border-teal-100/20 bg-teal-100/[0.08] px-3 py-1.5 text-[11px] font-bold text-teal-50">{labelStatus(order.status)}</span>
@@ -341,13 +368,15 @@ export default function StoreDashboardPage() {
             <p className="text-[10px] font-bold uppercase tracking-wide text-teal-100/70">{t("paymentMethod")}</p>
             <p className="mt-1 text-xs font-semibold leading-5 text-white">{t("paymentCodDirectSeller")}</p>
           </div>
+          <DispatchSlipActions order={order} />
           {renderActions(order)}
           {(order.order_status_history ?? []).length > 0 && <details className="mt-4 border-t border-white/10 pt-3">
             <summary className="min-h-10 cursor-pointer pt-2 text-xs font-semibold text-white/80">{t("orderHistory")}</summary>
             <ol className="mt-2 space-y-2">{order.order_status_history.map((entry, index) => <li key={entry.id ?? entry.created_at + index} className="flex items-center gap-2 text-xs text-white/65"><Clock3 size={13} aria-hidden="true" />{labelStatus(entry.status)} · {formatDate(entry.created_at)}</li>)}</ol>
           </details>}
         </GlassCard>)}
-      </section>}
+        </section>
+      </>}
     </div>
   </main>;
 }

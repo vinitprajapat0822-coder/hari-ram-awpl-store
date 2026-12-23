@@ -67,7 +67,11 @@ function createDemoOrder(input: CreateOrderRequestInput, notice: string): Create
     mrp_total: items.reduce((sum, item) => sum + item.qty * item.unit_mrp, 0),
     status: "pending",
     language: input.language,
-    notes: "DEMO ONLY — not saved to a database, not accepted by a store, and not an inventory reservation.",
+    notes: [
+      "DEMO ONLY — not saved to a database, not accepted by a store, and not an inventory reservation.",
+      input.deliveryAddressLabel ? "Address type: " + input.deliveryAddressLabel : "",
+      input.deliveryLandmark?.trim() ? "Landmark: " + input.deliveryLandmark.trim().replace(/[\r\n]+/g, " ").slice(0, 120) : "",
+    ].filter(Boolean).join("\n"),
     created_at: now,
     updated_at: now,
     order_items: items,

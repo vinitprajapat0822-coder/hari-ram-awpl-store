@@ -1,0 +1,15 @@
+.printRoot { min-width: 0; overflow: visible; }
+.slipSheet { border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(255,255,255,.035); padding: 14px; }
+.slipLine { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media print {
+  @page { size: auto; margin: 6mm; }
+  :global(html), :global(body) { overflow: visible !important; background: #fff !important; }
+  :global(body *) { visibility: hidden !important; }
+  :global(nav), :global(header), :global(.mobile-dock), :global(.no-print) { display: none !important; }
+  .printRoot, .printRoot * { visibility: visible !important; }
+  .printRoot { position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important; max-width: none !important; overflow: visible !important; margin: 0 !important; }
+  .slipSheet { border: 1px solid #111827 !important; border-radius: 0 !important; background: #fff !important; color: #111827 !important; box-shadow: none !important; padding: 5mm !important; overflow: visible !important; break-inside: avoid; }
+  .slipSheet :global(*) { color: #111827 !important; }
+  .actions { display: none !important; }
+}

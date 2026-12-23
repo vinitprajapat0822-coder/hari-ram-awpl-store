@@ -12,6 +12,7 @@ import { getLocalizedStoreLabels } from "@/lib/stores/labels";
 import { en } from "@/i18n/en";
 import { hi } from "@/i18n/hi";
 import { isSikarServiceable } from "@/config/pilot";
+import type { AddressLabel } from "@/components/cart/AddressLandmarkComposer";
 
 type Props = {
   cart: CartItem[];
@@ -19,9 +20,11 @@ type Props = {
   total: number;
   language: OrderLanguage;
   selectedStoreId: string | null;
+  landmark: string;
+  addressLabel: AddressLabel;
 };
 
-export default function CartOrderRequest({ cart, user, total, language, selectedStoreId }: Props) {
+export default function CartOrderRequest({ cart, user, total, language, selectedStoreId, landmark, addressLabel }: Props) {
   const { t } = useLanguage();
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
@@ -55,6 +58,8 @@ export default function CartOrderRequest({ cart, user, total, language, selected
         customerName: user.name,
         customerPhone: user.phone,
         deliveryAddress: user.address,
+        deliveryLandmark: landmark.trim(),
+        deliveryAddressLabel: addressLabel,
         language,
         items: cart.map((item) => ({
           productId: item.product.id,
@@ -66,7 +71,7 @@ export default function CartOrderRequest({ cart, user, total, language, selected
         demoStoreReference: storeReference,
       });
 
-      const baseMessage = generateWhatsAppMessage(cart, user, total, language);
+      const baseMessage = generateWhatsAppMessage(cart, user, total, language, { landmark, addressLabel });
       const storeContext = storeReference
         ? "\n\n" + labels.demoStoreEnquiryLabel + ": " + storeReference + "\n" + labels.demoStoreEnquiryDisclaimer
         : "";

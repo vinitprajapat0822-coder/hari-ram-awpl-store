@@ -162,6 +162,7 @@ export function generateWhatsAppMessage(
   user: UserDetails,
   total: number,
   locale: PriceLocale = "en",
+  addressMeta: { landmark?: string; addressLabel?: "home" | "shop" | "office" } = {},
 ) {
   const isHindi = locale === "hi";
   const numberLocale = isHindi ? "hi-IN" : "en-IN";
@@ -200,6 +201,16 @@ export function generateWhatsAppMessage(
   lines.push(`${isHindi ? "नाम" : "Name"}: ${user.name || (isHindi ? "उपलब्ध नहीं" : "Not provided")}`);
   lines.push(`${isHindi ? "फ़ोन" : "Phone"}: ${user.phone || (isHindi ? "उपलब्ध नहीं" : "Not provided")}`);
   lines.push(`${isHindi ? "पता" : "Address"}: ${user.address || (isHindi ? "उपलब्ध नहीं" : "Not provided")}`);
+  if (addressMeta.addressLabel) {
+    const addressType = isHindi
+      ? ({ home: "घर", shop: "दुकान", office: "ऑफिस" } as const)[addressMeta.addressLabel]
+      : ({ home: "Home", shop: "Shop", office: "Office" } as const)[addressMeta.addressLabel];
+    lines.push(`${isHindi ? "पते का प्रकार" : "Address type"}: ${addressType}`);
+  }
+  if (addressMeta.landmark?.trim()) {
+    const safeLandmark = addressMeta.landmark.trim().replace(/[\r\n]+/g, " ").slice(0, 120);
+    lines.push(`${isHindi ? "लैंडमार्क" : "Landmark"}: ${safeLandmark}`);
+  }
   lines.push("");
   lines.push(isHindi
     ? "ऑर्डर स्वीकार करने से पहले कृपया स्टॉक, वर्तमान एमआरपी और डिलीवरी की पुष्टि करें।"
