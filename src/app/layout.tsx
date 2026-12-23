@@ -6,7 +6,6 @@ import "./liquid-glass-theme.css";
 import "./responsive-experience.css";
 import StoreHydration from "@/components/StoreHydration";
 import Footer from "@/components/Footer";
-import DeferredCatalogueAssistant from "@/components/DeferredCatalogueAssistant";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import AuthGateProvider from "@/components/auth/AuthGateProvider";
 import AuthRouteGate from "@/components/auth/AuthRouteGate";
@@ -88,7 +87,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <GlobalChrome />
             <AuthRouteGate>{children}</AuthRouteGate>
             <Footer />
-            <DeferredCatalogueAssistant />
           </AuthGateProvider>
         </LanguageProvider>
       </body>
