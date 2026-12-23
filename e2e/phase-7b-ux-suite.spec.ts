@@ -218,7 +218,7 @@ test("Dealer metrics, status filters, phone suffix search and bilingual labels w
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(APP + "/store-dashboard/");
 
-  await expect(page.getByTestId("store-dashboard-demo")).toBeVisible();
+  await expect(page.getByTestId("dealer-dashboard-mode-switch")).toBeVisible();
   await expect(page.getByTestId("dealer-stats-strip")).toBeVisible();
   await expect(page.getByTestId("dealer-stat-pending")).toContainText("1");
   await expect(page.getByTestId("dealer-stat-out")).toContainText("1");
