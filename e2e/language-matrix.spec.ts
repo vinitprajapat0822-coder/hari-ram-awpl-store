@@ -96,6 +96,10 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
     if (route === "/cart") {
       await expect(page.getByText("ASCLEPIUS WOMEN SAREE CRAPE", { exact: false }).first()).toBeVisible();
     }
+    if (route === "/profile") {
+      await expect(page.getByRole("heading", { name: "Your Details", exact: true })).toBeVisible();
+      await expect(page.locator("#profile-address")).toBeVisible();
+    }
     // Let persisted route state, font swaps and images in the active viewport settle before recording scrollY.
     await page.evaluate(async () => {
       await document.fonts.ready;
