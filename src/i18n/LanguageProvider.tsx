@@ -136,6 +136,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       if (!snapshot) return;
 
       let frames = 0;
+      let stableFrames = 0;
       const restoreVisualAnchor = () => {
         const delta = snapshot.anchor?.isConnected
           ? snapshot.anchor.getBoundingClientRect().top - snapshot.anchorTop
@@ -152,8 +153,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       const keepAnchorStable = () => {
         if (pendingScrollRestore.current !== snapshot) return;
         restoreVisualAnchor();
+        const remainingDelta = snapshot.anchor?.isConnected
+          ? Math.abs(snapshot.anchor.getBoundingClientRect().top - snapshot.anchorTop)
+          : 0;
+        stableFrames = remainingDelta <= 1 ? stableFrames + 1 : 0;
         frames += 1;
-        if (frames < 240) {
+        // Keep observing for at least 12 frames, then stop once the anchor has
+        // remained stable for eight frames. The longer cap covers late font and
+        // translated-content layout shifts without delaying every language toggle.
+        if (frames < 240 && (frames < 12 || stableFrames < 8)) {
           requestAnimationFrame(keepAnchorStable);
           return;
         }
