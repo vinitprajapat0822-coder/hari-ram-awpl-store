@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession } from "./helpers/auth";
 import { en } from "../src/i18n/en";
 import { hi } from "../src/i18n/hi";
 
@@ -63,6 +64,7 @@ async function storedCartCount(page: import("@playwright/test").Page) {
 }
 
 test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart and console", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.setViewportSize({ width: 390, height: 640 });
   await page.addInitScript(() => {
     try { localStorage.setItem("lang", "en"); } catch { /* The page can still start in English. */ }
