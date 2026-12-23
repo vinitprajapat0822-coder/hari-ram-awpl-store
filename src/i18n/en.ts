@@ -619,7 +619,7 @@ export const en = {
   paymentCodDirectSeller: "Cash on Delivery (Direct to Seller)",
   sikarPilotTitle: "Sikar Pilot — Rajasthan",
   sikarServiceableNotice: "Your address matches the Sikar pilot area. The seller will confirm stock and exact delivery details before dispatch.",
-  sikarOutsideAreaNotice: "Hyperlocal delivery is currently piloting in Sikar, Rajasthan only. You can still send a WhatsApp enquiry; the seller will confirm available options.",
+  sikarOutsideAreaNotice: "AWPL COD orders are currently limited to Sikar, Rajasthan (PIN codes beginning 332). Product ENQ enquiries are available across India.",
   sikarStockConfirmNotice: "AWPL products can be requested in the Sikar pilot area. The seller must confirm stock before dispatch.",
   sikarStoreLocationPending: "The Sikar outlet address and coordinates are awaiting owner confirmation. No verified outlet location is published yet.",
   sikarAddressHint: "Include Sikar / सीकर or a PIN beginning with 332 in your delivery address to help identify the pilot area.",
