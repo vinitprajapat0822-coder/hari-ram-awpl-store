@@ -184,6 +184,8 @@ jobs:
           NODE
 
       - name: Playwright end-to-end and accessibility tests
+        env:
+          NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER: "919000000000"
         run: npm run test:e2e
 
       - name: Confirm mobile and desktop Lighthouse thresholds
