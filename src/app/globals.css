@@ -1551,6 +1551,15 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
 }
 .motion-enter--left { animation-delay: 40ms; }
 .motion-enter--right { animation-delay: 160ms; }
+
+@media (max-width: 767px) {
+  /* Keep the first viewport eligible for an immediate LCP paint on mobile. */
+  .storefront-hero .motion-enter {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}
 .auth-entrance {
   opacity: 0;
   animation: auth-enter .58s cubic-bezier(.22,1,.36,1) both;
