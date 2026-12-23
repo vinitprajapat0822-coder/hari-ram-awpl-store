@@ -21,21 +21,24 @@ function getOrderCodeFromLocation(): string | null {
   return /^AWPL-[A-Z0-9]{6}$/.test(value) || /^AWPL-DEMO\d{2}$/.test(value) ? value : null;
 }
 
-function getInitialTab(): "orders" | "enquiries" {
-  if (typeof window === "undefined") return "orders";
-  return new URLSearchParams(window.location.search).get("tab") === "enquiries" ? "enquiries" : "orders";
-}
-
 export default function OrdersPage() {
   const { t, lang, formatDate } = useLanguage();
   const { user } = useAuthGate();
-  const code = getOrderCodeFromLocation();
+  const [code, setCode] = useState<string | null>(null);
   const { order: trackedOrder, state: trackingState } = useOrderTracking(code);
-  const [tab, setTab] = useState<"orders" | "enquiries">(getInitialTab);
+  const [tab, setTab] = useState<"orders" | "enquiries">("orders");
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [enquiries, setEnquiries] = useState<CustomerEnquiry[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+
+  useEffect(() => {
+    queueMicrotask(() => {
+      setCode(getOrderCodeFromLocation());
+      const nextTab = new URLSearchParams(window.location.search).get("tab");
+      if (nextTab === "enquiries") setTab("enquiries");
+    });
+  }, []);
 
   const refresh = useCallback(async () => {
     if (!user) return;
