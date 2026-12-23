@@ -8,6 +8,9 @@ import StoreHydration from "@/components/StoreHydration";
 import Footer from "@/components/Footer";
 import DeferredCatalogueAssistant from "@/components/DeferredCatalogueAssistant";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
+import AuthGateProvider from "@/components/auth/AuthGateProvider";
+import AuthRouteGate from "@/components/auth/AuthRouteGate";
+import GlobalChrome from "@/components/nav/GlobalChrome";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: true });
 // Hindi glyphs load on demand; avoid preloading a second font for the default English view.
@@ -80,10 +83,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           aria-hidden="true"
         />
         <LanguageProvider>
-          <StoreHydration />
-          {children}
-          <Footer />
-          <DeferredCatalogueAssistant />
+          <AuthGateProvider>
+            <StoreHydration />
+            <GlobalChrome />
+            <AuthRouteGate>{children}</AuthRouteGate>
+            <Footer />
+            <DeferredCatalogueAssistant />
+          </AuthGateProvider>
         </LanguageProvider>
       </body>
     </html>
