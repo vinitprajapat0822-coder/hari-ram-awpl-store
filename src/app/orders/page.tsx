@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
 import OrderTrackingTimeline from "@/components/OrderTrackingTimeline";
 import DeliveryMapPreview from "@/components/DeliveryMapPreview";
@@ -27,7 +26,6 @@ export default function OrdersPage() {
 
   return (
     <main className="min-h-screen overflow-x-clip pb-28 md:pb-16">
-      <Navbar />
       <div className="mx-auto w-full max-w-3xl min-w-0 px-4 pt-7 sm:px-6 sm:pt-10">
         <Link href="/cart/" className="focus-visible:amber mb-5 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-white/85 hover:text-teal-100">
           <ArrowLeft size={15} aria-hidden="true" />{t("navCart")}
