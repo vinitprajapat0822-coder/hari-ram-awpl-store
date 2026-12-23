@@ -128,7 +128,7 @@ test("dealer rider form has only three fields and self-delivery dispatches witho
   });
 
   await page.goto(APP + "/store-dashboard/");
-  await expect(page.getByTestId("store-dashboard-demo")).toBeVisible();
+  await expect(page.getByTestId("dealer-dashboard-mode-switch")).toBeVisible();
 
   const riderOrder = page.getByTestId("dashboard-order").filter({ hasText: "AWPL-P8RIDER" });
   const riderForm = riderOrder.getByTestId("rider-assignment-form");
