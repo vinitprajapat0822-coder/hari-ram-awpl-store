@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession, seedDealerSession } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
 const PRODUCT_ID = "awpl-apparels-asclepius-women-saree-crape";
 
 async function addProductAndProfile(page: import("@playwright/test").Page) {
+  await seedCustomerSession(page);
   await page.goto(APP + "/product/" + PRODUCT_ID + "/");
   await page.getByRole("button", { name: "Add to cart", exact: true }).click();
   await page.goto(APP + "/profile/");
@@ -117,6 +119,7 @@ function dashboardOrders() {
 }
 
 async function seedDashboard(page: import("@playwright/test").Page) {
+  await seedDealerSession(page);
   await page.addInitScript(({ orders }) => {
     localStorage.setItem("hari-ram-store-dashboard-demo-v1", JSON.stringify(orders));
     localStorage.setItem("hari-ram-orders-v1", "[]");
@@ -173,6 +176,7 @@ test("Cart address type and landmark appear on separate EN/HI WhatsApp lines", a
 });
 
 test("Order route receipt prints and Quick Reorder restores verified products but skips stale SKUs", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.addInitScript((order) => {
     localStorage.setItem("hari-ram-orders-v1", JSON.stringify([order]));
     const target = window as Window & { __printed?: boolean };
