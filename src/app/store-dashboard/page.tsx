@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Bike, CheckCircle2, Clock3, MessageCircle, PackageCheck, Truck, XCircle } from "lucide-react";
 import GlassCard from "@/components/GlassCard";
@@ -12,6 +12,9 @@ import DealerStatsStrip from "@/components/dealer/DealerStatsStrip";
 import OrderQueueFilters, { type QueueFilter } from "@/components/dealer/OrderQueueFilters";
 import FrequentRiderPicker, { recordFrequentRider } from "@/components/dealer/FrequentRiderPicker";
 import DispatchSlipActions from "@/components/dealer/DispatchSlipActions";
+import DashboardModeSwitch, { type DealerDashboardTab } from "@/components/dealer/DashboardModeSwitch";
+import EnquiryInboxPanel from "@/components/dealer/EnquiryInboxPanel";
+import type { CustomerEnquiry } from "@/types/enquiry";
 
 type DashboardMode = "checking" | "demo" | "live" | "role-required" | "error";
 type RiderDraft = { riderName: string; riderPhone: string; vehicleDetails: string };
@@ -99,6 +102,8 @@ export default function StoreDashboardPage() {
   const { t, lang, formatDate } = useLanguage();
   const [mode, setMode] = useState<DashboardMode>("checking");
   const [orders, setOrders] = useState<OrderRecord[]>([]);
+  const [enquiries, setEnquiries] = useState<CustomerEnquiry[]>([]);
+  const [dashboardTab, setDashboardTab] = useState<DealerDashboardTab>("orders");
   const [storeName, setStoreName] = useState("");
   const [storeId, setStoreId] = useState<string | null>(null);
   const [queueFilter, setQueueFilter] = useState<QueueFilter>("all");
@@ -148,6 +153,29 @@ export default function StoreDashboardPage() {
     void load();
     return () => { active = false; };
   }, [t]);
+
+  const refreshEnquiries = useCallback(async () => {
+    if (mode !== "live" || !storeId) return;
+    try {
+      const supabase = getSupabaseBrowserClient();
+      const { data, error: queryError } = await supabase.from("enquiries")
+        .select("*").order("created_at", { ascending: false }).limit(200);
+      if (queryError) throw queryError;
+      setEnquiries((data ?? []) as CustomerEnquiry[]);
+    } catch {
+      setError(t("storeDashboardError"));
+    }
+  }, [mode, storeId, t]);
+
+  useEffect(() => {
+    if (mode !== "live" || !storeId) return;
+    void refreshEnquiries();
+    const supabase = getSupabaseBrowserClient();
+    const channel = supabase.channel("dealer-enquiries-" + storeId)
+      .on("postgres_changes", { event: "*", schema: "public", table: "enquiries" }, () => { void refreshEnquiries(); })
+      .subscribe();
+    return () => { void supabase.removeChannel(channel); };
+  }, [mode, storeId, refreshEnquiries]);
 
   const saveOrderPatch = async (order: OrderRecord, patch: DeliveryOrderPatch, historyNote?: string) => {
     if (savingId) return;
@@ -347,7 +375,6 @@ export default function StoreDashboardPage() {
   });
 
   return <main className="min-h-screen overflow-x-clip pb-28 md:pb-16">
-    <Navbar />
     <div className="mx-auto w-full max-w-4xl min-w-0 px-4 pt-7 sm:px-6 sm:pt-10">
       <Link href="/" className="focus-visible:amber mb-5 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-white/85 hover:text-teal-100"><ArrowLeft size={15} aria-hidden="true" />{t("continueBrowsing")}</Link>
       <div className="mb-6">
@@ -361,7 +388,9 @@ export default function StoreDashboardPage() {
       {mode === "role-required" && <GlassCard className="rounded-[22px] p-5 text-sm leading-6 text-white/80">{t("storeDashboardRoleRequired")}</GlassCard>}
       {mode === "error" && <GlassCard role="alert" className="rounded-[22px] p-5 text-sm text-rose-100">{error || t("storeDashboardError")}</GlassCard>}
       {error && mode !== "error" && <p role="alert" className="mb-4 text-xs text-rose-200">{error}</p>}
+      {mode === "live" && <DashboardModeSwitch value={dashboardTab} onChange={setDashboardTab} pendingEnquiries={enquiries.filter((item) => item.status === "new").length} />}
       {(mode === "demo" || mode === "live") && <>
+        {dashboardTab === "orders" && <>
         <DealerStatsStrip orders={orders} />
         <OrderQueueFilters filter={queueFilter} query={queueSearch} onFilterChange={setQueueFilter} onQueryChange={setQueueSearch} />
         <section aria-label={t("orders")} className="space-y-3">
@@ -388,6 +417,10 @@ export default function StoreDashboardPage() {
           </details>}
         </GlassCard>)}
         </section>
+        </>}
+        {mode === "live" && dashboardTab === "enquiries" && (
+          <EnquiryInboxPanel enquiries={enquiries} supabase={getSupabaseBrowserClient()} onChanged={() => { void refreshEnquiries(); }} />
+        )}
       </>}
     </div>
   </main>;
