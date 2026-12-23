@@ -4,19 +4,16 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useStore, generateWhatsAppMessage, getWhatsAppUrl } from "@/store/useStore";
+import { useStore } from "@/store/useStore";
 import { formatPrice } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
-import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingCart, Trash2, MessageCircle, Image as ImageIcon } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingCart, Trash2, Image as ImageIcon } from "lucide-react";
 import { useLanguage } from "@/i18n/useLanguage";
 import StoreAvailabilityCard from "@/components/StoreAvailabilityCard";
 import CartOrderRequest from "@/components/CartOrderRequest";
 import { LocationProvider, useLocation } from "@/providers/LocationProvider";
 import { mockStores } from "@/data/mockStores";
-import { getLocalizedStoreLabels } from "@/lib/stores/labels";
-import { en } from "@/i18n/en";
-import { hi } from "@/i18n/hi";
 import { isSikarServiceable } from "@/config/pilot";
 import AddressLandmarkComposer, { useAddressLandmarkDraft } from "@/components/cart/AddressLandmarkComposer";
 
@@ -32,22 +29,6 @@ function CartContent() {
   const whatsappLang = whatsappLangOverride ?? lang;
   const hasDeliveryAddress = Boolean(user.address.trim());
   const inSikarPilot = isSikarServiceable(user.address);
-
-  const handleCheckout = () => {
-    if (cart.length === 0) return;
-    if (!user.name.trim() || !user.phone.trim() || !user.address.trim()) {
-      router.push("/profile?from=checkout");
-      return;
-    }
-    const baseMessage = generateWhatsAppMessage(cart, user, total, whatsappLang, { landmark, addressLabel });
-    const selectedDemoStore = mockStores.find((store) => store.id === selectedStoreId && store.isMock);
-    const labels = whatsappLang === "hi" ? hi : en;
-    const selectedStoreLabels = selectedDemoStore ? getLocalizedStoreLabels(selectedDemoStore, whatsappLang) : null;
-    const storeContext = selectedStoreLabels
-      ? "\n\n" + labels.demoStoreEnquiryLabel + ": " + selectedStoreLabels.name + " (" + selectedStoreLabels.city + ", " + selectedStoreLabels.state + ")\n" + labels.demoStoreEnquiryDisclaimer
-      : "";
-    window.open(getWhatsAppUrl(baseMessage + storeContext), "_blank", "noopener,noreferrer");
-  };
 
   return (
     <main className="min-h-screen pb-28 md:pb-16">
@@ -138,19 +119,8 @@ function CartContent() {
                 <span className="text-sm font-semibold text-white">{t("totalMrp")}</span>
                 <span className="text-xl font-black tracking-tight text-teal-100">{formatPrice(total, lang)}</span>
               </div>
-              <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.035] p-3">
-                <p className="text-xs font-semibold text-white/90">{t("whatsappLanguage")}</p>
-                <div role="group" aria-label={t("whatsappLanguage")} className="mt-2 grid grid-cols-2 gap-2">
-                  <button type="button" aria-pressed={whatsappLang === "en"} onClick={() => { setWhatsappLangOverride("en"); }} className={"min-h-11 rounded-lg border px-3 text-xs font-bold transition-colors focus-visible:amber " + (whatsappLang === "en" ? "border-teal-100/35 bg-teal-100/10 text-teal-50" : "border-white/10 bg-white/[0.035] text-white/75")}>{t("english")}</button>
-                  <button type="button" aria-pressed={whatsappLang === "hi"} onClick={() => { setWhatsappLangOverride("hi"); }} className={"min-h-11 rounded-lg border px-3 text-xs font-bold transition-colors focus-visible:amber " + (whatsappLang === "hi" ? "border-teal-100/35 bg-teal-100/10 text-teal-50" : "border-white/10 bg-white/[0.035] text-white/75")}>{t("hindi")}</button>
-                </div>
-                <p className="mt-2 text-[10px] leading-5 text-white/60">{t("whatsappLanguageHint")}</p>
-              </div>
-              <button type="button" onClick={handleCheckout} className="btn-cyan focus-visible:amber mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm">
-                <MessageCircle size={18} aria-hidden="true" /> {t("continueWhatsApp")}
-              </button>
               <AddressLandmarkComposer />
-              <CartOrderRequest cart={cart} user={user} total={total} language={whatsappLang} selectedStoreId={selectedStoreId} landmark={landmark} addressLabel={addressLabel} />
+              <CartOrderRequest cart={cart} user={user} total={total} language={whatsappLang} onLanguageChange={setWhatsappLangOverride} selectedStoreId={selectedStoreId} landmark={landmark} addressLabel={addressLabel} />
               <p className="mt-3 flex items-start gap-2 text-[10px] leading-5 text-white/75">
                 <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-teal-200/85" aria-hidden="true" />
                 {t("stockConfirmation")}
