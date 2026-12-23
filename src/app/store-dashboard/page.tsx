@@ -169,7 +169,7 @@ export default function StoreDashboardPage() {
 
   useEffect(() => {
     if (mode !== "live" || !storeId) return;
-    void refreshEnquiries();
+    queueMicrotask(() => { void refreshEnquiries(); });
     const supabase = getSupabaseBrowserClient();
     const channel = supabase.channel("dealer-enquiries-" + storeId)
       .on("postgres_changes", { event: "*", schema: "public", table: "enquiries" }, () => { void refreshEnquiries(); })
