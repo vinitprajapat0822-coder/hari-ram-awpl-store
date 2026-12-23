@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ClipboardList } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { generateWhatsAppMessage, getWhatsAppUrl, type CartItem, type UserDetails } from "@/store/useStore";
 import type { OrderLanguage } from "@/types/order";
 import { createOrderRequest } from "@/lib/orders/service";
@@ -12,6 +12,7 @@ import { getLocalizedStoreLabels } from "@/lib/stores/labels";
 import { en } from "@/i18n/en";
 import { hi } from "@/i18n/hi";
 import { isSikarServiceable } from "@/config/pilot";
+import WhatsAppLanguageToggle from "@/components/WhatsAppLanguageToggle";
 import type { AddressLabel } from "@/components/cart/AddressLandmarkComposer";
 
 type Props = {
@@ -19,12 +20,13 @@ type Props = {
   user: UserDetails;
   total: number;
   language: OrderLanguage;
+  onLanguageChange: (language: OrderLanguage) => void;
   selectedStoreId: string | null;
   landmark: string;
   addressLabel: AddressLabel;
 };
 
-export default function CartOrderRequest({ cart, user, total, language, selectedStoreId, landmark, addressLabel }: Props) {
+export default function CartOrderRequest({ cart, user, total, language, onLanguageChange, selectedStoreId, landmark, addressLabel }: Props) {
   const { t } = useLanguage();
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
@@ -36,6 +38,11 @@ export default function CartOrderRequest({ cart, user, total, language, selected
     if (submitting || cart.length === 0) return;
     if (!user.name.trim() || !user.phone.trim() || !user.address.trim()) {
       router.push("/profile?from=checkout");
+      return;
+    }
+
+    if (!getWhatsAppUrl("")) {
+      setError(t("whatsappDestinationUnavailable"));
       return;
     }
 
@@ -79,6 +86,7 @@ export default function CartOrderRequest({ cart, user, total, language, selected
         ? "\n\nऑर्डर अनुरोध कोड: " + result.order.order_code + "\nस्थिति: लंबित पुष्टि\n" + (result.mode === "demo" ? labels.orderDemoDisclaimer : labels.orderPersistedDisclaimer)
         : "\n\nOrder request code: " + result.order.order_code + "\nStatus: Pending confirmation\n" + (result.mode === "demo" ? labels.orderDemoDisclaimer : labels.orderPersistedDisclaimer);
       const whatsappUrl = getWhatsAppUrl(baseMessage + storeContext + statusContext);
+      if (!whatsappUrl) throw new Error("WhatsApp destination is not configured");
 
       if (whatsappWindow && !whatsappWindow.closed) {
         whatsappWindow.location.href = whatsappUrl;
@@ -101,15 +109,16 @@ export default function CartOrderRequest({ cart, user, total, language, selected
         <p className="mt-2 text-xs font-semibold leading-5 text-white">{t("paymentCodDirectSeller")}</p>
         {hasDeliveryAddress && <p data-testid="order-request-sikar-notice" className="mt-2 text-[10px] leading-5 text-amber-50/85">{inSikarPilot ? t("sikarServiceableNotice") : t("sikarOutsideAreaNotice")}</p>}
       </div>
+      <WhatsAppLanguageToggle value={language} onChange={onLanguageChange} />
       <button
         type="button"
+        data-testid="send-order-whatsapp"
         onClick={handleRequest}
         disabled={submitting || cart.length === 0}
-        className="focus-visible:amber flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-amber-200/30 bg-amber-200/10 px-4 py-3 text-sm font-extrabold text-amber-50 transition-colors hover:bg-amber-200/15 disabled:cursor-wait disabled:opacity-60"
+        className="focus-visible:amber mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-amber-200/30 bg-amber-200/10 px-4 py-3 text-sm font-extrabold text-amber-50 transition-colors hover:bg-amber-200/15 disabled:cursor-wait disabled:opacity-60"
       >
-        <ClipboardList size={18} aria-hidden="true" />
-        {submitting ? t("requestOrderLoading") : t("requestOrder")}
-        {!submitting && <ArrowRight size={16} aria-hidden="true" />}
+        <MessageCircle size={18} aria-hidden="true" />
+        {submitting ? t("requestOrderLoading") : t("continueWhatsApp")}
       </button>
       <p className="mt-2 text-[10px] leading-5 text-white/70">{t("signInForOrderSave")}</p>
       {error && <p role="alert" className="mt-2 text-xs text-rose-200">{error}</p>}
