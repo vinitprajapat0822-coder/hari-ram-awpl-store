@@ -76,29 +76,27 @@ test("Cart and order request show COD-only and Sikar service area notices in EN 
   await expect(page.getByTestId("order-request-sikar-notice")).toContainText("सीकर पायलट क्षेत्र");
 });
 
-test("Non-Sikar address gets a polite warning but WhatsApp enquiry remains enabled with COD terms", async ({ page }) => {
+test("Non-Sikar address cannot place AWPL COD but can open All India ENQ", async ({ page }) => {
   await captureWhatsAppWindows(page);
+  await seedCustomerSession(page);
   await addProductAndProfile(page, "Jaipur, Rajasthan 302001");
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(APP + "/cart/");
 
-  await expect(page.getByTestId("cart-sikar-pilot-notice")).toContainText("currently piloting in Sikar, Rajasthan only");
-  const whatsappButton = page.getByRole("button", { name: "Send Order on WhatsApp", exact: true });
-  await expect(whatsappButton).toBeEnabled();
-  await expect(page.getByRole("button", { name: "Send Order on WhatsApp", exact: true })).toBeEnabled();
+  await expect(page.getByTestId("cart-sikar-pilot-notice")).toContainText("AWPL COD orders are currently limited to Sikar, Rajasthan");
+  const orderButton = page.getByRole("button", { name: "Send Order on WhatsApp", exact: true });
+  await expect(orderButton).toBeDisabled();
+  expect(await capturedMessages(page)).toHaveLength(0);
 
-  await whatsappButton.click();
-  let messages = await capturedMessages(page);
-  expect(messages.some((message) => message.includes("Payment: Cash on Delivery (Direct to Seller)"))).toBe(true);
+  await page.goto(APP + "/product/" + PRODUCT_ID + "/");
+  await page.getByTestId("open-product-enquiry").click();
+  const enquirySheet = page.getByTestId("product-enquiry-sheet");
+  await expect(enquirySheet).toBeVisible();
+  await expect(enquirySheet).toContainText("All India enquiries accepted");
 
-  await page.goto(APP + "/cart/");
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.locator(".language-switcher").last().locator("button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
-  await expect(page.getByTestId("cart-sikar-pilot-notice")).toContainText("पायलट अभी केवल सीकर");
-  await page.getByRole("button", { name: "WhatsApp पर ऑर्डर भेजें", exact: true }).click();
-  messages = await capturedMessages(page);
-  expect(messages.some((message) => message.includes("Cash on Delivery (Direct to Seller)")
-    && message.includes("सीधे सेलर को भुगतान करें"))).toBe(true);
+  await expect(enquirySheet).toContainText("पूरे भारत से पूछताछ स्वीकार है");
 
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
