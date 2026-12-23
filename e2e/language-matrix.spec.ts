@@ -93,7 +93,10 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
     if (route === "/login") {
       await expect(page.getByText("phase9-user@example.test", { exact: true })).toBeVisible();
     }
-    // Let font swaps and images in the active viewport settle before recording scrollY.
+    if (route === "/cart") {
+      await expect(page.getByText("ASCLEPIUS WOMEN SAREE CRAPE", { exact: false }).first()).toBeVisible();
+    }
+    // Let persisted route state, font swaps and images in the active viewport settle before recording scrollY.
     await page.evaluate(async () => {
       await document.fonts.ready;
       const images = Array.from(document.images).filter((image) => {
