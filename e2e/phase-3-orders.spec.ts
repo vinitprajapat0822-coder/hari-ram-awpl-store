@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession, seedDealerSession } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
 const PRODUCT_ID = "awpl-apparels-asclepius-women-saree-crape";
 
 async function addProductAndProfile(page: import("@playwright/test").Page) {
+  await seedCustomerSession(page);
   await page.goto(APP + "/product/" + PRODUCT_ID + "/");
   await page.getByRole("button", { name: "Add to cart", exact: true }).click();
   await page.goto(APP + "/profile/");
@@ -64,6 +66,7 @@ test("Store dashboard demo actions log accept, reject, packed and ready transiti
 });
 
 test("Store dashboard action labels switch between English and Hindi", async ({ page }) => {
+  await seedDealerSession(page);
   await page.goto(APP + "/store-dashboard/");
   await expect(page.getByTestId("store-dashboard-demo")).toBeVisible();
   const switcher = page.locator(".language-switcher button");
