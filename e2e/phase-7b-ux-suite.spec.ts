@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { seedCustomerSession, seedDealerSession } from "./helpers/auth";
+import { seedCustomerSession, seedDealerSession, TEST_STORE_ID } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
 const PRODUCT_ID = "awpl-apparels-asclepius-women-saree-crape";
@@ -120,10 +120,10 @@ function dashboardOrders() {
 
 async function seedDashboard(page: import("@playwright/test").Page) {
   await seedDealerSession(page);
-  await page.addInitScript(({ orders }) => {
+  await page.addInitScript(({ orders, storeId }) => {
     localStorage.setItem("hari-ram-store-dashboard-demo-v1", JSON.stringify(orders));
     localStorage.setItem("hari-ram-orders-v1", "[]");
-    localStorage.setItem("hari-ram-frequent-riders-v1:demo", JSON.stringify([
+    localStorage.setItem("hari-ram-frequent-riders-v1:" + storeId, JSON.stringify([
       { riderName: "Local Test Rider", riderPhone: "9876543210", vehicleDetails: "Demo scooter" },
     ]));
     const target = window as Window & { __copiedSlip?: string; __printed?: boolean };
@@ -134,7 +134,7 @@ async function seedDashboard(page: import("@playwright/test").Page) {
       value: { writeText: async (value: string) => { target.__copiedSlip = value; } },
     });
     window.print = () => { target.__printed = true; };
-  }, { orders: dashboardOrders() });
+  }, { orders: dashboardOrders(), storeId: TEST_STORE_ID });
 }
 
 test("Cart address type and landmark appear on separate EN/HI WhatsApp lines", async ({ page }) => {
