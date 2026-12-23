@@ -14,9 +14,15 @@ export default function StartupGlowOverlay() {
     try {
       if (window.sessionStorage.getItem(SESSION_KEY) === "1") return;
       window.sessionStorage.setItem(SESSION_KEY, "1");
-      setVisible(true);
-      const timer = window.setTimeout(() => setVisible(false), 1200);
-      return () => window.clearTimeout(timer);
+      let timer: number | undefined;
+      const frame = window.requestAnimationFrame(() => {
+        setVisible(true);
+        timer = window.setTimeout(() => setVisible(false), 1200);
+      });
+      return () => {
+        window.cancelAnimationFrame(frame);
+        if (timer !== undefined) window.clearTimeout(timer);
+      };
     } catch {
       return;
     }
