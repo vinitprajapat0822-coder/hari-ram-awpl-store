@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Heart, ArrowRight } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
 import GlassCard from "@/components/GlassCard";
 import { products } from "@/data/products";
@@ -16,7 +15,6 @@ export default function WishlistPage() {
 
   return (
     <main className="min-h-screen pb-28 md:pb-16">
-      <Navbar />
       <section className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
