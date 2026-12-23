@@ -67,7 +67,7 @@ function makeFakeSession(storeId?: string) {
     id: userId,
     aud: "authenticated",
     role: "authenticated",
-    email: storeId ? "phase9-dealer@example.test" : "phase9-customer@example.test",
+    email: storeId ? "phase9-dealer@example.test" : "phase9-user@example.test",
     email_confirmed_at: new Date().toISOString(),
     phone: "",
     app_metadata: appMetadata,
