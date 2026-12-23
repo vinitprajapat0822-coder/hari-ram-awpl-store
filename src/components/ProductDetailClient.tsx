@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "@/i18n/useLanguage";
-import Navbar from "@/components/Navbar";
 import ProductArtwork from "@/components/ProductArtwork";
 import GlassCard from "@/components/GlassCard";
 import type { Product } from "@/data/products";
@@ -95,7 +94,6 @@ export default function ProductDetailClient({ product }: Props) {
 
   return (
     <main className="min-h-screen pb-28 md:pb-16">
-      <Navbar />
 
       <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 sm:pt-8">
         <Link
