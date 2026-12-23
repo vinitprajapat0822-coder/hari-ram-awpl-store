@@ -2,6 +2,7 @@
 
 import type { OrderRecord } from "@/types/order";
 import { useLanguage } from "@/i18n/useLanguage";
+import AnimatedMetricValue from "@/components/dealer/AnimatedMetricValue";
 
 type Props = { orders: OrderRecord[] };
 
@@ -27,11 +28,11 @@ export default function DealerStatsStrip({ orders }: Props) {
     .reduce((sum, order) => sum + (Number.isFinite(order.mrp_total) ? order.mrp_total : 0), 0);
 
   const metrics = [
-    { label: t("dealerPending"), value: String(pending), testId: "dealer-stat-pending" },
-    { label: t("dealerOutForDelivery"), value: String(outForDelivery), testId: "dealer-stat-out" },
-    { label: t("dealerDeliveredToday"), value: String(deliveredToday), testId: "dealer-stat-delivered" },
-    { label: t("dealerExpectedCod"), value: formatter.format(expectedCod), testId: "dealer-stat-expected" },
-    { label: t("dealerCollectedCod"), value: formatter.format(collectedCod), testId: "dealer-stat-collected" },
+    { label: t("dealerPending"), value: pending, testId: "dealer-stat-pending" },
+    { label: t("dealerOutForDelivery"), value: outForDelivery, testId: "dealer-stat-out" },
+    { label: t("dealerDeliveredToday"), value: deliveredToday, testId: "dealer-stat-delivered" },
+    { label: t("dealerExpectedCod"), value: expectedCod, testId: "dealer-stat-expected", money: true },
+    { label: t("dealerCollectedCod"), value: collectedCod, testId: "dealer-stat-collected", money: true },
   ];
 
   return (
@@ -39,7 +40,7 @@ export default function DealerStatsStrip({ orders }: Props) {
       {metrics.map((metric) => (
         <div key={metric.testId} data-testid={metric.testId} className="min-w-0 rounded-xl border border-white/10 bg-white/[0.035] p-3">
           <p className="break-words text-[10px] font-semibold leading-4 text-white/60">{metric.label}</p>
-          <p className="mt-1 break-words text-lg font-black text-teal-100">{metric.value}</p>
+          <p className="mt-1 break-words text-lg font-black text-teal-100"><AnimatedMetricValue value={metric.value} formatter={metric.money ? formatter.format.bind(formatter) : undefined} /></p>
         </div>
       ))}
     </section>
