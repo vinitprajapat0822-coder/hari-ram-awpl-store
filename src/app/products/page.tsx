@@ -1,0 +1,22 @@
+import { products, categories } from "@/data/products";
+import StorefrontClient from "@/components/StorefrontClient";
+
+const featuredProduct = products.find((product) =>
+  product.status === "VERIFIED" && product.imageStatus === "VERIFIED" && Boolean(product.image)
+);
+const populatedCategoryCount = new Set(products.map((product) => product.category)).size;
+const featuredCategories = Array.from(new Set(products.map((product) => product.category))).slice(0, 3);
+
+export default function ProductsPage() {
+  return (
+    <StorefrontClient
+      initialProducts={products}
+      featuredProduct={featuredProduct ?? null}
+      productCount={products.length}
+      categories={categories}
+      categoryCount={categories.filter((category) => category !== "All").length}
+      populatedCategoryCount={populatedCategoryCount}
+      featuredCategories={featuredCategories}
+    />
+  );
+}
