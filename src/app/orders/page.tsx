@@ -14,7 +14,6 @@ import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import type { CustomerEnquiry } from "@/types/enquiry";
 import type { OrderRecord } from "@/types/order";
-import { formatPrice } from "@/lib/utils";
 
 function getOrderCodeFromLocation(): string | null {
   if (typeof window === "undefined") return null;
