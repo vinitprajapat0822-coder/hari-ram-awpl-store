@@ -70,7 +70,7 @@ function makeFakeSession(storeId?: string) {
     email_confirmed_at: new Date().toISOString(),
     phone: "",
     app_metadata: appMetadata,
-    user_metadata: { full_name: storeId ? "Phase 9 Test Dealer" : "Phase 9 Test Customer" },
+    user_metadata: { full_name: storeId ? "Phase 9 Test Dealer" : "Phase 9 Test Member" },
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   };

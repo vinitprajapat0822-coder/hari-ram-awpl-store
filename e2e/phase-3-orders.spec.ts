@@ -38,7 +38,7 @@ test("Cart request creates a demo-safe order status record and bilingual WhatsAp
   expect(urls.some((url) => url.includes("wa.me/"))).toBeTruthy();
   const switcher = page.locator("header .language-switcher button");
   await switcher.nth(1).click();
-  await expect(page.getByText("ऑर्डर अनुरोध कोड", { exact: true })).toBeVisible();
+  await expect(page.getByTestId("tracking-header").getByText("ऑर्डर अनुरोध कोड", { exact: true })).toBeVisible();
   await expect(page.getByText("केवल डेमो। यह स्थानीय उदाहरण है", { exact: false })).toBeVisible();
 });
 

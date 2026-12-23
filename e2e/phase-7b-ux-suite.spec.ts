@@ -198,7 +198,7 @@ test("Order route receipt prints and Quick Reorder restores verified products bu
   await expect(receipt).toContainText("सीधे मुख्य सेलर को भुगतान");
 
   await page.goto(APP + "/cart/");
-  await expect(page.getByText("TOSHINE DETERGENT POWDER", { exact: false })).toBeVisible();
+  await expect(page.getByText("TOSHINE डिटर्जेंट पाउडर", { exact: false })).toBeVisible();
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth,
