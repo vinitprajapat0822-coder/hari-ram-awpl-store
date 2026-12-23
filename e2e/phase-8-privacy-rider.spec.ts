@@ -105,7 +105,7 @@ test("English and Hindi selector changes the generated WhatsApp message payload"
 
   messages = await getWhatsAppMessages(page);
   const hindiMessage = messages[messages.length - 1] ?? "";
-  expect(hindiMessage).toContain("पायलट क्षेत्र: सीकर, राजस्थान");
+  expect(hindiMessage).toContain("सीकर, राजस्थान (332 PIN से शुरू)");
   expect(hindiMessage).toContain("पते का प्रकार: दुकान");
   expect(hindiMessage).toContain("लैंडमार्क: Behind City School");
   expect(hindiMessage).toContain("कुल (एमआरपी)");
