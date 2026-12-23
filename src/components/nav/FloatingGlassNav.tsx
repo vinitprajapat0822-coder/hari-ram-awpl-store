@@ -10,8 +10,8 @@ import { useLanguage } from "@/i18n/useLanguage";
 const tabs = [
   { href: "/", key: "navHome" as const, icon: Home, testId: "glass-nav-home" },
   { href: "/products", key: "navProducts" as const, icon: LayoutGrid, testId: "glass-nav-products" },
-  { href: "/orders/", key: "navOrders" as const, icon: Package, testId: "glass-nav-orders" },
-  { href: "/cart/", key: "navCart" as const, icon: ShoppingCart, testId: "glass-nav-cart" },
+  { href: "/orders", key: "navOrders" as const, icon: Package, testId: "glass-nav-orders" },
+  { href: "/cart", key: "navCart" as const, icon: ShoppingCart, testId: "glass-nav-cart" },
 ];
 
 export default function FloatingGlassNav() {
