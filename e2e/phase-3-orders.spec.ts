@@ -45,7 +45,7 @@ test("Cart request creates a demo-safe order status record and bilingual WhatsAp
 test("Store dashboard demo actions log accept, reject, packed and ready transitions", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(APP + "/store-dashboard/");
-  await expect(page.getByTestId("store-dashboard-demo")).toBeVisible();
+  await expect(page.getByTestId("dealer-dashboard-mode-switch")).toBeVisible();
 
   const firstOrder = page.getByTestId("dashboard-order").filter({ hasText: "AWPL-DEMO01" });
   await expect(firstOrder.getByTestId("order-status")).toHaveText("Pending");
@@ -68,7 +68,7 @@ test("Store dashboard demo actions log accept, reject, packed and ready transiti
 test("Store dashboard action labels switch between English and Hindi", async ({ page }) => {
   await seedDealerSession(page);
   await page.goto(APP + "/store-dashboard/");
-  await expect(page.getByTestId("store-dashboard-demo")).toBeVisible();
+  await expect(page.getByTestId("dealer-dashboard-mode-switch")).toBeVisible();
   const switcher = page.locator(".language-switcher button");
   await switcher.nth(1).click();
 
