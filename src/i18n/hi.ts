@@ -734,4 +734,5 @@ export const hi: { [K in keyof typeof en]: string } = {
   enquiryNoMessage: "कोई संदेश नहीं दिया गया।",
   enquiryAllIndia: "पूरे भारत से पूछताछ स्वीकार है",
   startupWelcome: "हरि राम AWPL स्टोर",
+  close: "बंद करें",
 };
