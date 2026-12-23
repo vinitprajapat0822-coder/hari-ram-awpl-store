@@ -732,6 +732,7 @@ export const en = {
   enquiryNoMessage: "No message was provided.",
   enquiryAllIndia: "All India enquiries accepted",
   startupWelcome: "Hari Ram AWPL Store",
+  close: "Close",
 }
 
 export type TranslationKey = keyof typeof en;
