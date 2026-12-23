@@ -43,6 +43,10 @@ export default function CartOrderRequest({ cart, user, total, language, onLangua
       router.push("/profile?from=checkout");
       return;
     }
+    if (!inSikarPilot) {
+      setError(t("sikarOutsideAreaNotice"));
+      return;
+    }
 
     if (!getWhatsAppUrl("")) {
       setError(t("whatsappDestinationUnavailable"));
@@ -117,7 +121,7 @@ export default function CartOrderRequest({ cart, user, total, language, onLangua
         type="button"
         data-testid="send-order-whatsapp"
         onClick={handleRequest}
-        disabled={submitting || cart.length === 0}
+        disabled={submitting || cart.length === 0 || (hasDeliveryAddress && !inSikarPilot)}
         className="focus-visible:amber mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-amber-200/30 bg-amber-200/10 px-4 py-3 text-sm font-extrabold text-amber-50 transition-colors hover:bg-amber-200/15 disabled:cursor-wait disabled:opacity-60"
       >
         <MessageCircle size={18} aria-hidden="true" />
