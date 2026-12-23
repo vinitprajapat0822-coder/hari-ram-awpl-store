@@ -25,7 +25,8 @@ The public catalogue is limited to source-matched consumer-product rows. It is n
 - Static sitemap and robots metadata for public catalogue discovery.
 - SKU-specific cart with MRP totals.
 - Local customer profile.
-- WhatsApp order-enquiry message with each product's exact pack size.
+- Bilingual WhatsApp order request with selected products, pack sizes, MRP total and an order reference code.
+- The seller WhatsApp destination is injected at build time from `NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER`; never commit a contact number to source or documentation.
 - Cart migration from the previous persisted store version.
 
 Stock, current pack-label MRP and delivery must be confirmed before an order is accepted. The prototype does not process payments or confirm inventory.
