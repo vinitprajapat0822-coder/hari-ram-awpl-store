@@ -26,6 +26,7 @@ export function useAuthGate() {
   return value;
 }
 
+// Keep the Supabase client and sign-in dialog out of the initial storefront bundle.
 export default function AuthGateProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
