@@ -24,8 +24,8 @@ test("Cart request creates a demo-safe order status record and bilingual WhatsAp
   });
   await addProductAndProfile(page);
   await page.goto(APP + "/cart/");
-  await expect(page.getByRole("button", { name: "Request Order", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Request Order", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Send Order on WhatsApp", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
 
   await expect(page).toHaveURL(/\/orders\/\?code=AWPL-/);
   await expect(page.getByText("Order request code", { exact: true })).toBeVisible();
