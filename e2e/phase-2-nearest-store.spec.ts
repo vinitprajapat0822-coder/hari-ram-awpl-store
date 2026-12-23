@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
+
+test.beforeEach(async ({ page }) => { await seedCustomerSession(page); });
 
 async function saveJaipurLocation(page: import("@playwright/test").Page) {
   await page.locator("#location-city").fill("Jaipur");
