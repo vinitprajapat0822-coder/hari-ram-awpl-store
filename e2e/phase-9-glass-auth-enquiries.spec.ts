@@ -176,20 +176,16 @@ test("unauthenticated /orders route opens AuthGateModal", async ({ page }) => {
 test("seller WhatsApp destination is absent from source, docs and public DOM", async ({ page }) => {
   const root = process.cwd();
   const excluded = new Set([".git", "node_modules", ".next", "out", "coverage", "test-results", "playwright-report"]);
-  const roots = ["src", "supabase", "e2e", "scripts", "docs", "public", ".github"]
-    .map((path) => join(root, path))
-    .filter((path) => {
-      try { return readdirSync(path).length >= 0; } catch { return false; }
-    });
-  const files = roots.flatMap((path) => collectTextFiles(path, excluded));
-  const readme = join(root, "README.md");
-  try { readFileSync(readme, "utf8"); files.push(readme); } catch { /* README may be absent in a minimal checkout. */ }
+  const files = collectTextFiles(root, excluded);
+  const internalStoreName = ["Kamla", "Wellness", "Center", "Sikar"].join(" ");
+
 
   for (const file of files) {
     const source = readFileSync(file, "utf8");
     for (const phone of phoneRepresentations()) {
       expect(source, "Unexpected seller phone in " + relative(root, file)).not.toContain(phone);
     }
+    expect(source, "Internal sourcing-store identity leaked in " + relative(root, file)).not.toContain(internalStoreName);
   }
 
   await page.goto("./");
@@ -199,6 +195,9 @@ test("seller WhatsApp destination is absent from source, docs and public DOM", a
     expect(rendered).not.toContain(phone);
     expect(visibleText).not.toContain(phone);
   }
+  const internalStoreName = ["Kamla", "Wellness", "Center", "Sikar"].join(" ");
+  expect(rendered).not.toContain(internalStoreName);
+  expect(visibleText).not.toContain(internalStoreName);
 });
 
 test("dealer Orders and Enquiries dashboard modes switch independently", async ({ page }) => {
