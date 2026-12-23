@@ -60,7 +60,7 @@ test("WhatsApp enquiry language is independent and both disclaimers are included
   await whatsappLanguage.getByRole("button", { name: "Hindi", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.getByTestId("send-order-whatsapp").click();
-  await expect.poll(() => page.evaluate(() => Boolean((window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl))).toBe(true);
+  await expect.poll(() => page.evaluate(() => ((window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl ?? "").startsWith("https://wa.me/"))).toBe(true);
   const hindiMessage = await page.evaluate(() => {
     const raw = (window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl;
     return raw ? new URL(raw).searchParams.get("text") : null;
@@ -69,7 +69,7 @@ test("WhatsApp enquiry language is independent and both disclaimers are included
   await page.goto(APP + "/cart/");
   await whatsappLanguage.getByRole("button", { name: "English", exact: true }).click();
   await page.getByTestId("send-order-whatsapp").click();
-  await expect.poll(() => page.evaluate(() => Boolean((window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl))).toBe(true);
+  await expect.poll(() => page.evaluate(() => ((window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl ?? "").startsWith("https://wa.me/"))).toBe(true);
   const englishMessage = await page.evaluate(() => {
     const raw = (window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl;
     return raw ? new URL(raw).searchParams.get("text") : null;
