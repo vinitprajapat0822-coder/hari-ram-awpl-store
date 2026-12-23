@@ -3,7 +3,11 @@ import { expect, test } from "@playwright/test";
 
 async function openSupportHelper(page: import("@playwright/test").Page) {
   await page.goto("./");
-  await page.getByTestId("open-account-sidebar").click();
+  const openDrawer = page.getByTestId("open-account-sidebar");
+  await expect(openDrawer).toBeVisible();
+  // Wait for the drawer's mount effect to register the global open event.
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await openDrawer.click();
   const drawer = page.getByTestId("account-sidebar-drawer");
   await expect(drawer).toBeVisible();
   return drawer.getByTestId("support-helper-bot");
