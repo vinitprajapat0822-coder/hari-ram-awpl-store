@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession, seedDealerSession } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
 const ORDER_CODE = "AWPL-DEMO51";
@@ -44,12 +45,14 @@ function orderWithRider(status: "out_for_delivery" | "delivered" = "out_for_deli
 }
 
 async function seedDashboard(page: import("@playwright/test").Page) {
+  await seedDealerSession(page);
   await page.addInitScript((order) => {
     window.localStorage.setItem("hari-ram-store-dashboard-demo-v1", JSON.stringify([order]));
     window.localStorage.setItem("lang", "en");
   }, readyForPickupOrder());
 }
 async function seedTracking(page: import("@playwright/test").Page, order: ReturnType<typeof orderWithRider>) {
+  await seedCustomerSession(page);
   await page.addInitScript((value) => {
     window.localStorage.setItem("hari-ram-orders-v1", JSON.stringify([value]));
     window.localStorage.setItem("lang", "en");
