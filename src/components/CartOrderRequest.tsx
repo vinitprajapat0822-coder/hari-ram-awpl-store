@@ -14,6 +14,7 @@ import { hi } from "@/i18n/hi";
 import { isSikarServiceable } from "@/config/pilot";
 import WhatsAppLanguageToggle from "@/components/WhatsAppLanguageToggle";
 import type { AddressLabel } from "@/components/cart/AddressLandmarkComposer";
+import { useAuthGate } from "@/components/auth/AuthGateProvider";
 
 type Props = {
   cart: CartItem[];
@@ -28,6 +29,7 @@ type Props = {
 
 export default function CartOrderRequest({ cart, user, total, language, onLanguageChange, selectedStoreId, landmark, addressLabel }: Props) {
   const { t } = useLanguage();
+  const { user: authUser, openAuthGate } = useAuthGate();
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -36,6 +38,7 @@ export default function CartOrderRequest({ cart, user, total, language, onLangua
 
   const handleRequest = async () => {
     if (submitting || cart.length === 0) return;
+    if (!authUser) { openAuthGate("checkout"); return; }
     if (!user.name.trim() || !user.phone.trim() || !user.address.trim()) {
       router.push("/profile?from=checkout");
       return;
@@ -120,7 +123,7 @@ export default function CartOrderRequest({ cart, user, total, language, onLangua
         <MessageCircle size={18} aria-hidden="true" />
         {submitting ? t("requestOrderLoading") : t("continueWhatsApp")}
       </button>
-      <p className="mt-2 text-[10px] leading-5 text-white/70">{t("signInForOrderSave")}</p>
+      <p className="mt-2 text-[10px] leading-5 text-white/70">{t("authGateCheckout")}</p>
       {error && <p role="alert" className="mt-2 text-xs text-rose-200">{error}</p>}
     </div>
   );
