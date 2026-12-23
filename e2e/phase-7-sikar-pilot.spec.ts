@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession } from "./helpers/auth";
 import { isSikarServiceable } from "../src/config/pilot";
 
 const APP = "/hari-ram-awpl-store";
@@ -50,6 +51,7 @@ test("Sikar serviceability matches city, Hindi district and 332 PIN prefix only"
 });
 
 test("Cart and order request show COD-only and Sikar service area notices in EN and HI", async ({ page }) => {
+  await seedCustomerSession(page);
   await addProductAndProfile(page);
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(APP + "/cart/");
@@ -108,6 +110,7 @@ test("Non-Sikar address gets a polite warning but WhatsApp enquiry remains enabl
 });
 
 test("Order tracking displays payment method and direct-to-seller COD copy in EN and HI", async ({ page }) => {
+  await seedCustomerSession(page);
   await captureWhatsAppWindows(page);
   await addProductAndProfile(page, "Sikar, Rajasthan 332001");
   await page.setViewportSize({ width: 375, height: 812 });
