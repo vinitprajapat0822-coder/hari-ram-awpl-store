@@ -52,7 +52,7 @@ test("nearest-store card switches all new labels between English and Hindi", asy
   const storeCard = page.getByTestId("store-availability-card");
   await expect(storeCard.getByText("DEMO / MOCK", { exact: true }).first()).toBeVisible();
 
-  const switcher = page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button");
+  const switcher = page.locator("header .language-switcher button");
   await switcher.nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(storeCard.getByRole("heading", { name: "नज़दीकी डेमो स्टोर" })).toBeVisible();

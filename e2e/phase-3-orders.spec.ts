@@ -30,13 +30,13 @@ test("Cart request creates a demo-safe order status record and bilingual WhatsAp
   await page.getByTestId("send-order-whatsapp").click();
 
   await expect(page).toHaveURL(/\/orders\/\?code=AWPL-/);
-  await expect(page.getByText("Order request code", { exact: true })).toBeVisible();
+  await expect(page.getByTestId("tracking-header").getByText("Order request code", { exact: true })).toBeVisible();
   await expect(page.getByText(/^AWPL-[A-Z0-9]{6}$/).first()).toBeVisible();
   await expect(page.getByText("DEMO ONLY. This is a local example", { exact: false })).toBeVisible();
 
   const urls = await page.evaluate(() => (window as Window & { __openedOrderLinks?: string[] }).__openedOrderLinks ?? []);
   expect(urls.some((url) => url.includes("wa.me/"))).toBeTruthy();
-  const switcher = page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button");
+  const switcher = page.locator("header .language-switcher button");
   await switcher.nth(1).click();
   await expect(page.getByText("ऑर्डर अनुरोध कोड", { exact: true })).toBeVisible();
   await expect(page.getByText("केवल डेमो। यह स्थानीय उदाहरण है", { exact: false })).toBeVisible();
@@ -70,7 +70,7 @@ test("Store dashboard action labels switch between English and Hindi", async ({ 
   await seedDealerSession(page);
   await page.goto(APP + "/store-dashboard/");
   await expect(page.getByTestId("dealer-dashboard-mode-switch")).toBeVisible();
-  const switcher = page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button");
+  const switcher = page.locator("header .language-switcher button");
   await switcher.nth(1).click();
 
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");

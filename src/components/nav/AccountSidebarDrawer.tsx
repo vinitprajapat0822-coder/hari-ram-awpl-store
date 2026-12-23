@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, CircleUserRound, LogOut, Package, MessageSquareText, X } from "lucide-react";
+import { ChevronRight, CircleUserRound, Heart, LogOut, Package, MessageSquareText, X } from "lucide-react";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { useLanguage } from "@/i18n/useLanguage";
 import SupportHelperBot from "@/components/support/SupportHelperBot";
@@ -65,6 +65,9 @@ export default function AccountSidebarDrawer() {
             </section>
 
             <nav aria-label={t("accountMenu")} className="mt-4 space-y-2">
+              <Link href="/wishlist/" data-testid="drawer-wishlist-link" onClick={() => gated()} className="flex min-h-12 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm font-semibold text-white/90">
+                <Heart size={17} className="text-fuchsia-100" /> <span className="flex-1">{t("wishlist")}</span><ChevronRight size={15} />
+              </Link>
               <Link href="/orders/" data-testid="drawer-orders-link" onClick={() => gated()} className="flex min-h-12 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm font-semibold text-white/90">
                 <Package size={17} className="text-cyan-100" /> <span className="flex-1">{t("myOrdersLabel")}</span><ChevronRight size={15} />
               </Link>

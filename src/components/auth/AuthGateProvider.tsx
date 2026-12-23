@@ -1,9 +1,10 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import type { User } from "@supabase/supabase-js";
-import { getSupabaseBrowserClient } from "@/lib/supabase";
-import AuthGateModal from "@/components/auth/AuthGateModal";
+
+const AuthGateModal = dynamic(() => import("@/components/auth/AuthGateModal"), { ssr: false });
 
 export type AuthGateReason = "checkout" | "enquiry" | "tracking" | "protected";
 
@@ -42,32 +43,43 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
     }
 
     let active = true;
-    let client: ReturnType<typeof getSupabaseBrowserClient>;
-    try {
-      client = getSupabaseBrowserClient();
-    } catch {
-      queueMicrotask(() => setAuthReady(true));
-      return;
-    }
+    let unsubscribe: (() => void) | null = null;
+    const initializeAuth = () => {
+      void import("@/lib/supabase").then(({ getSupabaseBrowserClient }) => {
+        if (!active) return;
+        const client = getSupabaseBrowserClient();
+        const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
+          if (!active) return;
+          setUser(session?.user ?? null);
+          setAuthReady(true);
+          if (session?.user) setModalOpen(false);
+        });
+        unsubscribe = () => listener.subscription.unsubscribe();
 
-    const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
-      if (!active) return;
-      setUser(session?.user ?? null);
-      setAuthReady(true);
-      if (session?.user) setModalOpen(false);
-    });
+        void client.auth.getSession().then(({ data, error }) => {
+          if (!active) return;
+          if (!error) setUser(data.session?.user ?? null);
+          setAuthReady(true);
+        }).catch(() => {
+          if (active) setAuthReady(true);
+        });
+      }).catch(() => {
+        if (active) setAuthReady(true);
+      });
+    };
 
-    void client.auth.getSession().then(({ data, error }) => {
-      if (!active) return;
-      if (!error) setUser(data.session?.user ?? null);
-      setAuthReady(true);
-    }).catch(() => {
-      if (active) setAuthReady(true);
-    });
+    const scheduler = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+    const idleHandle = scheduler.requestIdleCallback?.(initializeAuth, { timeout: 1500 }) ?? null;
+    const timerHandle = idleHandle === null ? window.setTimeout(initializeAuth, 250) : null;
 
     return () => {
       active = false;
-      listener.subscription.unsubscribe();
+      if (idleHandle !== null) scheduler.cancelIdleCallback?.(idleHandle);
+      if (timerHandle !== null) window.clearTimeout(timerHandle);
+      unsubscribe?.();
     };
   }, []);
 
@@ -78,6 +90,7 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
   const closeAuthGate = useCallback(() => setModalOpen(false), []);
   const signOut = useCallback(async () => {
     try {
+      const { getSupabaseBrowserClient } = await import("@/lib/supabase");
       await getSupabaseBrowserClient().auth.signOut();
     } finally {
       setUser(null);
@@ -91,7 +104,7 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
   return (
     <AuthGateContext.Provider value={value}>
       {children}
-      <AuthGateModal />
+      {modalOpen ? <AuthGateModal /> : null}
     </AuthGateContext.Provider>
   );
 }

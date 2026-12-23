@@ -91,7 +91,8 @@ test("wishlist saves products across reloads and supports removal", async ({ pag
   await save.click();
   await expect(save).toHaveAttribute("aria-pressed", "true");
 
-  await page.getByRole("link", { name: /Wishlist \(1\)/ }).click();
+  await page.getByTestId("open-account-sidebar").click();
+  await page.getByTestId("drawer-wishlist-link").click();
   await expect(page.getByRole("heading", { name: "Wishlist" })).toBeVisible();
   await expect(page.getByTestId("wishlist-grid").getByRole("group", { name: /TOSHINE DETERGENT POWDER/ })).toBeVisible();
 
