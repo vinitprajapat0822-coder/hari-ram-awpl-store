@@ -1,15 +1,17 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession, seedDealerSession } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
 const PRODUCT_ID = "awpl-apparels-asclepius-women-saree-crape";
 
 async function addProductAndProfile(page: import("@playwright/test").Page) {
+  await seedCustomerSession(page);
   await page.goto(APP + "/product/" + PRODUCT_ID + "/");
   await page.getByRole("button", { name: "Add to cart", exact: true }).click();
   await page.goto(APP + "/profile/");
   await page.locator("#profile-name").fill("Demo Test Customer");
   await page.locator("#profile-phone").fill("9876543210");
-  await page.locator("#profile-address").fill("DEMO ADDRESS, Jaipur");
+  await page.locator("#profile-address").fill("DEMO ADDRESS, Sikar, Rajasthan 332001");
   await page.getByRole("button", { name: "Save details", exact: true }).click();
 }
 
@@ -24,26 +26,27 @@ test("Cart request creates a demo-safe order status record and bilingual WhatsAp
   });
   await addProductAndProfile(page);
   await page.goto(APP + "/cart/");
-  await expect(page.getByRole("button", { name: "Send Order on WhatsApp", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
+  await expect(page.getByTestId("send-order-whatsapp")).toBeVisible();
+  await page.getByTestId("send-order-whatsapp").click();
 
   await expect(page).toHaveURL(/\/orders\/\?code=AWPL-/);
-  await expect(page.getByText("Order request code", { exact: true })).toBeVisible();
+  await expect(page.getByTestId("tracking-header").getByText("Order request code", { exact: true })).toBeVisible();
   await expect(page.getByText(/^AWPL-[A-Z0-9]{6}$/).first()).toBeVisible();
   await expect(page.getByText("DEMO ONLY. This is a local example", { exact: false })).toBeVisible();
 
   const urls = await page.evaluate(() => (window as Window & { __openedOrderLinks?: string[] }).__openedOrderLinks ?? []);
   expect(urls.some((url) => url.includes("wa.me/"))).toBeTruthy();
-  const switcher = page.locator(".language-switcher button");
+  const switcher = page.locator("header .language-switcher button");
   await switcher.nth(1).click();
-  await expect(page.getByText("ऑर्डर अनुरोध कोड", { exact: true })).toBeVisible();
+  await expect(page.getByTestId("tracking-header").getByText("ऑर्डर अनुरोध कोड", { exact: true })).toBeVisible();
   await expect(page.getByText("केवल डेमो। यह स्थानीय उदाहरण है", { exact: false })).toBeVisible();
 });
 
 test("Store dashboard demo actions log accept, reject, packed and ready transitions", async ({ page }) => {
+  await seedDealerSession(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(APP + "/store-dashboard/");
-  await expect(page.getByTestId("store-dashboard-demo")).toBeVisible();
+  await expect(page.getByTestId("dealer-dashboard-mode-switch")).toBeVisible();
 
   const firstOrder = page.getByTestId("dashboard-order").filter({ hasText: "AWPL-DEMO01" });
   await expect(firstOrder.getByTestId("order-status")).toHaveText("Pending");
@@ -64,9 +67,10 @@ test("Store dashboard demo actions log accept, reject, packed and ready transiti
 });
 
 test("Store dashboard action labels switch between English and Hindi", async ({ page }) => {
+  await seedDealerSession(page);
   await page.goto(APP + "/store-dashboard/");
-  await expect(page.getByTestId("store-dashboard-demo")).toBeVisible();
-  const switcher = page.locator(".language-switcher button");
+  await expect(page.getByTestId("dealer-dashboard-mode-switch")).toBeVisible();
+  const switcher = page.locator("header .language-switcher button");
   await switcher.nth(1).click();
 
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");

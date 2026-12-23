@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
 const PRODUCT_ID = "awpl-apparels-asclepius-women-saree-crape";
 
 test("English/Hindi toggle works on home, product detail and cart", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.setViewportSize({ width: 375, height: 812 });
   const routes = [APP + "/", APP + "/product/" + PRODUCT_ID + "/", APP + "/cart/"];
   for (const route of routes) {
@@ -36,6 +38,7 @@ test("saved language survives reload without hydration mismatch", async ({ page 
 });
 
 test("WhatsApp enquiry language is independent and both disclaimers are included", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.addInitScript(() => {
     const exposedWindow = window as Window & { __openedMessageUrl?: string | null };
     exposedWindow.__openedMessageUrl = null;
@@ -49,14 +52,15 @@ test("WhatsApp enquiry language is independent and both disclaimers are included
   await page.goto(APP + "/profile/");
   await page.locator("#profile-name").fill("Test Customer");
   await page.locator("#profile-phone").fill("9876543210");
-  await page.locator("#profile-address").fill("Jaipur, Rajasthan");
+  await page.locator("#profile-address").fill("Sikar, Rajasthan 332001");
   await page.getByRole("button", { name: "Save details", exact: true }).click();
   await page.goto(APP + "/cart/");
   const whatsappLanguage = page.getByRole("group", { name: "WhatsApp message language" });
   await expect(whatsappLanguage).toBeVisible();
   await whatsappLanguage.getByRole("button", { name: "Hindi", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
+  await page.getByTestId("send-order-whatsapp").click();
+  await expect.poll(() => page.evaluate(() => ((window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl ?? "").startsWith("https://wa.me/"))).toBe(true);
   const hindiMessage = await page.evaluate(() => {
     const raw = (window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl;
     return raw ? new URL(raw).searchParams.get("text") : null;
@@ -64,7 +68,8 @@ test("WhatsApp enquiry language is independent and both disclaimers are included
   expect(hindiMessage).toContain("नोट: यह केवल एक पूछताछ है, ऑर्डर की स्वीकृति नहीं।");
   await page.goto(APP + "/cart/");
   await whatsappLanguage.getByRole("button", { name: "English", exact: true }).click();
-  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
+  await page.getByTestId("send-order-whatsapp").click();
+  await expect.poll(() => page.evaluate(() => ((window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl ?? "").startsWith("https://wa.me/"))).toBe(true);
   const englishMessage = await page.evaluate(() => {
     const raw = (window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl;
     return raw ? new URL(raw).searchParams.get("text") : null;

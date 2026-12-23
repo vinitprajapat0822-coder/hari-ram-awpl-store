@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useStore } from "@/store/useStore";
 import { formatPrice } from "@/lib/utils";
-import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
 import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingCart, Trash2, Image as ImageIcon } from "lucide-react";
 import { useLanguage } from "@/i18n/useLanguage";
@@ -32,7 +31,6 @@ function CartContent() {
 
   return (
     <main className="min-h-screen pb-28 md:pb-16">
-      <Navbar />
       <div className="mx-auto max-w-3xl px-4 pt-7 sm:px-6 sm:pt-9">
         <Link href="/" className="focus-visible:amber mb-5 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-white/85 transition-colors hover:text-teal-100">
           <ArrowLeft size={15} aria-hidden="true" /> {t("continueBrowsing")}

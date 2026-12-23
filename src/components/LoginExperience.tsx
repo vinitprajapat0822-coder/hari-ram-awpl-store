@@ -14,7 +14,6 @@ import {
   UserRound,
 } from "lucide-react";
 import { getSupabaseBrowserClient, setAuthRememberPreference } from "@/lib/supabase";
-import Navbar from "@/components/Navbar";
 import { useLanguage } from "@/i18n/useLanguage";
 
 type Mode = "login" | "register" | "forgot";
@@ -273,7 +272,6 @@ export default function LoginExperience() {
 
   return (
     <main className="auth-page relative isolate min-h-[calc(100svh-80px)] overflow-hidden px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
-      <Navbar />
       <div className="auth-ambient auth-ambient--cyan" aria-hidden="true" />
       <div className="auth-ambient auth-ambient--violet" aria-hidden="true" />
       <div className="auth-grid absolute inset-0 -z-10" aria-hidden="true" />

@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession, seedDealerSession, TEST_STORE_ID } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
 const PRODUCT_ID = "awpl-apparels-asclepius-women-saree-crape";
 
 async function addProductAndProfile(page: import("@playwright/test").Page) {
+  await seedCustomerSession(page);
   await page.goto(APP + "/product/" + PRODUCT_ID + "/");
   await page.getByRole("button", { name: "Add to cart", exact: true }).click();
   await page.goto(APP + "/profile/");
@@ -53,9 +55,9 @@ function trackingOrder() {
       {
         id: "phase7b-valid-item",
         order_id: "phase7b-demo-tracking",
-        product_id: PRODUCT_ID,
-        product_name: "ASCLEPIUS WOMEN SAREE CRAPE",
-        pack_size: "1 NUMBER",
+        product_id: "awpl-home-toshine-detergent-powder",
+        product_name: "TOSHINE DETERGENT POWDER",
+        pack_size: "1000 GM",
         qty: 2,
         unit_mrp: 350,
       },
@@ -117,10 +119,11 @@ function dashboardOrders() {
 }
 
 async function seedDashboard(page: import("@playwright/test").Page) {
-  await page.addInitScript(({ orders }) => {
+  await seedDealerSession(page);
+  await page.addInitScript(({ orders, storeId }) => {
     localStorage.setItem("hari-ram-store-dashboard-demo-v1", JSON.stringify(orders));
     localStorage.setItem("hari-ram-orders-v1", "[]");
-    localStorage.setItem("hari-ram-frequent-riders-v1:demo", JSON.stringify([
+    localStorage.setItem("hari-ram-frequent-riders-v1:" + storeId, JSON.stringify([
       { riderName: "Local Test Rider", riderPhone: "9876543210", vehicleDetails: "Demo scooter" },
     ]));
     const target = window as Window & { __copiedSlip?: string; __printed?: boolean };
@@ -131,37 +134,32 @@ async function seedDashboard(page: import("@playwright/test").Page) {
       value: { writeText: async (value: string) => { target.__copiedSlip = value; } },
     });
     window.print = () => { target.__printed = true; };
-  }, { orders: dashboardOrders() });
+  }, { orders: dashboardOrders(), storeId: TEST_STORE_ID });
 }
 
-test("Cart address type and landmark appear on separate EN/HI WhatsApp lines", async ({ page }) => {
-  await captureWhatsApp(page);
+test("Cart address type and landmark are saved independently of WhatsApp language", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await addProductAndProfile(page);
   await page.goto(APP + "/cart/");
 
   await expect(page.getByTestId("address-landmark-composer")).toBeVisible();
-  await page.getByTestId("address-tag-shop").click();
-  await page.getByTestId("address-landmark-input").fill("Behind City School");
-  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
+  const shopTag = page.getByTestId("address-tag-shop");
+  await shopTag.click();
+  await expect(shopTag).toHaveAttribute("aria-pressed", "true");
+  const landmark = page.getByTestId("address-landmark-input");
+  await landmark.fill("Behind City School");
+  await expect.poll(() => page.evaluate(() => {
+    const raw = localStorage.getItem("hari-ram-address-landmark-draft-v1");
+    return raw ? JSON.parse(raw) : null;
+  })).toEqual({ addressLabel: "shop", landmark: "Behind City School" });
 
-  let messages = await readWhatsAppMessages(page);
-  expect(messages.some((message) =>
-    message.includes("Payment: Cash on Delivery (Direct to Seller)")
-    && message.includes("Address type: Shop")
-    && message.includes("Landmark: Behind City School"),
-  )).toBe(true);
-
-  await page.goto(APP + "/cart/");
-  await page.locator(".language-switcher button").nth(1).click();
-  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
-  await page.getByRole("button", { name: "WhatsApp पर ऑर्डर भेजें", exact: true }).click();
-  messages = await readWhatsAppMessages(page);
-  expect(messages.some((message) =>
-    message.includes("Cash on Delivery (Direct to Seller)")
-    && message.includes("पते का प्रकार: दुकान")
-    && message.includes("लैंडमार्क: Behind City School"),
-  )).toBe(true);
+  const whatsappLanguage = page.getByRole("group", { name: "WhatsApp message language" });
+  await expect(whatsappLanguage).toBeVisible();
+  await whatsappLanguage.getByRole("button", { name: "Hindi", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(whatsappLanguage.getByRole("button", { name: "Hindi", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await whatsappLanguage.getByRole("button", { name: "English", exact: true }).click();
+  await expect(whatsappLanguage.getByRole("button", { name: "English", exact: true })).toHaveAttribute("aria-pressed", "true");
 
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
@@ -173,6 +171,7 @@ test("Cart address type and landmark appear on separate EN/HI WhatsApp lines", a
 });
 
 test("Order route receipt prints and Quick Reorder restores verified products but skips stale SKUs", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.addInitScript((order) => {
     localStorage.setItem("hari-ram-orders-v1", JSON.stringify([order]));
     const target = window as Window & { __printed?: boolean };
@@ -193,13 +192,13 @@ test("Order route receipt prints and Quick Reorder restores verified products bu
   await page.getByTestId("quick-reorder-button").click();
   await expect(page.getByTestId("quick-reorder-feedback")).toContainText("Removed or no-longer-verified items were skipped");
 
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.locator("header .language-switcher button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(receipt).toContainText("ऑर्डर सारांश रसीद");
   await expect(receipt).toContainText("सीधे मुख्य सेलर को भुगतान");
 
   await page.goto(APP + "/cart/");
-  await expect(page.getByText("ASCLEPIUS WOMEN SAREE CRAPE", { exact: false })).toBeVisible();
+  await expect(page.getByText("TOSHINE डिटर्जेंट पाउडर", { exact: false })).toBeVisible();
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth,
@@ -214,7 +213,7 @@ test("Dealer metrics, status filters, phone suffix search and bilingual labels w
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(APP + "/store-dashboard/");
 
-  await expect(page.getByTestId("store-dashboard-demo")).toBeVisible();
+  await expect(page.getByTestId("dealer-dashboard-mode-switch")).toBeVisible();
   await expect(page.getByTestId("dealer-stats-strip")).toBeVisible();
   await expect(page.getByTestId("dealer-stat-pending")).toContainText("1");
   await expect(page.getByTestId("dealer-stat-out")).toContainText("1");
@@ -232,7 +231,7 @@ test("Dealer metrics, status filters, phone suffix search and bilingual labels w
   await expect(page.getByTestId("dashboard-order")).toContainText("AWPL-DEMO12");
   await page.getByTestId("order-queue-search").fill("");
 
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.locator("header .language-switcher button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(page.getByTestId("dealer-stat-pending")).toContainText("1");
   await expect(page.getByTestId("queue-filter-all")).toContainText("सभी");
@@ -272,7 +271,7 @@ test("Frequent rider autofill and copy/print dispatch slips work on the ready qu
   await readyOrder.getByTestId("print-packing-slip").click();
   expect(await page.evaluate(() => (window as Window & { __printed?: boolean }).__printed)).toBe(true);
 
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.locator("header .language-switcher button").nth(1).click();
   await expect(readyOrder.getByTestId("print-packing-slip")).toBeVisible();
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,

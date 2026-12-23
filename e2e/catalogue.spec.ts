@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession } from "./helpers/auth";
 
 const browserErrors: string[] = [];
 const responseErrors: string[] = [];
@@ -47,10 +48,11 @@ test("homepage renders the current hero, catalogue summary and product grid", as
 test("mobile navigation remains visible and exposes every primary route", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  const dock = page.locator("nav.mobile-dock");
+  const dock = page.getByTestId("floating-glass-nav");
   await expect(dock).toBeVisible();
-  for (const label of ["Home", "Catalogue", "Cart", "Account", "Profile"]) {
-    await expect(dock.getByRole("link", { name: new RegExp(label) })).toBeVisible();
+  await expect(dock.getByRole("link")).toHaveCount(4);
+  for (const testId of ["glass-nav-home", "glass-nav-products", "glass-nav-orders", "glass-nav-cart"]) {
+    await expect(dock.getByTestId(testId)).toBeVisible();
   }
 });
 
@@ -79,6 +81,7 @@ test("search handles a spelling typo and keyboard autocomplete opens the matchin
 });
 
 test("wishlist saves products across reloads and supports removal", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.goto("./");
   const search = page.getByRole("combobox", { name: "Search products" });
   await search.fill("TOSHINE DETERGENT POWDER");
@@ -88,7 +91,8 @@ test("wishlist saves products across reloads and supports removal", async ({ pag
   await save.click();
   await expect(save).toHaveAttribute("aria-pressed", "true");
 
-  await page.getByRole("link", { name: /Wishlist \(1\)/ }).click();
+  await page.getByTestId("open-account-sidebar").click();
+  await page.getByTestId("drawer-wishlist-link").click();
   await expect(page.getByRole("heading", { name: "Wishlist" })).toBeVisible();
   await expect(page.getByTestId("wishlist-grid").getByRole("group", { name: /TOSHINE DETERGENT POWDER/ })).toBeVisible();
 
@@ -112,6 +116,7 @@ test("category filters preserve matching products and held categories stay non-o
 });
 
 test("product detail and cart retain the selected verified SKU", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.goto("product/awpl-apparels-asclepius-women-saree-crape/");
   await expect(page.getByRole("heading", { name: "ASCLEPIUS WOMEN SAREE CRAPE", exact: true })).toBeVisible();
   const add = page.getByRole("button", { name: "Add to cart", exact: true });
@@ -127,6 +132,7 @@ test("product detail and cart retain the selected verified SKU", async ({ page }
 });
 
 test("profile route renders labelled delivery fields", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.goto("profile/");
   await expect(page.getByRole("heading", { name: "Your Details" })).toBeVisible();
   await expect(page.getByLabel("Full name *")).toBeVisible();
@@ -134,48 +140,12 @@ test("profile route renders labelled delivery fields", async ({ page }) => {
   await expect(page.getByLabel("Delivery Address *")).toBeVisible();
 });
 
-test("the navbar GlassCard applies the crystal refraction SVG filter", async ({ page }) => {
+test("the navbar uses the current frosted-glass header surface", async ({ page }) => {
   await page.goto("./");
-  await expect.poll(() => page.locator("header [data-lg-refract]").count()).toBeGreaterThan(0);
-  // The package decorates the glass pseudo-element after it measures the card.
-  // Wait for the computed filter instead of racing that asynchronous setup.
-  await expect.poll(() => page.evaluate(() => {
-    const glassCards = Array.from(document.querySelectorAll("header [data-liquid-glass], header .lg-glass"));
-    return glassCards.filter((element) => {
-      const beforeFilter = getComputedStyle(element, "::before").filter;
-      return beforeFilter.includes("hari-ram-crystal-refraction");
-    }).length;
-  })).toBeGreaterThan(0);
-  const report = await page.evaluate(() => {
-    const glassCards = Array.from(document.querySelectorAll("header [data-liquid-glass], header .lg-glass"));
-    const filter = document.getElementById("hari-ram-crystal-refraction");
-    const appliedBackdrops = glassCards.map((element) => {
-      const ownStyle = getComputedStyle(element);
-      const beforeStyle = getComputedStyle(element, "::before");
-      return {
-        own: ownStyle.backdropFilter,
-        before: beforeStyle.backdropFilter,
-        ownFilter: ownStyle.filter,
-        beforeFilter: beforeStyle.filter,
-      };
-    });
-    return {
-      glassCardCount: glassCards.length,
-      filterOuterHTML: filter?.outerHTML ?? null,
-      hasFeTurbulence: Boolean(filter?.querySelector("feTurbulence")),
-      hasFeDisplacementMap: Boolean(filter?.querySelector("feDisplacementMap")),
-      appliedToGlassCount: appliedBackdrops.filter(({ own, before, ownFilter, beforeFilter }) =>
-        (own + " " + before + " " + ownFilter + " " + beforeFilter).includes("hari-ram-crystal-refraction")
-      ).length,
-      appliedBackdrops,
-    };
-  });
-  console.log("CRYSTAL_REFRACTION_DOM=" + JSON.stringify(report));
-  expect(report.glassCardCount, "Navbar glass surface should be present").toBeGreaterThan(0);
-  expect(report.filterOuterHTML).toContain("<filter");
-  expect(report.hasFeTurbulence, "Crystal filter must contain feTurbulence").toBe(true);
-  expect(report.hasFeDisplacementMap, "Crystal filter must contain feDisplacementMap").toBe(true);
-  expect(report.appliedToGlassCount, "Crystal filter must be applied to visible glass surfaces").toBeGreaterThan(0);
+  const surface = page.locator("header .minimal-glass-header__inner");
+  await expect(surface).toBeVisible();
+  const backdropFilter = await surface.evaluate((element) => getComputedStyle(element).backdropFilter);
+  expect(backdropFilter).toContain("blur");
 });
 
 test("dedicated category pages render static collections and preserve held-for-review categories", async ({ page }) => {
@@ -192,6 +162,7 @@ test("dedicated category pages render static collections and preserve held-for-r
 });
 
 test("home, cart, profile, login, reset-password and product pages pass WCAG 2.1 AA axe scan", async ({ page }) => {
+  await seedCustomerSession(page);
   const routes = [
     "./",
     "cart/",

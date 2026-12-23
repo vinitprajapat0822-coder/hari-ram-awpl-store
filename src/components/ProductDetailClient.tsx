@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useAuthGate } from "@/components/auth/AuthGateProvider";
+import ProductEnquirySheet from "@/components/enquiries/ProductEnquirySheet";
 import { useLanguage } from "@/i18n/useLanguage";
-import Navbar from "@/components/Navbar";
 import ProductArtwork from "@/components/ProductArtwork";
 import GlassCard from "@/components/GlassCard";
 import type { Product } from "@/data/products";
@@ -37,6 +38,8 @@ function displayDate(value: string | null | undefined, lang: "en" | "hi", notRec
 
 export default function ProductDetailClient({ product }: Props) {
   const addToCart = useStore((state) => state.addToCart);
+  const { user: authUser, authReady, openAuthGate } = useAuthGate();
+  const [showEnquirySheet, setShowEnquirySheet] = useState(false);
   const { lang, t, categoryLabel } = useLanguage();
   const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
   const productDescription = lang === "hi" && product.descriptionHi ? product.descriptionHi : product.description;
@@ -58,16 +61,6 @@ export default function ProductDetailClient({ product }: Props) {
         ? t("availabilityReview")
         : t("stockNotSynced");
 
-  const enquiryMessage = [
-    t("helloStore"),
-    t("enquireProduct"),
-    t("productLabel") + ": " + productName,
-    t("packSize") + ": " + (product.qty || t("notListed")),
-    t("mrp") + ": " + formatPrice(product.mrp, lang),
-    t("confirmCurrentStockDelivery"),
-    t("enquiryOnlyDisclaimer"),
-  ].join("\n");
-
   const reviewMessage = [
     t("helloStore"),
     t("feedbackForProduct"),
@@ -80,13 +73,20 @@ export default function ProductDetailClient({ product }: Props) {
     ? getWhatsAppUrl(reviewMessage)
     : null;
 
-  const sellerContactUrl = getWhatsAppUrl(enquiryMessage);
+
   const verifiedDate = displayDate(product.lastVerifiedAt, lang, t("notRecorded"));
   const officialSource = product.productSource?.sourceUrl
     || product.priceEvidence?.sourceUrl
     || null;
 
+  const openProductEnquiry = () => {
+    if (!authUser) { openAuthGate("enquiry"); return; }
+    setShowEnquirySheet(true);
+  };
+
   const handleAddToCart = () => {
+    if (!authReady) return;
+    if (!authUser) { openAuthGate("checkout"); return; }
     if (!canOrder) return;
     addToCart(product);
     setAdded(true);
@@ -95,7 +95,6 @@ export default function ProductDetailClient({ product }: Props) {
 
   return (
     <main className="min-h-screen pb-28 md:pb-16">
-      <Navbar />
 
       <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 sm:pt-8">
         <Link
@@ -207,20 +206,21 @@ export default function ProductDetailClient({ product }: Props) {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  disabled={!canOrder}
+                  disabled={!authReady || !canOrder}
                   className="btn-cyan flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ShoppingBag size={17} aria-hidden="true" />
                   {added ? t("addedToCart") : t("addToCart")}
                 </button>
-                <a
-                  href={sellerContactUrl ?? undefined}
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  type="button"
+                  onClick={openProductEnquiry}
+                  disabled={!authReady}
+                  data-testid="open-product-enquiry"
                   className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-teal-100/20 bg-teal-100/[0.06] px-4 py-3 text-sm font-bold text-teal-100 transition-colors hover:bg-teal-100/[0.11]"
                 >
                   <MessageCircle size={17} aria-hidden="true" /> {t("productAskStore")}
-                </a>
+                </button>
               </div>
               <p className="mt-3 text-[10px] leading-5 text-white/35">
                 {t("finalPriceNote")}
@@ -235,9 +235,9 @@ export default function ProductDetailClient({ product }: Props) {
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
                 <p className="text-sm font-bold text-white">Hari Ram AWPL {t("authStoreSuffix")}</p>
                 <p className="mt-1 text-[11px] text-white/45">{t("storeOwnerNotListed")}</p>
-                <a href={sellerContactUrl ?? undefined} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-teal-100 hover:text-white">
+                <button type="button" onClick={openProductEnquiry} className="mt-3 inline-flex min-h-10 items-center gap-1.5 text-xs font-bold text-teal-100 hover:text-white">
                   {t("contactSellerWhatsapp")} <ExternalLink size={13} aria-hidden="true" />
-                </a>
+                </button>
               </div>
 
               <dl className="mt-3 grid grid-cols-2 gap-3">
@@ -333,6 +333,7 @@ export default function ProductDetailClient({ product }: Props) {
                 type="button"
                 disabled={!reviewUrl}
                 onClick={() => {
+                  if (!authUser) { openAuthGate("enquiry"); return; }
                   if (reviewUrl) window.open(reviewUrl, "_blank", "noopener,noreferrer");
                 }}
                 className="btn-cyan mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold disabled:cursor-not-allowed disabled:opacity-35"
@@ -350,6 +351,7 @@ export default function ProductDetailClient({ product }: Props) {
           </GlassCard>
         </div>
       </div>
+      {showEnquirySheet && <ProductEnquirySheet product={product} onClose={() => setShowEnquirySheet(false)} />}
     </main>
   );
 }

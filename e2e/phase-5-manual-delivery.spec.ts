@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession, seedDealerSession } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
 const ORDER_CODE = "AWPL-DEMO51";
@@ -44,12 +45,14 @@ function orderWithRider(status: "out_for_delivery" | "delivered" = "out_for_deli
 }
 
 async function seedDashboard(page: import("@playwright/test").Page) {
+  await seedDealerSession(page);
   await page.addInitScript((order) => {
     window.localStorage.setItem("hari-ram-store-dashboard-demo-v1", JSON.stringify([order]));
     window.localStorage.setItem("lang", "en");
   }, readyForPickupOrder());
 }
 async function seedTracking(page: import("@playwright/test").Page, order: ReturnType<typeof orderWithRider>) {
+  await seedCustomerSession(page);
   await page.addInitScript((value) => {
     window.localStorage.setItem("hari-ram-orders-v1", JSON.stringify([value]));
     window.localStorage.setItem("lang", "en");
@@ -57,10 +60,16 @@ async function seedTracking(page: import("@playwright/test").Page, order: Return
 }
 
 test("demo dashboard assigns a rider and completes the delivery lifecycle", async ({ page }) => {
+  const orderPatches: Record<string, unknown>[] = [];
   await seedDashboard(page);
+  page.on("request", (request) => {
+    if (request.method() === "PATCH" && request.url().includes("/rest/v1/orders")) {
+      try { orderPatches.push(request.postDataJSON() as Record<string, unknown>); } catch { /* Ignore empty PATCH bodies. */ }
+    }
+  });
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(APP + "/store-dashboard/");
-  await expect(page.getByTestId("store-dashboard-demo")).toBeVisible();
+  await expect(page.getByTestId("dealer-dashboard-mode-switch")).toBeVisible();
   const card = page.getByTestId("dashboard-order").filter({ hasText: ORDER_CODE });
   await expect(card.getByTestId("order-status")).toHaveText("Ready for pickup");
 
@@ -81,10 +90,15 @@ test("demo dashboard assigns a rider and completes the delivery lifecycle", asyn
   await expect(card.getByTestId("order-status")).toHaveText("Delivered");
   await expect(card.getByTestId("delivery-notifications-delivered")).toBeVisible();
 
-  const stored = await page.evaluate(() => JSON.parse(window.localStorage.getItem("hari-ram-orders-v1") ?? "[]"));
-  expect(stored[0].status).toBe("delivered");
-  expect(stored[0].rider_name).toBe("Demo Rider");
-  expect(stored[0].delivery_note).toContain("DEMO PHOTO REFERENCE");
+  expect(orderPatches.some((patch) =>
+    patch.rider_name === "Demo Rider" && patch.rider_phone === "9876543210"
+    && patch.vehicle_details === "Blue delivery scooter",
+  )).toBe(true);
+  expect(orderPatches.some((patch) =>
+    patch.status === "delivered"
+    && String(patch.delivery_note ?? "").includes("DEMO PHOTO REFERENCE")
+    && patch.delivery_otp === "4321",
+  )).toBe(true);
 });
 
 test("customer tracking displays rider info and delivery timestamps in EN and HI", async ({ page }) => {

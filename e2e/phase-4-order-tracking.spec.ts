@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
 const ACTIVE_CODE = "AWPL-DEMO01";
@@ -44,6 +45,7 @@ function demoOrder(orderCode: string, status: "packed" | "cancelled") {
 }
 
 async function seedDemoOrder(page: import("@playwright/test").Page, order: ReturnType<typeof demoOrder>) {
+  await seedCustomerSession(page);
   await page.addInitScript((value) => {
     window.localStorage.setItem("hari-ram-orders-v1", JSON.stringify([value]));
     window.localStorage.setItem("lang", "en");
@@ -87,9 +89,9 @@ test("tracking page switches EN and HI and exposes support/share links", async (
   await expect(page.getByRole("status")).toContainText("Tracking link copied");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(ACTIVE_CODE);
 
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.locator("header .language-switcher button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
-  await expect(page.getByRole("heading", { name: "ऑर्डर की स्थिति" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "मेरे ऑर्डर (AWPL-)" })).toBeVisible();
   await expect(page.getByRole("button", { name: "ट्रैकिंग लिंक साझा करें", exact: true })).toBeVisible();
 });
 

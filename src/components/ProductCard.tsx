@@ -9,6 +9,8 @@ import { formatPrice } from "@/lib/utils";
 import ProductArtwork from "./ProductArtwork";
 import { Check, Heart, Plus } from "lucide-react";
 import { useLanguage } from "@/i18n/useLanguage";
+import ProductCard3D from "@/components/products/ProductCard3D";
+import { useAuthGate } from "@/components/auth/AuthGateProvider";
 
 type Props = { product: Product; index?: number };
 
@@ -23,6 +25,7 @@ function ProductCard({ product }: Props) {
   const inCart = (cartFlags & 2) !== 0;
   const [added, setAdded] = useState(false);
   const { lang, t, categoryLabel } = useLanguage();
+  const { user: authUser, authReady, openAuthGate } = useAuthGate();
   const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
   const productDescription = lang === "hi" && product.descriptionHi ? product.descriptionHi : product.description;
   const canOrder = product.status === "VERIFIED";
@@ -30,6 +33,8 @@ function ProductCard({ product }: Props) {
   const listedMrp = Number.isFinite(product.mrp) && product.mrp > 0 ? product.mrp : 0;
 
   const handleAdd = () => {
+    if (!authReady) return;
+    if (!authUser) { openAuthGate("checkout"); return; }
     if (!canOrder) return;
     useStore.getState().addToCart(product);
     setAdded(true);
@@ -45,11 +50,16 @@ function ProductCard({ product }: Props) {
     event.currentTarget.style.setProperty("--ripple-y", y + "%");
   };
 
-  const handleWishlistToggle = () => useStore.getState().toggleWishlist(product.id);
+  const handleWishlistToggle = () => {
+    if (!authReady) return;
+    if (!authUser) { openAuthGate("protected"); return; }
+    useStore.getState().toggleWishlist(product.id);
+  };
 
   return (
+    <ProductCard3D>
     <article role="group" aria-label={t("productLabel") + " " + productName} className="catalogue-card product-card relative flex h-full flex-col rounded-[22px] p-3 sm:p-4">
-      <button type="button" onClick={handleWishlistToggle} aria-pressed={isSaved} aria-label={(isSaved ? t("removeFromWishlist") : t("addToWishlist")) + " — " + productName} title={isSaved ? t("removeFromWishlist") : t("addToWishlist")} className="absolute right-5 top-5 z-20 grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-slate-950/75 text-white shadow-lg backdrop-blur-md transition-colors hover:border-rose-200/35 hover:text-rose-200 focus-visible:amber">
+      <button type="button" onClick={handleWishlistToggle} disabled={!authReady} aria-pressed={isSaved} aria-label={(isSaved ? t("removeFromWishlist") : t("addToWishlist")) + " — " + productName} title={isSaved ? t("removeFromWishlist") : t("addToWishlist")} className="absolute right-5 top-5 z-20 grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-slate-950/75 text-white shadow-lg backdrop-blur-md transition-colors hover:border-rose-200/35 hover:text-rose-200 focus-visible:amber">
         <Heart size={17} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
       </button>
       <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="product-card__details block min-w-0 flex-1 rounded-xl focus-visible:amber">
@@ -73,12 +83,13 @@ function ProductCard({ product }: Props) {
         type="button"
         onClick={handleAdd}
         aria-label={canOrder ? (added ? t("addedToCart") : inCart ? t("addAnother") : t("addToCart")) + " — " + productName : reviewLabel}
-        disabled={!canOrder}
+        disabled={!authReady || !canOrder}
         className={"flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-extrabold transition-all active:scale-[0.98] focus-visible:amber " + (added || inCart ? "border border-teal-200/25 bg-teal-200/[0.10] text-teal-100" : canOrder ? "btn-cyan" : "cursor-not-allowed border border-white/10 bg-white/[0.045] text-white/75")}
       >
         {canOrder ? added ? <><Check size={14} aria-hidden="true" />{t("addedToCart")}</> : inCart ? <><Plus size={14} aria-hidden="true" />{t("addAnother")}</> : <><Plus size={14} aria-hidden="true" />{t("addToCart")}</> : reviewLabel}
       </button>
     </article>
+    </ProductCard3D>
   );
 }
 

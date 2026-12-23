@@ -14,6 +14,7 @@ import { hi } from "@/i18n/hi";
 import { isSikarServiceable } from "@/config/pilot";
 import WhatsAppLanguageToggle from "@/components/WhatsAppLanguageToggle";
 import type { AddressLabel } from "@/components/cart/AddressLandmarkComposer";
+import { useAuthGate } from "@/components/auth/AuthGateProvider";
 
 type Props = {
   cart: CartItem[];
@@ -28,6 +29,7 @@ type Props = {
 
 export default function CartOrderRequest({ cart, user, total, language, onLanguageChange, selectedStoreId, landmark, addressLabel }: Props) {
   const { t } = useLanguage();
+  const { user: authUser, openAuthGate } = useAuthGate();
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -36,8 +38,13 @@ export default function CartOrderRequest({ cart, user, total, language, onLangua
 
   const handleRequest = async () => {
     if (submitting || cart.length === 0) return;
+    if (!authUser) { openAuthGate("checkout"); return; }
     if (!user.name.trim() || !user.phone.trim() || !user.address.trim()) {
       router.push("/profile?from=checkout");
+      return;
+    }
+    if (!inSikarPilot) {
+      setError(t("sikarOutsideAreaNotice"));
       return;
     }
 
@@ -114,13 +121,13 @@ export default function CartOrderRequest({ cart, user, total, language, onLangua
         type="button"
         data-testid="send-order-whatsapp"
         onClick={handleRequest}
-        disabled={submitting || cart.length === 0}
+        disabled={submitting || cart.length === 0 || (hasDeliveryAddress && !inSikarPilot)}
         className="focus-visible:amber mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-amber-200/30 bg-amber-200/10 px-4 py-3 text-sm font-extrabold text-amber-50 transition-colors hover:bg-amber-200/15 disabled:cursor-wait disabled:opacity-60"
       >
         <MessageCircle size={18} aria-hidden="true" />
         {submitting ? t("requestOrderLoading") : t("continueWhatsApp")}
       </button>
-      <p className="mt-2 text-[10px] leading-5 text-white/70">{t("signInForOrderSave")}</p>
+      <p className="mt-2 text-[10px] leading-5 text-white/70">{t("authGateCheckout")}</p>
       {error && <p role="alert" className="mt-2 text-xs text-rose-200">{error}</p>}
     </div>
   );

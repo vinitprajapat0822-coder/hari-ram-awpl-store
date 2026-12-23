@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession } from "./helpers/auth";
 import { isSikarServiceable } from "../src/config/pilot";
 
 const APP = "/hari-ram-awpl-store";
@@ -50,6 +51,7 @@ test("Sikar serviceability matches city, Hindi district and 332 PIN prefix only"
 });
 
 test("Cart and order request show COD-only and Sikar service area notices in EN and HI", async ({ page }) => {
+  await seedCustomerSession(page);
   await addProductAndProfile(page);
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(APP + "/cart/");
@@ -65,7 +67,7 @@ test("Cart and order request show COD-only and Sikar service area notices in EN 
   await expect(requestNotice).toContainText("Cash on Delivery (Direct to Seller)");
   await expect(page.getByTestId("order-request-sikar-notice")).toContainText("Sikar pilot area");
 
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(codNotice).toContainText("केवल कैश ऑन डिलीवरी");
   await expect(codNotice).toContainText("सीधे सेलर को भुगतान");
@@ -74,29 +76,27 @@ test("Cart and order request show COD-only and Sikar service area notices in EN 
   await expect(page.getByTestId("order-request-sikar-notice")).toContainText("सीकर पायलट क्षेत्र");
 });
 
-test("Non-Sikar address gets a polite warning but WhatsApp enquiry remains enabled with COD terms", async ({ page }) => {
+test("Non-Sikar address cannot place AWPL COD but can open All India ENQ", async ({ page }) => {
   await captureWhatsAppWindows(page);
+  await seedCustomerSession(page);
   await addProductAndProfile(page, "Jaipur, Rajasthan 302001");
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(APP + "/cart/");
 
-  await expect(page.getByTestId("cart-sikar-pilot-notice")).toContainText("currently piloting in Sikar, Rajasthan only");
-  const whatsappButton = page.getByRole("button", { name: "Send Order on WhatsApp", exact: true });
-  await expect(whatsappButton).toBeEnabled();
-  await expect(page.getByRole("button", { name: "Send Order on WhatsApp", exact: true })).toBeEnabled();
+  await expect(page.getByTestId("cart-sikar-pilot-notice")).toContainText("AWPL COD orders are currently limited to Sikar, Rajasthan");
+  const orderButton = page.getByTestId("send-order-whatsapp");
+  await expect(orderButton).toBeDisabled();
+  expect(await capturedMessages(page)).toHaveLength(0);
 
-  await whatsappButton.click();
-  let messages = await capturedMessages(page);
-  expect(messages.some((message) => message.includes("Payment: Cash on Delivery (Direct to Seller)"))).toBe(true);
+  await page.goto(APP + "/product/" + PRODUCT_ID + "/");
+  await page.getByTestId("open-product-enquiry").click();
+  const enquirySheet = page.getByTestId("product-enquiry-sheet");
+  await expect(enquirySheet).toBeVisible();
+  await expect(enquirySheet).toContainText("All India enquiries accepted");
 
-  await page.goto(APP + "/cart/");
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.locator(".language-switcher").last().locator("button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
-  await expect(page.getByTestId("cart-sikar-pilot-notice")).toContainText("पायलट अभी केवल सीकर");
-  await page.getByRole("button", { name: "WhatsApp पर ऑर्डर भेजें", exact: true }).click();
-  messages = await capturedMessages(page);
-  expect(messages.some((message) => message.includes("Cash on Delivery (Direct to Seller)")
-    && message.includes("सीधे सेलर को भुगतान करें"))).toBe(true);
+  await expect(enquirySheet).toContainText("पूरे भारत से पूछताछ स्वीकार है");
 
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
@@ -108,11 +108,12 @@ test("Non-Sikar address gets a polite warning but WhatsApp enquiry remains enabl
 });
 
 test("Order tracking displays payment method and direct-to-seller COD copy in EN and HI", async ({ page }) => {
+  await seedCustomerSession(page);
   await captureWhatsAppWindows(page);
   await addProductAndProfile(page, "Sikar, Rajasthan 332001");
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(APP + "/cart/");
-  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
+  await page.getByTestId("send-order-whatsapp").click();
 
   await expect(page).toHaveURL(/\/orders\/\?code=AWPL-/);
   const payment = page.getByTestId("order-cod-payment-method");
@@ -120,7 +121,7 @@ test("Order tracking displays payment method and direct-to-seller COD copy in EN
   await expect(payment).toContainText("COD Only");
   await expect(payment).toContainText("Cash on Delivery (Direct to Seller)");
 
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(payment).toContainText("भुगतान का तरीका");
   await expect(payment).toContainText("केवल कैश ऑन डिलीवरी");

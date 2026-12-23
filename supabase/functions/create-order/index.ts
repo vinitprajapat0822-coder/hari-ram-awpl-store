@@ -154,6 +154,17 @@ Deno.serve(withSupabase(
       });
     }
 
+    const normalizedAddress = body.deliveryAddress.trim().toLocaleLowerCase("en-IN");
+    const hasSikarName = /(^|[^a-z])sikar([^a-z]|$)/i.test(normalizedAddress)
+      || normalizedAddress.includes("सीकर");
+    const hasSikarPinPrefix = /(?:^|[^0-9])332(?:[0-9]{3})?(?=$|[^0-9])/.test(normalizedAddress);
+    if (!hasSikarName && !hasSikarPinPrefix) {
+      return json({
+        error: "AWPL COD order requests are currently limited to Sikar, Rajasthan (PIN codes beginning 332). Product enquiries are available across India.",
+        code: "OUTSIDE_SIKAR_COD_PILOT",
+      }, 422);
+    }
+
     const total = items.reduce((sum, item) => sum + item.qty * item.unitMrp, 0);
     if (!Number.isFinite(total) || total > 100000000) {
       return json({ error: "Order total is invalid." }, 400);

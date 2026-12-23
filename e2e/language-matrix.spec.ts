@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession } from "./helpers/auth";
 import { en } from "../src/i18n/en";
 import { hi } from "../src/i18n/hi";
 
@@ -63,6 +64,7 @@ async function storedCartCount(page: import("@playwright/test").Page) {
 }
 
 test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart and console", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.setViewportSize({ width: 390, height: 640 });
   await page.addInitScript(() => {
     try { localStorage.setItem("lang", "en"); } catch { /* The page can still start in English. */ }
@@ -86,7 +88,19 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
     browserErrors.length = 0;
     await page.goto(APP + route);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    // Let font swaps and images in the active viewport settle before recording scrollY.
+    // The login page asynchronously swaps to the signed-in account card when
+    // the seeded Supabase session resolves; wait for that final layout first.
+    if (route === "/login") {
+      await expect(page.getByText("phase9-user@example.test", { exact: true })).toBeVisible();
+    }
+    if (route === "/cart") {
+      await expect(page.getByText("ASCLEPIUS WOMEN SAREE CRAPE", { exact: false }).first()).toBeVisible();
+    }
+    if (route === "/profile") {
+      await expect(page.getByRole("heading", { name: "Your Details", exact: true })).toBeVisible();
+      await expect(page.locator("#profile-address")).toBeVisible();
+    }
+    // Let persisted route state, font swaps and images in the active viewport settle before recording scrollY.
     await page.evaluate(async () => {
       await document.fonts.ready;
       const images = Array.from(document.images).filter((image) => {
@@ -107,7 +121,7 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
       })));
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     });
-    const languageSwitcher = page.locator(".language-switcher");
+    const languageSwitcher = page.getByRole("banner").locator(".minimal-glass-language");
     await expect(languageSwitcher).toBeVisible();
     const enButton = languageSwitcher.locator("button").nth(0);
     const hiButton = languageSwitcher.locator("button").nth(1);

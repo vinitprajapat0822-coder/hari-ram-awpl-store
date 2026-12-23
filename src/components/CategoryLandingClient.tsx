@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, PackageSearch } from "lucide-react";
 import type { Product } from "@/data/products";
-import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
 import { useLanguage } from "@/i18n/useLanguage";
 
@@ -24,7 +23,6 @@ export default function CategoryLandingClient({ categoryName, products, heldForR
 
   return (
     <main className="min-h-screen pb-28 md:pb-16">
-      <Navbar />
       <div className="mx-auto max-w-6xl px-4 pb-10 pt-7 sm:px-6 sm:pt-9">
         <Link href="/#catalogue" className="mb-6 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-white/80 transition-colors hover:text-teal-100 focus-visible:amber">
           <ArrowLeft size={15} aria-hidden="true" /> {t("pageBackToCatalogue")}
