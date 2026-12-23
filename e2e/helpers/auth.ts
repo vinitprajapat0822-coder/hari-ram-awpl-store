@@ -62,6 +62,7 @@ function makeFakeSession(storeId?: string) {
   const appMetadata: Record<string, unknown> = { provider: "email", providers: ["email"] };
   if (storeId) appMetadata.store_id = storeId;
 
+  // Treat this as user-provided profile data, not copy that should be translated by the locale matrix.
   const user = {
     id: userId,
     aud: "authenticated",
