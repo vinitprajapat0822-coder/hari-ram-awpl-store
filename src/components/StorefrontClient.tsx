@@ -7,7 +7,6 @@ import type { KeyboardEvent } from "react";
 import type { Product } from "@/data/products";
 import { catalogueCategories } from "@/data/catalogue";
 import ProductCard from "@/components/ProductCard";
-import Navbar from "@/components/Navbar";
 import StorefrontHero from "@/components/StorefrontHero";
 import VelocityTicker from "@/components/VelocityTicker";
 import CategorySurfer from "@/components/CategorySurfer";
@@ -170,7 +169,6 @@ export default function StorefrontClient({
 
   return (
     <main className="min-h-screen pb-28 md:pb-16">
-      <Navbar />
       <section className="content-auto mx-auto max-w-6xl px-4 pb-5 pt-5 sm:px-6 sm:pt-7">
         <StorefrontHero productCount={productCount} categoryCount={categoryCount} populatedCategoryCount={populatedCategoryCount} featuredCategories={featuredCategories} />
       </section>
