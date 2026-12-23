@@ -75,7 +75,7 @@ function makeFakeSession(storeId?: string) {
     updated_at: new Date().toISOString(),
   };
   const encode = (value: unknown) => btoa(unescape(encodeURIComponent(JSON.stringify(value))))
-    .replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+    .replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
   const accessToken = encode({ alg: "none", typ: "JWT" }) + "." + encode({
     sub: userId,
     aud: "authenticated",
