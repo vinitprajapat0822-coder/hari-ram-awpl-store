@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { User } from "@supabase/supabase-js";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import AuthGateModal from "@/components/auth/AuthGateModal";
@@ -72,24 +72,22 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
     };
   }, []);
 
+  const openAuthGate = useCallback((nextReason: AuthGateReason = "protected") => {
+    setReason(nextReason);
+    setModalOpen(true);
+  }, []);
+  const closeAuthGate = useCallback(() => setModalOpen(false), []);
+  const signOut = useCallback(async () => {
+    try {
+      await getSupabaseBrowserClient().auth.signOut();
+    } finally {
+      setUser(null);
+    }
+  }, []);
+
   const value = useMemo<AuthGateContextValue>(() => ({
-    user,
-    authReady,
-    modalOpen,
-    reason,
-    openAuthGate: (nextReason = "protected") => {
-      setReason(nextReason);
-      setModalOpen(true);
-    },
-    closeAuthGate: () => setModalOpen(false),
-    signOut: async () => {
-      try {
-        await getSupabaseBrowserClient().auth.signOut();
-      } finally {
-        setUser(null);
-      }
-    },
-  }), [user, authReady, modalOpen, reason]);
+    user, authReady, modalOpen, reason, openAuthGate, closeAuthGate, signOut,
+  }), [user, authReady, modalOpen, reason, openAuthGate, closeAuthGate, signOut]);
 
   return (
     <AuthGateContext.Provider value={value}>
