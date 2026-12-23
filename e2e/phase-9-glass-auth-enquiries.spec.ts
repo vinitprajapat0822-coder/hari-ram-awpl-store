@@ -120,7 +120,6 @@ test("seller WhatsApp destination is absent from source, docs and public DOM", a
     expect(rendered).not.toContain(phone);
     expect(visibleText).not.toContain(phone);
   }
-  const internalStoreName = ["Kamla", "Wellness", "Center", "Sikar"].join(" ");
   expect(rendered).not.toContain(internalStoreName);
   expect(visibleText).not.toContain(internalStoreName);
 });
