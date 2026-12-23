@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
 const PRODUCT_ID = "awpl-apparels-asclepius-women-saree-crape";
 
 test("English/Hindi toggle works on home, product detail and cart", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.setViewportSize({ width: 375, height: 812 });
   const routes = [APP + "/", APP + "/product/" + PRODUCT_ID + "/", APP + "/cart/"];
   for (const route of routes) {
@@ -36,6 +38,7 @@ test("saved language survives reload without hydration mismatch", async ({ page 
 });
 
 test("WhatsApp enquiry language is independent and both disclaimers are included", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.addInitScript(() => {
     const exposedWindow = window as Window & { __openedMessageUrl?: string | null };
     exposedWindow.__openedMessageUrl = null;
