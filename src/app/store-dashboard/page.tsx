@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Bike, CheckCircle2, Clock3, MessageCircle, PackageCheck, Truck, XCircle } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
 import { useLanguage } from "@/i18n/useLanguage";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
