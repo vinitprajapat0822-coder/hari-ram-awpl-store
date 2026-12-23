@@ -59,7 +59,7 @@ test("WhatsApp enquiry language is independent and both disclaimers are included
   await expect(whatsappLanguage).toBeVisible();
   await whatsappLanguage.getByRole("button", { name: "Hindi", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
+  await page.getByTestId("send-order-whatsapp").click();
   const hindiMessage = await page.evaluate(() => {
     const raw = (window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl;
     return raw ? new URL(raw).searchParams.get("text") : null;
@@ -67,7 +67,7 @@ test("WhatsApp enquiry language is independent and both disclaimers are included
   expect(hindiMessage).toContain("नोट: यह केवल एक पूछताछ है, ऑर्डर की स्वीकृति नहीं।");
   await page.goto(APP + "/cart/");
   await whatsappLanguage.getByRole("button", { name: "English", exact: true }).click();
-  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
+  await page.getByTestId("send-order-whatsapp").click();
   const englishMessage = await page.evaluate(() => {
     const raw = (window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl;
     return raw ? new URL(raw).searchParams.get("text") : null;

@@ -1,10 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession } from "./helpers/auth";
 
 const PRODUCT_ROUTE = "product/awpl-apparels-asclepius-women-saree-crape/";
 const PRODUCT_NAME = "ASCLEPIUS WOMEN SAREE CRAPE";
 const STORE_KEY = "hari-ram-awpl-store";
 
 test("malformed persisted JSON is recovered without breaking profile editing", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.goto("profile/");
   await page.evaluate((key) => {
     window.localStorage.setItem(key, "{this-is-not-valid-json");
@@ -42,9 +44,11 @@ test("malformed persisted JSON is recovered without breaking profile editing", a
 });
 
 test("cart changes in one tab appear in another already-open tab", async ({ page, context }) => {
+  await seedCustomerSession(page);
   await page.goto(PRODUCT_ROUTE);
 
   const secondTab = await context.newPage();
+  await seedCustomerSession(secondTab);
   await secondTab.goto("cart/");
   await expect(secondTab.getByText("Your cart is waiting", { exact: true })).toBeVisible();
 
@@ -55,6 +59,7 @@ test("cart changes in one tab appear in another already-open tab", async ({ page
 });
 
 test("keyboard navigation exposes a visible focus indicator on the profile page", async ({ page }) => {
+  await seedCustomerSession(page);
   await page.goto("profile/");
   await page.keyboard.press("Tab");
 

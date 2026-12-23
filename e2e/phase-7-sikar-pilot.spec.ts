@@ -67,7 +67,7 @@ test("Cart and order request show COD-only and Sikar service area notices in EN 
   await expect(requestNotice).toContainText("Cash on Delivery (Direct to Seller)");
   await expect(page.getByTestId("order-request-sikar-notice")).toContainText("Sikar pilot area");
 
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(codNotice).toContainText("केवल कैश ऑन डिलीवरी");
   await expect(codNotice).toContainText("सीधे सेलर को भुगतान");
@@ -84,7 +84,7 @@ test("Non-Sikar address cannot place AWPL COD but can open All India ENQ", async
   await page.goto(APP + "/cart/");
 
   await expect(page.getByTestId("cart-sikar-pilot-notice")).toContainText("AWPL COD orders are currently limited to Sikar, Rajasthan");
-  const orderButton = page.getByRole("button", { name: "Send Order on WhatsApp", exact: true });
+  const orderButton = page.getByTestId("send-order-whatsapp");
   await expect(orderButton).toBeDisabled();
   expect(await capturedMessages(page)).toHaveLength(0);
 
@@ -113,7 +113,7 @@ test("Order tracking displays payment method and direct-to-seller COD copy in EN
   await addProductAndProfile(page, "Sikar, Rajasthan 332001");
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(APP + "/cart/");
-  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
+  await page.getByTestId("send-order-whatsapp").click();
 
   await expect(page).toHaveURL(/\/orders\/\?code=AWPL-/);
   const payment = page.getByTestId("order-cod-payment-method");
@@ -121,7 +121,7 @@ test("Order tracking displays payment method and direct-to-seller COD copy in EN
   await expect(payment).toContainText("COD Only");
   await expect(payment).toContainText("Cash on Delivery (Direct to Seller)");
 
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(payment).toContainText("भुगतान का तरीका");
   await expect(payment).toContainText("केवल कैश ऑन डिलीवरी");

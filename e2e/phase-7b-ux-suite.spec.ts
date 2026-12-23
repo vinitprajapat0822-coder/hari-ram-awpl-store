@@ -146,7 +146,7 @@ test("Cart address type and landmark appear on separate EN/HI WhatsApp lines", a
   await expect(page.getByTestId("address-landmark-composer")).toBeVisible();
   await page.getByTestId("address-tag-shop").click();
   await page.getByTestId("address-landmark-input").fill("Behind City School");
-  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
+  await page.getByTestId("send-order-whatsapp").click();
 
   let messages = await readWhatsAppMessages(page);
   expect(messages.some((message) =>
@@ -156,9 +156,9 @@ test("Cart address type and landmark appear on separate EN/HI WhatsApp lines", a
   )).toBe(true);
 
   await page.goto(APP + "/cart/");
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
-  await page.getByRole("button", { name: "WhatsApp पर ऑर्डर भेजें", exact: true }).click();
+  await page.getByTestId("send-order-whatsapp").click();
   messages = await readWhatsAppMessages(page);
   expect(messages.some((message) =>
     message.includes("Cash on Delivery (Direct to Seller)")
@@ -197,7 +197,7 @@ test("Order route receipt prints and Quick Reorder restores verified products bu
   await page.getByTestId("quick-reorder-button").click();
   await expect(page.getByTestId("quick-reorder-feedback")).toContainText("Removed or no-longer-verified items were skipped");
 
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(receipt).toContainText("ऑर्डर सारांश रसीद");
   await expect(receipt).toContainText("सीधे मुख्य सेलर को भुगतान");
@@ -236,7 +236,7 @@ test("Dealer metrics, status filters, phone suffix search and bilingual labels w
   await expect(page.getByTestId("dashboard-order")).toContainText("AWPL-DEMO12");
   await page.getByTestId("order-queue-search").fill("");
 
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(page.getByTestId("dealer-stat-pending")).toContainText("1");
   await expect(page.getByTestId("queue-filter-all")).toContainText("सभी");
@@ -276,7 +276,7 @@ test("Frequent rider autofill and copy/print dispatch slips work on the ready qu
   await readyOrder.getByTestId("print-packing-slip").click();
   expect(await page.evaluate(() => (window as Window & { __printed?: boolean }).__printed)).toBe(true);
 
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button").nth(1).click();
   await expect(readyOrder.getByTestId("print-packing-slip")).toBeVisible();
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,

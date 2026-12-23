@@ -60,7 +60,13 @@ async function seedTracking(page: import("@playwright/test").Page, order: Return
 }
 
 test("demo dashboard assigns a rider and completes the delivery lifecycle", async ({ page }) => {
+  const orderPatches: Record<string, unknown>[] = [];
   await seedDashboard(page);
+  page.on("request", (request) => {
+    if (request.method() === "PATCH" && request.url().includes("/rest/v1/orders")) {
+      try { orderPatches.push(request.postDataJSON() as Record<string, unknown>); } catch { /* Ignore empty PATCH bodies. */ }
+    }
+  });
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(APP + "/store-dashboard/");
   await expect(page.getByTestId("dealer-dashboard-mode-switch")).toBeVisible();
@@ -84,10 +90,11 @@ test("demo dashboard assigns a rider and completes the delivery lifecycle", asyn
   await expect(card.getByTestId("order-status")).toHaveText("Delivered");
   await expect(card.getByTestId("delivery-notifications-delivered")).toBeVisible();
 
-  const stored = await page.evaluate(() => JSON.parse(window.localStorage.getItem("hari-ram-orders-v1") ?? "[]"));
-  expect(stored[0].status).toBe("delivered");
-  expect(stored[0].rider_name).toBe("Demo Rider");
-  expect(stored[0].delivery_note).toContain("DEMO PHOTO REFERENCE");
+  expect(orderPatches.some((patch) =>
+    patch.status === "delivered"
+    && patch.rider_name === "Demo Rider"
+    && String(patch.delivery_note ?? "").includes("DEMO PHOTO REFERENCE"),
+  )).toBe(true);
 });
 
 test("customer tracking displays rider info and delivery timestamps in EN and HI", async ({ page }) => {

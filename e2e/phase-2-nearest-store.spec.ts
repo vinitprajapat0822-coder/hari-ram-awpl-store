@@ -52,7 +52,7 @@ test("nearest-store card switches all new labels between English and Hindi", asy
   const storeCard = page.getByTestId("store-availability-card");
   await expect(storeCard.getByText("DEMO / MOCK", { exact: true }).first()).toBeVisible();
 
-  const switcher = page.locator(".language-switcher button");
+  const switcher = page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button");
   await switcher.nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(storeCard.getByRole("heading", { name: "नज़दीकी डेमो स्टोर" })).toBeVisible();
@@ -101,13 +101,14 @@ test("selected demo store is included in WhatsApp enquiry as a mock reference", 
   await page.goto(APP + "/profile/");
   await page.locator("#profile-name").fill("Test Customer");
   await page.locator("#profile-phone").fill("9876543210");
-  await page.locator("#profile-address").fill("Jaipur, Rajasthan");
+  // Nearest-store ranking remains based on the explicit Jaipur location; COD stays in the Sikar pilot.
+  await page.locator("#profile-address").fill("Sikar, Rajasthan 332001");
   await page.getByRole("button", { name: "Save details", exact: true }).click();
 
   await page.goto(APP + "/cart/");
   await saveJaipurLocation(page);
   await page.getByTestId("nearest-store").first().getByTestId("select-demo-store").click();
-  await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
+  await page.getByTestId("send-order-whatsapp").click();
 
   const message = await page.evaluate(() => {
     const raw = (window as Window & { __openedEnquiryUrl?: string | null }).__openedEnquiryUrl;

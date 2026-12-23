@@ -89,7 +89,7 @@ test("tracking page switches EN and HI and exposes support/share links", async (
   await expect(page.getByRole("status")).toContainText("Tracking link copied");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(ACTIVE_CODE);
 
-  await page.locator(".language-switcher button").nth(1).click();
+  await page.getByRole("banner").getByRole("group", { name: "Language" }).getByRole("button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(page.getByRole("heading", { name: "ऑर्डर की स्थिति" })).toBeVisible();
   await expect(page.getByRole("button", { name: "ट्रैकिंग लिंक साझा करें", exact: true })).toBeVisible();

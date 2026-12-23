@@ -38,7 +38,7 @@ function displayDate(value: string | null | undefined, lang: "en" | "hi", notRec
 
 export default function ProductDetailClient({ product }: Props) {
   const addToCart = useStore((state) => state.addToCart);
-  const { user: authUser, openAuthGate } = useAuthGate();
+  const { user: authUser, authReady, openAuthGate } = useAuthGate();
   const [showEnquirySheet, setShowEnquirySheet] = useState(false);
   const { lang, t, categoryLabel } = useLanguage();
   const productName = lang === "hi" && product.nameHi ? product.nameHi : product.name;
@@ -85,6 +85,7 @@ export default function ProductDetailClient({ product }: Props) {
   };
 
   const handleAddToCart = () => {
+    if (!authReady) return;
     if (!authUser) { openAuthGate("checkout"); return; }
     if (!canOrder) return;
     addToCart(product);
@@ -205,7 +206,7 @@ export default function ProductDetailClient({ product }: Props) {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  disabled={!canOrder}
+                  disabled={!authReady || !canOrder}
                   className="btn-cyan flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ShoppingBag size={17} aria-hidden="true" />
@@ -214,6 +215,7 @@ export default function ProductDetailClient({ product }: Props) {
                 <button
                   type="button"
                   onClick={openProductEnquiry}
+                  disabled={!authReady}
                   data-testid="open-product-enquiry"
                   className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-teal-100/20 bg-teal-100/[0.06] px-4 py-3 text-sm font-bold text-teal-100 transition-colors hover:bg-teal-100/[0.11]"
                 >

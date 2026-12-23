@@ -39,10 +39,10 @@ test("mobile floating glass capsule has exactly four customer tabs and no horizo
   const nav = page.getByTestId("floating-glass-nav");
   await expect(nav).toBeVisible();
   await expect(nav.getByRole("link")).toHaveCount(4);
-  await expect(page.getByTestId("glass-nav-home")).toHaveAttribute("href", "/");
-  await expect(page.getByTestId("glass-nav-products")).toHaveAttribute("href", "/products");
-  await expect(page.getByTestId("glass-nav-orders")).toHaveAttribute("href", "/orders");
-  await expect(page.getByTestId("glass-nav-cart")).toHaveAttribute("href", "/cart");
+  await expect(page.getByTestId("glass-nav-home")).toHaveAttribute("href", /\/hari-ram-awpl-store\/$/);
+  await expect(page.getByTestId("glass-nav-products")).toHaveAttribute("href", /\/hari-ram-awpl-store\/products\/?$/);
+  await expect(page.getByTestId("glass-nav-orders")).toHaveAttribute("href", /\/hari-ram-awpl-store\/orders\/?$/);
+  await expect(page.getByTestId("glass-nav-cart")).toHaveAttribute("href", /\/hari-ram-awpl-store\/cart\/?$/);
   await expect(nav.getByRole("link", { name: /store dashboard/i })).toHaveCount(0);
 
   const dimensions = await page.evaluate(() => ({
@@ -61,11 +61,11 @@ test("left account drawer exposes account, AWPL orders, ENQ enquiries and biling
 
   const drawer = page.getByTestId("account-sidebar-drawer");
   await expect(drawer).toBeVisible();
-  await expect(drawer.getByText("Your account", { exact: true })).toBeVisible();
+  await expect(drawer.getByTestId("drawer-account-header").getByText("Your account", { exact: true }).first()).toBeVisible();
   await expect(drawer.getByTestId("drawer-account-header")).toContainText("Sign in / Sign up");
-  await expect(drawer.getByTestId("drawer-orders-link")).toHaveAttribute("href", "/orders/");
+  await expect(drawer.getByTestId("drawer-orders-link")).toHaveAttribute("href", /\/hari-ram-awpl-store\/orders\/?$/);
   await expect(drawer.getByTestId("drawer-orders-link")).toContainText("My Orders (AWPL-)");
-  await expect(drawer.getByTestId("drawer-enquiries-link")).toHaveAttribute("href", "/orders/?tab=enquiries");
+  await expect(drawer.getByTestId("drawer-enquiries-link")).toHaveAttribute("href", /\/hari-ram-awpl-store\/orders\/\?tab=enquiries$/);
   await expect(drawer.getByTestId("drawer-enquiries-link")).toContainText("My Enquiries (ENQ-)");
   await expect(drawer.getByTestId("support-helper-bot")).toBeVisible();
   await expect(drawer.getByTestId("support-helper-bot")).toContainText("Support & Order Helper");

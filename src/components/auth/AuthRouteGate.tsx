@@ -6,7 +6,8 @@ import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { useLanguage } from "@/i18n/useLanguage";
 
 function isPublicReadOnlyRoute(pathname: string) {
-  return pathname === "/" || pathname === "/products" || pathname.startsWith("/category/") || pathname.startsWith("/product/") || pathname === "/login" || pathname === "/reset-password";
+  const route = pathname.replace(/\/+$/, "") || "/";
+  return route === "/" || route === "/products" || route.startsWith("/category/") || route.startsWith("/product/") || route === "/login" || route === "/reset-password";
 }
 
 export default function AuthRouteGate({ children }: { children: ReactNode }) {
