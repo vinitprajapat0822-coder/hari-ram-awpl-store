@@ -46,7 +46,7 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
     try {
       client = getSupabaseBrowserClient();
     } catch {
-      setAuthReady(true);
+      queueMicrotask(() => setAuthReady(true));
       return;
     }
 
