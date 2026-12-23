@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession } from "./helpers/auth";
 import { DeliveryRouter } from "../src/lib/delivery/adapters/deliveryRouter";
 
 const APP = "/hari-ram-awpl-store";
@@ -53,6 +54,7 @@ function demoOrder() {
 }
 
 async function seedTracking(page: import("@playwright/test").Page) {
+  await seedCustomerSession(page);
   await page.addInitScript((order) => {
     window.localStorage.setItem("hari-ram-orders-v1", JSON.stringify([order]));
     window.localStorage.setItem("lang", "en");
