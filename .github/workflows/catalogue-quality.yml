@@ -62,6 +62,8 @@ jobs:
 
       - name: Production build
         id: build
+        env:
+          NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER: "919000000000"
         run: npm run build
 
       - name: Verify static export marker and basePath assets
