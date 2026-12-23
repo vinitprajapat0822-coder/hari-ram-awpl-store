@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
 const ACTIVE_CODE = "AWPL-DEMO01";
@@ -44,6 +45,7 @@ function demoOrder(orderCode: string, status: "packed" | "cancelled") {
 }
 
 async function seedDemoOrder(page: import("@playwright/test").Page, order: ReturnType<typeof demoOrder>) {
+  await seedCustomerSession(page);
   await page.addInitScript((value) => {
     window.localStorage.setItem("hari-ram-orders-v1", JSON.stringify([value]));
     window.localStorage.setItem("lang", "en");
