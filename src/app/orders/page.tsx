@@ -61,7 +61,7 @@ export default function OrdersPage() {
 
   useEffect(() => {
     if (!user) return;
-    void refresh();
+    queueMicrotask(() => { void refresh(); });
     const supabase = getSupabaseBrowserClient();
     const channel = supabase.channel("customer-orders-enquiries-" + user.id)
       .on("postgres_changes", { event: "*", schema: "public", table: "orders", filter: "customer_id=eq." + user.id }, () => { void refresh(); })
