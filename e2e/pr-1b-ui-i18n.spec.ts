@@ -62,6 +62,7 @@ test("WhatsApp enquiry language is independent and both disclaimers are included
     return raw ? new URL(raw).searchParams.get("text") : null;
   });
   expect(hindiMessage).toContain("नोट: यह केवल एक पूछताछ है, ऑर्डर की स्वीकृति नहीं।");
+  await page.goto(APP + "/cart/");
   await whatsappLanguage.getByRole("button", { name: "English", exact: true }).click();
   await page.getByRole("button", { name: "Send Order on WhatsApp", exact: true }).click();
   const englishMessage = await page.evaluate(() => {
