@@ -61,16 +61,6 @@ export default function ProductDetailClient({ product }: Props) {
         ? t("availabilityReview")
         : t("stockNotSynced");
 
-  const enquiryMessage = [
-    t("helloStore"),
-    t("enquireProduct"),
-    t("productLabel") + ": " + productName,
-    t("packSize") + ": " + (product.qty || t("notListed")),
-    t("mrp") + ": " + formatPrice(product.mrp, lang),
-    t("confirmCurrentStockDelivery"),
-    t("enquiryOnlyDisclaimer"),
-  ].join("\n");
-
   const reviewMessage = [
     t("helloStore"),
     t("feedbackForProduct"),
@@ -341,6 +331,7 @@ export default function ProductDetailClient({ product }: Props) {
                 type="button"
                 disabled={!reviewUrl}
                 onClick={() => {
+                  if (!authUser) { openAuthGate("enquiry"); return; }
                   if (reviewUrl) window.open(reviewUrl, "_blank", "noopener,noreferrer");
                 }}
                 className="btn-cyan mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold disabled:cursor-not-allowed disabled:opacity-35"
