@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, MapPin, Store } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
-import DeliveryMapPreview from "@/components/DeliveryMapPreview";
 import OrderTrackingTimeline from "@/components/OrderTrackingTimeline";
 import OrderSummaryReceipt from "@/components/orders/OrderSummaryReceipt";
 import QuickReorderBar from "@/components/orders/QuickReorderBar";
@@ -57,7 +56,6 @@ export default function OrdersPage() {
             <OrderSummaryReceipt order={order} />
             <QuickReorderBar order={order} />
             <OrderTrackingTimeline order={order} />
-            <DeliveryMapPreview order={order} />
             <GlassCard className="min-w-0 rounded-[22px] p-5 sm:p-6">
               <h2 className="text-base font-extrabold text-white">{t("orderDetails")}</h2>
               <div className="mt-4 divide-y divide-white/10">
@@ -81,22 +79,8 @@ export default function OrdersPage() {
               </div>
             </GlassCard>
             <GlassCard className="rounded-[22px] p-5 sm:p-6">
-              <div className="flex items-center gap-2 text-teal-100"><MapPin size={16} aria-hidden="true" /><h2 className="text-sm font-extrabold text-white">{t("deliveryAddress")}</h2></div>
+              <h2 className="text-sm font-extrabold text-white">{t("deliveryAddress")}</h2>
               <p className="mt-3 break-words text-sm leading-6 text-white/80">{order.delivery_address}</p>
-              <div className="mt-5 border-t border-white/10 pt-4">
-                <div className="flex items-center gap-2 text-teal-100"><Store size={16} aria-hidden="true" /><h2 className="text-sm font-extrabold text-white">{t("selectedStore")}</h2></div>
-                {order.store_id && order.store_name ? (
-                  <div className="mt-3">
-                    <p className="text-sm font-bold text-white">{order.store_name}</p>
-                    {order.store_address && <p className="mt-1 break-words text-xs leading-5 text-white/60">{order.store_address}</p>}
-                  </div>
-                ) : (
-                  <div className="mt-3 rounded-xl border border-amber-100/20 bg-amber-100/[0.06] p-3">
-                    <p className="text-xs font-bold text-amber-50">{t("storeNotAssigned")}</p>
-                    <p className="mt-1 text-xs leading-5 text-amber-50/75">{t("trackingStorePending")}</p>
-                  </div>
-                )}
-              </div>
             </GlassCard>
             {order.mode === "demo"
               ? <p className="rounded-xl border border-amber-200/25 bg-amber-200/[0.07] p-4 text-xs leading-6 text-amber-50">{t("orderDemoDisclaimer")}</p>
