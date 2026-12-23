@@ -226,11 +226,11 @@ export function generateWhatsAppMessage(
   return lines.join("\n");
 }
 function normalizeSellerWhatsAppNumber(value: string | undefined): string | null {
-  let digits = (value ?? "").replace(/\\D/g, "");
+  let digits = (value ?? "").replace(/[^0-9]/g, "");
   if (digits.startsWith("00")) digits = digits.slice(2);
   if (digits.startsWith("91")) digits = digits.slice(2);
   digits = digits.replace(/^0+/, "");
-  return /^[6-9]\\d{9}$/.test(digits) ? "91" + digits : null;
+  return /^[6-9][0-9]{9}$/.test(digits) ? "91" + digits : null;
 }
 
 export function getWhatsAppUrl(message: string): string | null {
