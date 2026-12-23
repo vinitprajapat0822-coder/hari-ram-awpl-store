@@ -63,7 +63,7 @@ test("demo dashboard assigns a rider and completes the delivery lifecycle", asyn
   await seedDashboard(page);
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(APP + "/store-dashboard/");
-  await expect(page.getByTestId("store-dashboard-demo")).toBeVisible();
+  await expect(page.getByTestId("dealer-dashboard-mode-switch")).toBeVisible();
   const card = page.getByTestId("dashboard-order").filter({ hasText: ORDER_CODE });
   await expect(card.getByTestId("order-status")).toHaveText("Ready for pickup");
 
