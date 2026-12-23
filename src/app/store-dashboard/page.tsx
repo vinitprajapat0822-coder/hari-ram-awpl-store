@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import GlassCard from "@/components/GlassCard";
 import { useLanguage } from "@/i18n/useLanguage";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
-import { manualDeliveryProvider } from "@/lib/delivery/manualProvider";
+import { manualDeliveryProvider, SELF_DELIVERY_NOTE } from "@/lib/delivery/manualProvider";
 import type { DeliveryOrderPatch, OrderRecord, OrderStatus } from "@/types/order";
 import DealerStatsStrip from "@/components/dealer/DealerStatsStrip";
 import OrderQueueFilters, { type QueueFilter } from "@/components/dealer/OrderQueueFilters";
@@ -226,10 +226,18 @@ export default function StoreDashboardPage() {
     void saveOrderPatch(order, manualDeliveryProvider.markOutForDelivery(new Date().toISOString()), "Manual delivery dispatched.");
   };
 
+  const markSelfDelivery = (order: OrderRecord) => {
+    void saveOrderPatch(order, manualDeliveryProvider.markSelfDelivery(new Date().toISOString()), "Seller self-delivery started.");
+  };
+
   const markDelivered = (order: OrderRecord) => {
     const draft = completionDrafts[order.id] ?? { deliveryOtp: "", deliveryNote: "" };
+    const selfDelivery = order.delivery_note?.startsWith(SELF_DELIVERY_NOTE) ?? false;
+    const deliveryNote = draft.deliveryNote.trim()
+      ? (selfDelivery ? SELF_DELIVERY_NOTE + ": " + draft.deliveryNote.trim() : draft.deliveryNote.trim())
+      : (selfDelivery ? SELF_DELIVERY_NOTE : null);
     void saveOrderPatch(order, manualDeliveryProvider.markDelivered({
-      deliveredAt: new Date().toISOString(), deliveryOtp: draft.deliveryOtp || null, deliveryNote: draft.deliveryNote || null,
+      deliveredAt: new Date().toISOString(), deliveryOtp: draft.deliveryOtp || null, deliveryNote,
     }), "Manual delivery marked delivered.");
   };
 
@@ -288,9 +296,9 @@ export default function StoreDashboardPage() {
             setRiderDrafts((current) => ({ ...current, [order.id]: rider }));
           }} />
           <form data-testid="rider-assignment-form" className="mt-3 grid gap-3 sm:grid-cols-2" onSubmit={(event) => { event.preventDefault(); assignRider(order); }}>
-            <label className="grid gap-1 text-xs text-white/75">{t("riderName")}<input required value={riderDrafts[order.id]?.riderName ?? ""} onChange={(event) => updateRiderDraft(order.id, "riderName", event.target.value)} className="min-h-11 min-w-0 rounded-lg border border-white/15 bg-black/20 px-3 text-sm text-white outline-none focus:border-teal-200/60" /></label>
-            <label className="grid gap-1 text-xs text-white/75">{t("riderPhone")}<input required type="tel" inputMode="tel" value={riderDrafts[order.id]?.riderPhone ?? ""} onChange={(event) => updateRiderDraft(order.id, "riderPhone", event.target.value)} className="min-h-11 min-w-0 rounded-lg border border-white/15 bg-black/20 px-3 text-sm text-white outline-none focus:border-teal-200/60" /></label>
-            <label className="grid gap-1 text-xs text-white/75 sm:col-span-2">{t("vehicleDetails")}<input required value={riderDrafts[order.id]?.vehicleDetails ?? ""} onChange={(event) => updateRiderDraft(order.id, "vehicleDetails", event.target.value)} className="min-h-11 min-w-0 rounded-lg border border-white/15 bg-black/20 px-3 text-sm text-white outline-none focus:border-teal-200/60" /></label>
+            <label className="grid gap-1 text-xs text-white/75">{t("riderName")}<input name="name" required value={riderDrafts[order.id]?.riderName ?? ""} onChange={(event) => updateRiderDraft(order.id, "riderName", event.target.value)} className="min-h-11 min-w-0 rounded-lg border border-white/15 bg-black/20 px-3 text-sm text-white outline-none focus:border-teal-200/60" /></label>
+            <label className="grid gap-1 text-xs text-white/75">{t("riderPhone")}<input name="phone" required type="tel" inputMode="tel" value={riderDrafts[order.id]?.riderPhone ?? ""} onChange={(event) => updateRiderDraft(order.id, "riderPhone", event.target.value)} className="min-h-11 min-w-0 rounded-lg border border-white/15 bg-black/20 px-3 text-sm text-white outline-none focus:border-teal-200/60" /></label>
+            <label className="grid gap-1 text-xs text-white/75 sm:col-span-2">{t("vehicleDetails")}<input name="vehicle_number" required value={riderDrafts[order.id]?.vehicleDetails ?? ""} onChange={(event) => updateRiderDraft(order.id, "vehicleDetails", event.target.value)} className="min-h-11 min-w-0 rounded-lg border border-white/15 bg-black/20 px-3 text-sm text-white outline-none focus:border-teal-200/60" /></label>
             <button type="submit" disabled={savingId === order.id} className="min-h-11 rounded-xl bg-teal-200/15 px-4 text-xs font-extrabold text-teal-50 disabled:opacity-50 sm:col-span-2"><Bike size={14} className="mr-1 inline" aria-hidden="true" />{t("assignRider")}</button>
           </form>
           </>
@@ -300,11 +308,16 @@ export default function StoreDashboardPage() {
           <button type="button" disabled={savingId === order.id} onClick={() => markOutForDelivery(order)} className="mt-3 min-h-11 rounded-xl bg-sky-300/15 px-4 text-xs font-extrabold text-sky-50 disabled:opacity-50"><Truck size={14} className="mr-1 inline" aria-hidden="true" />{t("markOutForDelivery")}</button>
           {notificationLinks(order, "assigned")}
         </div>}
+        <button type="button" data-testid="self-delivery-toggle" disabled={savingId === order.id} onClick={() => markSelfDelivery(order)} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-teal-100/20 bg-teal-100/[0.07] px-4 text-xs font-extrabold text-teal-50 disabled:opacity-50">
+          <Truck size={14} aria-hidden="true" />{t("selfDeliveryButton")}
+        </button>
       </div>}
 
       {order.status === "out_for_delivery" && <div className="rounded-xl border border-sky-100/15 bg-sky-100/[0.045] p-3 sm:p-4">
         <h3 className="flex items-center gap-2 text-sm font-bold text-white"><Truck size={15} aria-hidden="true" />{t("deliveryCompletion")}</h3>
-        <p className="mt-2 break-words text-xs text-white/70">{order.rider_name} · {order.rider_phone} · {order.vehicle_details}</p>
+        {order.delivery_note?.startsWith(SELF_DELIVERY_NOTE)
+          ? <p data-testid="self-delivery-active" className="mt-2 text-xs font-semibold text-teal-100">{t("selfDeliveryActive")}</p>
+          : <p className="mt-2 break-words text-xs text-white/70">{order.rider_name} · {order.rider_phone} · {order.vehicle_details}</p>}
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className="grid gap-1 text-xs text-white/75">{t("deliveryOtpOptional")}<input value={completionDrafts[order.id]?.deliveryOtp ?? ""} onChange={(event) => updateCompletionDraft(order.id, "deliveryOtp", event.target.value)} className="min-h-11 min-w-0 rounded-lg border border-white/15 bg-black/20 px-3 text-sm text-white outline-none focus:border-teal-200/60" /></label>
           <label className="grid gap-1 text-xs text-white/75">{t("deliveryNoteOptional")}<input value={completionDrafts[order.id]?.deliveryNote ?? ""} onChange={(event) => updateCompletionDraft(order.id, "deliveryNote", event.target.value)} className="min-h-11 min-w-0 rounded-lg border border-white/15 bg-black/20 px-3 text-sm text-white outline-none focus:border-teal-200/60" /></label>
@@ -316,7 +329,7 @@ export default function StoreDashboardPage() {
       {order.status === "delivered" && <div className="rounded-xl border border-emerald-100/15 bg-emerald-100/[0.04] p-3">
         <p className="text-xs font-semibold text-emerald-50">{t("deliveryMarkedDelivered")}</p>
         {order.delivered_at && <p className="mt-1 text-[10px] text-white/50">{formatDate(order.delivered_at)}</p>}
-        {order.delivery_note && <p className="mt-2 break-words text-xs text-white/70">{order.delivery_note}</p>}
+        {order.delivery_note && <p className="mt-2 break-words text-xs text-white/70">{order.delivery_note.startsWith(SELF_DELIVERY_NOTE) ? t("selfDeliveryActive") : order.delivery_note}</p>}
         {notificationLinks(order, "delivered")}
       </div>}
     </div>
