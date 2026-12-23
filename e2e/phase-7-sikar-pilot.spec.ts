@@ -89,6 +89,7 @@ test("Non-Sikar address gets a polite warning but WhatsApp enquiry remains enabl
   let messages = await capturedMessages(page);
   expect(messages.some((message) => message.includes("Payment: Cash on Delivery (Direct to Seller)"))).toBe(true);
 
+  await page.goto(APP + "/cart/");
   await page.locator(".language-switcher button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await expect(page.getByTestId("cart-sikar-pilot-notice")).toContainText("पायलट अभी केवल सीकर");
