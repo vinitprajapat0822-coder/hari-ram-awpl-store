@@ -64,6 +64,8 @@ jobs:
         id: build
         env:
           NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER: "919000000000"
+          NEXT_PUBLIC_SUPABASE_URL: "https://arugzsebrhmkbswbrwtj.supabase.co"
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: "phase9-playwright-anon-placeholder"
         run: npm run build
 
       - name: Verify static export marker and basePath assets
