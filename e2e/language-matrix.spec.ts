@@ -121,7 +121,7 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
       })));
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     });
-    const languageSwitcher = page.getByRole("banner").getByRole("group", { name: "Language" });
+    const languageSwitcher = page.locator(".minimal-glass-header .minimal-glass-language");
     await expect(languageSwitcher).toBeVisible();
     const enButton = languageSwitcher.locator("button").nth(0);
     const hiButton = languageSwitcher.locator("button").nth(1);
