@@ -152,6 +152,7 @@ test("Cart address type and landmark appear on separate EN/HI WhatsApp lines", a
     && message.includes("Landmark: Behind City School"),
   )).toBe(true);
 
+  await page.goto(APP + "/cart/");
   await page.locator(".language-switcher button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
   await page.getByRole("button", { name: "WhatsApp पर ऑर्डर भेजें", exact: true }).click();
