@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { seedCustomerSession, seedDealerSession } from "./helpers/auth";
 
 const APP = "/hari-ram-awpl-store";
 const PRODUCT_ID = "awpl-apparels-asclepius-women-saree-crape";
 
 async function addProductAndProfile(page: import("@playwright/test").Page) {
+  await seedCustomerSession(page);
   await page.goto(APP + "/product/" + PRODUCT_ID + "/");
   await page.getByRole("button", { name: "Add to cart", exact: true }).click();
   await page.goto(APP + "/profile/");
@@ -114,6 +116,7 @@ test("English and Hindi selector changes the generated WhatsApp message payload"
 });
 
 test("dealer rider form has only three fields and self-delivery dispatches without rider data", async ({ page }) => {
+  await seedDealerSession(page);
   await page.addInitScript(({ orders }) => {
     localStorage.setItem("hari-ram-store-dashboard-demo-v1", JSON.stringify(orders));
     localStorage.setItem("hari-ram-orders-v1", "[]");
