@@ -70,6 +70,7 @@ jobs:
         run: |
           test -f ./public/.nojekyll
           test -f ./out/.nojekyll
+          test -f ./out/products/index.html
           test -f ./out/category/home-care/index.html
           test -f ./out/category/agriculture/index.html
           test -f ./out/sitemap.xml
@@ -185,6 +186,8 @@ jobs:
 
       - name: Playwright end-to-end and accessibility tests
         env:
+          NEXT_PUBLIC_SUPABASE_URL: "https://arugzsebrhmkbswbrwtj.supabase.co"
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: "phase9-playwright-anon-placeholder"
           NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER: "919000000000"
         run: npm run test:e2e
 
