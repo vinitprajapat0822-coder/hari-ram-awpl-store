@@ -52,7 +52,7 @@ test("WhatsApp enquiry language is independent and both disclaimers are included
   await page.goto(APP + "/profile/");
   await page.locator("#profile-name").fill("Test Customer");
   await page.locator("#profile-phone").fill("9876543210");
-  await page.locator("#profile-address").fill("Jaipur, Rajasthan");
+  await page.locator("#profile-address").fill("Sikar, Rajasthan 332001");
   await page.getByRole("button", { name: "Save details", exact: true }).click();
   await page.goto(APP + "/cart/");
   const whatsappLanguage = page.getByRole("group", { name: "WhatsApp message language" });
