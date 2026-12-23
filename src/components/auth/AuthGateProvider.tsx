@@ -37,8 +37,7 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
       && (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
     );
     if (!configured) {
-      setUser(null);
-      setAuthReady(true);
+      queueMicrotask(() => setAuthReady(true));
       return;
     }
 
