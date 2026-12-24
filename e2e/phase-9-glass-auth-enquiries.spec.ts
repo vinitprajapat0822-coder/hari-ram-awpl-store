@@ -158,3 +158,101 @@ test("dealer Orders and Enquiries dashboard modes switch independently", async (
   await expect(page.getByTestId("dealer-stats-strip")).toBeVisible();
   await expect(page.getByTestId("dealer-enquiry-inbox")).toHaveCount(0);
 });
+
+async function openCustomerAuthGate(page: import("@playwright/test").Page) {
+  await page.goto("cart/");
+  const dialog = page.getByTestId("auth-gate-modal");
+  await expect(dialog).toBeVisible();
+  return dialog;
+}
+
+const authRateLimitCors = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET,POST,OPTIONS",
+  "access-control-allow-headers": "apikey,authorization,content-type,x-client-info",
+  "content-type": "application/json",
+};
+
+test("AuthGateModal offers Google OAuth alongside the email/password login and keeps the GitHub Pages callback", async ({ page }) => {
+  const dialog = await openCustomerAuthGate(page);
+  await expect(dialog.locator('input[type="email"]')).toBeVisible();
+  await expect(dialog.locator('input[type="password"]')).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Continue with Google" })).toBeVisible();
+
+  await page.route("**/auth/v1/authorize**", async (route) => {
+    await route.fulfill({ status: 200, contentType: "text/html", body: "<title>OAuth intercepted</title>" });
+  });
+  const authorizeRequest = page.waitForRequest((request) => {
+    const url = new URL(request.url());
+    return url.pathname.endsWith("/auth/v1/authorize") && url.searchParams.get("provider") === "google";
+  });
+  await dialog.getByRole("button", { name: "Continue with Google" }).click();
+  const request = await authorizeRequest;
+  const authorizeUrl = new URL(request.url());
+  expect(authorizeUrl.searchParams.get("provider")).toBe("google");
+  expect(authorizeUrl.searchParams.get("redirect_to")).toBe(
+    new URL("/hari-ram-awpl-store/login/", new URL(page.url()).origin).toString(),
+  );
+});
+
+test("AuthGateModal localizes email rate limits and blocks duplicate signup submits in English", async ({ page }) => {
+  let signupRequests = 0;
+  await page.route("**/auth/v1/signup**", async (route) => {
+    if (route.request().method() === "OPTIONS") {
+      await route.fulfill({ status: 204, headers: authRateLimitCors, body: "" });
+      return;
+    }
+    signupRequests += 1;
+    await route.fulfill({
+      status: 429,
+      headers: authRateLimitCors,
+      body: JSON.stringify({ code: "over_email_send_rate_limit", message: "Email rate limit exceeded" }),
+    });
+  });
+
+  const dialog = await openCustomerAuthGate(page);
+  await dialog.locator("button[aria-pressed]").nth(1).click();
+  await dialog.locator('input[type="email"]').fill("rate-limit@example.test");
+  await dialog.locator('input[type="password"]').fill("secure-password-123");
+  const form = dialog.locator("form");
+  const submit = form.locator('button[type="submit"]');
+  await submit.click();
+
+  await expect(dialog.getByRole("alert")).toContainText("Wait at least 60 seconds");
+  await expect(submit).toBeDisabled();
+  await form.evaluate((element) => element.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(signupRequests).toBe(1);
+});
+
+test("AuthGateModal localizes rate-limit messages in Hindi and enforces its retry cooldown", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("lang", "hi");
+  });
+  let signupRequests = 0;
+  await page.route("**/auth/v1/signup**", async (route) => {
+    if (route.request().method() === "OPTIONS") {
+      await route.fulfill({ status: 204, headers: authRateLimitCors, body: "" });
+      return;
+    }
+    signupRequests += 1;
+    await route.fulfill({
+      status: 429,
+      headers: authRateLimitCors,
+      body: JSON.stringify({ message: "Rate limit exceeded" }),
+    });
+  });
+
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  const dialog = await openCustomerAuthGate(page);
+  await dialog.locator("button[aria-pressed]").nth(1).click();
+  await dialog.locator('input[type="email"]').fill("rate-limit@example.test");
+  await dialog.locator('input[type="password"]').fill("secure-password-123");
+  const form = dialog.locator("form");
+  const submit = form.locator('button[type="submit"]');
+  await submit.click();
+
+  await expect(dialog.getByRole("alert")).toContainText("कम से कम 60 सेकंड");
+  await expect(submit).toBeDisabled();
+  await form.evaluate((element) => element.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(signupRequests).toBe(1);
+});
