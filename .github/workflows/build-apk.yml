@@ -1,0 +1,93 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/android-apk-wrapper
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    name: Build Capacitor debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install project dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install pinned Capacitor 6 packages without changing the web lockfile
+        run: >
+          npm install --no-save --package-lock=false --no-audit --no-fund
+          @capacitor/core@6.2.1
+          @capacitor/cli@6.2.1
+          @capacitor/android@6.2.1
+
+      - name: Prepare placeholder webDir
+        run: |
+          mkdir -p www
+          cat > www/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1">
+              <meta name="theme-color" content="#07111D">
+              <title>Hari Ram AWPL Store</title>
+              <style>
+                html, body { margin: 0; min-height: 100%; background: #07111D; color: #E8FFFA; font: 16px system-ui, sans-serif; }
+                body { display: grid; min-height: 100vh; place-items: center; }
+              </style>
+            </head>
+            <body>Hari Ram AWPL Store</body>
+          </html>
+          HTML
+
+      - name: Generate Capacitor Android platform
+        run: npx cap add android
+
+      - name: Apply Morphe dark native theme
+        run: node scripts/configure-capacitor-android.cjs
+
+      - name: Install Android 34 SDK packages
+        run: sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Assemble debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Verify APK output
+        run: test -s android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: hari-ram-awpl-store-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
