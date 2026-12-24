@@ -79,8 +79,27 @@ test("permission denial leaves manual fallback available", async ({ page, contex
   });
   await page.goto(APP + "/cart/");
   await page.getByRole("button", { name: "Use my current location", exact: true }).click();
-  await expect(page.locator('[data-testid="location-picker"] [role="alert"]')).toContainText("Location permission was denied");
+  const alert = page.locator('[data-testid="location-picker"] [role="alert"]');
+  await expect(alert).toContainText("Location permission was denied");
+  await expect(alert).toContainText("to retry");
+  await expect(alert).toContainText("Settings > Apps > Hari Ram AWPL Store > Permissions > Location");
   await expect(page.locator("#location-city")).toBeVisible();
+
+  // GPS denial must not block manual Sikar/332xxx entry.
+  await page.locator("#location-city").fill("Sikar");
+  await page.locator("#location-pincode").fill("332001");
+  await page.getByRole("button", { name: "Save location", exact: true }).click();
+  await expect(page.getByTestId("saved-location")).toContainText("Sikar");
+  await expect(page.getByTestId("saved-location")).toContainText("332001");
+
+  const switcher = page.locator("header .language-switcher button");
+  await switcher.nth(1).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  await page.getByRole("button", { name: "मेरी वर्तमान लोकेशन उपयोग करें", exact: true }).click();
+  await expect(alert).toContainText("लोकेशन अनुमति नहीं मिली");
+  await expect(alert).toContainText("दोबारा कोशिश");
+  await expect(alert).toContainText("Settings > Apps > Hari Ram AWPL Store > Permissions > Location");
+  await expect(page.getByTestId("saved-location")).toContainText("332001");
 });
 
 
