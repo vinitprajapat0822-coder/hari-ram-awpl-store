@@ -696,6 +696,8 @@ export const en = {
   authGateSubmitting: "Please wait…",
   authGateInvalid: "Enter a valid email and a password with at least 8 characters.",
   authGateEmailSent: "Check your email to confirm your account, then sign in.",
+  authRateLimitMessage: "Supabase has temporarily limited authentication requests. Wait at least 60 seconds before trying again. If the limit continues, wait longer before retrying.",
+  authRateLimitRetry: "Retry in",
   enquiryTitle: "Product enquiry",
   enquiryBody: "Ask a question about this product. Enquiries are open across India and are not order requests.",
   enquiryTopic: "Topic",

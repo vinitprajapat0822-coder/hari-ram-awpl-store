@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { getSupabaseBrowserClient, setAuthRememberPreference } from "@/lib/supabase";
 import { useLanguage } from "@/i18n/useLanguage";
+import { isAuthRateLimitError } from "@/lib/auth-errors";
+import { useAuthRateLimitCooldown } from "@/components/auth/useAuthRateLimitCooldown";
 
 type Mode = "login" | "register" | "forgot";
 
@@ -131,6 +133,7 @@ export default function LoginExperience() {
   const [notice, setNotice] = useState("");
   const [authenticatedEmail, setAuthenticatedEmail] = useState<string | null>(null);
   const [configWarning, setConfigWarning] = useState("");
+  const { cooldownSeconds, isCoolingDown, startCooldown } = useAuthRateLimitCooldown();
 
   useEffect(() => {
     const preferenceTimer = window.setTimeout(() => {
@@ -167,6 +170,7 @@ export default function LoginExperience() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy || isCoolingDown) return;
     setError("");
     setNotice("");
 
@@ -228,13 +232,19 @@ export default function LoginExperience() {
         setNotice(t("signedInSuccess"));
       }
     } catch (caught) {
-      setError(t("authCouldNotComplete"));
+      if (isAuthRateLimitError(caught)) {
+        setError(t("authRateLimitMessage"));
+        startCooldown();
+      } else {
+        setError(t("authCouldNotComplete"));
+      }
     } finally {
       setBusy(false);
     }
   }
 
   async function signInWithGoogle() {
+    if (busy || isCoolingDown) return;
     setBusy(true);
     setError("");
     setNotice("");
@@ -250,7 +260,12 @@ export default function LoginExperience() {
       });
       if (oauthError) throw oauthError;
     } catch (caught) {
-      setError(t("googleCouldNotStart"));
+      if (isAuthRateLimitError(caught)) {
+        setError(t("authRateLimitMessage"));
+        startCooldown();
+      } else {
+        setError(t("googleCouldNotStart"));
+      }
       setBusy(false);
     }
   }
@@ -323,8 +338,8 @@ export default function LoginExperience() {
                 </div>
 
                 {mode !== "forgot" && (
-                  <button type="button" onClick={signInWithGoogle} disabled={busy} className="auth-google-button">
-                    <GoogleMark /> <span>{t("continueGoogle")}</span>
+                  <button type="button" onClick={signInWithGoogle} disabled={busy || isCoolingDown} className="auth-google-button">
+                    <GoogleMark /> <span>{isCoolingDown ? `${t("authRateLimitRetry")} ${cooldownSeconds}s` : t("continueGoogle")}</span>
                   </button>
                 )}
 
@@ -380,8 +395,8 @@ export default function LoginExperience() {
                   {error && <p className="auth-error" role="alert">{error}</p>}
                   {notice && <p className="auth-notice" role="status">{notice}</p>}
 
-                  <button type="submit" disabled={busy} className="liquid-button auth-action mt-2">
-                    {busy ? <><span className="auth-spinner" /> {t("pleaseWait")}</> : <>{mode === "login" ? t("signIn") : mode === "register" ? t("createAccount") : t("sendResetLink")} <ArrowRight size={16} /></>}
+                  <button type="submit" disabled={busy || isCoolingDown} className="liquid-button auth-action mt-2">
+                    {busy ? <><span className="auth-spinner" /> {t("pleaseWait")}</> : isCoolingDown ? `${t("authRateLimitRetry")} ${cooldownSeconds}s` : <>{mode === "login" ? t("signIn") : mode === "register" ? t("createAccount") : t("sendResetLink")} <ArrowRight size={16} /></>}
                   </button>
                 </form>
 
