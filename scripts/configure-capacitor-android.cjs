@@ -10,18 +10,16 @@ if (!fs.existsSync(stylesPath)) {
   throw new Error("Capacitor Android styles.xml was not generated. Run 'npx cap add android' first.");
 }
 
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
+function escapeStyleName(value) {
+  return value.replace(/\./g, "\\.");
 }
 
 function upsertItem(styleBlock, name, value) {
-  const item = new RegExp(
-    `<item\\\\s+name="${escapeRegExp(name)}">[\\\\s\\\\S]*?<\\\\/item>`,
-  );
-  const replacement = `        <item name="${name}">${value}</item>`;
+  const item = new RegExp('<item\\s+name="' + name + '">[\\s\\S]*?<\\/item>');
+  const replacement = '        <item name="' + name + '">' + value + '</item>';
   return item.test(styleBlock)
     ? styleBlock.replace(item, replacement)
-    : styleBlock.replace(/<\\/style>/, `${replacement}\\n    </style>`);
+    : styleBlock.replace(/<\/style>/, replacement + "\n    </style>");
 }
 
 let styles = fs.readFileSync(stylesPath, "utf8");
@@ -37,10 +35,10 @@ const styleNames = ["AppTheme", "AppTheme.NoActionBar", "AppTheme.NoActionBarLau
 
 for (const styleName of styleNames) {
   const stylePattern = new RegExp(
-    `<style\\\\s+name="${escapeRegExp(styleName)}"(?=\\\\s|>)[^>]*>[\\\\s\\\\S]*?<\\\\/style>`,
+    '<style\\s+name="' + escapeStyleName(styleName) + '"(?=\\s|>)[^>]*>[\\s\\S]*?<\\/style>',
   );
   const match = styles.match(stylePattern);
-  if (!match) throw new Error(`Expected Capacitor theme "${styleName}" was not found.`);
+  if (!match) throw new Error('Expected Capacitor theme "' + styleName + '" was not found.');
 
   let styleBlock = match[0];
   for (const [name, value] of themeItems) {
@@ -63,21 +61,21 @@ const colors = new Map([
 ]);
 let colorXml = fs.existsSync(colorsPath)
   ? fs.readFileSync(colorsPath, "utf8")
-  : '<?xml version="1.0" encoding="utf-8"?>\\n<resources>\\n</resources>\\n';
+  : '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>\n';
 
 for (const [name, value] of colors) {
-  const pattern = new RegExp(`<color\\\\s+name="${escapeRegExp(name)}">[\\\\s\\\\S]*?<\\\\/color>`);
-  const replacement = `    <color name="${name}">${value}</color>`;
+  const pattern = new RegExp('<color\\s+name="' + name + '">[\\s\\S]*?<\\/color>');
+  const replacement = '    <color name="' + name + '">' + value + '</color>';
   colorXml = pattern.test(colorXml)
     ? colorXml.replace(pattern, replacement)
-    : colorXml.replace(/<\\/resources>/, `${replacement}\\n</resources>`);
+    : colorXml.replace(/<\/resources>/, replacement + "\n</resources>");
 }
 fs.writeFileSync(colorsPath, colorXml);
 
 if (fs.existsSync(iconBackgroundPath)) {
   let iconBackground = fs.readFileSync(iconBackgroundPath, "utf8");
   iconBackground = iconBackground.replace(
-    /<color\\s+name="ic_launcher_background">[\\s\\S]*?<\\/color>/,
+    /<color\s+name="ic_launcher_background">[\s\S]*?<\/color>/,
     '    <color name="ic_launcher_background">#07111D</color>',
   );
   fs.writeFileSync(iconBackgroundPath, iconBackground);
