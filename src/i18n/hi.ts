@@ -450,7 +450,7 @@ export const hi: { [K in keyof typeof en]: string } = {
   useCurrentLocation: "मेरी वर्तमान लोकेशन उपयोग करें",
   gettingLocation: "लोकेशन प्राप्त हो रही है…",
   geolocationUnsupported: "यह ब्राउज़र लोकेशन एक्सेस का समर्थन नहीं करता। मैन्युअल रूप से स्थान दर्ज करें।",
-  locationPermissionDenied: "लोकेशन अनुमति नहीं मिली। आप फिर भी शहर, पिन कोड या पता मैन्युअल रूप से दर्ज कर सकते हैं।",
+  locationPermissionDenied: "लोकेशन अनुमति नहीं मिली। दोबारा कोशिश करने के लिए “मेरी वर्तमान लोकेशन उपयोग करें” दबाएँ। अगर Android अनुमति का पॉप-अप नहीं दिखाता, तो Settings > Apps > Hari Ram AWPL Store > Permissions > Location में जाकर अनुमति दें। आप शहर, पिन कोड या पता मैन्युअल रूप से भी दर्ज कर सकते हैं।",
   locationUnavailable: "ब्राउज़र आपकी लोकेशन प्राप्त नहीं कर पाया। दोबारा प्रयास करें या मैन्युअल प्रविष्टि करें।",
   currentLocationSaved: "ब्राउज़र के वर्तमान निर्देशांक इस डिवाइस पर सहेजे गए।",
   currentLocationLabel: "ब्राउज़र की वर्तमान लोकेशन",
