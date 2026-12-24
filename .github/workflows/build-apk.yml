@@ -74,8 +74,16 @@ jobs:
       - name: Generate Capacitor Android platform
         run: npx cap add android
 
-      - name: Apply Morphe dark native theme
+      - name: Configure native theme and WebView location permissions
         run: node scripts/configure-capacitor-android.cjs
+
+      - name: Verify generated Android location manifest
+        run: |
+          manifest=android/app/src/main/AndroidManifest.xml
+          test -s "$manifest"
+          grep -Fq 'android:name="android.permission.ACCESS_COARSE_LOCATION"' "$manifest"
+          grep -Fq 'android:name="android.permission.ACCESS_FINE_LOCATION"' "$manifest"
+          grep -Fq 'android:name="android.hardware.location.gps" android:required="false"' "$manifest"
 
       - name: Install Android 34 SDK packages
         run: sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
