@@ -11,12 +11,12 @@ if (!fs.existsSync(stylesPath)) {
 }
 
 function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return value.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
 }
 
 function upsertItem(styleBlock, name, value) {
   const item = new RegExp(
-    `<item\\s+name="${escapeRegExp(name)}">[\\s\\S]*?<\\/item>`,
+    `<item\\\\s+name="${escapeRegExp(name)}">[\\\\s\\\\S]*?<\\\\/item>`,
   );
   const replacement = `        <item name="${name}">${value}</item>`;
   return item.test(styleBlock)
@@ -37,7 +37,7 @@ const styleNames = ["AppTheme", "AppTheme.NoActionBar", "AppTheme.NoActionBarLau
 
 for (const styleName of styleNames) {
   const stylePattern = new RegExp(
-    `<style\\s+name="${escapeRegExp(styleName)}"[^>]*>[\\s\\S]*?<\\/style>`,
+    `<style\\\\s+name="${escapeRegExp(styleName)}"(?=\\\\s|>)[^>]*>[\\\\s\\\\S]*?<\\\\/style>`,
   );
   const match = styles.match(stylePattern);
   if (!match) throw new Error(`Expected Capacitor theme "${styleName}" was not found.`);
@@ -66,7 +66,7 @@ let colorXml = fs.existsSync(colorsPath)
   : '<?xml version="1.0" encoding="utf-8"?>\\n<resources>\\n</resources>\\n';
 
 for (const [name, value] of colors) {
-  const pattern = new RegExp(`<color\\s+name="${escapeRegExp(name)}">[\\s\\S]*?<\\/color>`);
+  const pattern = new RegExp(`<color\\\\s+name="${escapeRegExp(name)}">[\\\\s\\\\S]*?<\\\\/color>`);
   const replacement = `    <color name="${name}">${value}</color>`;
   colorXml = pattern.test(colorXml)
     ? colorXml.replace(pattern, replacement)
