@@ -448,7 +448,7 @@ export const en = {
   useCurrentLocation: "Use my current location",
   gettingLocation: "Getting location…",
   geolocationUnsupported: "This browser does not support location access. Enter a location manually.",
-  locationPermissionDenied: "Location permission was denied. You can still enter a city, PIN code or address manually.",
+  locationPermissionDenied: "Location permission was denied. Tap “Use my current location” to retry. If Android no longer shows the prompt, open Settings > Apps > Hari Ram AWPL Store > Permissions > Location and allow it. You can also enter a city, PIN code or address manually.",
   locationUnavailable: "The browser could not determine your location. Try again or use manual entry.",
   currentLocationSaved: "Current browser coordinates saved on this device.",
   currentLocationLabel: "Current browser location",
