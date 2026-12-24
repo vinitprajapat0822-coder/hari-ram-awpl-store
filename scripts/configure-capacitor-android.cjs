@@ -1,17 +1,79 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const valuesDir = path.join(__dirname, "..", "android", "app", "src", "main", "res", "values");
+const androidDir = path.join(__dirname, "..", "android", "app", "src", "main");
+const manifestPath = path.join(androidDir, "AndroidManifest.xml");
+const valuesDir = path.join(androidDir, "res", "values");
 const stylesPath = path.join(valuesDir, "styles.xml");
 const colorsPath = path.join(valuesDir, "colors.xml");
 const iconBackgroundPath = path.join(valuesDir, "ic_launcher_background.xml");
 
+if (!fs.existsSync(manifestPath)) {
+  throw new Error("Capacitor Android AndroidManifest.xml was not generated. Run 'npx cap add android' first.");
+}
 if (!fs.existsSync(stylesPath)) {
   throw new Error("Capacitor Android styles.xml was not generated. Run 'npx cap add android' first.");
 }
 
+// Capacitor 6's BridgeWebChromeClient handles navigator.geolocation by
+// requesting these runtime permissions and granting the WebView origin only
+// after Android reports location access. Keep GPS optional so devices without
+// dedicated GPS hardware can still install and use manual location entry.
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+let manifest = fs.readFileSync(manifestPath, "utf8");
+
+function ensureManifestElement(tag, name, element) {
+  const pattern = new RegExp(
+    `<${tag}\\b[^>]*\\bandroid:name="${escapeRegExp(name)}"[^>]*/?>`,
+  );
+  const existing = manifest.match(pattern);
+  if (existing) {
+    manifest = manifest.replace(existing[0], element);
+    return;
+  }
+
+  const applicationIndex = manifest.search(/^\\s*<application\\b/m);
+  if (applicationIndex < 0) {
+    throw new Error("AndroidManifest.xml has no application element; cannot add location permissions.");
+  }
+  manifest =
+    manifest.slice(0, applicationIndex) +
+    `    ${element}\\n` +
+    manifest.slice(applicationIndex);
+}
+
+ensureManifestElement(
+  "uses-permission",
+  "android.permission.ACCESS_COARSE_LOCATION",
+  '<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />',
+);
+ensureManifestElement(
+  "uses-permission",
+  "android.permission.ACCESS_FINE_LOCATION",
+  '<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />',
+);
+ensureManifestElement(
+  "uses-feature",
+  "android.hardware.location.gps",
+  '<uses-feature android:name="android.hardware.location.gps" android:required="false" />',
+);
+
+for (const required of [
+  'android:name="android.permission.ACCESS_COARSE_LOCATION"',
+  'android:name="android.permission.ACCESS_FINE_LOCATION"',
+  'android:name="android.hardware.location.gps" android:required="false"',
+]) {
+  if (!manifest.includes(required)) {
+    throw new Error(`AndroidManifest.xml is missing required location declaration: ${required}`);
+  }
+}
+fs.writeFileSync(manifestPath, manifest);
+
 function escapeStyleName(value) {
-  return value.replace(/\./g, "\\.");
+  return value.replace(/\\./g, "\\\\.");
 }
 
 function upsertItem(styleBlock, name, value) {
@@ -19,7 +81,7 @@ function upsertItem(styleBlock, name, value) {
   const replacement = '        <item name="' + name + '">' + value + '</item>';
   return item.test(styleBlock)
     ? styleBlock.replace(item, replacement)
-    : styleBlock.replace(/<\/style>/, replacement + "\n    </style>");
+    : styleBlock.replace(/<\\/style>/, replacement + "\\n    </style>");
 }
 
 let styles = fs.readFileSync(stylesPath, "utf8");
@@ -61,24 +123,24 @@ const colors = new Map([
 ]);
 let colorXml = fs.existsSync(colorsPath)
   ? fs.readFileSync(colorsPath, "utf8")
-  : '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>\n';
+  : '<?xml version="1.0" encoding="utf-8"?>\\n<resources>\\n</resources>\\n';
 
 for (const [name, value] of colors) {
   const pattern = new RegExp('<color\\s+name="' + name + '">[\\s\\S]*?<\\/color>');
   const replacement = '    <color name="' + name + '">' + value + '</color>';
   colorXml = pattern.test(colorXml)
     ? colorXml.replace(pattern, replacement)
-    : colorXml.replace(/<\/resources>/, replacement + "\n</resources>");
+    : colorXml.replace(/<\\/resources>/, replacement + "\\n</resources>");
 }
 fs.writeFileSync(colorsPath, colorXml);
 
 if (fs.existsSync(iconBackgroundPath)) {
   let iconBackground = fs.readFileSync(iconBackgroundPath, "utf8");
   iconBackground = iconBackground.replace(
-    /<color\s+name="ic_launcher_background">[\s\S]*?<\/color>/,
+    /<color\\s+name="ic_launcher_background">[\\s\\S]*?<\\/color>/,
     '    <color name="ic_launcher_background">#07111D</color>',
   );
   fs.writeFileSync(iconBackgroundPath, iconBackground);
 }
 
-console.log("Applied Morphe dark status/navigation bars and launch background.");
+console.log("Configured Morphe theme and native WebView location permissions.");
