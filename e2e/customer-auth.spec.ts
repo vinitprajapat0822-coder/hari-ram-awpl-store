@@ -42,3 +42,70 @@ test("catalogue remains accessible without signing in", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Everyday essentials, one clear catalogue." })).toBeVisible();
   await expect(page.getByTestId("product-grid")).toBeVisible();
 });
+
+const resetRateLimitCors = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET,POST,OPTIONS",
+  "access-control-allow-headers": "apikey,authorization,content-type,x-client-info",
+  "content-type": "application/json",
+};
+
+test("password reset rate limits show English cooldown guidance and prevent duplicate email requests", async ({ page }) => {
+  let resetRequests = 0;
+  await page.route("**/auth/v1/recover**", async (route) => {
+    if (route.request().method() === "OPTIONS") {
+      await route.fulfill({ status: 204, headers: resetRateLimitCors, body: "" });
+      return;
+    }
+    resetRequests += 1;
+    await route.fulfill({
+      status: 429,
+      headers: resetRateLimitCors,
+      body: JSON.stringify({ message: "Rate limit exceeded" }),
+    });
+  });
+
+  await page.goto("login/");
+  await page.getByRole("button", { name: "Forgot password?" }).click();
+  await page.getByLabel("Email address").fill("rate-limit@example.test");
+  const form = page.locator("form");
+  const submit = form.locator('button[type="submit"]');
+  await submit.click();
+
+  await expect(page.getByRole("alert")).toContainText("Wait at least 60 seconds");
+  await expect(submit).toBeDisabled();
+  await form.evaluate((element) => element.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(resetRequests).toBe(1);
+});
+
+test("password reset rate limits display their retry guidance in Hindi", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("lang", "hi");
+  });
+  let resetRequests = 0;
+  await page.route("**/auth/v1/recover**", async (route) => {
+    if (route.request().method() === "OPTIONS") {
+      await route.fulfill({ status: 204, headers: resetRateLimitCors, body: "" });
+      return;
+    }
+    resetRequests += 1;
+    await route.fulfill({
+      status: 429,
+      headers: resetRateLimitCors,
+      body: JSON.stringify({ code: "over_email_send_rate_limit", message: "Email rate limit exceeded" }),
+    });
+  });
+
+  await page.goto("login/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  await page.getByRole("button", { name: "पासवर्ड भूल गए?" }).click();
+  await page.getByLabel("ईमेल पता").fill("rate-limit@example.test");
+  const form = page.locator("form");
+  const submit = form.locator('button[type="submit"]');
+  await submit.click();
+
+  await expect(page.getByRole("alert")).toContainText("कम से कम 60 सेकंड");
+  await expect(submit).toBeDisabled();
+  await form.evaluate((element) => element.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(resetRequests).toBe(1);
+});
