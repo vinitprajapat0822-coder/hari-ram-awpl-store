@@ -56,6 +56,17 @@ jobs:
           echo "::add-mask::${destination}"
           printf '%s=%s\n' "$variable_name" "$destination" >> "$GITHUB_ENV"
 
+      - name: Set up Python for home image optimization
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow for home image optimization
+        run: python -m pip install --disable-pip-version-check --quiet Pillow
+
+      - name: Generate compressed first-screen home images
+        run: python scripts/prepare-home-images.py
+
       - name: Build static site
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
@@ -68,6 +79,10 @@ jobs:
           test -f ./public/.nojekyll
           cp ./public/.nojekyll ./out/.nojekyll
           test -f ./out/.nojekyll
+          test -s ./out/home-products/hairdoc-oil.webp
+          test -s ./out/home-products/dentodoc-cream.webp
+          test -s ./out/home-products/jeeveda-rice-bran-oil-2l.webp
+          test -s ./out/home-products/jeeveda-rice-bran-oil-5l.webp
 
       - name: Verify exported product detail pages
         run: |
