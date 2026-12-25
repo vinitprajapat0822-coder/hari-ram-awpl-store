@@ -15,6 +15,13 @@ type PersistedOrderRow = {
   customer_name: string;
   customer_phone: string;
   delivery_address: string;
+  customer_lat: number | null;
+  customer_lng: number | null;
+  maps_url: string | null;
+  customer_landmark: string | null;
+  customer_city: string | null;
+  customer_pin_code: string | null;
+  customer_locality: string | null;
   store_id: string | null;
   mrp_total: number;
   status: "pending";
@@ -111,6 +118,12 @@ Deno.serve(withSupabase(
       demoStoreReference?: unknown;
       deliveryLandmark?: unknown;
       deliveryAddressLabel?: unknown;
+      customerLat?: unknown;
+      customerLng?: unknown;
+      customerCity?: unknown;
+      customerPinCode?: unknown;
+      customerLocality?: unknown;
+      customerLandmark?: unknown;
     };
     try {
       body = await request.json();
@@ -126,6 +139,20 @@ Deno.serve(withSupabase(
       || body.items.length < 1
       || body.items.length > 40) {
       return json({ error: "Customer details or cart items are invalid." }, 400);
+    }
+
+    const hasLatitude = typeof body.customerLat === "number";
+    const hasLongitude = typeof body.customerLng === "number";
+    if (hasLatitude !== hasLongitude
+      || (hasLatitude && (!Number.isFinite(body.customerLat) || (body.customerLat as number) < -90 || (body.customerLat as number) > 90
+        || !Number.isFinite(body.customerLng) || (body.customerLng as number) < -180 || (body.customerLng as number) > 180))) {
+      return json({ error: "Customer GPS coordinates are invalid." }, 400);
+    }
+    if ((body.customerCity != null && !validText(body.customerCity, 100))
+      || (body.customerPinCode != null && (typeof body.customerPinCode !== "string" || !/^\d{6}$/.test(body.customerPinCode)))
+      || (body.customerLocality != null && (typeof body.customerLocality !== "string" || body.customerLocality.length > 120))
+      || (body.customerLandmark != null && (typeof body.customerLandmark !== "string" || body.customerLandmark.length > 120))) {
+      return json({ error: "Customer location details are invalid." }, 400);
     }
 
     const items: ItemInput[] = [];
@@ -154,7 +181,15 @@ Deno.serve(withSupabase(
       });
     }
 
-    const normalizedAddress = body.deliveryAddress.trim().toLocaleLowerCase("en-IN");
+    const customerCity = typeof body.customerCity === "string" ? body.customerCity.trim() : "";
+    const customerPinCode = typeof body.customerPinCode === "string" ? body.customerPinCode.trim() : "";
+    const customerLocality = typeof body.customerLocality === "string" ? body.customerLocality.trim().slice(0, 120) : "";
+    const customerLandmark = typeof body.customerLandmark === "string"
+      ? body.customerLandmark.trim().replace(/[\r\n]+/g, " ").slice(0, 120)
+      : typeof body.deliveryLandmark === "string"
+        ? body.deliveryLandmark.trim().replace(/[\r\n]+/g, " ").slice(0, 120)
+        : "";
+    const normalizedAddress = [body.deliveryAddress, customerCity, customerPinCode].filter(Boolean).join(" ").toLocaleLowerCase("en-IN");
     const hasSikarName = /(^|[^a-z])sikar([^a-z]|$)/i.test(normalizedAddress)
       || normalizedAddress.includes("सीकर");
     const hasSikarPinPrefix = /(?:^|[^0-9])332(?:[0-9]{3})?(?=$|[^0-9])/.test(normalizedAddress);
@@ -173,14 +208,13 @@ Deno.serve(withSupabase(
     const demoStoreReference = typeof body.demoStoreReference === "string"
       ? body.demoStoreReference.slice(0, 180)
       : "";
-    const deliveryLandmark = typeof body.deliveryLandmark === "string" ? body.deliveryLandmark.trim().replace(/[\r\n]+/g, " ").slice(0, 120) : "";
     const deliveryAddressLabel = body.deliveryAddressLabel === "home" || body.deliveryAddressLabel === "shop" || body.deliveryAddressLabel === "office"
       ? body.deliveryAddressLabel
       : "";
     const noteLines = [
       demoStoreReference ? "Demo store reference only (not a verified outlet or assignment): " + demoStoreReference : "",
       deliveryAddressLabel ? "Address type: " + deliveryAddressLabel : "",
-      deliveryLandmark ? "Landmark: " + deliveryLandmark : "",
+      customerLandmark ? "Landmark: " + customerLandmark : "",
     ].filter(Boolean);
     const notes = noteLines.length ? noteLines.join("\n") : null;
 
@@ -192,12 +226,19 @@ Deno.serve(withSupabase(
         customer_name: body.customerName.trim(),
         customer_phone: body.customerPhone.trim(),
         delivery_address: body.deliveryAddress.trim(),
+        customer_lat: hasLatitude ? body.customerLat as number : null,
+        customer_lng: hasLongitude ? body.customerLng as number : null,
+        maps_url: hasLatitude && hasLongitude ? `https://www.google.com/maps?q=${body.customerLat},${body.customerLng}` : null,
+        customer_landmark: customerLandmark || null,
+        customer_city: customerCity || null,
+        customer_pin_code: customerPinCode || null,
+        customer_locality: customerLocality || null,
         store_id: null,
         mrp_total: total,
         status: "pending",
         language: body.language,
         notes,
-      }).select("id, order_code, customer_id, customer_name, customer_phone, delivery_address, store_id, mrp_total, status, language, notes, created_at, updated_at").single();
+      }).select("id, order_code, customer_id, customer_name, customer_phone, delivery_address, customer_lat, customer_lng, maps_url, customer_landmark, customer_city, customer_pin_code, customer_locality, store_id, mrp_total, status, language, notes, created_at, updated_at").single();
 
       if (orderError?.code === "23505") continue;
       if (orderError || !order) {
