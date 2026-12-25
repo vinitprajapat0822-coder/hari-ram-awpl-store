@@ -4,14 +4,13 @@ import Link from "next/link";
 import { Menu, ShoppingCart } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { useLanguage } from "@/i18n/useLanguage";
+import { openAccountSidebar } from "@/components/nav/accountSidebarStore";
 
 export default function Navbar() {
   const cartCount = useStore((state) => state.getCartCount());
   const { lang, setLang, t } = useLanguage();
 
-  const openAccountDrawer = () => {
-    window.dispatchEvent(new Event("open-account-sidebar"));
-  };
+  const openAccountDrawer = () => openAccountSidebar();
 
   return (
     <header className="minimal-glass-header sticky top-0 z-[75] px-3 pt-3 sm:px-5">
