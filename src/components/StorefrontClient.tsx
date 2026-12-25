@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { KeyboardEvent } from "react";
-import { LazyMotion, domAnimation } from "framer-motion";
 import { Search, X, ArrowRight, Heart } from "lucide-react";
 import type { Product } from "@/data/products";
 import CategorySurfer from "@/components/CategorySurfer";
@@ -246,7 +245,6 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
   };
 
   return (
-    <LazyMotion features={domAnimation}>
       <main className="min-h-screen pb-28 md:pb-16">
       <div className="mx-auto max-w-6xl px-4 pb-6 pt-3 sm:px-6 sm:pt-5">
         <ProductHeroCarousel products={heroProducts} />
@@ -341,6 +339,5 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
         </section>
       </div>
       </main>
-    </LazyMotion>
   );
 }
