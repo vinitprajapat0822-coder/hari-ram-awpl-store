@@ -12,6 +12,12 @@ export interface CreateOrderRequestInput {
   items: CreateOrderItemInput[]; demoStoreReference?: string | null;
   deliveryLandmark?: string | null;
   deliveryAddressLabel?: "home" | "shop" | "office" | null;
+  customerLat?: number | null;
+  customerLng?: number | null;
+  customerCity?: string | null;
+  customerPinCode?: string | null;
+  customerLocality?: string | null;
+  customerLandmark?: string | null;
 }
 export interface OrderItemRecord {
   id?: string; order_id?: string; product_id: string; product_name: string;
@@ -24,6 +30,11 @@ export interface OrderStatusHistoryRecord {
 export interface OrderRecord {
   id: string; order_code: string; customer_id: string | null; customer_name: string;
   customer_phone: string; delivery_address: string; store_id: string | null;
+  customer_lat?: number | null; customer_lng?: number | null; maps_url?: string | null;
+  /** Legacy alias retained when reading older locally cached order records. */
+  customer_maps_url?: string | null;
+  customer_city?: string | null; customer_pin_code?: string | null; customer_locality?: string | null;
+  customer_landmark?: string | null;
   store_name?: string | null; store_address?: string | null; mrp_total: number;
   status: OrderStatus; language: OrderLanguage; notes: string | null;
   delivery_provider?: string | null; rider_name?: string | null; rider_phone?: string | null;
