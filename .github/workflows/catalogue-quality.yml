@@ -52,6 +52,12 @@ jobs:
       - name: Audit every catalogue image URL (HTTP and image MIME)
         run: node scripts/audit-product-image-urls.cjs
 
+      - name: Install Pillow for home image optimization
+        run: python -m pip install --disable-pip-version-check --quiet Pillow
+
+      - name: Generate compressed first-screen home images
+        run: python scripts/prepare-home-images.py
+
       - name: Install Chromium
         run: npx playwright install chromium
 
@@ -77,6 +83,10 @@ jobs:
         run: |
           test -f ./public/.nojekyll
           test -f ./out/.nojekyll
+          test -s ./out/home-products/hairdoc-oil.webp
+          test -s ./out/home-products/dentodoc-cream.webp
+          test -s ./out/home-products/jeeveda-rice-bran-oil-2l.webp
+          test -s ./out/home-products/jeeveda-rice-bran-oil-5l.webp
           test -f ./out/products/index.html
           test -f ./out/category/home-care/index.html
           test -f ./out/category/agriculture/index.html
