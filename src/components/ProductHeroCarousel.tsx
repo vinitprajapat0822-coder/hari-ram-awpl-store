@@ -116,7 +116,7 @@ export default function ProductHeroCarousel({ products }: Props) {
               </div>
               <div className="home-hero-carousel__copy">
                 <span className="home-hero-carousel__eyebrow">{t("homeFeaturedTag")}</span>
-                <h1 className="home-hero-carousel__title">{name}</h1>
+                {index === 0 ? <h1 className="home-hero-carousel__title">{name}</h1> : <h2 className="home-hero-carousel__title">{name}</h2>}
                 <p className="home-hero-carousel__info">{keyInfoFor(product, lang, t("homeProductInfo"))}</p>
                 <p className="home-hero-carousel__price">
                   <span>{t("mrp")}</span>
