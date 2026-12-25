@@ -4,10 +4,15 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - feat/android-apk-wrapper
+      - main
+    paths:
+      - capacitor.config.ts
+      - scripts/configure-capacitor-android.cjs
+      - package.json
+      - .github/workflows/build-apk.yml
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: android-apk-${{ github.ref }}
@@ -38,7 +43,6 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          # The action's default "tools" package was retired by Android SDK Manager.
           packages: platform-tools
 
       - name: Install project dependencies
@@ -92,13 +96,30 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Verify APK output
-        run: test -s android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Verify and rename release APK
+        run: |
+          source_apk=android/app/build/outputs/apk/debug/app-debug.apk
+          release_apk=android/app/build/outputs/apk/debug/hari-ram-awpl-store.apk
+          test -s "$source_apk"
+          cp "$source_apk" "$release_apk"
+          test -s "$release_apk"
+          file "$release_apk"
 
-      - name: Upload debug APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: hari-ram-awpl-store-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/hari-ram-awpl-store.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish permanent latest GitHub Release APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest Android APK
+          target_commitish: ${{ github.sha }}
+          files: android/app/build/outputs/apk/debug/hari-ram-awpl-store.apk
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          make_latest: true
