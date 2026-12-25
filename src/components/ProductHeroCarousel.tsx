@@ -94,6 +94,11 @@ export default function ProductHeroCarousel({ products }: Props) {
             <motion.article
               key={product.id}
               className="home-hero-carousel__slide"
+              animate={reduceMotion ? { opacity: 1, scale: 1 } : {
+                opacity: activeIndex === index ? 1 : 0.96,
+                scale: activeIndex === index ? 1 : 0.99,
+              }}
+              transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
               aria-roledescription="slide"
               aria-label={t("homeCarouselSlide") + " " + (index + 1) + " " + t("of") + " " + products.length}
             >
