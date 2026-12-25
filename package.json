@@ -1,6 +1,6 @@
 {
   "name": "hari-ram-awpl-store",
-  "version": "1.0.0",
+  "version": "1.10.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -12,6 +12,8 @@
     "audit:catalogue": "node scripts/audit-catalogue.cjs --write"
   },
   "dependencies": {
+    "@capacitor/core": "6.2.1",
+    "@capacitor/geolocation": "6.1.1",
     "@supabase/supabase-js": "^2.57.4",
     "@zakisheriff/liquid-glass": "0.3.20",
     "clsx": "^2.1.1",
@@ -21,7 +23,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwind-merge": "^2.4.0",
-    "zustand": "^4.5.4"
+    "zustand": "^4.5.4",
+    "@capacitor/app": "6.0.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

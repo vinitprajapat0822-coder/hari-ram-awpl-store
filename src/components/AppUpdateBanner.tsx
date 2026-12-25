@@ -1,0 +1,138 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Capacitor, type PluginListenerHandle } from "@capacitor/core";
+import { Download, RefreshCw, X } from "lucide-react";
+import { useLanguage } from "@/i18n/useLanguage";
+import { WEB_BUNDLE_VERSION } from "@/lib/app-version";
+
+type AppVersionDocument = {
+  latestWebVersion?: string;
+  minNativeApkVersion?: string;
+  apkDownloadUrl?: string;
+};
+
+const BASE_PATH = "/hari-ram-awpl-store";
+
+function compareVersions(left: string, right: string) {
+  const a = left.split(".").map((part) => Number.parseInt(part, 10) || 0);
+  const b = right.split(".").map((part) => Number.parseInt(part, 10) || 0);
+  const length = Math.max(a.length, b.length);
+  for (let index = 0; index < length; index += 1) {
+    const difference = (a[index] ?? 0) - (b[index] ?? 0);
+    if (difference !== 0) return difference;
+  }
+  return 0;
+}
+
+export default function AppUpdateBanner() {
+  const { t } = useLanguage();
+  const [webUpdate, setWebUpdate] = useState(false);
+  const [apkUpdateUrl, setApkUpdateUrl] = useState("");
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    let appStateListener: PluginListenerHandle | undefined;
+
+    const checkForUpdates = async () => {
+      try {
+        const response = await fetch(
+          `${BASE_PATH}/app-version.json?t=${Date.now()}`,
+          { cache: "no-store" },
+        );
+        if (!response.ok) return;
+        const versionData = await response.json() as AppVersionDocument;
+        if (!mounted) return;
+        const newestWebVersion = typeof versionData.latestWebVersion === "string" ? versionData.latestWebVersion : WEB_BUNDLE_VERSION;
+        setWebUpdate(compareVersions(newestWebVersion, WEB_BUNDLE_VERSION) > 0);
+
+        if (!Capacitor.isNativePlatform()) {
+          setApkUpdateUrl("");
+          return;
+        }
+
+        try {
+          const { App } = await import("@capacitor/app");
+          const appInfo = await App.getInfo();
+          if (!mounted) return;
+          const minimumApk = typeof versionData.minNativeApkVersion === "string" ? versionData.minNativeApkVersion : "";
+          const downloadUrl = typeof versionData.apkDownloadUrl === "string" ? versionData.apkDownloadUrl : "";
+          setApkUpdateUrl(
+            minimumApk && downloadUrl && compareVersions(minimumApk, appInfo.version) > 0
+              ? downloadUrl
+              : "",
+          );
+        } catch {
+          if (mounted) setApkUpdateUrl("");
+        }
+      } catch {
+        // Update discovery is intentionally non-blocking; checkout remains usable offline.
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") void checkForUpdates();
+    };
+
+    void checkForUpdates();
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    if (Capacitor.isNativePlatform()) {
+      void import("@capacitor/app")
+        .then(({ App }) => App.addListener("appStateChange", ({ isActive }) => {
+          if (isActive) void checkForUpdates();
+        }))
+        .then((listener) => {
+          if (mounted) appStateListener = listener;
+          else void listener.remove();
+        })
+        .catch(() => {
+          // Native app-state notifications are optional; visibilitychange remains a fallback.
+        });
+    }
+
+    return () => {
+      mounted = false;
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      if (appStateListener) void appStateListener.remove();
+    };
+  }, []);
+
+  const refreshWebsite = () => {
+    const nextUrl = new URL(window.location.href);
+    nextUrl.searchParams.set("_refresh", String(Date.now()));
+    window.location.replace(nextUrl.toString());
+  };
+
+  if (dismissed || (!webUpdate && !apkUpdateUrl)) return null;
+
+  return (
+    <div className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+5.25rem)] z-[64] px-3">
+      <section
+        data-testid="app-update-banner"
+        aria-live="polite"
+        className="morphe-glass mx-auto flex max-w-xl items-start gap-3 rounded-2xl border border-white/15 bg-slate-950/80 p-3 text-white shadow-[0_12px_36px_rgba(0,0,0,.35)] backdrop-blur-2xl"
+        style={{ pointerEvents: "auto" }}
+      >
+        <div className="min-w-0 flex-1 space-y-2">
+          {webUpdate && (
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span className="flex min-w-0 flex-1 items-center gap-2"><RefreshCw size={14} className="shrink-0 text-teal-100" aria-hidden="true" />{t("appWebUpdateAvailable")}</span>
+              <button type="button" onClick={refreshWebsite} className="min-h-9 rounded-xl border border-teal-100/25 bg-teal-100/10 px-3 text-xs font-extrabold text-teal-50 transition-colors hover:bg-teal-100/20">{t("appRefreshNow")}</button>
+            </div>
+          )}
+          {apkUpdateUrl && (
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span className="flex min-w-0 flex-1 items-center gap-2"><Download size={14} className="shrink-0 text-cyan-100" aria-hidden="true" />{t("appApkUpdateAvailable")}</span>
+              <a href={apkUpdateUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center rounded-xl border border-cyan-100/25 bg-cyan-100/10 px-3 text-xs font-extrabold text-cyan-50 transition-colors hover:bg-cyan-100/20">{t("appDownloadApk")}</a>
+            </div>
+          )}
+        </div>
+        <button type="button" aria-label={t("appDismissUpdate")} title={t("appDismissUpdate")} onClick={() => setDismissed(true)} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white/70 transition-colors hover:bg-white/10 hover:text-white">
+          <X size={16} aria-hidden="true" />
+        </button>
+      </section>
+    </div>
+  );
+}

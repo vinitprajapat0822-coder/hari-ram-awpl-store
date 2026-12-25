@@ -85,8 +85,15 @@ test("Non-Sikar address cannot place AWPL COD but can open All India ENQ", async
 
   await expect(page.getByTestId("cart-sikar-pilot-notice")).toContainText("AWPL COD orders are currently limited to Sikar, Rajasthan");
   const orderButton = page.getByTestId("send-order-whatsapp");
-  await expect(orderButton).toBeDisabled();
-  expect(await capturedMessages(page)).toHaveLength(0);
+  await expect(orderButton).toBeEnabled();
+  await expect(orderButton).toContainText("Send ENQ- Enquiry");
+  await orderButton.click();
+  const enquiryStatus = page.getByTestId("checkout-enquiry-status");
+  await expect(enquiryStatus).toContainText("ENQ-");
+  const enquiryMessages = await capturedMessages(page);
+  expect(enquiryMessages).toHaveLength(1);
+  expect(enquiryMessages[0]).toContain("ENQ-");
+  expect(enquiryMessages[0]).toContain("outside the current Sikar COD pilot");
 
   await page.goto(APP + "/product/" + PRODUCT_ID + "/");
   await page.getByTestId("open-product-enquiry").click();

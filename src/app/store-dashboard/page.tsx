@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Bike, CheckCircle2, Clock3, MessageCircle, PackageCheck, Truck, XCircle } from "lucide-react";
+import { ArrowLeft, Bike, CheckCircle2, Clock3, MapPin, MessageCircle, PackageCheck, Truck, XCircle } from "lucide-react";
 import GlassCard from "@/components/GlassCard";
 import { useLanguage } from "@/i18n/useLanguage";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
@@ -401,8 +401,13 @@ export default function StoreDashboardPage() {
           </div>
           <div className="mt-4 grid min-w-0 gap-3 rounded-xl border border-white/[0.08] bg-white/[0.035] p-3 sm:grid-cols-2">
             <div className="min-w-0"><p className="text-[10px] text-white/55">{t("orderCustomer")}</p><p className="mt-1 break-words text-sm font-semibold text-white">{order.customer_name}</p><p className="break-all text-xs text-white/75">{order.customer_phone}</p></div>
-            <div className="min-w-0"><p className="text-[10px] text-white/55">{t("deliveryAddress")}</p><p className="mt-1 break-words text-xs leading-5 text-white/85">{order.delivery_address}</p></div>
+            <div className="min-w-0"><p className="text-[10px] text-white/55">{t("deliveryAddress")}</p><p className="mt-1 break-words text-xs leading-5 text-white/85">{order.delivery_address}</p>{order.customer_landmark && <p className="mt-1 break-words text-[11px] text-white/70">{t("addressLandmarkLine")}: {order.customer_landmark}</p>}</div>
           </div>
+          {order.order_code.startsWith("AWPL-") && typeof order.customer_lat === "number" && Number.isFinite(order.customer_lat) && typeof order.customer_lng === "number" && Number.isFinite(order.customer_lng) && order.customer_lat >= -90 && order.customer_lat <= 90 && order.customer_lng >= -180 && order.customer_lng <= 180 && (
+            <a data-testid="order-open-map" href={`https://www.google.com/maps?q=${order.customer_lat},${order.customer_lng}`} target="_blank" rel="noopener noreferrer" className="focus-visible:amber mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-teal-100/20 bg-teal-100/[0.07] px-4 text-xs font-extrabold text-teal-50 transition-colors hover:bg-teal-100/[0.12]">
+              <MapPin size={15} aria-hidden="true" />{t("openPinInMaps")}
+            </a>
+          )}
           <div className="mt-3 space-y-2">{(order.order_items ?? []).map((item, index) => <div key={item.id ?? item.product_id + index} className="flex min-w-0 justify-between gap-3 text-xs text-white/80"><span className="min-w-0 break-words">{item.product_name} · {item.pack_size} × {item.qty}</span><span className="shrink-0">{new Intl.NumberFormat(lang === "hi" ? "hi-IN" : "en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(item.unit_mrp * item.qty)}</span></div>)}</div>
           <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3"><span className="text-xs text-white/70">{t("totalMrp")}</span><strong className="text-base text-teal-100">{new Intl.NumberFormat(lang === "hi" ? "hi-IN" : "en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(order.mrp_total)}</strong></div>
           <div data-testid="dashboard-cod-payment-method" className="mt-3 rounded-xl border border-teal-100/15 bg-teal-100/[0.05] p-3">

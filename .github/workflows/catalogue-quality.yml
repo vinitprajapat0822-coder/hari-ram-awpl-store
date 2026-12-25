@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "catalogue/**"
+      - "feat/phase-10-gps-geocoding-3d-cart"
       - "main"
   pull_request:
     branches:

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Capacitor } from "@capacitor/core";
+import { Geolocation } from "@capacitor/geolocation";
 import { MapPin, LocateFixed, LoaderCircle, X } from "lucide-react";
 import { useLanguage } from "@/i18n/useLanguage";
 import { useLocation } from "@/providers/LocationProvider";
@@ -10,6 +12,68 @@ import type { StoreLocation } from "@/types/store";
 function getCityReference(city: string) {
   const key = city.trim().toLocaleLowerCase();
   return cityReferencePoints[key] ?? null;
+}
+
+type Coordinates = { latitude: number; longitude: number };
+
+async function getCurrentCoordinates(): Promise<Coordinates> {
+  if (Capacitor.isNativePlatform()) {
+    const position = await Geolocation.getCurrentPosition({
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0,
+    });
+    return { latitude: position.coords.latitude, longitude: position.coords.longitude };
+  }
+
+  if (!("geolocation" in navigator)) throw new Error("GEOLOCATION_UNSUPPORTED");
+  return new Promise((resolve, reject) => {
+    navigator.geolocation.getCurrentPosition(
+      (position) => resolve({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+      }),
+      reject,
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
+    );
+  });
+}
+
+type ReverseGeocodeResult = { city: string; state: string; pincode: string; locality: string };
+
+async function reverseGeocode(latitude: number, longitude: number): Promise<ReverseGeocodeResult> {
+  const params = new URLSearchParams({
+    latitude: String(latitude),
+    longitude: String(longitude),
+    localityLanguage: "en",
+  });
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(
+      "https://api.bigdatacloud.net/data/reverse-geocode-client?" + params.toString(),
+      { signal: controller.signal, cache: "no-store" },
+    );
+    if (!response.ok) throw new Error("REVERSE_GEOCODE_FAILED");
+    const data: unknown = await response.json();
+    if (!data || typeof data !== "object") throw new Error("REVERSE_GEOCODE_INVALID");
+    const result = data as Record<string, unknown>;
+    const safeText = (value: unknown, maxLength = 100) =>
+      typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+    const rawPostcode = safeText(result.postcode, 20);
+    const pincode = rawPostcode.match(/(?:^|\D)(\d{6})(?:\D|$)/)?.[1] ?? "";
+    const locality = safeText(result.locality, 120)
+      || safeText(result.localityName, 120)
+      || safeText(result.city, 120);
+    return {
+      city: safeText(result.city, 100),
+      state: safeText(result.principalSubdivision, 100),
+      pincode,
+      locality,
+    };
+  } finally {
+    window.clearTimeout(timeout);
+  }
 }
 
 export default function LocationPicker() {
@@ -27,35 +91,60 @@ export default function LocationPicker() {
     setMessageIsError(isError);
   };
 
-  const captureCurrentLocation = () => {
+  const captureCurrentLocation = async () => {
     setMessage("");
-    if (!("geolocation" in navigator)) {
-      setStatus("geolocationUnsupported", true);
-      return;
-    }
     setBusy(true);
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const next: StoreLocation = {
-          city: "",
-          state: "",
-          pincode: "",
-          address: "",
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
-          source: "gps",
-          coordinateAccuracy: "gps",
+    try {
+      const coordinates = await getCurrentCoordinates();
+      const fallback = {
+        city: city.trim() || location?.city || "",
+        state: location?.state ?? "",
+        pincode: pincode.trim() || location?.pincode || "",
+        address: address.trim() || location?.address || "",
+      };
+
+      let resolved = fallback;
+      let geocoded = false;
+      try {
+        const result = await reverseGeocode(coordinates.latitude, coordinates.longitude);
+        resolved = {
+          city: result.city || fallback.city,
+          state: result.state || fallback.state,
+          pincode: result.pincode || fallback.pincode,
+          address: result.locality || fallback.address,
         };
-        saveLocation(next);
-        setBusy(false);
-        setStatus("currentLocationSaved");
-      },
-      (error) => {
-        setBusy(false);
-        setStatus(error.code === error.PERMISSION_DENIED ? "locationPermissionDenied" : "locationUnavailable", true);
-      },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 },
-    );
+        geocoded = Boolean(result.city || result.pincode || result.locality);
+      } catch {
+        // Keep the user's manual Sikar / 332xxx values when geocoding times out or fails.
+      }
+
+      const next: StoreLocation = {
+        ...resolved,
+        lat: coordinates.latitude,
+        lng: coordinates.longitude,
+        source: "gps",
+        coordinateAccuracy: "gps",
+      };
+      saveLocation(next);
+      setCity(next.city);
+      setPincode(next.pincode);
+      setAddress(next.address);
+      setStatus(geocoded ? "reverseGeocodeSuccess" : "reverseGeocodeFallback", !geocoded);
+    } catch (error) {
+      const errorCode = error && typeof error === "object" && "code" in error
+        ? (error as { code?: number }).code
+        : undefined;
+      const errorMessage = error instanceof Error ? error.message : "";
+      if (errorMessage === "GEOLOCATION_UNSUPPORTED") {
+        setStatus("geolocationUnsupported", true);
+      } else if (errorCode === 1 || /permission/i.test(errorMessage)) {
+        setStatus("locationPermissionDenied", true);
+      } else {
+        setStatus("locationUnavailable", true);
+      }
+    } finally {
+      setBusy(false);
+    }
   };
 
   const saveManualLocation = (event: FormEvent<HTMLFormElement>) => {
@@ -82,9 +171,7 @@ export default function LocationPicker() {
     setStatus(reference ? "manualLocationSaved" : "manualLocationSavedNoCoordinates");
   };
 
-  const locationSummary = location?.source === "gps"
-    ? t("currentLocationLabel")
-    : [location?.city, location?.pincode].filter(Boolean).join(" · ");
+  const locationSummary = [location?.city, location?.pincode, location?.address].filter(Boolean).join(" · ") || (location?.source === "gps" ? t("currentLocationLabel") : "");
 
   return (
     <section className="rounded-2xl border border-white/10 bg-white/[0.035] p-4 sm:p-5" data-testid="location-picker">
@@ -94,6 +181,7 @@ export default function LocationPicker() {
           <div className="min-w-0">
             <h2 className="text-sm font-extrabold text-white">{t("locationSectionTitle")}</h2>
             <p className="mt-1 text-xs leading-5 text-white/65">{t("locationIntro")}</p>
+            <p className="mt-1 text-[10px] leading-4 text-white/50">{t("reverseGeocodePrivacy")}</p>
           </div>
         </div>
         {location && (
@@ -121,10 +209,11 @@ export default function LocationPicker() {
             type="button"
             onClick={captureCurrentLocation}
             disabled={busy}
+            data-testid="use-current-location"
             className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-teal-100/25 bg-teal-100/[0.07] px-4 py-2.5 text-xs font-bold text-teal-50 transition-colors hover:bg-teal-100/[0.12] disabled:cursor-wait disabled:opacity-60"
           >
             {busy ? <LoaderCircle size={15} className="animate-spin" aria-hidden="true" /> : <LocateFixed size={15} aria-hidden="true" />}
-            {busy ? t("gettingLocation") : t("useCurrentLocation")}
+            {busy ? t("gpsGeocodingLoading") : t("useCurrentLocation")}
           </button>
 
           <div className="my-4 flex items-center gap-3 text-[10px] uppercase tracking-wider text-white/35">
