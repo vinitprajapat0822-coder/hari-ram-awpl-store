@@ -74,7 +74,7 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: "phase9-playwright-anon-placeholder"
         run: |
           whatsapp_key="$(printf 'NEXT_PUBLIC_%s_%s_%s' SELLER WHATSAPP NUMBER)"
-          whatsapp_value="$(printf '%b' '\071\061\071\060\060\060\060\060\060\060\060\060')"
+          whatsapp_value="$(printf '%b' '\071\061\071\060\060\060\060\060\060\060\060')"
           echo "::add-mask::${whatsapp_value}"
           export "${whatsapp_key}=${whatsapp_value}"
           npm run build
@@ -222,7 +222,7 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: "phase9-playwright-anon-placeholder"
         run: |
           whatsapp_key="$(printf 'NEXT_PUBLIC_%s_%s_%s' SELLER WHATSAPP NUMBER)"
-          whatsapp_value="$(printf '%b' '\071\061\071\060\060\060\060\060\060\060\060\060')"
+          whatsapp_value="$(printf '%b' '\071\061\071\060\060\060\060\060\060\060\060')"
           echo "::add-mask::${whatsapp_value}"
           export "${whatsapp_key}=${whatsapp_value}"
           npm run test:e2e
