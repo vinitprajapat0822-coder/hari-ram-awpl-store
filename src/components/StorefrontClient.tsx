@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { KeyboardEvent } from "react";
-import { Search, X, ArrowRight } from "lucide-react";
+import { Search, X, ArrowRight, Heart } from "lucide-react";
 import type { Product } from "@/data/products";
 import CategorySurfer from "@/components/CategorySurfer";
 import ProductHeroCarousel from "@/components/ProductHeroCarousel";
@@ -13,6 +13,8 @@ import HomeAddButton from "@/components/HomeAddButton";
 import { useLanguage } from "@/i18n/useLanguage";
 import { rankProducts } from "@/lib/product-search";
 import { formatPrice } from "@/lib/utils";
+import { useStore } from "@/store/useStore";
+import { useAuthGate } from "@/components/auth/AuthGateProvider";
 
 type Props = {
   initialProducts: Product[];
@@ -26,13 +28,20 @@ type Props = {
   featuredCategories?: string[];
 };
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 24;
 type SortMode = "recommended" | "name-asc" | "price-asc" | "price-desc";
 
-function HomeProductTile({ product }: { product: Product }) {
+function HomeProductTile({ product, imagePriority = false }: { product: Product; imagePriority?: boolean }) {
   const { lang, t } = useLanguage();
+  const isSaved = useStore((state) => state.wishlistIds.includes(product.id));
+  const { user, authReady, openAuthGate } = useAuthGate();
   const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
   const canShowMrp = product.status === "VERIFIED" && Number.isFinite(product.mrp) && product.mrp > 0;
+  const toggleWishlist = () => {
+    if (!authReady) return;
+    if (!user) { openAuthGate("protected"); return; }
+    useStore.getState().toggleWishlist(product.id);
+  };
 
   return (
     <article role="group" aria-label={t("productLabel") + " " + name} className="home-product-tile">
@@ -43,7 +52,9 @@ function HomeProductTile({ product }: { product: Product }) {
               src={product.image}
               alt={name}
               fill
-              loading="lazy"
+              priority={imagePriority}
+              loading={imagePriority ? "eager" : "lazy"}
+              fetchPriority={imagePriority ? "high" : "auto"}
               unoptimized
               sizes="(max-width: 640px) 50vw, 25vw"
               className="object-contain p-2.5"
@@ -51,6 +62,17 @@ function HomeProductTile({ product }: { product: Product }) {
           ) : (
             <span className="px-2 text-center text-[10px] text-white/50">{t("imageUnavailable")}</span>
           )}
+          <button
+            type="button"
+            onClick={toggleWishlist}
+            disabled={!authReady}
+            aria-pressed={isSaved}
+            aria-label={(isSaved ? t("removeFromWishlist") : t("addToWishlist")) + " — " + name}
+            title={isSaved ? t("removeFromWishlist") : t("addToWishlist")}
+            className="home-product-tile__wishlist"
+          >
+            <Heart size={15} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
+          </button>
         </div>
         <h2 className="home-product-tile__name">{name}</h2>
       </Link>
@@ -281,7 +303,7 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
           ) : (
             <>
               <div className="home-product-grid" data-testid="product-grid" aria-busy={catalogueLoading}>
-                {visibleProducts.map((product) => <HomeProductTile key={product.id} product={product} />)}
+                {visibleProducts.map((product, index) => <HomeProductTile key={product.id} product={product} imagePriority={index < 2} />)}
               </div>
               {catalogueLoading && <ProductGridSkeleton />}
               {hasMore && (
