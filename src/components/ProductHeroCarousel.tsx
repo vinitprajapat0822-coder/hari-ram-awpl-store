@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { m, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/i18n/useLanguage";
 import { formatPrice } from "@/lib/utils";
 import type { Product } from "@/data/products";
@@ -23,7 +22,6 @@ export default function ProductHeroCarousel({ products }: Props) {
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const reduceMotion = useReducedMotion();
   const { lang, t } = useLanguage();
 
   useEffect(() => () => {
@@ -36,13 +34,13 @@ export default function ProductHeroCarousel({ products }: Props) {
     const safeIndex = Math.max(0, Math.min(index, products.length - 1));
     track.scrollTo({
       left: safeIndex * track.clientWidth,
-      behavior: reduceMotion ? "auto" : "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
     setActiveIndex(safeIndex);
   };
 
   useEffect(() => {
-    if (reduceMotion || paused || products.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || paused || products.length < 2) return;
     const timer = window.setInterval(() => {
       const track = trackRef.current;
       if (!track) return;
@@ -93,14 +91,9 @@ export default function ProductHeroCarousel({ products }: Props) {
           const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
           const imageSource = getHomeProductImage(product.image);
           return (
-            <m.article
+            <article
               key={product.id}
-              className="home-hero-carousel__slide"
-              animate={reduceMotion ? { opacity: 1, scale: 1 } : {
-                opacity: activeIndex === index ? 1 : 0.96,
-                scale: activeIndex === index ? 1 : 0.99,
-              }}
-              transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
+              className={"home-hero-carousel__slide" + (activeIndex === index ? " is-active" : "")}
               aria-roledescription="slide"
               aria-label={t("homeCarouselSlide") + " " + (index + 1) + " " + t("of") + " " + products.length}
             >
@@ -136,17 +129,16 @@ export default function ProductHeroCarousel({ products }: Props) {
                   </Link>
                 </div>
               </div>
-            </m.article>
+            </article>
           );
         })}
       </div>
       {products.length > 1 && (
         <div className="home-hero-carousel__dots" role="group" aria-label={t("homeCarouselLabel")}>
           {products.map((product, index) => (
-            <m.button
+            <button
               key={product.id}
               type="button"
-              whileTap={{ scale: 0.9 }}
               aria-label={t("homeCarouselSlide") + " " + (index + 1)}
               aria-current={activeIndex === index ? "true" : undefined}
               className={activeIndex === index ? "is-active" : ""}
