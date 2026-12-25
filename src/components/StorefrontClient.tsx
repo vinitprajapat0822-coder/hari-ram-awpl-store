@@ -15,6 +15,7 @@ import { rankProducts } from "@/lib/product-search";
 import { formatPrice } from "@/lib/utils";
 import { useStore } from "@/store/useStore";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
+import { getHomeProductImage } from "@/lib/home-product-images";
 
 type Props = {
   initialProducts: Product[];
@@ -39,6 +40,7 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
   const { user, authReady, openAuthGate } = useAuthGate();
   const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
   const canShowMrp = product.status === "VERIFIED" && Number.isFinite(product.mrp) && product.mrp > 0;
+  const imageSource = getHomeProductImage(product.image);
 
   useEffect(() => {
     if (imageInView || !product.image || product.imageStatus !== "VERIFIED") return;
@@ -64,9 +66,9 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
     <article role="group" aria-label={t("productLabel") + " " + name} className="home-product-tile relative">
       <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="home-product-tile__link product-card__details">
         <div ref={imageContainerRef} className="home-product-tile__image">
-          {product.image && product.imageStatus === "VERIFIED" && imageInView ? (
+          {imageSource && product.imageStatus === "VERIFIED" && imageInView ? (
             <Image
-              src={product.image}
+              src={imageSource}
               alt={name}
               fill
               priority={imagePriority}
@@ -77,7 +79,7 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
               className="object-contain p-2.5"
             />
           ) : (
-            <span className="home-product-tile__image-placeholder px-2 text-center text-[10px] text-white/50" aria-hidden="true">{product.image ? "" : t("imageUnavailable")}</span>
+            <span className="home-product-tile__image-placeholder px-2 text-center text-[10px] text-white/50" aria-hidden="true">{imageSource ? "" : t("imageUnavailable")}</span>
           )}
         </div>
         <h2 className="home-product-tile__name">{name}</h2>
