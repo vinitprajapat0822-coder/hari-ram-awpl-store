@@ -1809,3 +1809,8 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
 .home-product-tile__wishlist { position:absolute; z-index:3; top:7px; right:7px; display:grid; width:34px; height:34px; place-items:center; border:1px solid rgba(235,248,248,.2); border-radius:999px; color:rgba(249,240,255,.92); background:rgba(3,13,22,.8); box-shadow:0 3px 12px rgba(0,0,0,.3); backdrop-filter:blur(10px); }
 .home-product-tile__wishlist[aria-pressed="true"] { color:#f7b6e7; border-color:rgba(247,182,231,.44); }
 .home-catalogue__notice { color:#9bb9bd; }
+
+/* Keep off-screen product placeholders cheap until their image enters the viewport. */
+.home-product-tile__image-placeholder { display:block; width:100%; height:100%; border-radius:inherit; background:linear-gradient(105deg,rgba(255,255,255,.025),rgba(178,245,237,.08),rgba(255,255,255,.025)); }
+.home-hero-carousel__image-placeholder { display:block; width:100%; height:100%; background:linear-gradient(105deg,rgba(255,255,255,.025),rgba(178,245,237,.08),rgba(255,255,255,.025)); }
+@media (max-width: 767px) { body { background-attachment: scroll; } }
