@@ -147,6 +147,41 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
       (element) => Math.round(element.getBoundingClientRect().top)
     );
     const readScrollY = () => page.evaluate(() => Math.round(window.scrollY));
+    const waitForLanguageAnchor = async (language: "hi" | "en") => {
+      let latest: Record<string, number | string | null> | null = null;
+      try {
+        await expect.poll(async () => {
+          latest = await page.evaluate(() => {
+            const anchor = document.querySelector<HTMLElement>("[data-language-scroll-anchor='true']");
+            const root = document.documentElement;
+            const scroller = document.scrollingElement ?? root;
+            return {
+              anchorTop: Math.round(anchor?.getBoundingClientRect().top ?? 0),
+              scrollY: Math.round(window.scrollY),
+              scrollTop: Math.round(scroller.scrollTop),
+              targetTop: startPosition.anchorTop,
+              delta: Math.round((anchor?.getBoundingClientRect().top ?? 0) - startPosition.anchorTop),
+              documentHeight: root.scrollHeight,
+              bodyHeight: document.body.scrollHeight,
+              rootMinHeight: root.style.minHeight,
+              bodyMinHeight: document.body.style.minHeight,
+              rootOverflowAnchor: root.style.overflowAnchor,
+              bodyOverflowAnchor: document.body.style.overflowAnchor,
+              scrollBehavior: root.style.scrollBehavior,
+            };
+          });
+          return Math.abs(Number(latest.delta ?? 0));
+        }, { timeout: 5000 }).toBeLessThanOrEqual(32);
+      } catch (error) {
+        console.log("LANGUAGE_SCROLL_DIAGNOSTIC=" + JSON.stringify({
+          route,
+          language,
+          startPosition,
+          latest,
+        }));
+        throw error;
+      }
+    };
     const documentTimeOrigin = await page.evaluate(() => performance.timeOrigin);
 
     // Programmatic activation avoids Playwright auto-scrolling the off-screen
@@ -181,12 +216,7 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
       });
       console.log("APPARELS_VISIBLE_TEXT_NODES=" + JSON.stringify(leakNodes));
     }
-    if (startPosition.scrollable) {
-      await expect.poll(
-        async () => Math.abs(await readAnchorTop() - startPosition.anchorTop),
-        { timeout: 5000 }
-      ).toBeLessThanOrEqual(32);
-    }
+    if (startPosition.scrollable) await waitForLanguageAnchor("hi");
     await page.waitForTimeout(80);
     const hiBody = await page.locator("body").innerText();
     const afterHindiAnchorTop = startPosition.scrollable ? await readAnchorTop() : 0;
@@ -201,12 +231,7 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
       await document.fonts.ready;
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     });
-    if (startPosition.scrollable) {
-      await expect.poll(
-        async () => Math.abs(await readAnchorTop() - startPosition.anchorTop),
-        { timeout: 5000 }
-      ).toBeLessThanOrEqual(32);
-    }
+    if (startPosition.scrollable) await waitForLanguageAnchor("en");
     await page.waitForTimeout(80);
     const afterEnglishAnchorTop = startPosition.scrollable ? await readAnchorTop() : 0;
     const afterEnglishScrollY = await readScrollY();
