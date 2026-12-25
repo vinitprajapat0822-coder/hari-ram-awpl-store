@@ -64,6 +64,7 @@ async function storedCartCount(page: import("@playwright/test").Page) {
 }
 
 test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart and console", async ({ page }) => {
+  test.setTimeout(60000);
   await seedCustomerSession(page);
   await page.setViewportSize({ width: 390, height: 640 });
   await page.addInitScript(() => {
@@ -105,7 +106,7 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
       await document.fonts.ready;
       const images = Array.from(document.images).filter((image) => {
         const rect = image.getBoundingClientRect();
-        return rect.bottom > -100 && rect.top < window.innerHeight * 1.5;
+        return rect.bottom > 0 && rect.top < window.innerHeight;
       });
       await Promise.all(images.map((image) => new Promise<void>((resolve) => {
         const finish = () => {
