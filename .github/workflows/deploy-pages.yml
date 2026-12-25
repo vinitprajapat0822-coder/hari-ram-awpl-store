@@ -186,7 +186,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for run_id in 51717529719 51713342450 51710932410; do
+          for run_id in 51717529719 51713342450 51710932410 51738897347; do
             response_file="$(mktemp)"
             http_status="$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' \
               --request DELETE \
