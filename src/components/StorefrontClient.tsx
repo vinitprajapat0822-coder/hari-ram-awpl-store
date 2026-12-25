@@ -23,6 +23,7 @@ type Props = {
 };
 
 const PAGE_SIZE = 12;
+type SortMode = "recommended" | "name-asc" | "price-asc" | "price-desc";
 
 function HomeProductTile({ product }: { product: Product }) {
   const { lang, t } = useLanguage();
@@ -30,8 +31,8 @@ function HomeProductTile({ product }: { product: Product }) {
   const canShowMrp = product.status === "VERIFIED" && Number.isFinite(product.mrp) && product.mrp > 0;
 
   return (
-    <article className="home-product-tile">
-      <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="home-product-tile__link">
+    <article role="group" aria-label={t("productLabel") + " " + name} className="home-product-tile">
+      <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="home-product-tile__link product-card__details">
         <div className="home-product-tile__image">
           {product.image ? (
             <Image
@@ -85,6 +86,7 @@ export default function StorefrontClient({ initialProducts, heroProducts, produc
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(0);
   const [page, setPage] = useState(1);
+  const [sortMode, setSortMode] = useState<SortMode>("recommended");
   const router = useRouter();
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
 
@@ -122,10 +124,23 @@ export default function StorefrontClient({ initialProducts, heroProducts, produc
     return rankProducts(list, search).slice(0, 5);
   }, [catalogue, activeCategory, search]);
 
-  const visibleProducts = filtered.slice(0, page * PAGE_SIZE);
+  const sortedProducts = useMemo(() => {
+    if (sortMode === "recommended") return filtered;
+    const collator = new Intl.Collator(lang === "hi" ? "hi-IN" : "en-IN", { sensitivity: "base", numeric: true });
+    return [...filtered].sort((left, right) => {
+      if (sortMode === "name-asc") return collator.compare(
+        lang === "hi" ? left.nameHi || left.name : left.name,
+        lang === "hi" ? right.nameHi || right.name : right.name
+      );
+      if (sortMode === "price-asc") return left.mrp - right.mrp || collator.compare(left.name, right.name);
+      return right.mrp - left.mrp || collator.compare(left.name, right.name);
+    });
+  }, [filtered, lang, sortMode]);
+
+  const visibleProducts = sortedProducts.slice(0, page * PAGE_SIZE);
   const categoryPending = !search.trim() && ["Wellness", "Wellroot", "Agriculture", "Veterinary"].includes(activeCategory);
   const resultCount = catalogueReady || search.trim() || activeCategory !== "All" ? filtered.length : productCount;
-  const hasMore = visibleProducts.length < filtered.length || (!catalogueReady && !search.trim() && activeCategory === "All");
+  const hasMore = visibleProducts.length < sortedProducts.length || (!catalogueReady && !search.trim() && activeCategory === "All");
 
   const clearFilters = () => {
     setSearch("");
@@ -203,7 +218,7 @@ export default function StorefrontClient({ initialProducts, heroProducts, produc
               aria-controls={suggestionsOpen && suggestionResults.length > 0 ? "home-search-suggestions" : undefined}
               aria-activedescendant={suggestionsOpen && suggestionResults[activeSuggestion] ? "home-search-option-" + activeSuggestion : undefined}
               placeholder={t("homeSearchPlaceholder")}
-              aria-label={t("homeSearchPlaceholder")}
+              aria-label={t("searchProducts")}
             />
             {search && (
               <button type="button" onClick={() => { setSearch(""); setDebouncedSearch(""); setSuggestionsOpen(false); }} aria-label={t("clearSearch")}>
@@ -235,6 +250,22 @@ export default function StorefrontClient({ initialProducts, heroProducts, produc
           <div className="home-catalogue__meta">
             <h2>{t("homeGridHeading")}</h2>
             <span aria-live="polite">{formatNumber(resultCount)} {t("resultCount")}</span>
+            <label htmlFor="catalogue-sort" className="sr-only">{t("sortProducts")}</label>
+            <select
+              id="catalogue-sort"
+              aria-label={t("sortProducts")}
+              value={sortMode}
+              onChange={(event) => {
+                setSortMode(event.target.value as SortMode);
+                setPage(1);
+                if (!catalogueReady) void ensureCatalogue().catch(() => undefined);
+              }}
+            >
+              <option value="recommended">{t("sortRecommended")}</option>
+              <option value="name-asc">{t("sortNameAsc")}</option>
+              <option value="price-asc">{t("sortPriceAsc")}</option>
+              <option value="price-desc">{t("sortPriceDesc")}</option>
+            </select>
           </div>
           {filtered.length === 0 ? (
             <div className="home-empty-state">
