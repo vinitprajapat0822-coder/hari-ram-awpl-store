@@ -40,10 +40,10 @@ test("saved language survives reload without hydration mismatch", async ({ page 
 test("WhatsApp enquiry language is independent and both disclaimers are included", async ({ page }) => {
   await seedCustomerSession(page);
   await page.addInitScript(() => {
-    const exposedWindow = window as Window & { __openedMessageUrl?: string | null };
-    exposedWindow.__openedMessageUrl = null;
+    const exposedWindow = window as Window & { __openedWhatsApp?: string[] };
+    exposedWindow.__openedWhatsApp = [];
     window.open = ((url?: string | URL) => {
-      exposedWindow.__openedMessageUrl = String(url ?? "");
+      exposedWindow.__openedWhatsApp?.push(String(url ?? ""));
       return null;
     }) as typeof window.open;
   });
@@ -60,18 +60,24 @@ test("WhatsApp enquiry language is independent and both disclaimers are included
   await whatsappLanguage.getByRole("button", { name: "Hindi", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.getByTestId("send-order-whatsapp").click();
-  await expect.poll(() => page.evaluate(() => ((window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl ?? "").startsWith("https://wa.me/"))).toBe(true);
+  await expect(page).toHaveURL(/orders\/\?code=AWPL-[A-Z0-9]{6}/);
+  await expect.poll(() => page.evaluate(() =>
+    ((window as Window & { __openedWhatsApp?: string[] }).__openedWhatsApp ?? []).some((url) => url.startsWith("https://wa.me/"))
+  )).toBe(true);
   const hindiMessage = await page.evaluate(() => {
-    const raw = (window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl;
+    const raw = ((window as Window & { __openedWhatsApp?: string[] }).__openedWhatsApp ?? []).find((url) => url.startsWith("https://wa.me/"));
     return raw ? new URL(raw).searchParams.get("text") : null;
   });
   expect(hindiMessage).toContain("नोट: यह केवल एक पूछताछ है, ऑर्डर की स्वीकृति नहीं।");
   await page.goto(APP + "/cart/");
   await whatsappLanguage.getByRole("button", { name: "English", exact: true }).click();
   await page.getByTestId("send-order-whatsapp").click();
-  await expect.poll(() => page.evaluate(() => ((window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl ?? "").startsWith("https://wa.me/"))).toBe(true);
+  await expect(page).toHaveURL(/orders\/\?code=AWPL-[A-Z0-9]{6}/);
+  await expect.poll(() => page.evaluate(() =>
+    ((window as Window & { __openedWhatsApp?: string[] }).__openedWhatsApp ?? []).some((url) => url.startsWith("https://wa.me/"))
+  )).toBe(true);
   const englishMessage = await page.evaluate(() => {
-    const raw = (window as Window & { __openedMessageUrl?: string | null }).__openedMessageUrl;
+    const raw = ((window as Window & { __openedWhatsApp?: string[] }).__openedWhatsApp ?? []).find((url) => url.startsWith("https://wa.me/"));
     return raw ? new URL(raw).searchParams.get("text") : null;
   });
   expect(englishMessage).toContain("Note: This is an enquiry only, not order acceptance.");

@@ -43,6 +43,10 @@ const basePath = "/hari-ram-awpl-store";
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://awpl-kycdocs.s3.ap-south-1.amazonaws.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://awpl-kycdocs.s3.ap-south-1.amazonaws.com" />
+      </head>
       <body className={`${inter.variable} ${devanagari.variable}`}>
         <svg
           aria-hidden="true"

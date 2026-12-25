@@ -4,14 +4,13 @@ import Link from "next/link";
 import { Menu, ShoppingCart } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { useLanguage } from "@/i18n/useLanguage";
+import { openAccountSidebar } from "@/components/nav/accountSidebarStore";
 
 export default function Navbar() {
   const cartCount = useStore((state) => state.getCartCount());
   const { lang, setLang, t } = useLanguage();
 
-  const openAccountDrawer = () => {
-    window.dispatchEvent(new Event("open-account-sidebar"));
-  };
+  const openAccountDrawer = () => openAccountSidebar();
 
   return (
     <header className="minimal-glass-header sticky top-0 z-[75] px-3 pt-3 sm:px-5">
@@ -35,7 +34,7 @@ export default function Navbar() {
         <div className="flex items-center justify-end gap-2">
           <div role="group" aria-label={t("language")} className="language-switcher minimal-glass-language">
             <button type="button" onClick={() => setLang("en")} aria-pressed={lang === "en"} aria-label={"EN, " + t("switchToEnglish")}>EN</button>
-            <button type="button" onClick={() => setLang("hi")} aria-pressed={lang === "hi"} aria-label={"HI, " + t("switchToHindi")}>हिंदी</button>
+            <button type="button" onClick={() => setLang("hi")} aria-pressed={lang === "hi"} aria-label={"हिंदी, " + t("switchToHindi")}>हिंदी</button>
           </div>
           <Link
             href="/cart/"

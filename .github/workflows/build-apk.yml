@@ -113,6 +113,14 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Verify embedded live-site configuration
+        run: |
+          apk=android/app/build/outputs/apk/debug/hari-ram-awpl-store.apk
+          test -s "$apk"
+          unzip -t "$apk"
+          unzip -p "$apk" assets/capacitor.config.json > /tmp/capacitor.config.json
+          node -e 'const c=require("/tmp/capacitor.config.json"); if(c.appId!=="com.hariram.awplstore" || c.server?.url!=="https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/") process.exit(1); console.log("APK embeds the expected live GitHub Pages URL and application ID.")'
+
       - name: Publish permanent latest GitHub Release APK
         uses: softprops/action-gh-release@v3
         with:
@@ -123,3 +131,21 @@ jobs:
           overwrite_files: true
           fail_on_unmatched_files: true
           make_latest: true
+
+      - name: Verify permanent latest release download and SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_apk=android/app/build/outputs/apk/debug/hari-ram-awpl-store.apk
+          downloaded_apk=/tmp/hari-ram-awpl-store-latest.apk
+          expected_sha256="$(sha256sum "$source_apk" | awk '{print $1}')"
+          expected_size="$(stat -c '%s' "$source_apk")"
+          http_status="$(curl --silent --show-error --location --retry 5 --retry-delay 2 --output "$downloaded_apk" --write-out '%{http_code}' 'https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk')"
+          echo "Permanent latest APK HTTP status: $http_status"
+          test "$http_status" = "200"
+          actual_size="$(stat -c '%s' "$downloaded_apk")"
+          actual_sha256="$(sha256sum "$downloaded_apk" | awk '{print $1}')"
+          test "$actual_size" = "$expected_size"
+          test "$actual_sha256" = "$expected_sha256"
+          unzip -t "$downloaded_apk"
+          echo "Permanent APK verified: size=$actual_size bytes SHA-256=$actual_sha256"

@@ -747,4 +747,13 @@ export const hi: { [K in keyof typeof en]: string } = {
   appApkUpdateAvailable: "नया APK उपलब्ध है —",
   appDownloadApk: "डाउनलोड करें",
   appDismissUpdate: "अपडेट सूचना बंद करें",
+  homeCarouselLabel: "चुनिंदा उत्पाद",
+  homeCarouselSlide: "स्लाइड",
+  homeFeaturedTag: "चुनिंदा उत्पाद",
+  homeProductInfo: "उत्पाद का विवरण लेबल पर पढ़ें।",
+  homeAdd: "जोड़ें",
+  homeView: "देखें",
+  homeSearchHint: "उत्पाद खोजें",
+  homeSearchPlaceholder: "नाम या पैक आकार से उत्पाद खोजें",
+  homeGridHeading: "उत्पाद देखें",
 };

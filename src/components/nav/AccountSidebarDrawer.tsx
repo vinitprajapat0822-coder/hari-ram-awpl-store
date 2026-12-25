@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ChevronRight, CircleUserRound, Heart, LogOut, Package, MessageSquareText, X } from "lucide-react";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { useLanguage } from "@/i18n/useLanguage";
+import { closeAccountSidebar, getAccountSidebarServerSnapshot, getAccountSidebarSnapshot, subscribeAccountSidebar } from "@/components/nav/accountSidebarStore";
 
 const SupportHelperBot = dynamic(() => import("@/components/support/SupportHelperBot"), {
   ssr: false,
@@ -13,26 +14,20 @@ const SupportHelperBot = dynamic(() => import("@/components/support/SupportHelpe
 });
 
 export default function AccountSidebarDrawer() {
-  const [open, setOpen] = useState(false);
+  const open = useSyncExternalStore(subscribeAccountSidebar, getAccountSidebarSnapshot, getAccountSidebarServerSnapshot);
   const { user, openAuthGate, signOut } = useAuthGate();
   const { t } = useLanguage();
   const hasDealerRole = typeof user?.app_metadata?.store_id === "string" && user.app_metadata.store_id.length > 0;
 
   useEffect(() => {
-    const listener = () => setOpen(true);
-    window.addEventListener("open-account-sidebar", listener);
-    return () => window.removeEventListener("open-account-sidebar", listener);
-  }, []);
-
-  useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") closeAccountSidebar(); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   const gated = (reason: "tracking" = "tracking") => {
-    setOpen(false);
+    closeAccountSidebar();
     if (!user) openAuthGate(reason);
   };
 
@@ -45,7 +40,7 @@ export default function AccountSidebarDrawer() {
             aria-label={t("close")}
             data-testid="account-drawer-backdrop"
             className="account-sidebar-backdrop fixed inset-0 z-[88] cursor-default bg-slate-950/65 backdrop-blur-[2px]"
-            onClick={() => setOpen(false)}
+            onClick={() => closeAccountSidebar()}
           />
           <aside
             data-testid="account-sidebar-drawer"
@@ -56,7 +51,7 @@ export default function AccountSidebarDrawer() {
           >
             <div className="flex items-center justify-between">
               <span className="text-sm font-black text-white">{t("accountTitle")}</span>
-              <button type="button" onClick={() => setOpen(false)} aria-label={t("close")} className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-white"><X size={17} /></button>
+              <button type="button" onClick={() => closeAccountSidebar()} aria-label={t("close")} className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-white"><X size={17} /></button>
             </div>
 
             <section data-testid="drawer-account-header" className="mt-5 rounded-[22px] border border-white/15 bg-white/[0.07] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.15)]">
@@ -67,7 +62,7 @@ export default function AccountSidebarDrawer() {
                   <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-cyan-100/75">{user ? (hasDealerRole ? t("dealerRole") : t("customerRole")) : t("accountSignIn")}</p>
                 </div>
               </div>
-              {!user && <button type="button" onClick={() => { setOpen(false); openAuthGate("protected"); }} className="mt-3 min-h-11 w-full rounded-xl border border-cyan-100/25 bg-cyan-100/10 px-3 text-xs font-extrabold text-cyan-50">{t("accountSignIn")}</button>}
+              {!user && <button type="button" onClick={() => { closeAccountSidebar(); openAuthGate("protected"); }} className="mt-3 min-h-11 w-full rounded-xl border border-cyan-100/25 bg-cyan-100/10 px-3 text-xs font-extrabold text-cyan-50">{t("accountSignIn")}</button>}
             </section>
 
             <nav aria-label={t("accountMenu")} className="mt-4 space-y-2">
@@ -80,14 +75,14 @@ export default function AccountSidebarDrawer() {
               <Link href="/orders/?tab=enquiries" data-testid="drawer-enquiries-link" onClick={() => gated()} className="flex min-h-12 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm font-semibold text-white/90">
                 <MessageSquareText size={17} className="text-violet-100" /> <span className="flex-1">{t("myEnquiriesLabel")}</span><ChevronRight size={15} />
               </Link>
-              {hasDealerRole && <Link href="/store-dashboard/" data-testid="drawer-dealer-dashboard-link" onClick={() => setOpen(false)} className="flex min-h-12 items-center gap-3 rounded-xl border border-cyan-100/20 bg-cyan-100/[0.07] px-3 text-sm font-semibold text-cyan-50"><Package size={17} /><span className="flex-1">{t("storeDashboard")}</span><ChevronRight size={15} /></Link>}
+              {hasDealerRole && <Link href="/store-dashboard/" data-testid="drawer-dealer-dashboard-link" onClick={() => closeAccountSidebar()} className="flex min-h-12 items-center gap-3 rounded-xl border border-cyan-100/20 bg-cyan-100/[0.07] px-3 text-sm font-semibold text-cyan-50"><Package size={17} /><span className="flex-1">{t("storeDashboard")}</span><ChevronRight size={15} /></Link>}
             </nav>
 
             <div className="mt-5 min-h-0 flex-1 overflow-y-auto">
               <SupportHelperBot />
             </div>
             {user && (
-              <button type="button" onClick={() => { setOpen(false); void signOut(); }} className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-rose-200/20 bg-rose-200/[0.06] text-xs font-extrabold text-rose-100">
+              <button type="button" onClick={() => { closeAccountSidebar(); void signOut(); }} className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-rose-200/20 bg-rose-200/[0.06] text-xs font-extrabold text-rose-100">
                 <LogOut size={16} /> {t("signOut")}
               </button>
             )}
