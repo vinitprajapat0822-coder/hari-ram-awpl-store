@@ -168,7 +168,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         // Keep observing for at least 12 frames, then stop once the anchor has
         // remained stable for eight frames. The longer cap covers late font and
         // translated-content layout shifts without delaying every language toggle.
-        if (frames < 240 && (frames < 12 || stableFrames < 8)) {
+        // Do not stop while AuthRouteGate is still showing its temporary
+        // unauthenticated placeholder. The session-ready render may replace
+        // the anchored main landmark after the text has already stabilized.
+        const authSettled = document.documentElement.dataset.authReady !== "false";
+        if (frames < 240 && (frames < 12 || stableFrames < 8 || !authSettled)) {
           requestAnimationFrame(keepAnchorStable);
           return;
         }
