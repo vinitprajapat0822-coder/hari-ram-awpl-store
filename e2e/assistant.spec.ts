@@ -10,7 +10,9 @@ async function openSupportHelper(page: import("@playwright/test").Page) {
   await openDrawer.click();
   const drawer = page.getByTestId("account-sidebar-drawer");
   await expect(drawer).toBeVisible();
-  return drawer.getByTestId("support-helper-bot");
+  const support = drawer.getByTestId("support-helper-bot");
+  await expect(support).toBeVisible();
+  return support;
 }
 
 test.describe("account drawer support helper", () => {
