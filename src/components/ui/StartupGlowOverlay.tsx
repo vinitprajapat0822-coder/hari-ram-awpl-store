@@ -1,15 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useLanguage } from "@/i18n/useLanguage";
 
 const SESSION_KEY = "hari-ram-startup-glow-seen-v1";
 
 export default function StartupGlowOverlay() {
   const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
   const { t } = useLanguage();
 
   useEffect(() => {
+    if (pathname === "/") { setVisible(false); return; }
     let frame = 0;
     let timer = 0;
     try {
@@ -26,7 +29,7 @@ export default function StartupGlowOverlay() {
       window.cancelAnimationFrame(frame);
       if (timer) window.clearTimeout(timer);
     };
-  }, []);
+  }, [pathname]);
 
   if (!visible) return null;
 
