@@ -1815,3 +1815,17 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
 .home-product-tile__image-placeholder { display:block; width:100%; height:100%; border-radius:inherit; background:linear-gradient(105deg,rgba(255,255,255,.025),rgba(178,245,237,.08),rgba(255,255,255,.025)); }
 .home-hero-carousel__image-placeholder { display:block; width:100%; height:100%; background:linear-gradient(105deg,rgba(255,255,255,.025),rgba(178,245,237,.08),rgba(255,255,255,.025)); }
 @media (max-width: 767px) { body { background-attachment: scroll; } }
+
+/* Lightweight CSS-only press feedback on the home storefront. */
+.home-add-button:active:not(:disabled),
+.home-hero-carousel__dots button:active { transform: scale(.96); }
+.home-add-button,
+.home-hero-carousel__dots button { transition: transform 120ms ease, background-color 120ms ease; }
+.home-hero-carousel__slide { transition: opacity 180ms ease; }
+.home-hero-carousel__slide:not(.is-active) { opacity: .97; }
+@media (prefers-reduced-motion: reduce) {
+  .home-add-button,
+  .home-hero-carousel__dots button,
+  .home-hero-carousel__slide { transition: none !important; }
+  .home-hero-carousel__track { scroll-behavior: auto !important; }
+}
