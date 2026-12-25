@@ -43,8 +43,11 @@ export default function ProductHeroCarousel({ products }: Props) {
   useEffect(() => {
     if (reduceMotion || paused || products.length < 2) return;
     const timer = window.setInterval(() => {
+      const track = trackRef.current;
+      if (!track) return;
       const next = (activeIndex + 1) % products.length;
-      scrollToSlide(next);
+      track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+      setActiveIndex(next);
     }, 4500);
     return () => window.clearInterval(timer);
   }, [activeIndex, paused, reduceMotion, products.length]);
@@ -66,8 +69,8 @@ export default function ProductHeroCarousel({ products }: Props) {
       className="home-hero-carousel"
       aria-label={t("homeCarouselLabel")}
       aria-roledescription="carousel"
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
       onTouchStart={pauseForTouch}
       onTouchEnd={resumeAfterTouch}
       onTouchCancel={resumeAfterTouch}
