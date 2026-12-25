@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Check, Plus } from "lucide-react";
 import type { Product } from "@/data/products";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
@@ -40,7 +40,7 @@ export default function HomeAddButton({ product, compact = false }: Props) {
     : (added ? t("addedToCart") : inCart ? t("addAnother") : t("addToCart")) + " — " + productName;
 
   return (
-    <motion.button
+    <m.button
       type="button"
       whileTap={canOrder && authReady ? { scale: 0.96 } : undefined}
       transition={{ duration: 0.12 }}
@@ -54,6 +54,6 @@ export default function HomeAddButton({ product, compact = false }: Props) {
     >
       {added ? <Check size={14} aria-hidden="true" /> : <Plus size={14} aria-hidden="true" />}
       <span>{canOrder ? t("homeAdd") : t("priceReviewRequired")}</span>
-    </motion.button>
+    </m.button>
   );
 }
