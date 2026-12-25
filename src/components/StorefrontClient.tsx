@@ -44,7 +44,7 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
   };
 
   return (
-    <article role="group" aria-label={t("productLabel") + " " + name} className="home-product-tile">
+    <article role="group" aria-label={t("productLabel") + " " + name} className="home-product-tile relative">
       <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="home-product-tile__link product-card__details">
         <div className="home-product-tile__image">
           {product.image && product.imageStatus === "VERIFIED" ? (
@@ -62,20 +62,20 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
           ) : (
             <span className="px-2 text-center text-[10px] text-white/50">{t("imageUnavailable")}</span>
           )}
-          <button
-            type="button"
-            onClick={toggleWishlist}
-            disabled={!authReady}
-            aria-pressed={isSaved}
-            aria-label={(isSaved ? t("removeFromWishlist") : t("addToWishlist")) + " — " + name}
-            title={isSaved ? t("removeFromWishlist") : t("addToWishlist")}
-            className="home-product-tile__wishlist"
-          >
-            <Heart size={15} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
-          </button>
         </div>
         <h2 className="home-product-tile__name">{name}</h2>
       </Link>
+      <button
+        type="button"
+        onClick={toggleWishlist}
+        disabled={!authReady}
+        aria-pressed={isSaved}
+        aria-label={(isSaved ? t("removeFromWishlist") : t("addToWishlist")) + " — " + name}
+        title={isSaved ? t("removeFromWishlist") : t("addToWishlist")}
+        className="home-product-tile__wishlist"
+      >
+        <Heart size={15} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
+      </button>
       <div className="home-product-tile__bottom">
         <div className="home-product-tile__price">
           <span>{t("mrp")}</span>
