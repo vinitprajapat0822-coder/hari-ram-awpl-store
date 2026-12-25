@@ -8,6 +8,7 @@ import { useLanguage } from "@/i18n/useLanguage";
 import { formatPrice } from "@/lib/utils";
 import type { Product } from "@/data/products";
 import HomeAddButton from "@/components/HomeAddButton";
+import { getHomeProductImage } from "@/lib/home-product-images";
 
 type Props = { products: Product[] };
 
@@ -90,6 +91,7 @@ export default function ProductHeroCarousel({ products }: Props) {
       >
         {products.map((product, index) => {
           const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+          const imageSource = getHomeProductImage(product.image);
           return (
             <motion.article
               key={product.id}
@@ -103,9 +105,9 @@ export default function ProductHeroCarousel({ products }: Props) {
               aria-label={t("homeCarouselSlide") + " " + (index + 1) + " " + t("of") + " " + products.length}
             >
               <div className="home-hero-carousel__image">
-                {product.image && index === activeIndex ? (
+                {imageSource && index === activeIndex ? (
                   <Image
-                    src={product.image}
+                    src={imageSource}
                     alt={name}
                     fill
                     priority={index === 0}
@@ -116,7 +118,7 @@ export default function ProductHeroCarousel({ products }: Props) {
                     className="object-contain p-3"
                   />
                 ) : (
-                  <span className="home-hero-carousel__image-placeholder" aria-hidden="true">{product.image ? "" : t("imageUnavailable")}</span>
+                  <span className="home-hero-carousel__image-placeholder" aria-hidden="true">{imageSource ? "" : t("imageUnavailable")}</span>
                 )}
               </div>
               <div className="home-hero-carousel__copy">
