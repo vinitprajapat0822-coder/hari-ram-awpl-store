@@ -150,7 +150,7 @@ jobs:
           };
           fs.writeFileSync(".artifacts/lighthouse-mobile-summary.json", JSON.stringify(metrics, null, 2));
           console.log("LIGHTHOUSE_MOBILE_METRICS=" + JSON.stringify(metrics));
-          const thresholds = { performance: 90, accessibility: 95, "best-practices": 95, seo: 95 };
+          const thresholds = { performance: 95, accessibility: 95, "best-practices": 95, seo: 95 };
           const failed = Object.entries(thresholds).filter(([name, minimum]) => best.scores[name] < minimum);
           if (failed.length) {
             console.error("Best mobile Lighthouse attempt did not meet thresholds: " + JSON.stringify(failed));
@@ -213,7 +213,7 @@ jobs:
         if: always() && steps.build.conclusion == 'success'
         run: |
           if [ "${{ steps.lighthouse.outcome }}" != "success" ]; then
-            echo "Mobile Lighthouse failed or did not meet Performance 90+ and Accessibility/Best Practices/SEO 95+."
+            echo "Mobile Lighthouse failed or did not meet Performance 95+ and Accessibility/Best Practices/SEO 95+."
             exit 1
           fi
           if [ "${{ steps.lighthouse_desktop.outcome }}" != "success" ]; then
