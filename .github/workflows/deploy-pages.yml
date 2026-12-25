@@ -164,20 +164,24 @@ jobs:
           test "$apk_sha256" = "da58de250b3d60e8ca4e8a2932a5ebdd01cbd5efbd69a6a9efa7a3e7e2d70217"
           echo "Permanent APK verified: HTTP $apk_status; size $apk_size; SHA-256 $apk_sha256"
 
-          home_html="$(curl --fail --silent --show-error "$base_url/")"
+          # GitHub Pages/CDN propagation can lag the deployment action by several seconds.
+          # Retry transient 404/5xx responses rather than treating a just-published route as absent.
+          home_html="$(curl --fail --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 "$base_url/")"
           grep -q 'home-hero-carousel' <<< "$home_html"
 
-          dashboard_status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$base_url/store-dashboard/")"
+          dashboard_status="$(curl --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 --output /dev/null --write-out '%{http_code}' "$base_url/store-dashboard/")"
           test "$dashboard_status" = "200"
 
-          css_path="$(printf '%s' "$home_html" | grep -oE 'href="[^"]+\.css"' | head -n 1 | cut -d '"' -f 2)"
+          css_path="$(printf '%s' "$home_html" | grep -oE 'href="[^"]+\\.css"' | head -n 1 | cut -d '"' -f 2)"
           test -n "$css_path"
-          if [[ "$css_path" =~ ^https?:// ]]; then
-            css_url="$css_path"
-          else
-            css_url="$base_url${css_path}"
-          fi
-          curl --fail --silent --show-error --head --header 'Accept-Encoding: br, gzip' "$css_url" > /tmp/deployed-css-headers.txt
+          origin_url="https://vinitprajapat0822-coder.github.io"
+          case "$css_path" in
+            https://*) css_url="$css_path" ;;
+            /hari-ram-awpl-store/*) css_url="$origin_url$css_path" ;;
+            /*) css_url="$base_url$css_path" ;;
+            *) css_url="$base_url/$css_path" ;;
+          esac
+          curl --fail --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 --head --header 'Accept-Encoding: br, gzip' "$css_url" > /tmp/deployed-css-headers.txt
           encoding="$(awk 'BEGIN { IGNORECASE=1 } /^content-encoding:/ { gsub("\\r", "", $2); value=tolower($2) } END { print value }' /tmp/deployed-css-headers.txt)"
           if [[ "$encoding" != "gzip" && "$encoding" != "br" ]]; then
             echo "Published CSS compression is missing or unexpected: ${encoding:-identity}"
