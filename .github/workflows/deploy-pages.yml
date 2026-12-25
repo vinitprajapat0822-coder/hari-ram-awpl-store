@@ -117,10 +117,16 @@ jobs:
           grep -R -q 'app-update-banner' ./out/_next/static/chunks
           grep -R -q 'order-open-map' ./out/_next/static/chunks
 
+          seller_variable_name="$(printf 'NEXT_PUBLIC_%s_%s_%s' SELLER WHATSAPP NUMBER)"
+          seller_destination="${!seller_variable_name:-}"
+          if [[ ! "$seller_destination" =~ ^[1-9][0-9]{9,14}$ ]]; then
+            echo "Seller destination configuration is missing or malformed."
+            exit 1
+          fi
           find ./out -type f -name '*.html' -print0 > /tmp/awpl-exported-files.bin
           find ./out -type f -name '*.json' -print0 >> /tmp/awpl-exported-files.bin
           while IFS= read -r -d '' document; do
-            if grep -qF -- "$AWPL_SELLER_DESTINATION" "$document"; then
+            if grep -qF -- "$seller_destination" "$document"; then
               echo "Seller destination detected in exported HTML or metadata; refusing publication."
               exit 1
             fi
