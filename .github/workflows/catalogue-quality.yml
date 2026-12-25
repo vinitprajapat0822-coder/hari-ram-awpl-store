@@ -98,13 +98,43 @@ jobs:
           test -d ./out/_next
           grep -R -q '/hari-ram-awpl-store/_next/' ./out/index.html
 
+      - name: Probe live GitHub Pages CSS compression
+        id: pages_compression
+        run: |
+          set -euo pipefail
+          live_html="$(curl --fail --silent --show-error 'https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/')"
+          css_path="$(printf '%s' "$live_html" | grep -oE 'href="[^"]+\.css"' | head -n 1 | cut -d '"' -f 2)"
+          if [[ -z "$css_path" ]]; then
+            echo "Could not locate the deployed stylesheet to verify production compression."
+            exit 1
+          fi
+          if [[ "$css_path" =~ ^https?:// ]]; then
+            css_url="$css_path"
+          else
+            css_url="https://vinitprajapat0822-coder.github.io${css_path}"
+          fi
+          curl --fail --silent --show-error --head \
+            --header 'Accept-Encoding: br, gzip' \
+            "$css_url" > /tmp/live-pages-css-headers.txt
+          encoding="$(awk 'BEGIN { IGNORECASE=1 } /^content-encoding:/ { gsub("\\r", "", $2); value=tolower($2) } END { print value }' /tmp/live-pages-css-headers.txt)"
+          if [[ -z "$encoding" ]]; then encoding="identity"; fi
+          if [[ "$encoding" != "gzip" && "$encoding" != "br" && "$encoding" != "identity" ]]; then
+            echo "Unrecognised live Pages CSS Content-Encoding: $encoding"
+            exit 1
+          fi
+          echo "Verified live GitHub Pages CSS Content-Encoding: $encoding"
+          echo "encoding=$encoding" >> "$GITHUB_OUTPUT"
+
       - name: Prepare production preview under the exported basePath
         if: steps.build.conclusion == 'success'
+        env:
+          PAGES_CSS_ENCODING: ${{ steps.pages_compression.outputs.encoding }}
         run: |
+          set -euo pipefail
           rm -rf .lh-preview .artifacts
           mkdir -p .lh-preview/hari-ram-awpl-store .artifacts
           cp -a out/. .lh-preview/hari-ram-awpl-store/
-          python3 -m http.server 4173 --bind 127.0.0.1 --directory .lh-preview > /tmp/awpl-lighthouse-server.log 2>&1 &
+          node scripts/serve-lighthouse-preview.cjs .lh-preview 4173 "$PAGES_CSS_ENCODING" > /tmp/awpl-lighthouse-server.log 2>&1 &
           echo $! > /tmp/awpl-lighthouse-server.pid
           for attempt in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:4173/hari-ram-awpl-store/ >/dev/null; then
@@ -113,6 +143,13 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:4173/hari-ram-awpl-store/ >/dev/null
+          css_path="$(grep -oE 'href="/hari-ram-awpl-store/[^"]+\.css"' out/index.html | head -n 1 | cut -d '"' -f 2)"
+          test -n "$css_path"
+          curl --fail --silent --show-error --head \
+            --header 'Accept-Encoding: br, gzip' \
+            "http://127.0.0.1:4173${css_path}" > /tmp/preview-css-headers.txt
+          echo "Preview CSS headers:"
+          grep -Ei '^(content-type|content-encoding|content-length|vary):' /tmp/preview-css-headers.txt
 
       - name: Lighthouse mobile audit of the production basePath preview
         id: lighthouse
