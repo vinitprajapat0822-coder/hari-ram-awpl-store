@@ -33,16 +33,17 @@ test.afterEach(async () => {
   expect(responseErrors, "Same-origin HTTP 4xx/5xx responses").toEqual([]);
 });
 
-test("homepage renders the current hero, catalogue summary and product grid", async ({ page }) => {
+test("homepage presents the product carousel, instant search, categories and clean product grid", async ({ page }) => {
   await page.goto("./");
-  await expect(page.getByRole("region", { name: "Store introduction" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Everyday essentials, one clear catalogue.");
-  await expect(page.getByText("HARI RAM", { exact: false }).first()).toBeVisible();
+  await expect(page.getByRole("region", { name: "Featured products" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Search products", exact: true })).toBeVisible();
   const grid = page.getByTestId("product-grid");
   await expect(grid).toBeVisible();
   await expect(grid.locator("article").first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Agriculture", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Wellroot", exact: true })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Sort products", exact: true })).toBeVisible();
 });
 
 test("mobile navigation remains visible and exposes every primary route", async ({ page }) => {
