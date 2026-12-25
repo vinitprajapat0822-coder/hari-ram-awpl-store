@@ -103,20 +103,20 @@ export default function ProductHeroCarousel({ products }: Props) {
               aria-label={t("homeCarouselSlide") + " " + (index + 1) + " " + t("of") + " " + products.length}
             >
               <div className="home-hero-carousel__image">
-                {product.image ? (
+                {product.image && index === activeIndex ? (
                   <Image
                     src={product.image}
                     alt={name}
                     fill
                     priority={index === 0}
-                    loading={index === 0 ? "eager" : "lazy"}
+                    loading="eager"
                     fetchPriority={index === 0 ? "high" : "auto"}
                     unoptimized
                     sizes="(max-width: 640px) 42vw, 280px"
                     className="object-contain p-3"
                   />
                 ) : (
-                  <span className="text-xs text-white/55">{t("imageUnavailable")}</span>
+                  <span className="home-hero-carousel__image-placeholder" aria-hidden="true">{product.image ? "" : t("imageUnavailable")}</span>
                 )}
               </div>
               <div className="home-hero-carousel__copy">
