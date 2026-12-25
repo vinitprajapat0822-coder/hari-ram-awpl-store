@@ -119,9 +119,9 @@ jobs:
           done < /tmp/awpl-exported-files.bin
 
           internal_store_name="$(printf '%s %s %s %s' "Kamla" "Wellness" "Center" "Sikar")"
-          for scan_root in src public docs .github; do
-            if [[ -d "$scan_root" ]] && grep -R -qF -- "$internal_store_name" "$scan_root"; then
-              echo "Internal sourcing-store identity detected in source or documentation; refusing publication."
+          for scan_root in src public docs .github scripts supabase README.md out; do
+            if [[ -e "$scan_root" ]] && grep -R -qF -- "$internal_store_name" "$scan_root"; then
+              echo "Internal sourcing-store identity detected in repository content or exported UI; refusing publication."
               exit 1
             fi
           done
