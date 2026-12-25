@@ -1,0 +1,150 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import { useLanguage } from "@/i18n/useLanguage";
+import { formatPrice } from "@/lib/utils";
+import type { Product } from "@/data/products";
+import HomeAddButton from "@/components/HomeAddButton";
+
+type Props = { products: Product[] };
+
+function keyInfoFor(product: Product, lang: "en" | "hi", fallback: string) {
+  const description = lang === "hi" ? product.descriptionHi : product.description || product.descriptionHi;
+  const firstLine = description?.split(/[.!?।]/)[0]?.trim();
+  return firstLine || fallback;
+}
+
+export default function ProductHeroCarousel({ products }: Props) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const { lang, t } = useLanguage();
+
+  useEffect(() => () => {
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+  }, []);
+
+  const scrollToSlide = (index: number) => {
+    const track = trackRef.current;
+    if (!track || products.length === 0) return;
+    const safeIndex = Math.max(0, Math.min(index, products.length - 1));
+    track.scrollTo({
+      left: safeIndex * track.clientWidth,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+    setActiveIndex(safeIndex);
+  };
+
+  useEffect(() => {
+    if (reduceMotion || paused || products.length < 2) return;
+    const timer = window.setInterval(() => {
+      const next = (activeIndex + 1) % products.length;
+      scrollToSlide(next);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [activeIndex, paused, reduceMotion, products.length]);
+
+  const pauseForTouch = () => {
+    setPaused(true);
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+  };
+
+  const resumeAfterTouch = () => {
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    resumeTimer.current = setTimeout(() => setPaused(false), 4500);
+  };
+
+  if (products.length === 0) return null;
+
+  return (
+    <section
+      className="home-hero-carousel"
+      aria-label={t("homeCarouselLabel")}
+      aria-roledescription="carousel"
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onTouchStart={pauseForTouch}
+      onTouchEnd={resumeAfterTouch}
+      onTouchCancel={resumeAfterTouch}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+      }}
+    >
+      <div
+        ref={trackRef}
+        className="home-hero-carousel__track no-scrollbar"
+        onScroll={(event) => {
+          const width = event.currentTarget.clientWidth || 1;
+          const next = Math.round(event.currentTarget.scrollLeft / width);
+          setActiveIndex((current) => current === next ? current : next);
+        }}
+      >
+        {products.map((product, index) => {
+          const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
+          return (
+            <motion.article
+              key={product.id}
+              className="home-hero-carousel__slide"
+              aria-roledescription="slide"
+              aria-label={t("homeCarouselSlide") + " " + (index + 1) + " " + t("of") + " " + products.length}
+            >
+              <div className="home-hero-carousel__image">
+                {product.image ? (
+                  <Image
+                    src={product.image}
+                    alt={name}
+                    fill
+                    priority={index === 0}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : "auto"}
+                    unoptimized
+                    sizes="(max-width: 640px) 42vw, 280px"
+                    className="object-contain p-3"
+                  />
+                ) : (
+                  <span className="text-xs text-white/55">{t("imageUnavailable")}</span>
+                )}
+              </div>
+              <div className="home-hero-carousel__copy">
+                <span className="home-hero-carousel__eyebrow">{t("homeFeaturedTag")}</span>
+                <h1 className="home-hero-carousel__title">{name}</h1>
+                <p className="home-hero-carousel__info">{keyInfoFor(product, lang, t("homeProductInfo"))}</p>
+                <p className="home-hero-carousel__price">
+                  <span>{t("mrp")}</span>
+                  <strong>{formatPrice(product.mrp, lang)}</strong>
+                </p>
+                <div className="home-hero-carousel__actions">
+                  <HomeAddButton product={product} compact />
+                  <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="home-hero-carousel__view">
+                    {t("homeView")}
+                  </Link>
+                </div>
+              </div>
+            </motion.article>
+          );
+        })}
+      </div>
+      {products.length > 1 && (
+        <div className="home-hero-carousel__dots" role="group" aria-label={t("homeCarouselLabel")}>
+          {products.map((product, index) => (
+            <motion.button
+              key={product.id}
+              type="button"
+              whileTap={{ scale: 0.9 }}
+              aria-label={t("homeCarouselSlide") + " " + (index + 1)}
+              aria-current={activeIndex === index ? "true" : undefined}
+              className={activeIndex === index ? "is-active" : ""}
+              onClick={() => scrollToSlide(index)}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
