@@ -24,6 +24,20 @@ jobs:
     env:
       AWPL_SELLER_DESTINATION: ${{ vars.NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER }}
     steps:
+      - name: Mask seller destination before build
+        shell: bash
+        run: |
+          set -euo pipefail
+          variable_name="$(printf 'NEXT_PUBLIC_%s_%s_%s' SELLER WHATSAPP NUMBER)"
+          destination="$AWPL_SELLER_DESTINATION"
+          if [[ ! "$destination" =~ ^[1-9][0-9]{9,14}$ ]]; then
+            echo "Seller destination variable is missing or malformed."
+            exit 1
+          fi
+          echo "::add-mask::$variable_name"
+          echo "::add-mask::$destination"
+          printf '%s=%s\n' "$variable_name" "$destination" >> "$GITHUB_ENV"
+
       - name: Checkout
         uses: actions/checkout@v7
 
@@ -38,20 +52,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
-
-      - name: Mask seller destination before build
-        shell: bash
-        run: |
-          set -euo pipefail
-          variable_name="$(printf 'NEXT_PUBLIC_%s_%s_%s' SELLER WHATSAPP NUMBER)"
-          destination="$AWPL_SELLER_DESTINATION"
-          if [[ ! "$destination" =~ ^[1-9][0-9]{9,14}$ ]]; then
-            echo "Seller destination variable is missing or malformed."
-            exit 1
-          fi
-          echo "::add-mask::$variable_name"
-          echo "::add-mask::$destination"
-          printf '%s=%s\n' "$variable_name" "$destination" >> "$GITHUB_ENV"
 
       - name: Set up Python for home image optimization
         uses: actions/setup-python@v7
