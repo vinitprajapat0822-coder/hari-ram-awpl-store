@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/i18n/useLanguage";
 import { formatPrice } from "@/lib/utils";
 import type { Product } from "@/data/products";
@@ -93,7 +93,7 @@ export default function ProductHeroCarousel({ products }: Props) {
           const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
           const imageSource = getHomeProductImage(product.image);
           return (
-            <motion.article
+            <m.article
               key={product.id}
               className="home-hero-carousel__slide"
               animate={reduceMotion ? { opacity: 1, scale: 1 } : {
@@ -136,14 +136,14 @@ export default function ProductHeroCarousel({ products }: Props) {
                   </Link>
                 </div>
               </div>
-            </motion.article>
+            </m.article>
           );
         })}
       </div>
       {products.length > 1 && (
         <div className="home-hero-carousel__dots" role="group" aria-label={t("homeCarouselLabel")}>
           {products.map((product, index) => (
-            <motion.button
+            <m.button
               key={product.id}
               type="button"
               whileTap={{ scale: 0.9 }}
