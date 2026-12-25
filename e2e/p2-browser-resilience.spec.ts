@@ -50,12 +50,12 @@ test("cart changes in one tab appear in another already-open tab", async ({ page
   const secondTab = await context.newPage();
   await seedCustomerSession(secondTab);
   await secondTab.goto("cart/");
-  await expect(secondTab.getByText("Your cart is waiting", { exact: true })).toBeVisible();
+  await expect(secondTab.getByText("Your cart is empty", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Add to cart", exact: true }).click();
 
   await expect(secondTab.getByText(PRODUCT_NAME, { exact: true })).toBeVisible({ timeout: 10000 });
-  await expect(secondTab.getByText("Your cart is waiting", { exact: true })).toHaveCount(0);
+  await expect(secondTab.getByText("Your cart is empty", { exact: true })).toHaveCount(0);
 });
 
 test("keyboard navigation exposes a visible focus indicator on the profile page", async ({ page }) => {
