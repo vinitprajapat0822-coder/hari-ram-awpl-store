@@ -49,7 +49,7 @@ export default function ProductHeroCarousel({ products }: Props) {
       setActiveIndex(next);
     }, 4500);
     return () => window.clearInterval(timer);
-  }, [activeIndex, paused, reduceMotion, products.length]);
+  }, [activeIndex, paused, products.length]);
 
   const pauseForTouch = () => {
     setPaused(true);
