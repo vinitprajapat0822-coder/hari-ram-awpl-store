@@ -745,6 +745,15 @@ export const en = {
   appApkUpdateAvailable: "New APK available —",
   appDownloadApk: "Download",
   appDismissUpdate: "Dismiss update notice",
+  homeCarouselLabel: "Featured products",
+  homeCarouselSlide: "Slide",
+  homeFeaturedTag: "Featured pick",
+  homeProductInfo: "Product details on the label.",
+  homeAdd: "Add",
+  homeView: "View",
+  homeSearchHint: "Find a product",
+  homeSearchPlaceholder: "Search products by name or pack size",
+  homeGridHeading: "Shop products",
 }
 
 export type TranslationKey = keyof typeof en;
