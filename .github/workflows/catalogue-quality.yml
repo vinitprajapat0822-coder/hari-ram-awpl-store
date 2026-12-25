@@ -123,15 +123,17 @@ jobs:
           test -n "$CHROME_BIN"
           echo "Using Chromium: $CHROME_BIN"
           # Mobile Lighthouse can be noisy on shared GitHub-hosted runners.
+          # Use live DevTools throttling (4x CPU + Lighthouse mobile Slow 4G) to avoid Lantern simulation mismatch.
           # Collect three independent measurements and gate on the best valid run.
           for attempt in 1 2 3; do
             echo "Mobile Lighthouse attempt $attempt/3"
-            npm exec --yes --package=lighthouse@13.6.0 -- lighthouse \
+            npm exec --yes --package=lighthouse@13.9.1 -- lighthouse \
               http://127.0.0.1:4173/hari-ram-awpl-store/ \
               --only-categories=performance,accessibility,best-practices,seo \
               --output=json \
               --output-path=".artifacts/lighthouse-mobile-attempt-${attempt}.json" \
               --chrome-path="$CHROME_BIN" \
+              --throttling-method=devtools \
               --chrome-flags="--no-sandbox --headless --disable-dev-shm-usage" || true
           done
           node <<'NODE'
@@ -180,7 +182,7 @@ jobs:
           CHROME_BIN="$(find "$HOME/.cache/ms-playwright" -type f -name chrome -perm -u+x | head -n 1)"
           test -n "$CHROME_BIN"
           echo "Using Chromium: $CHROME_BIN"
-          npm exec --yes --package=lighthouse@13.6.0 -- lighthouse \
+          npm exec --yes --package=lighthouse@13.9.1 -- lighthouse \
             http://127.0.0.1:4173/hari-ram-awpl-store/ \
             --preset=desktop \
             --only-categories=performance,accessibility,best-practices,seo \
