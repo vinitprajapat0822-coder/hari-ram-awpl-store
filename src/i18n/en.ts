@@ -730,6 +730,21 @@ export const en = {
   enquiryAllIndia: "All India enquiries accepted",
   startupWelcome: "Hari Ram AWPL Store",
   close: "Close",
+  gpsGeocodingLoading: "Finding GPS location and address…",
+  reverseGeocodeSuccess: "GPS pin saved. City, PIN code and locality were filled from the reverse-geocoding result; please review them.",
+  reverseGeocodeFallback: "GPS pin saved, but address lookup was unavailable. Your manual city and Sikar / 332xxx PIN entry were kept.",
+  reverseGeocodePrivacy: "After you tap the location button, coordinates are sent directly from this device to BigDataCloud to look up the address.",
+  checkoutDockTitle: "Checkout summary",
+  placeCodOrder: "Place COD Order",
+  sikarCodEligible: "Sikar COD area · stock and delivery subject to seller confirmation",
+  outsideSikarEnquiry: "Outside Sikar: ENQ- product enquiry only · COD is not available for this address.",
+  sendEnquiry: "Send ENQ- Enquiry",
+  openPinInMaps: "Open Pin in Maps",
+  appWebUpdateAvailable: "New update available —",
+  appRefreshNow: "Refresh Now",
+  appApkUpdateAvailable: "New APK available —",
+  appDownloadApk: "Download",
+  appDismissUpdate: "Dismiss update notice",
 }
 
 export type TranslationKey = keyof typeof en;
