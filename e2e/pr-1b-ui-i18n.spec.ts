@@ -42,10 +42,16 @@ test("WhatsApp enquiry language is independent and both disclaimers are included
   await page.addInitScript(() => {
     const exposedWindow = window as Window & { __openedMessageUrl?: string | null };
     exposedWindow.__openedMessageUrl = null;
-    window.open = ((url?: string | URL) => {
-      exposedWindow.__openedMessageUrl = String(url ?? "");
-      return null;
-    }) as typeof window.open;
+    const fakePopup = {
+      closed: false,
+      opener: null as Window | null,
+      close() { this.closed = true; },
+      location: {
+        get href() { return exposedWindow.__openedMessageUrl ?? "about:blank"; },
+        set href(value: string | URL) { exposedWindow.__openedMessageUrl = String(value); },
+      },
+    };
+    window.open = (() => fakePopup as unknown as Window) as typeof window.open;
   });
   await page.goto(APP + "/product/" + PRODUCT_ID + "/");
   await page.getByRole("button", { name: "Add to cart", exact: true }).click();
