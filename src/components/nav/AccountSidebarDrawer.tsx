@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import { ChevronRight, CircleUserRound, Heart, LogOut, Package, MessageSquareText, X } from "lucide-react";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { useLanguage } from "@/i18n/useLanguage";
-import SupportHelperBot from "@/components/support/SupportHelperBot";
+
+const SupportHelperBot = dynamic(() => import("@/components/support/SupportHelperBot"), {
+  ssr: false,
+  loading: () => <div className="min-h-24 rounded-[22px] border border-white/10 bg-white/[0.035]" aria-hidden="true" />,
+});
 
 export default function AccountSidebarDrawer() {
   const [open, setOpen] = useState(false);
@@ -33,20 +37,22 @@ export default function AccountSidebarDrawer() {
   };
 
   return (
-    <AnimatePresence>
+    <>
       {open && (
         <>
-          <motion.button type="button" aria-label={t("close")} data-testid="account-drawer-backdrop" className="fixed inset-0 z-[88] cursor-default bg-slate-950/65 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
-          <motion.aside
+          <button
+            type="button"
+            aria-label={t("close")}
+            data-testid="account-drawer-backdrop"
+            className="account-sidebar-backdrop fixed inset-0 z-[88] cursor-default bg-slate-950/65 backdrop-blur-[2px]"
+            onClick={() => setOpen(false)}
+          />
+          <aside
             data-testid="account-sidebar-drawer"
             role="dialog"
             aria-modal="true"
             aria-label={t("accountMenu")}
-            className="account-sidebar-drawer fixed inset-y-0 left-0 z-[89] flex w-[min(88vw,380px)] flex-col border-r border-white/15 p-4 shadow-[24px_0_80px_rgba(0,0,0,.45)] backdrop-blur-2xl"
-            initial={{ x: "-100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "-100%" }}
-            transition={{ type: "spring", stiffness: 280, damping: 30 }}
+            className="account-sidebar-drawer account-sidebar-drawer--enter fixed inset-y-0 left-0 z-[89] flex w-[min(88vw,380px)] flex-col border-r border-white/15 p-4 shadow-[24px_0_80px_rgba(0,0,0,.45)] backdrop-blur-2xl"
           >
             <div className="flex items-center justify-between">
               <span className="text-sm font-black text-white">{t("accountTitle")}</span>
@@ -85,9 +91,9 @@ export default function AccountSidebarDrawer() {
                 <LogOut size={16} /> {t("signOut")}
               </button>
             )}
-          </motion.aside>
+          </aside>
         </>
       )}
-    </AnimatePresence>
+    </>
   );
 }
