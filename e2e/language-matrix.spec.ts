@@ -94,6 +94,11 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
     if (route === "/login") {
       await expect(page.getByText("phase9-user@example.test", { exact: true })).toBeVisible();
     }
+    if (route === "/wishlist") {
+      // Wait for the seeded session to unlock the protected route before
+      // measuring language-switch scroll preservation against its final main landmark.
+      await expect(page.getByRole("heading", { name: "Wishlist", exact: true })).toBeVisible();
+    }
     if (route === "/cart") {
       await expect(page.getByText("ASCLEPIUS WOMEN SAREE CRAPE", { exact: false }).first()).toBeVisible();
     }

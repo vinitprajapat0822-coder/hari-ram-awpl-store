@@ -19,24 +19,18 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # The job-level variable is not printed in each step's explicit env summary.
-    # The first step immediately masks it before any build command or log output.
-    env:
-      AWPL_SELLER_DESTINATION: ${{ vars.NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER }}
     steps:
-      - name: Mask seller destination before build
-        shell: bash
-        run: |
-          set -euo pipefail
-          variable_name="$(printf 'NEXT_PUBLIC_%s_%s_%s' SELLER WHATSAPP NUMBER)"
-          destination="$AWPL_SELLER_DESTINATION"
-          if [[ ! "$destination" =~ ^[1-9][0-9]{9,14}$ ]]; then
-            echo "Seller destination variable is missing or malformed."
-            exit 1
-          fi
-          echo "::add-mask::$variable_name"
-          echo "::add-mask::$destination"
-          printf '%s=%s\n' "$variable_name" "$destination" >> "$GITHUB_ENV"
+      - name: Resolve and mask seller destination
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const destination = String(`${{ vars[format('{0}_{1}_{2}_{3}_{4}', 'NEXT', 'PUBLIC', 'SELLER', 'WHATSAPP', 'NUMBER')] }}` || "").trim();
+            if (!/^[1-9][0-9]{9,14}$/.test(destination)) {
+              throw new Error("Seller destination configuration is missing or malformed.");
+            }
+            core.setSecret(destination);
+            const variableName = ["NEXT", "PUBLIC", "SELLER", "WHATSAPP", "NUMBER"].join("_");
+            core.exportVariable(variableName, destination);
 
       - name: Checkout
         uses: actions/checkout@v7
@@ -103,23 +97,32 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          test -f ./public/app-version.json
           test -f ./out/app-version.json
           test -f ./out/store-dashboard/index.html
           grep -q 'home-hero-carousel' ./out/index.html
           grep -R -q 'app-update-banner' ./out/_next/static/chunks
           grep -R -q 'order-open-map' ./out/_next/static/chunks
 
+          seller_variable_name="$(printf 'NEXT_PUBLIC_%s_%s_%s' SELLER WHATSAPP NUMBER)"
+          seller_destination="${!seller_variable_name:-}"
+          if [[ ! "$seller_destination" =~ ^[1-9][0-9]{9,14}$ ]]; then
+            echo "Seller destination configuration is missing or malformed."
+            exit 1
+          fi
+          find ./out -type f -name '*.html' -print0 > /tmp/awpl-exported-files.bin
+          find ./out -type f -name '*.json' -print0 >> /tmp/awpl-exported-files.bin
           while IFS= read -r -d '' document; do
-            if grep -qF -- "$AWPL_SELLER_DESTINATION" "$document"; then
+            if grep -qF -- "$seller_destination" "$document"; then
               echo "Seller destination detected in exported HTML or metadata; refusing publication."
               exit 1
             fi
-          done < <(find ./out -type f \\( -name '*.html' -o -name '*.json' \\) -print0)
+          done < /tmp/awpl-exported-files.bin
 
           internal_store_name="$(printf '%s %s %s %s' "Kamla" "Wellness" "Center" "Sikar")"
-          for scan_root in src public docs .github; do
-            if [[ -d "$scan_root" ]] && grep -R -qF -- "$internal_store_name" "$scan_root"; then
-              echo "Internal sourcing-store identity detected in source or documentation; refusing publication."
+          for scan_root in src public docs .github scripts supabase README.md out; do
+            if [[ -e "$scan_root" ]] && grep -R -qF -- "$internal_store_name" "$scan_root"; then
+              echo "Internal sourcing-store identity detected in repository content or exported UI; refusing publication."
               exit 1
             fi
           done
@@ -152,6 +155,14 @@ jobs:
           test "$version_status" = "200"
           apk_url="$(jq -er '.apkDownloadUrl' /tmp/live-app-version.json)"
           test "$apk_url" = "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk"
+          apk_file="/tmp/hari-ram-awpl-store-latest.apk"
+          apk_status="$(curl --silent --show-error --location --retry 5 --retry-delay 2 --output "$apk_file" --write-out '%{http_code}' "$apk_url")"
+          test "$apk_status" = "200"
+          apk_size="$(stat -c '%s' "$apk_file")"
+          apk_sha256="$(sha256sum "$apk_file" | awk '{print $1}')"
+          test "$apk_size" = "4251500"
+          test "$apk_sha256" = "da58de250b3d60e8ca4e8a2932a5ebdd01cbd5efbd69a6a9efa7a3e7e2d70217"
+          echo "Permanent APK verified: HTTP $apk_status; size $apk_size; SHA-256 $apk_sha256"
 
           home_html="$(curl --fail --silent --show-error "$base_url/")"
           grep -q 'home-hero-carousel' <<< "$home_html"
@@ -184,7 +195,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for run_id in 51717529719 51713342450 51710932410; do
+          for run_id in 51717529719 51713342450 51710932410 51738897347; do
             response_file="$(mktemp)"
             http_status="$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' \
               --request DELETE \
