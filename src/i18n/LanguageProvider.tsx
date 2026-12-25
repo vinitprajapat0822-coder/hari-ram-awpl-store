@@ -139,7 +139,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       let stableFrames = 0;
       const restoreVisualAnchor = () => {
         if (pendingScrollRestore.current !== snapshot) return;
-        const delta = snapshot.anchor?.isConnected
+        // Protected routes can replace the temporary AuthRouteGate <main>
+        // after the seeded/real session resolves. Rebind to the active main
+        // landmark so a detached gate node cannot stop scroll restoration.
+        if (!snapshot.anchor?.isConnected) {
+          snapshot.anchor = document.querySelector<HTMLElement>("main") ?? document.body;
+        }
+        const delta = snapshot.anchor
           ? snapshot.anchor.getBoundingClientRect().top - snapshot.anchorTop
           : 0;
         const scrollingElement = document.scrollingElement ?? document.documentElement;
@@ -154,7 +160,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       const keepAnchorStable = () => {
         if (pendingScrollRestore.current !== snapshot) return;
         restoreVisualAnchor();
-        const remainingDelta = snapshot.anchor?.isConnected
+        const remainingDelta = snapshot.anchor
           ? Math.abs(snapshot.anchor.getBoundingClientRect().top - snapshot.anchorTop)
           : 0;
         stableFrames = remainingDelta <= 1 ? stableFrames + 1 : 0;
