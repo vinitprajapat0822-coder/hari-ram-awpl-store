@@ -34,9 +34,26 @@ type SortMode = "recommended" | "name-asc" | "price-asc" | "price-desc";
 function HomeProductTile({ product, imagePriority = false }: { product: Product; imagePriority?: boolean }) {
   const { lang, t } = useLanguage();
   const isSaved = useStore((state) => state.wishlistIds.includes(product.id));
+  const imageContainerRef = useRef<HTMLDivElement>(null);
+  const [imageInView, setImageInView] = useState(imagePriority);
   const { user, authReady, openAuthGate } = useAuthGate();
   const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
   const canShowMrp = product.status === "VERIFIED" && Number.isFinite(product.mrp) && product.mrp > 0;
+
+  useEffect(() => {
+    if (imageInView || !product.image || product.imageStatus !== "VERIFIED") return;
+    const target = imageContainerRef.current;
+    if (!target) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setImageInView(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "0px" });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [imageInView, product.image, product.imageStatus]);
+
   const toggleWishlist = () => {
     if (!authReady) return;
     if (!user) { openAuthGate("protected"); return; }
@@ -46,8 +63,8 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
   return (
     <article role="group" aria-label={t("productLabel") + " " + name} className="home-product-tile relative">
       <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="home-product-tile__link product-card__details">
-        <div className="home-product-tile__image">
-          {product.image && product.imageStatus === "VERIFIED" ? (
+        <div ref={imageContainerRef} className="home-product-tile__image">
+          {product.image && product.imageStatus === "VERIFIED" && imageInView ? (
             <Image
               src={product.image}
               alt={name}
@@ -60,7 +77,7 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
               className="object-contain p-2.5"
             />
           ) : (
-            <span className="px-2 text-center text-[10px] text-white/50">{t("imageUnavailable")}</span>
+            <span className="home-product-tile__image-placeholder px-2 text-center text-[10px] text-white/50" aria-hidden="true">{product.image ? "" : t("imageUnavailable")}</span>
           )}
         </div>
         <h2 className="home-product-tile__name">{name}</h2>
