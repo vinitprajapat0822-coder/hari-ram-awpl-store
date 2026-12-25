@@ -34,6 +34,16 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
   const [reason, setReason] = useState<AuthGateReason>("protected");
 
   useEffect(() => {
+    // Expose only the readiness state needed by document-level layout/scroll
+    // restoration. The protected-route gate can replace its placeholder main
+    // after the saved Supabase session resolves.
+    document.documentElement.dataset.authReady = authReady ? "true" : "false";
+    return () => {
+      delete document.documentElement.dataset.authReady;
+    };
+  }, [authReady]);
+
+  useEffect(() => {
     const configured = Boolean(
       process.env.NEXT_PUBLIC_SUPABASE_URL
       && (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),

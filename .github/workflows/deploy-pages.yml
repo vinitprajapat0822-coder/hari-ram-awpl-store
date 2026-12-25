@@ -19,7 +19,25 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The job-level variable is not printed in each step's explicit env summary.
+    # The first step immediately masks it before any build command or log output.
+    env:
+      AWPL_SELLER_DESTINATION: ${{ vars.NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER }}
     steps:
+      - name: Mask seller destination before build
+        shell: bash
+        run: |
+          set -euo pipefail
+          variable_name="$(printf 'NEXT_PUBLIC_%s_%s_%s' SELLER WHATSAPP NUMBER)"
+          destination="$AWPL_SELLER_DESTINATION"
+          if [[ ! "$destination" =~ ^[1-9][0-9]{9,14}$ ]]; then
+            echo "Seller destination variable is missing or malformed."
+            exit 1
+          fi
+          echo "::add-mask::$variable_name"
+          echo "::add-mask::$destination"
+          printf '%s=%s\n' "$variable_name" "$destination" >> "$GITHUB_ENV"
+
       - name: Checkout
         uses: actions/checkout@v7
 
@@ -34,27 +52,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
-
-      - name: Load and mask seller WhatsApp destination
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPOSITORY: ${{ github.repository }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          variable_name="$(printf 'NEXT_PUBLIC_%s_%s_%s' SELLER WHATSAPP NUMBER)"
-          response="$(curl --fail --silent --show-error \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${GH_REPOSITORY}/actions/variables/${variable_name}")"
-          destination="$(jq -er '.value' <<< "$response")"
-          if [[ ! "$destination" =~ ^[1-9][0-9]{9,14}$ ]]; then
-            echo "Seller WhatsApp destination is missing or malformed."
-            exit 1
-          fi
-          echo "::add-mask::${variable_name}"
-          echo "::add-mask::${destination}"
-          printf '%s=%s\n' "$variable_name" "$destination" >> "$GITHUB_ENV"
 
       - name: Set up Python for home image optimization
         uses: actions/setup-python@v7
@@ -102,6 +99,32 @@ jobs:
           echo "Exported product detail pages: ${count}"
           test "${count}" -ge 148
 
+      - name: Verify exported feature bundles and privacy
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f ./out/app-version.json
+          test -f ./out/store-dashboard/index.html
+          grep -q 'home-hero-carousel' ./out/index.html
+          grep -R -q 'app-update-banner' ./out/_next/static/chunks
+          grep -R -q 'order-open-map' ./out/_next/static/chunks
+
+          while IFS= read -r -d '' document; do
+            if grep -qF -- "$AWPL_SELLER_DESTINATION" "$document"; then
+              echo "Seller destination detected in exported HTML or metadata; refusing publication."
+              exit 1
+            fi
+          done < <(find ./out -type f \\( -name '*.html' -o -name '*.json' \\) -print0)
+
+          internal_store_name="$(printf '%s %s %s %s' "Kamla" "Wellness" "Center" "Sikar")"
+          for scan_root in src public docs .github; do
+            if [[ -d "$scan_root" ]] && grep -R -qF -- "$internal_store_name" "$scan_root"; then
+              echo "Internal sourcing-store identity detected in source or documentation; refusing publication."
+              exit 1
+            fi
+          done
+          echo "Exported route/features and privacy scan passed."
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -118,6 +141,41 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify published storefront smoke and compression
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_url="https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store"
+
+          version_status="$(curl --silent --show-error --output /tmp/live-app-version.json --write-out '%{http_code}' "$base_url/app-version.json")"
+          test "$version_status" = "200"
+          apk_url="$(jq -er '.apkDownloadUrl' /tmp/live-app-version.json)"
+          test "$apk_url" = "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk"
+
+          home_html="$(curl --fail --silent --show-error "$base_url/")"
+          grep -q 'home-hero-carousel' <<< "$home_html"
+
+          dashboard_status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$base_url/store-dashboard/")"
+          test "$dashboard_status" = "200"
+
+          css_path="$(printf '%s' "$home_html" | grep -oE 'href="[^"]+\.css"' | head -n 1 | cut -d '"' -f 2)"
+          test -n "$css_path"
+          if [[ "$css_path" =~ ^https?:// ]]; then
+            css_url="$css_path"
+          else
+            css_url="$base_url${css_path}"
+          fi
+          curl --fail --silent --show-error --head --header 'Accept-Encoding: br, gzip' "$css_url" > /tmp/deployed-css-headers.txt
+          encoding="$(awk 'BEGIN { IGNORECASE=1 } /^content-encoding:/ { gsub("\\r", "", $2); value=tolower($2) } END { print value }' /tmp/deployed-css-headers.txt)"
+          if [[ "$encoding" != "gzip" && "$encoding" != "br" ]]; then
+            echo "Published CSS compression is missing or unexpected: ${encoding:-identity}"
+            exit 1
+          fi
+
+          echo "Published app-version.json: HTTP $version_status"
+          echo "Published /store-dashboard/: HTTP $dashboard_status"
+          echo "Published carousel and CSS compression: $encoding"
 
       - name: Remove historical Pages build logs with unmasked contact environment
         env:

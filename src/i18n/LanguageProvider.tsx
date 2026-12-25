@@ -138,7 +138,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       let frames = 0;
       let stableFrames = 0;
       const restoreVisualAnchor = () => {
-        const delta = snapshot.anchor?.isConnected
+        if (pendingScrollRestore.current !== snapshot) return;
+        // Protected routes can replace the temporary AuthRouteGate <main>
+        // after the seeded/real session resolves. Rebind to the active main
+        // landmark so a detached gate node cannot stop scroll restoration.
+        if (!snapshot.anchor?.isConnected) {
+          snapshot.anchor = document.querySelector<HTMLElement>("main") ?? document.body;
+        }
+        const delta = snapshot.anchor
           ? snapshot.anchor.getBoundingClientRect().top - snapshot.anchorTop
           : 0;
         const scrollingElement = document.scrollingElement ?? document.documentElement;
@@ -153,7 +160,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       const keepAnchorStable = () => {
         if (pendingScrollRestore.current !== snapshot) return;
         restoreVisualAnchor();
-        const remainingDelta = snapshot.anchor?.isConnected
+        const remainingDelta = snapshot.anchor
           ? Math.abs(snapshot.anchor.getBoundingClientRect().top - snapshot.anchorTop)
           : 0;
         stableFrames = remainingDelta <= 1 ? stableFrames + 1 : 0;
@@ -161,7 +168,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         // Keep observing for at least 12 frames, then stop once the anchor has
         // remained stable for eight frames. The longer cap covers late font and
         // translated-content layout shifts without delaying every language toggle.
-        if (frames < 240 && (frames < 12 || stableFrames < 8)) {
+        // Do not stop while AuthRouteGate is still showing its temporary
+        // unauthenticated placeholder. The session-ready render may replace
+        // the anchored main landmark after the text has already stabilized.
+        const authSettled = document.documentElement.dataset.authReady !== "false";
+        if (frames < 240 && (frames < 12 || stableFrames < 8 || !authSettled)) {
           requestAnimationFrame(keepAnchorStable);
           return;
         }
@@ -178,8 +189,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         if (pendingScrollRestore.current === snapshot) pendingScrollRestore.current = null;
       };
 
-      // Wait for Hindi font metrics before correcting layout movement, then
-      // keep the reader's visual anchor stable through subsequent paint frames.
+      // Correct once immediately from the committed translated layout, so the
+      // anchor does not drift while asynchronous font metrics settle. Continue
+      // observing after fonts.ready to handle any later font/layout movement.
+      restoreVisualAnchor();
       void document.fonts.ready.then(() => requestAnimationFrame(keepAnchorStable));
     };
 
