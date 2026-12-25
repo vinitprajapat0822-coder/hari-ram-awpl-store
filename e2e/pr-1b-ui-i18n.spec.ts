@@ -60,7 +60,7 @@ test("WhatsApp enquiry language is independent and both disclaimers are included
   await whatsappLanguage.getByRole("button", { name: "Hindi", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.getByTestId("send-order-whatsapp").click();
-  await expect(page).toHaveURL(/\\/orders\\/\\?code=AWPL-[A-Z0-9]{6}/);
+  await expect(page).toHaveURL(/orders\/\?code=AWPL-[A-Z0-9]{6}/);
   await expect.poll(() => page.evaluate(() =>
     ((window as Window & { __openedWhatsApp?: string[] }).__openedWhatsApp ?? []).some((url) => url.startsWith("https://wa.me/"))
   )).toBe(true);
@@ -72,7 +72,7 @@ test("WhatsApp enquiry language is independent and both disclaimers are included
   await page.goto(APP + "/cart/");
   await whatsappLanguage.getByRole("button", { name: "English", exact: true }).click();
   await page.getByTestId("send-order-whatsapp").click();
-  await expect(page).toHaveURL(/\\/orders\\/\\?code=AWPL-[A-Z0-9]{6}/);
+  await expect(page).toHaveURL(/orders\/\?code=AWPL-[A-Z0-9]{6}/);
   await expect.poll(() => page.evaluate(() =>
     ((window as Window & { __openedWhatsApp?: string[] }).__openedWhatsApp ?? []).some((url) => url.startsWith("https://wa.me/"))
   )).toBe(true);
