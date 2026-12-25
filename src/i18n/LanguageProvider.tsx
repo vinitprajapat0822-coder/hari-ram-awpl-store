@@ -138,6 +138,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       let frames = 0;
       let stableFrames = 0;
       const restoreVisualAnchor = () => {
+        if (pendingScrollRestore.current !== snapshot) return;
         const delta = snapshot.anchor?.isConnected
           ? snapshot.anchor.getBoundingClientRect().top - snapshot.anchorTop
           : 0;
@@ -178,8 +179,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         if (pendingScrollRestore.current === snapshot) pendingScrollRestore.current = null;
       };
 
-      // Wait for Hindi font metrics before correcting layout movement, then
-      // keep the reader's visual anchor stable through subsequent paint frames.
+      // Correct once immediately from the committed translated layout, so the
+      // anchor does not drift while asynchronous font metrics settle. Continue
+      // observing after fonts.ready to handle any later font/layout movement.
+      restoreVisualAnchor();
       void document.fonts.ready.then(() => requestAnimationFrame(keepAnchorStable));
     };
 
