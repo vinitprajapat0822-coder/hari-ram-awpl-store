@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import type { KeyboardEvent } from "react";
 import { Search, X, ArrowRight } from "lucide-react";
 import type { Product } from "@/data/products";
-import { catalogueCategories } from "@/data/catalogue";
 import CategorySurfer from "@/components/CategorySurfer";
 import ProductHeroCarousel from "@/components/ProductHeroCarousel";
 import HomeAddButton from "@/components/HomeAddButton";
@@ -17,9 +16,14 @@ import { formatPrice } from "@/lib/utils";
 
 type Props = {
   initialProducts: Product[];
-  heroProducts: Product[];
+  heroProducts?: Product[];
   productCount: number;
   categories: string[];
+  // Retained for the dedicated /products route, which shares this catalogue surface.
+  featuredProduct?: Product | null;
+  categoryCount?: number;
+  populatedCategoryCount?: number;
+  featuredCategories?: string[];
 };
 
 const PAGE_SIZE = 12;
@@ -75,7 +79,7 @@ function ProductGridSkeleton() {
   );
 }
 
-export default function StorefrontClient({ initialProducts, heroProducts, productCount, categories }: Props) {
+export default function StorefrontClient({ initialProducts, heroProducts = [], productCount, categories }: Props) {
   const [catalogue, setCatalogue] = useState<Product[]>(initialProducts);
   const [catalogueReady, setCatalogueReady] = useState(false);
   const [catalogueLoading, setCatalogueLoading] = useState(false);
