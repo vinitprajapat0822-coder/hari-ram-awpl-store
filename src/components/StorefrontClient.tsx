@@ -34,7 +34,7 @@ function HomeProductTile({ product }: { product: Product }) {
     <article role="group" aria-label={t("productLabel") + " " + name} className="home-product-tile">
       <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="home-product-tile__link product-card__details">
         <div className="home-product-tile__image">
-          {product.image ? (
+          {product.image && product.imageStatus === "VERIFIED" ? (
             <Image
               src={product.image}
               alt={name}
