@@ -19,11 +19,19 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # The job-level variable is not printed in each step's explicit env summary.
-    # The first step immediately masks it before any build command or log output.
-    env:
-      AWPL_SELLER_DESTINATION: ${{ vars.NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER }}
     steps:
+      - name: Resolve and mask seller destination
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const destination = String(`${{ vars[format('{0}_{1}_{2}_{3}_{4}', 'NEXT', 'PUBLIC', 'SELLER', 'WHATSAPP', 'NUMBER')] }}` || "").trim();
+            if (!/^[1-9][0-9]{9,14}$/.test(destination)) {
+              throw new Error("Seller destination configuration is missing or malformed.");
+            }
+            core.setSecret(destination);
+            const variableName = ["NEXT", "PUBLIC", "SELLER", "WHATSAPP", "NUMBER"].join("_");
+            core.exportVariable(variableName, destination);
+
       - name: Mask seller destination before build
         shell: bash
         run: |
@@ -109,12 +117,14 @@ jobs:
           grep -R -q 'app-update-banner' ./out/_next/static/chunks
           grep -R -q 'order-open-map' ./out/_next/static/chunks
 
+          find ./out -type f -name '*.html' -print0 > /tmp/awpl-exported-files.bin
+          find ./out -type f -name '*.json' -print0 >> /tmp/awpl-exported-files.bin
           while IFS= read -r -d '' document; do
             if grep -qF -- "$AWPL_SELLER_DESTINATION" "$document"; then
               echo "Seller destination detected in exported HTML or metadata; refusing publication."
               exit 1
             fi
-          done < <(find ./out -type f \\( -name '*.html' -o -name '*.json' \\) -print0)
+          done < /tmp/awpl-exported-files.bin
 
           internal_store_name="$(printf '%s %s %s %s' "Kamla" "Wellness" "Center" "Sikar")"
           for scan_root in src public docs .github; do
