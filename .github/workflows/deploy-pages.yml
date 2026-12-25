@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: read
+  actions: write
   contents: read
   pages: write
   id-token: write
@@ -103,3 +103,25 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Remove historical Pages build logs with unmasked contact environment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for run_id in 51717529719 51713342450 51710932410; do
+            response_file="$(mktemp)"
+            http_status="$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' \
+              --request DELETE \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${GH_REPOSITORY}/actions/runs/${run_id}")"
+            rm -f "$response_file"
+            if [[ "$http_status" != "204" && "$http_status" != "404" ]]; then
+              echo "Could not remove historical Pages run $run_id (HTTP $http_status)."
+              exit 1
+            fi
+            echo "Historical Pages run $run_id log cleanup: HTTP $http_status"
+          done
