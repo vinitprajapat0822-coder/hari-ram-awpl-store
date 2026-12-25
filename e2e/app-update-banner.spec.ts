@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 const APP = "/hari-ram-awpl-store/";
 
 test("AppUpdateBanner offers cache-safe web refresh when a newer bundle is published", async ({ page }) => {
+  let manifestRequestUrl = "";
   await page.route("**/app-version.json**", async (route) => {
+    manifestRequestUrl = route.request().url();
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -20,6 +22,7 @@ test("AppUpdateBanner offers cache-safe web refresh when a newer bundle is publi
   const banner = page.getByTestId("app-update-banner");
   await expect(banner).toBeVisible();
   await expect(banner).toContainText("New update available");
+  await expect.poll(() => manifestRequestUrl).toMatch(/app-version\\.json\\?t=\\d+$/);
   await expect(banner.getByRole("button", { name: "Refresh Now" })).toBeVisible();
 
   await banner.getByRole("button", { name: "Refresh Now" }).click();
@@ -44,6 +47,7 @@ test("AppUpdateBanner can be dismissed without blocking the page", async ({ page
   await page.goto(APP);
   const banner = page.getByTestId("app-update-banner");
   await expect(banner).toBeVisible();
+  await expect(banner).not.toContainText("New APK available");
   await banner.getByRole("button", { name: "Dismiss update notice" }).click();
   await expect(banner).toHaveCount(0);
   await expect(page.getByTestId("header-cart-link")).toBeVisible();
