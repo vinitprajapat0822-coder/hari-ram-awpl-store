@@ -39,6 +39,7 @@ export default function Navbar() {
           </div>
           <Link
             href="/cart/"
+            prefetch={false}
             data-testid="header-cart-link"
             aria-label={t("navCart") + (cartCount > 0 ? " (" + cartCount + ")" : "")}
             className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/12 bg-white/[0.055] text-white/90 transition-colors hover:border-cyan-100/30 hover:bg-white/10"

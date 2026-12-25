@@ -37,7 +37,7 @@ Do not enter fabricated values to clear this register. PAN, GSTIN, FSSAI and oth
 - The profile page states that details stay on the device and are included only when the customer chooses to prepare a WhatsApp message.
 - The cart builds a prefilled WhatsApp message containing item details and saved customer details. The user still has to review and send that message.
 - The current static site does not implement a site-operated order database or seller admin order-management service.
-- The WhatsApp destination remains the legacy number +91 97991 33838; ownership is unverified. It is moved to central public configuration without changing it.
+- The WhatsApp destination is sourced from deployment configuration only; seller ownership and consent remain unverified. Do not record the destination value in this register, source files or public documentation.
 
 ## Release gates
 
