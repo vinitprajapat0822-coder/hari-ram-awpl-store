@@ -12,7 +12,7 @@ export default function StartupGlowOverlay() {
   const { t } = useLanguage();
 
   useEffect(() => {
-    if (pathname === "/") { setVisible(false); return; }
+    if (pathname === "/") return;
     let frame = 0;
     let timer = 0;
     try {
@@ -31,7 +31,7 @@ export default function StartupGlowOverlay() {
     };
   }, [pathname]);
 
-  if (!visible) return null;
+  if (pathname === "/" || !visible) return null;
 
   return (
     <button
