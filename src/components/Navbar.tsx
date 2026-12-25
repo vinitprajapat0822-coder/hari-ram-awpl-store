@@ -34,7 +34,7 @@ export default function Navbar() {
         <div className="flex items-center justify-end gap-2">
           <div role="group" aria-label={t("language")} className="language-switcher minimal-glass-language">
             <button type="button" onClick={() => setLang("en")} aria-pressed={lang === "en"} aria-label={"EN, " + t("switchToEnglish")}>EN</button>
-            <button type="button" onClick={() => setLang("hi")} aria-pressed={lang === "hi"} aria-label={"HI, " + t("switchToHindi")}>हिंदी</button>
+            <button type="button" onClick={() => setLang("hi")} aria-pressed={lang === "hi"} aria-label={"हिंदी, " + t("switchToHindi")}>हिंदी</button>
           </div>
           <Link
             href="/cart/"
