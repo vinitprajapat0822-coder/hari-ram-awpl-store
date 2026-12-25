@@ -151,7 +151,7 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
       let latest: Record<string, number | string | null> | null = null;
       try {
         await expect.poll(async () => {
-          latest = await page.evaluate(() => {
+          latest = await page.evaluate((targetTop) => {
             const anchor = document.querySelector<HTMLElement>("[data-language-scroll-anchor='true']");
             const root = document.documentElement;
             const scroller = document.scrollingElement ?? root;
@@ -159,8 +159,8 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
               anchorTop: Math.round(anchor?.getBoundingClientRect().top ?? 0),
               scrollY: Math.round(window.scrollY),
               scrollTop: Math.round(scroller.scrollTop),
-              targetTop: startPosition.anchorTop,
-              delta: Math.round((anchor?.getBoundingClientRect().top ?? 0) - startPosition.anchorTop),
+              targetTop,
+              delta: Math.round((anchor?.getBoundingClientRect().top ?? 0) - targetTop),
               documentHeight: root.scrollHeight,
               bodyHeight: document.body.scrollHeight,
               rootMinHeight: root.style.minHeight,
@@ -169,7 +169,7 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
               bodyOverflowAnchor: document.body.style.overflowAnchor,
               scrollBehavior: root.style.scrollBehavior,
             };
-          });
+          }, startPosition.anchorTop);
           return Math.abs(Number(latest.delta ?? 0));
         }, { timeout: 5000 }).toBeLessThanOrEqual(32);
       } catch (error) {
