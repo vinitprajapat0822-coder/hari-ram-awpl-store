@@ -19,6 +19,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The job-level variable is not printed in each step's explicit env summary.
+    # The first step immediately masks it before any build command or log output.
+    env:
+      AWPL_SELLER_DESTINATION: ${{ vars.NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -35,25 +39,18 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Load and mask seller WhatsApp destination
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPOSITORY: ${{ github.repository }}
+      - name: Mask seller destination before build
         shell: bash
         run: |
           set -euo pipefail
           variable_name="$(printf 'NEXT_PUBLIC_%s_%s_%s' SELLER WHATSAPP NUMBER)"
-          response="$(curl --fail --silent --show-error \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${GH_REPOSITORY}/actions/variables/${variable_name}")"
-          destination="$(jq -er '.value' <<< "$response")"
+          destination="$AWPL_SELLER_DESTINATION"
           if [[ ! "$destination" =~ ^[1-9][0-9]{9,14}$ ]]; then
-            echo "Seller WhatsApp destination is missing or malformed."
+            echo "Seller destination variable is missing or malformed."
             exit 1
           fi
-          echo "::add-mask::${variable_name}"
-          echo "::add-mask::${destination}"
+          echo "::add-mask::$variable_name"
+          echo "::add-mask::$destination"
           printf '%s=%s\n' "$variable_name" "$destination" >> "$GITHUB_ENV"
 
       - name: Set up Python for home image optimization
