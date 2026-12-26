@@ -53,7 +53,7 @@ test("startup splash is session-gated and product navigation uses a clean loader
 });
 
 test("navigation loader keeps reduced-motion behavior without a morph halo", async ({ page }) => {
-  await page.addInitScript(() => window.sessionStorage.setItem("hari-ram-startup-glow-seen-v2", "1"));
+  await page.addInitScript(() => window.sessionStorage.setItem("hari-ram-startup-glow-seen-v3", "1"));
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
   await page.locator('a[href*="/product/"]').first().click();
