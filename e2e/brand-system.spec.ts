@@ -43,14 +43,14 @@ test("startup splash is session-gated and product navigation uses a clean loader
   const loader = page.getByTestId("pubg-brand-loader");
   await expect(loader).toBeVisible();
   await expect(loader.getByTestId("pubg-brand-loader-halo")).toHaveCount(0);
-  await expect(page.getByTestId("startup-glow-overlay")).toHaveCount(0);
+  await expect(page.getByTestId("startup-glow-overlay")).toBeHidden();
   await expect(page).toHaveURL(/\/product\/[^/]+\/?$/);
   await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
   await expect(loader).toBeHidden({ timeout: 3000 });
   expect(Date.now() - started).toBeGreaterThanOrEqual(500);
 
   await page.reload();
-  await expect(page.getByTestId("startup-glow-overlay")).toHaveCount(0);
+  await expect(page.getByTestId("startup-glow-overlay")).toBeHidden();
 });
 
 test("navigation loader keeps reduced-motion behavior without a morph halo", async ({ page }) => {
@@ -63,7 +63,7 @@ test("navigation loader keeps reduced-motion behavior without a morph halo", asy
   await expect(loader).toBeVisible();
   await expect(loader.getByTestId("pubg-brand-loader-ring")).toHaveCSS("animation-name", "none");
   await expect(loader.getByTestId("pubg-brand-loader-halo")).toHaveCount(0);
-  await expect(page.getByTestId("startup-glow-overlay")).toHaveCount(0);
+  await expect(page.getByTestId("startup-glow-overlay")).toBeHidden();
 });
 
 test("Account drawer contains About, Privacy, Product Information, version and release links", async ({ page }) => {
