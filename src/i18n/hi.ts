@@ -760,5 +760,5 @@ export const hi: { [K in keyof typeof en]: string } = {
   aboutVersionHeading: "जानकारी और वर्ज़न",
   appVersionLabel: "ऐप वर्ज़न",
   appBuildLabel: "बिल्ड",
-  appLatestRelease: "नवीनतम APK रिलीज़",
+  appLatestRelease: "नवीनतम APK डाउनलोड करें",
 };
