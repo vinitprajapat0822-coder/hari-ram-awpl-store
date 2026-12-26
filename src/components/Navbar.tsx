@@ -5,6 +5,7 @@ import { Menu, ShoppingCart } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { useLanguage } from "@/i18n/useLanguage";
 import { openAccountSidebar } from "@/components/nav/accountSidebarStore";
+import HariramBrandMark from "@/components/HariramBrandMark";
 
 export default function Navbar() {
   const cartCount = useStore((state) => state.getCartCount());
@@ -27,8 +28,9 @@ export default function Navbar() {
           </button>
         </div>
 
-        <Link href="/" aria-label="Hari Ram AWPL Store home" className="min-w-0 text-center">
-          <span className="block truncate text-[12px] font-black tracking-[0.08em] text-white sm:text-sm">Hari Ram AWPL Store</span>
+        <Link href="/" aria-label="HARIRAM home" className="flex min-w-0 items-center justify-center gap-2 text-center">
+          <HariramBrandMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+          <span className="truncate text-[12px] font-black tracking-[0.16em] text-white sm:text-sm">HARIRAM</span>
         </Link>
 
         <div className="flex items-center justify-end gap-2">
