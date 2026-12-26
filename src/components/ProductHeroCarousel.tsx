@@ -123,9 +123,11 @@ export default function ProductHeroCarousel({ products }: Props) {
                 <span className="home-hero-carousel__eyebrow">{t("homeFeaturedTag")}</span>
                 {index === 0 ? <h1 className="home-hero-carousel__title">{name}</h1> : <h2 className="home-hero-carousel__title">{name}</h2>}
                 <p className="home-hero-carousel__info">{keyInfoFor(product, lang, t("homeProductInfo"))}</p>
-                <p className="home-hero-carousel__price">
+                <p data-testid="carousel-product-pricing" className="home-hero-carousel__price flex flex-wrap items-baseline gap-x-2">
                   <span>{t("mrp")}</span>
-                  <strong>{formatPrice(product.mrp, lang)}</strong>
+                  <del>{formatPrice(product.mrp, lang)}</del>
+                  <strong>{formatPrice(product.offerPrice, lang)}</strong>
+                  <span>{lang === "hi" ? "ऑफ़र मूल्य" : "Offer price"}</span>
                 </p>
                 <div className="home-hero-carousel__actions">
                   <HomeAddButton product={product} compact />

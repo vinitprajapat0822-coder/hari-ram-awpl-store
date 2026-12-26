@@ -99,7 +99,8 @@ export const useStore = create<StoreState>()(
       removeFromWishlist: (productId) => set({ wishlistIds: get().wishlistIds.filter((id) => id !== productId) }),
 
       getCartTotal: () => get().cart.reduce((sum, item) => {
-        const lineTotal = item.product.mrp * item.quantity;
+        const unitPrice = Number.isFinite(item.product.offerPrice) ? item.product.offerPrice : item.product.mrp;
+        const lineTotal = unitPrice * item.quantity;
         return Number.isFinite(lineTotal) && lineTotal > 0 ? sum + lineTotal : sum;
       }, 0),
 
@@ -107,7 +108,7 @@ export const useStore = create<StoreState>()(
     }),
     {
       name: "hari-ram-awpl-store",
-      version: 4,
+      version: 5,
       skipHydration: true,
       // Resolve saved SKU identifiers against the current catalogue. Never trust
       // stale persisted prices, orderability flags or unbounded quantities.
@@ -179,18 +180,24 @@ export function generateWhatsAppMessage(
       ? item.product.nameHi
       : item.product.name;
     const packSize = item.product.qty || (isHindi ? "उल्लेखित नहीं" : "Not listed");
-    const lineTotal = item.product.mrp * item.quantity;
+    const lineMrp = item.product.mrp * item.quantity;
+    const lineOffer = (item.product.offerPrice ?? item.product.mrp) * item.quantity;
 
     lines.push(`${numberFormatter.format(index + 1)}. ${productName}`);
     lines.push(`   ${isHindi ? "पैक आकार" : "Pack size"}: ${packSize}`);
     lines.push(`   ${isHindi ? "मात्रा" : "Quantity"}: ${numberFormatter.format(item.quantity)}`);
-    lines.push(`   ${isHindi ? "कुल" : "Line total"}: ${formatPrice(lineTotal, locale)}`);
+    lines.push(`   MRP: ${formatPrice(lineMrp, locale)}`);
+    lines.push(`   ${isHindi ? "ऑफ़र मूल्य" : "Offer price"}: ${formatPrice(lineOffer, locale)}`);
   });
 
   lines.push("");
+  const mrpTotal = cart.reduce((sum, item) => sum + item.product.mrp * item.quantity, 0);
   lines.push(isHindi
-    ? `*कुल (एमआरपी):* ${formatPrice(total, locale)}`
-    : `*Total (MRP):* ${formatPrice(total, locale)}`);
+    ? `*कुल (एमआरपी):* ${formatPrice(mrpTotal, locale)}`
+    : `*Total (MRP):* ${formatPrice(mrpTotal, locale)}`);
+  lines.push(isHindi
+    ? `*कुल ऑफ़र मूल्य:* ${formatPrice(total, locale)}`
+    : `*Total offer price:* ${formatPrice(total, locale)}`);
   lines.push("");
   lines.push(isHindi
     ? "*भुगतान: Cash on Delivery (Direct to Seller) — सीधे सेलर को भुगतान करें।*"

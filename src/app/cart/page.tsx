@@ -19,6 +19,7 @@ import AddressLandmarkComposer, { useAddressLandmarkDraft } from "@/components/c
 function CartContent() {
   const { cart, user, updateQuantity, removeFromCart, getCartTotal } = useStore();
   const total = getCartTotal();
+  const mrpTotal = cart.reduce((sum, item) => sum + item.product.mrp * item.quantity, 0);
   const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
   const { selectedStoreId, location } = useLocation();
@@ -95,7 +96,7 @@ function CartContent() {
                                 <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.15em] text-teal-200/85">{categoryLabel(item.product.category)}</p>
                                 <h2 className="line-clamp-2 text-sm font-bold leading-snug text-white">{name}</h2>
                                 <p className="mt-1 text-[11px] text-white/75">{item.product.qty}</p>
-                                <p className="mt-2 text-sm font-extrabold text-teal-100">{formatPrice(item.product.mrp * item.quantity, lang)}</p>
+                                <div data-testid="cart-item-pricing" className="mt-2 flex flex-col items-start gap-0.5"><del className="text-[11px] font-medium text-white/55">{formatPrice(item.product.mrp * item.quantity, lang)}</del><strong className="text-sm font-extrabold text-teal-100">{formatPrice(item.product.offerPrice * item.quantity, lang)}</strong></div>
                               </div>
                               <div className="flex shrink-0 flex-col items-end justify-between">
                                 <button type="button" onClick={() => removeFromCart(item.product.id)} aria-label={t("delete") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-xl text-white/75 transition-colors hover:bg-rose-400/10 hover:text-rose-300"><Trash2 size={15} aria-hidden="true" /></button>
@@ -122,10 +123,10 @@ function CartContent() {
                 <GlassCard className="max-h-[42vh] overflow-y-auto rounded-[22px] border border-white/15 p-3 shadow-2xl lg:max-h-[calc(100vh-7rem)] lg:p-5" noPress>
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-200/85">{t("orderSummary")}</p>
-                    <span data-testid="checkout-mrp-total" className="text-sm font-black text-teal-50">{t("totalMrp")}: {formatPrice(total, lang)}</span>
+                    <span data-testid="checkout-mrp-total" className="text-sm font-black text-teal-50">{t("totalMrp")}: <del>{formatPrice(mrpTotal, lang)}</del></span>
                   </div>
                   <div className="flex items-center justify-between text-sm text-white/85"><span>{t("items")}</span><span>{formatNumber(itemCount)}</span></div>
-                  <div className="mt-3 flex items-center justify-between text-sm text-white/85"><span>{t("subtotalMrp")}</span><span>{formatPrice(total, lang)}</span></div>
+                  <div data-testid="checkout-offer-total" className="mt-3 flex items-center justify-between text-sm text-white/85"><span>{lang === "hi" ? "ऑफ़र मूल्य कुल" : "Offer price total"}</span><strong className="font-black text-teal-100">{formatPrice(total, lang)}</strong></div>
                   <div className="my-4 border-t border-white/10" />
                   <CartOrderRequest
                     cart={cart}

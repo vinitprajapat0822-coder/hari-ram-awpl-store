@@ -74,9 +74,9 @@ function ProductCard({ product }: Props) {
         </div>
         <div className="mb-3 border-t border-white/[0.075] px-1 pt-3">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-            {product.status === "PRICE_REVIEW_REQUIRED" ? <p className="text-xs font-bold text-amber-200">{t("priceReviewRequired")}</p> : <span className="price-architecture__selling">{formatPrice(listedMrp, lang)}</span>}
+            <div data-testid="product-card-pricing" className="flex flex-wrap items-baseline gap-x-2 gap-y-1"><del className="text-[11px] font-medium text-white/55">{formatPrice(listedMrp, lang)}</del><strong className="price-architecture__selling text-base">{formatPrice(product.offerPrice, lang)}</strong></div>
           </div>
-          <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.13em] text-white/75">{t("listedMrpOnly")}</p>
+          <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.13em] text-white/75">{lang === "hi" ? "ऑफ़र मूल्य" : "Offer price"}</p>
         </div>
       </Link>
       <button

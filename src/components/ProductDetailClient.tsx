@@ -51,7 +51,6 @@ export default function ProductDetailClient({ product }: Props) {
   const [reviewComment, setReviewComment] = useState("");
 
   const canOrder = product.status === "VERIFIED";
-  const shownPrice = product.mrp;
 
   const stockLabel = product.availability === "AVAILABLE"
     ? t("markedAvailable")
@@ -193,9 +192,10 @@ export default function ProductDetailClient({ product }: Props) {
 
               <div className="my-5 rounded-2xl border border-white/[0.09] bg-white/[0.035] p-4">
                 <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/40">{t("priceInformation")}</p>
-                <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-2xl font-black tracking-tight text-white">{formatPrice(shownPrice, lang)}</span>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/40">{t("listedMrpOnly")}</span>
+                <div data-testid="product-detail-pricing" className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <del className="text-sm font-medium text-white/55">{formatPrice(product.mrp, lang)}</del>
+                  <strong className="text-2xl font-black tracking-tight text-white">{formatPrice(product.offerPrice, lang)}</strong>
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/70">{lang === "hi" ? "ऑफ़र मूल्य" : "Offer price"}</span>
                 </div>
                 <p className="mt-2 text-[11px] leading-5 text-white/45">
                   {t("listedMrpContext")}

@@ -121,6 +121,7 @@ export default function CartOrderRequest({
           packSize: item.product.qty || "",
           qty: item.quantity,
           unitMrp: item.product.mrp,
+          unitOfferPrice: item.product.offerPrice,
         })),
         demoStoreReference: storeReference,
       });

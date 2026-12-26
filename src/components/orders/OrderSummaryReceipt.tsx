@@ -42,14 +42,14 @@ export default function OrderSummaryReceipt({ order }: Props) {
                   <p className="break-words font-bold text-white">{item.product_name}</p>
                   <p className="mt-1 text-[10px] text-white/55">{item.pack_size || "—"} · {t("quantity")}: {item.qty}</p>
                 </div>
-                <strong className="shrink-0 text-right text-white">{currency.format(item.unit_mrp * item.qty)}</strong>
+                <div className="flex shrink-0 flex-col items-end gap-0.5 text-right">{item.unit_offer_price != null ? <><del className="text-[10px] text-white/55">{currency.format(item.unit_mrp * item.qty)}</del><strong className="text-white">{currency.format(item.unit_offer_price * item.qty)}</strong></> : <strong className="text-white">{currency.format(item.unit_mrp * item.qty)}</strong>}</div>
               </div>
             ))}
           </div>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4">
           <span className="text-xs font-bold text-white">{t("totalMrp")}</span>
-          <strong className="text-lg font-black text-teal-100">{currency.format(order.mrp_total)}</strong>
+          <div data-testid="order-summary-price" className="flex flex-col items-end">{order.offer_total != null ? <><del className="text-[11px] text-white/55">{currency.format(order.mrp_total)}</del><strong data-testid="receipt-offer-total" className="text-lg font-black text-teal-100">{currency.format(order.offer_total)}</strong></> : <strong className="text-lg font-black text-teal-100">{currency.format(order.mrp_total)}</strong>}</div>
         </div>
         <div data-testid="receipt-cod-label" className="mt-4 rounded-xl border border-teal-100/20 bg-teal-100/[0.07] p-3">
           <p className="text-[10px] font-bold uppercase tracking-wide text-teal-100/70">{t("paymentMethod")}</p>

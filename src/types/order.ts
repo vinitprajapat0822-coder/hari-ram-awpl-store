@@ -5,7 +5,7 @@ export type OrderStatus = (typeof ORDER_STATUSES)[number];
 export type OrderLanguage = "en" | "hi";
 
 export interface CreateOrderItemInput {
-  productId: string; productName: string; packSize: string; qty: number; unitMrp: number;
+  productId: string; productName: string; packSize: string; qty: number; unitMrp: number; unitOfferPrice: number;
 }
 export interface CreateOrderRequestInput {
   customerName: string; customerPhone: string; deliveryAddress: string; language: OrderLanguage;
@@ -21,7 +21,7 @@ export interface CreateOrderRequestInput {
 }
 export interface OrderItemRecord {
   id?: string; order_id?: string; product_id: string; product_name: string;
-  pack_size: string; qty: number; unit_mrp: number;
+  pack_size: string; qty: number; unit_mrp: number; unit_offer_price?: number | null;
 }
 export interface OrderStatusHistoryRecord {
   id?: string; order_id?: string; status: OrderStatus; note: string | null;
@@ -35,7 +35,7 @@ export interface OrderRecord {
   customer_maps_url?: string | null;
   customer_city?: string | null; customer_pin_code?: string | null; customer_locality?: string | null;
   customer_landmark?: string | null;
-  store_name?: string | null; store_address?: string | null; mrp_total: number;
+  store_name?: string | null; store_address?: string | null; mrp_total: number; offer_total?: number | null;
   status: OrderStatus; language: OrderLanguage; notes: string | null;
   delivery_provider?: string | null; rider_name?: string | null; rider_phone?: string | null;
   vehicle_details?: string | null; delivery_otp?: string | null; delivery_note?: string | null;

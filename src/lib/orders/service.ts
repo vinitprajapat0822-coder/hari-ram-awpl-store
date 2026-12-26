@@ -48,6 +48,7 @@ function createDemoOrder(input: CreateOrderRequestInput, notice: string): Create
     pack_size: item.packSize,
     qty: item.qty,
     unit_mrp: item.unitMrp,
+    unit_offer_price: item.unitOfferPrice,
   }));
   const history: OrderStatusHistoryRecord[] = [{
     status: "pending",
@@ -73,6 +74,7 @@ function createDemoOrder(input: CreateOrderRequestInput, notice: string): Create
     store_id: null,
     store_name: input.demoStoreReference ?? null,
     mrp_total: items.reduce((sum, item) => sum + item.qty * item.unit_mrp, 0),
+    offer_total: items.reduce((sum, item) => sum + item.qty * (item.unit_offer_price ?? item.unit_mrp), 0),
     status: "pending",
     language: input.language,
     notes: [
