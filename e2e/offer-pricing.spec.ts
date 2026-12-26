@@ -20,6 +20,9 @@ test("offer price follows requested examples and tier constraints", () => {
 });
 test("home card, carousel and product detail show struck MRP and bold offer", async ({page})=>{
   await page.goto(APP+"/");
+  const homeTile=page.getByTestId("home-product-tile-pricing").first();
+  await expect(homeTile).toBeVisible(); await expect(homeTile.locator("del")).toBeVisible(); await expect(homeTile.locator("strong")).toBeVisible();
+  await page.goto(APP+"/products/");
   const card=page.getByTestId("product-card-pricing").first();
   await expect(card).toBeVisible(); await expect(card.locator("del")).toBeVisible(); await expect(card.locator("strong")).toBeVisible();
   const carousel=page.getByTestId("carousel-product-pricing").first();

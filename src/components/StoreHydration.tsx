@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useStore } from "@/store/useStore";
 
 const STORE_KEY = "hari-ram-awpl-store";
-const STORE_VERSION = 4;
+const STORE_VERSION = 5;
 
 type RecordValue = Record<string, unknown>;
 
@@ -39,6 +39,8 @@ function isValidPersistedEnvelope(value: unknown): boolean {
       typeof product.category === "string" &&
       typeof product.mrp === "number" &&
       Number.isFinite(product.mrp) &&
+      typeof product.offerPrice === "number" &&
+      Number.isFinite(product.offerPrice) &&
       typeof entry.quantity === "number" &&
       Number.isInteger(entry.quantity) &&
       entry.quantity >= 1 &&

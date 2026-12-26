@@ -96,9 +96,8 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
         <Heart size={15} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
       </button>
       <div className="home-product-tile__bottom">
-        <div className="home-product-tile__price">
-          <span>{t("mrp")}</span>
-          <strong>{canShowMrp ? formatPrice(product.mrp, lang) : t("priceReviewRequired")}</strong>
+        <div data-testid="home-product-tile-pricing" className="home-product-tile__price">
+          {canShowMrp ? <><span>{t("mrp")}</span><del>{formatPrice(product.mrp, lang)}</del><strong>{formatPrice(product.offerPrice, lang)}</strong><span>{lang === "hi" ? "ऑफ़र मूल्य" : "Offer price"}</span></> : <strong>{t("priceReviewRequired")}</strong>}
         </div>
         <HomeAddButton product={product} compact />
       </div>
