@@ -15,8 +15,8 @@ export default function StartupGlowOverlay() {
 
     try {
       if (window.sessionStorage.getItem(SESSION_KEY) === "1") return;
-      window.sessionStorage.setItem(SESSION_KEY, "1");
       frame = window.requestAnimationFrame(() => {
+        window.sessionStorage.setItem(SESSION_KEY, "1");
         setVisible(true);
         timer = window.setTimeout(() => setVisible(false), 1200);
       });
