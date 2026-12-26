@@ -34,7 +34,7 @@ const slug = (s:string) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u
 const wordSet = (s:string) => new Set(slug(s).split("-").filter(x=>x.length>1&&!/^\d+(ltr|ml|gm|kg|g|l)$/.test(x)));
 function similarity(name:string, productSlug:string):number {
  const a=wordSet(name),b=wordSet(productSlug);if(!a.size||!b.size)return 0;
- return [...a].filter(x=>b.has(x)).length/Math.max(a.size,b.size);
+ return Array.from(a).filter(x=>b.has(x)).length/Math.max(a.size,b.size);
 }
 async function get(url:string,init:RequestInit={}):Promise<Response>{
  return fetch(url,{...init,headers:{...headers,...(init.headers??{})},signal:AbortSignal.timeout(20000)});
@@ -47,14 +47,14 @@ async function parallel<T,R>(items:T[],limit:number,fn:(item:T)=>Promise<R>):Pro
 function discover(html:string,category:string):Candidate[]{
  const found=new Map<string,Candidate>();
  const re=/(?:href|data-href)\s*=\s*["']([^"'#]+)["']/gi;
- for(const match of html.matchAll(re)){try{
+ for(const match of Array.from(html.matchAll(re))){try{
   const u=new URL(match[1],origin),parts=u.pathname.split("/").filter(Boolean);
   if(parts.length>=3&&parts[0]==="product"&&parts[1]===category){
    const url=u.origin+u.pathname.replace(/\/+$/,"")+"/";
    found.set(url,{url,slug:parts.at(-1)??""});
   }
  }catch{}}
- return [...found.values()];
+ return Array.from(found.values());
 }
 function findPage(record:(typeof awplProducts)[number],pages:Map<string,Candidate[]>):string|null{
  if(overrides[record.id])return new URL(overrides[record.id],origin).toString();
@@ -71,11 +71,11 @@ function textOnly(raw:unknown):string{
  return typeof raw==="string"?raw.replace(/<br\s*\/?\s*>/gi,"\n").replace(/<\/(p|li|div)>/gi,"\n").replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").replace(/\s+/g," ").trim():"";
 }
 function facts(raw:unknown,split=/\n|;|•/):string[]{
- const s=textOnly(raw);return [...new Set(s.split(split).map(x=>x.trim()).filter(x=>x.length>1))];
+ const s=textOnly(raw);return Array.from(new Set(s.split(split).map(x=>x.trim()).filter(x=>x.length>1)));
 }
 function galleryUrls(data:Record<string,unknown>):string[]{
  const bucket=(typeof data.bucketp==="string"?data.bucketp:"https://awpl-kycdocs.s3.ap-south-1.amazonaws.com").replace(/\/+$/,"");
- return [...new Set(["Image11","Image22","Image33","Image44"].map(k=>typeof data[k]==="string"?String(data[k]).trim():"").filter(x=>x&&!/^image\.jpg$/i.test(x)&&!/^null$/i.test(x)).map(x=>/^https?:\/\//i.test(x)?x:bucket+"/upload1/product/"+encodeURIComponent(x)))];
+ return Array.from(new Set(["Image11","Image22","Image33","Image44"].map(k=>typeof data[k]==="string"?String(data[k]).trim():"").filter(x=>x&&!/^image\.jpg$/i.test(x)&&!/^null$/i.test(x)).map(x=>/^https?:\/\//i.test(x)?x:bucket+"/upload1/product/"+encodeURIComponent(x))));
 }
 async function productData(pdp:string):Promise<Record<string,unknown>|null>{
  const u=new URL(pdp),parts=u.pathname.split("/").filter(Boolean),code=parts.at(-1)??"",categoryDir="/"+parts.slice(0,-1).join("/")+"/";
@@ -111,12 +111,12 @@ async function main(){
  const llms=await get(origin+"/llms-full.txt");if(!llms.ok)throw new Error("Official llms-full.txt request failed.");
  const indexText=(await sitemap.text())+"\n"+(await llms.text());
  const indexed=new Map<string,Candidate[]>();
- for(const m of indexText.matchAll(/https?:\/\/[^\s"<>]+\/product\/([^\/]+)\/([^\/?#]+)\/?/gi)){
+ for(const m of Array.from(indexText.matchAll(/https?:\/\/[^\s"<>]+\/product\/([^\/]+)\/([^\/?#]+)\/?/gi))){
   try{const url=new URL(m[0].replace(/[),.;]+$/,""));const list=indexed.get(m[1])??[];list.push({url:url.origin+url.pathname.replace(/\/+$/,"")+"/",slug:m[2]});indexed.set(m[1],list);}catch{}
  }
  const pageMap=new Map<string,Candidate[]>();
  await parallel(categories,5,async category=>{
-  try{const r=await get(origin+"/product/"+category+"/");const pageRows=r.ok?discover(await r.text(),category):[];pageMap.set(category,[...new Map([...pageRows,...(indexed.get(category)??[])].map(x=>[x.url,x])).values()]);}catch{pageMap.set(category,indexed.get(category)??[]);}
+  try{const r=await get(origin+"/product/"+category+"/");const pageRows=r.ok?discover(await r.text(),category):[];pageMap.set(category,Array.from(new Map([...pageRows,...(indexed.get(category)??[])].map(x=>[x.url,x])).values()));}catch{pageMap.set(category,indexed.get(category)??[]);}
  });
  const output:Record<string,Output>={};const warnings:string[]=[];let apiCount=0,webpCount=0;
  await parallel(awplProducts,7,async record=>{
@@ -125,7 +125,7 @@ async function main(){
   if(data)apiCount++;
   const sources=[...(data?galleryUrls(data):[]),...(nrGalleryFallbacks[record.id]??[]),...(record.image.url&&record.image.status!=="MISSING"&&record.image.status!=="MISMATCH"?[record.image.url]:[])];
   const dir=path.join(publicRoot,slug(record.id)),images:string[]=[];
-  for(const source of [...new Set(sources)].slice(0,4)){
+  for(const source of Array.from(new Set(sources)).slice(0,4)){
    const file=path.join(dir,"image-"+String(images.length+1).padStart(2,"0")+".webp");
    if(await saveWebp(source,file)){images.push("/products/"+slug(record.id)+"/"+path.basename(file));webpCount++;}
   }
@@ -148,4 +148,4 @@ async function main(){
  console.log("Catalogue enrichment complete: "+awplProducts.length+" SKUs; PDP data "+apiCount+"; verified WebP "+webpCount+"; image gaps "+missing.length+".");
  if(strict&&missing.length)throw new Error("Strict enrichment gate failed: "+missing.length+" master SKUs have no verified image.");
 }
-await main();
+void main().catch((error: unknown)=>{console.error("Catalogue enrichment failed: "+(error instanceof Error?error.message:"unknown error"));process.exitCode=1;});

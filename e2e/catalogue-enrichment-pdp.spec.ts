@@ -68,9 +68,11 @@ test("public product page retains official MRP and applies only the deterministi
   await page.goto(APP+"/product/"+id+"/");
   const price=page.getByTestId("product-detail-pricing");
   await expect(price).toBeVisible();
+  const masterMrp=source!.mrp;
+  if(masterMrp===null)throw new Error("Official MRP is missing for "+id);
   const data=await price.evaluate(node=>({mrp:Number(node.getAttribute("data-official-mrp")),offer:Number(node.getAttribute("data-offer-price"))}));
-  expect(data.mrp).toBe(source!.mrp);
-  expect(data.offer).toBe(getOfferPrice(source!.mrp));
+  expect(data.mrp).toBe(masterMrp);
+  expect(data.offer).toBe(getOfferPrice(masterMrp));
   expect(data.offer).toBeLessThan(data.mrp);
   expect([1,9]).toContain(data.offer%10);
   await expect(price.locator("del")).toContainText(data.mrp.toLocaleString("en-IN"));
