@@ -426,7 +426,7 @@ export const hi: { [K in keyof typeof en]: string } = {
   assistantAskStoreWhatsapp: "WhatsApp पर स्टोर से पूछें",
   assistantMrpNotice: "एमआरपी इस कैटलॉग में सूचीबद्ध कीमत के अनुसार है। ऑर्डर से पहले स्टोर से पुष्टि करें।",
   storeInfoLabel: "स्टोर की जानकारी",
-  storefrontName: "Hari Ram AWPL स्टोर",
+  storefrontName: "HariRam AWPL Hub",
   authSignOutBusy: "साइन आउट हो रहा है…",
   emailPlaceholder: "name@example.com",
   priceReviewRequired: "एमआरपी समीक्षा",
