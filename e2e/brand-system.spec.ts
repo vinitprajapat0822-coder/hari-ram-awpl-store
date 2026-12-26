@@ -14,7 +14,7 @@ test("product route shows HARIRAM loader for its minimum hold",async({page})=>{
  const link=page.locator('a[href*="/product/"]').first();await expect(link).toBeVisible();
  const started=Date.now();await link.click();
  const loader=page.getByTestId("pubg-brand-loader");
- await expect(loader).toBeVisible();await expect(page).toHaveURL(/\\/product\\/[^/]+\\/?$/);
+ await expect(loader).toBeVisible();await expect(page).toHaveURL(/\/product\/[^/]+\/?$/);
  await expect(page.getByRole("heading",{level:1}).first()).toBeVisible();
  await expect(loader).toBeHidden({timeout:3000});
  expect(Date.now()-started).toBeGreaterThanOrEqual(500);
