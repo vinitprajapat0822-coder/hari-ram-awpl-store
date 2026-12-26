@@ -52,15 +52,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <style id="startup-splash-session-style" />
         <script
           dangerouslySetInnerHTML={{
             __html: `try {
               const key = "hari-ram-startup-glow-seen-v3";
               const show = window.sessionStorage.getItem(key) !== "1";
-              document.documentElement.dataset.startupSplash = show ? "show" : "hide";
+              window.__hariramShowStartupSplash = show;
               if (show) window.sessionStorage.setItem(key, "1");
+              else document.getElementById("startup-splash-session-style")?.sheet?.insertRule(".startup-glow-overlay{display:none!important}", 0);
             } catch {
-              document.documentElement.dataset.startupSplash = "hide";
+              window.__hariramShowStartupSplash = false;
+              document.getElementById("startup-splash-session-style")?.sheet?.insertRule(".startup-glow-overlay{display:none!important}", 0);
             }`,
           }}
         />
