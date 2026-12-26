@@ -1,11 +1,18 @@
 import { expect, test } from "@playwright/test";
 
 test("HariRam AWPL Hub branding, favicon fallbacks and install manifest are available", async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await expect(page.getByRole("link", { name: "HariRam AWPL Hub home" })).toBeVisible();
+  const homeBrand = page.getByRole("link", { name: "HariRam AWPL Hub home" });
+  await expect(homeBrand).toBeVisible();
+  await expect(homeBrand.getByText("HR Wellness", { exact: true })).toBeVisible();
   await expect(page.getByTestId("hariram-brand-mark")).toHaveCount(2);
   const startupGlow = page.getByTestId("startup-glow-overlay");
   await expect(startupGlow).toBeVisible();
+  const startupCopy = startupGlow.locator(".startup-glow-copy__script");
+  await expect(startupCopy).toHaveText("HariRam Prajapat AWPL Store");
+  await expect(startupGlow).not.toContainText(/morph(ing)?/i);
+  expect(await startupCopy.evaluate((node) => getComputedStyle(node).fontFamily)).toContain("cursive");
   await expect(startupGlow).toBeHidden({ timeout: 2000 });
 
   const base = new URL(page.url());
@@ -18,11 +25,13 @@ test("HariRam AWPL Hub branding, favicon fallbacks and install manifest are avai
   expect(await manifest.json()).toMatchObject({ name: "HariRam AWPL Hub", short_name: "HR Wellness" });
 });
 
-test("startup morph/glow is session-gated and product navigation uses a clean loader", async ({ page }) => {
+test("startup splash is session-gated and product navigation uses a clean loader", async ({ page }) => {
   await page.addInitScript(() => window.sessionStorage.clear());
   await page.goto("./");
   const startupGlow = page.getByTestId("startup-glow-overlay");
   await expect(startupGlow).toBeVisible();
+  await expect(startupGlow).toContainText("HariRam Prajapat AWPL Store");
+  await expect(startupGlow).not.toContainText(/morph(ing)?/i);
   await expect(startupGlow).toBeHidden({ timeout: 2000 });
 
   const productLink = page.locator('a[href*="/product/"]').first();
