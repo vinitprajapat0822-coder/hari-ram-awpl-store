@@ -77,7 +77,7 @@ test("Account drawer contains About, Privacy, Product Information, version and r
   await expect(section.getByTestId("drawer-about-link")).toHaveAttribute("href", /\/about\//);
   await expect(section.getByTestId("drawer-privacy-link")).toHaveAttribute("href", /\/privacy\//);
   await expect(section.getByTestId("drawer-product-information-link")).toHaveAttribute("href", /\/product-disclaimer\//);
-  await expect(section.getByTestId("drawer-app-version")).toContainText("1.11.0");
+  await expect(section.getByTestId("drawer-app-version")).toContainText("1.12.0");
   await expect(section.getByTestId("drawer-build-info")).toContainText("GitHub Pages");
   await expect(section.getByTestId("drawer-latest-apk-release")).toHaveAttribute("href", "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest");
   await expect(page.getByText(/Independent catalogue and order-enquiry storefront/)).toHaveCount(0);

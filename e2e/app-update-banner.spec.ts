@@ -58,7 +58,7 @@ test("Refresh Now cleans app-owned caches, re-fetches app-version.json and reloa
       contentType: "application/json",
       headers: { "cache-control": "no-store" },
       body: JSON.stringify({
-        latestWebVersion: "1.12.0",
+        latestWebVersion: "1.13.0",
         minNativeApkVersion: "1.0.0",
         apkDownloadUrl: "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk",
       }),
@@ -99,7 +99,7 @@ test("AppUpdateBanner can be dismissed without blocking the page", async ({ page
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({
-        latestWebVersion: "1.12.0",
+        latestWebVersion: "1.13.0",
         minNativeApkVersion: "1.0.0",
         apkDownloadUrl: "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk",
       }),
