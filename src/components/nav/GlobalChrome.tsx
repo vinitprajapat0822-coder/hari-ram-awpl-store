@@ -6,7 +6,7 @@ import BrandNavigationLoader from "@/components/nav/BrandNavigationLoader";
 
 const AccountSidebarDrawer = dynamic(() => import("@/components/nav/AccountSidebarDrawer"), { ssr: false });
 import FloatingGlassNav from "@/components/nav/FloatingGlassNav";
-const StartupGlowOverlay = dynamic(() => import("@/components/ui/StartupGlowOverlay"), { ssr: false });
+import StartupGlowOverlay from "@/components/ui/StartupGlowOverlay";
 
 export default function GlobalChrome() {
   return (
