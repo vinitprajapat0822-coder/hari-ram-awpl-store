@@ -170,6 +170,15 @@ jobs:
             exit 1
           fi
           expected_apk_sha256="${release_digest#sha256:}"
+          apk_file="/tmp/hari-ram-awpl-store-latest.apk"
+          apk_status="$(curl --silent --show-error --location --retry 5 --retry-delay 2 --output "$apk_file" --write-out '%{http_code}' "$apk_url")"
+          test "$apk_status" = "200"
+          apk_size="$(stat -c '%s' "$apk_file")"
+          apk_sha256="$(sha256sum "$apk_file" | awk '{print $1}')"
+          test "$apk_size" = "$expected_apk_size"
+          test "$apk_sha256" = "$expected_apk_sha256"
+          unzip -t "$apk_file" >/dev/null
+          echo "Permanent APK verified: HTTP $apk_status; size $apk_size; SHA-256 $apk_sha256"
           # GitHub Pages/CDN propagation can lag the deployment action by several seconds.
           # Retry transient 404/5xx responses rather than treating a just-published route as absent.
           home_html="$(curl --fail --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 "$base_url/")"
