@@ -193,8 +193,8 @@ export function generateWhatsAppMessage(
   lines.push("");
   const mrpTotal = cart.reduce((sum, item) => sum + item.product.mrp * item.quantity, 0);
   lines.push(isHindi
-    ? `*कुल MRP:* ${formatPrice(mrpTotal, locale)}`
-    : `*Total MRP:* ${formatPrice(mrpTotal, locale)}`);
+    ? `*कुल (एमआरपी):* ${formatPrice(mrpTotal, locale)}`
+    : `*Total (MRP):* ${formatPrice(mrpTotal, locale)}`);
   lines.push(isHindi
     ? `*कुल ऑफ़र मूल्य:* ${formatPrice(total, locale)}`
     : `*Total offer price:* ${formatPrice(total, locale)}`);

@@ -22,11 +22,11 @@ test("home card, carousel and product detail show struck MRP and bold offer", as
   await page.goto(APP+"/");
   const homeTile=page.getByTestId("home-product-tile-pricing").first();
   await expect(homeTile).toBeVisible(); await expect(homeTile.locator("del")).toBeVisible(); await expect(homeTile.locator("strong")).toBeVisible();
+  const carousel=page.getByTestId("carousel-product-pricing").first();
+  await expect(carousel).toBeVisible(); await expect(carousel.locator("del")).toBeVisible(); await expect(carousel.locator("strong")).toBeVisible();
   await page.goto(APP+"/products/");
   const productsTile=page.getByTestId("home-product-tile-pricing").first();
   await expect(productsTile).toBeVisible(); await expect(productsTile.locator("del")).toBeVisible(); await expect(productsTile.locator("strong")).toBeVisible();
-  const carousel=page.getByTestId("carousel-product-pricing").first();
-  await expect(carousel).toBeVisible(); await expect(carousel.locator("del")).toBeVisible(); await expect(carousel.locator("strong")).toBeVisible();
   await page.goto(APP+"/product/awpl-apparels-asclepius-women-saree-crape/");
   const detail=page.getByTestId("product-detail-pricing");
   await expect(detail.locator("del")).toBeVisible(); await expect(detail.locator("strong")).toBeVisible();
