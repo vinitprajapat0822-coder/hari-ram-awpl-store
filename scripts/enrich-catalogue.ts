@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { mkdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { awplProducts } from "../src/data/awpl-products.ts";
@@ -21,6 +21,9 @@ const write = flags.has("--write");
 const strict = flags.has("--strict");
 const stale = flags.has("--if-stale");
 const categories = ["wellness","wellroot","agriculture","jeeveda","sniss-cosmetic","sniss-herbal","baby-care","sniss-fragrances","others","food","home-care","apparels","veterinary-","sniss-elite","oral-care"];
+const nrGalleryFallbacks: Record<string,string[]> = {
+ "awpl-elite-lavender-sunscreen-stick": ["_T30011_959155.jpg","_T30022_568625.jpg","_T30033_568625.jpg","_T30044_959155.jpg"].map(name=>"https://awpl-kycdocs.s3.ap-south-1.amazonaws.com/upload1/product/"+name)
+};
 const overrides: Record<string,string> = {
  "awpl-cosmetic-diamond-bomb-highlighter-champagne":"/product/sniss-cosmetic/diamond-bomb-highlighter-sparkling-champagne/",
  "awpl-elite-lavender-sunscreen-stick":"/product/sniss-elite/lavender-sunsreen-stickbroad-specturm-spf50-pa/",
@@ -115,7 +118,7 @@ async function main(){
   const pdp=findPage(record,pageMap);let data:Record<string,unknown>|null=null;
   if(pdp){try{const page=await get(pdp);if(page.ok)data=await productData(pdp);}catch{}}
   if(data)apiCount++;
-  const sources=[...(data?galleryUrls(data):[]),...(record.image.url&&record.image.status!=="MISSING"&&record.image.status!=="MISMATCH"?[record.image.url]:[])];
+  const sources=[...(data?galleryUrls(data):[]),...(nrGalleryFallbacks[record.id]??[]),...(record.image.url&&record.image.status!=="MISSING"&&record.image.status!=="MISMATCH"?[record.image.url]:[])];
   const dir=path.join(publicRoot,slug(record.id)),images:string[]=[];
   for(const source of [...new Set(sources)].slice(0,4)){
    const file=path.join(dir,"image-"+String(images.length+1).padStart(2,"0")+".webp");

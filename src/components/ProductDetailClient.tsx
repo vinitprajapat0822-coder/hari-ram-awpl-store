@@ -192,7 +192,7 @@ export default function ProductDetailClient({ product }: Props) {
 
               <div className="my-5 rounded-2xl border border-white/[0.09] bg-white/[0.035] p-4">
                 <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/40">{t("priceInformation")}</p>
-                <div data-testid="product-detail-pricing" className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <div data-testid="product-detail-pricing" data-official-mrp={product.mrp} data-offer-price={product.offerPrice} className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <del className="text-sm font-medium text-white/55">{formatPrice(product.mrp, lang)}</del>
                   <strong className="text-2xl font-black tracking-tight text-white">{formatPrice(product.offerPrice, lang)}</strong>
                   <span data-testid="pdp-savings" className="rounded-full bg-emerald-200/10 px-2 py-1 text-[10px] font-extrabold text-emerald-100">{Math.round((product.mrp-product.offerPrice)/product.mrp*100)}% off</span>

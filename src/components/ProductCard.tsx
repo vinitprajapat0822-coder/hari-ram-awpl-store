@@ -79,7 +79,7 @@ function ProductCard({ product }: Props) {
         </div>
         <div className="mb-3 border-t border-white/[0.075] px-1 pt-3">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-            <div data-testid="product-card-pricing" className="flex flex-wrap items-baseline gap-x-2 gap-y-1"><del className="text-[11px] font-medium text-white/55">{formatPrice(listedMrp, lang)}</del><strong className="price-architecture__selling text-base">{formatPrice(product.offerPrice, lang)}</strong></div>
+            <div data-testid="product-card-pricing" data-official-mrp={product.mrp} data-offer-price={product.offerPrice} className="flex flex-wrap items-baseline gap-x-2 gap-y-1"><del className="text-[11px] font-medium text-white/55">{formatPrice(listedMrp, lang)}</del><strong className="price-architecture__selling text-base">{formatPrice(product.offerPrice, lang)}</strong></div>
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-2"><p className="text-[9px] font-medium uppercase tracking-[0.13em] text-white/75">{lang === "hi" ? "ऑफ़र मूल्य" : "Offer price"}</p>{listedMrp > product.offerPrice && <span data-testid="product-card-discount" className="rounded-full bg-emerald-200/10 px-2 py-1 text-[9px] font-extrabold text-emerald-100">-{Math.round((listedMrp-product.offerPrice)/listedMrp*100)}%</span>}</div>
         </div>

@@ -83,7 +83,7 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
           )}
           <div className="pointer-events-none absolute left-2 top-2 z-10 flex flex-wrap gap-1">
             {product.images.length > 1 && <span data-testid="home-image-count" className="rounded-full border border-white/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-white">{product.images.length} photos</span>}
-            {product.variantCount > 1 && <span data-testid="home-variant-badge" className="rounded-full border border-sky-200/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-sky-100">{product.variantCount} variants</span>}
+            {product.variantCount > 1 ? <span data-testid="home-variant-badge" className="rounded-full border border-sky-200/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-sky-100">{product.variantCount} variants</span> : <span data-testid="home-quick-view-badge" className="rounded-full border border-white/15 bg-slate-950/80 px-2 py-1 text-[9px] font-bold text-white/85">Quick view</span>}
           </div>
         </div>
         <h2 className="home-product-tile__name">{name}</h2>

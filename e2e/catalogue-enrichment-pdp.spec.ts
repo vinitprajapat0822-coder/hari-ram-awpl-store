@@ -1,0 +1,62 @@
+import { expect, test } from "@playwright/test";
+import { awplProducts } from "../src/data/awpl-products";
+import { getOfferPrice } from "../src/lib/offer-pricing";
+
+const APP="/hari-ram-awpl-store";
+const LAVENDER="awpl-elite-lavender-sunscreen-stick";
+const OIL_2L="awpl-jeeveda-rice-bran-oil-2l";
+
+test("multi-image PDP gallery switches thumbnails and opens/closes zoom lightbox",async({page})=>{
+ await page.goto(APP+"/product/"+LAVENDER+"/");
+ const gallery=page.getByTestId("pdp-gallery");
+ await expect(gallery).toBeVisible();
+ await expect(page.getByTestId("pdp-gallery-thumb-0")).toBeVisible();
+ await expect(page.getByTestId("pdp-gallery-thumb-1")).toBeVisible();
+ await expect(page.getByTestId("pdp-gallery-viewport")).toHaveAttribute("data-active-index","0");
+ await page.getByTestId("pdp-gallery-thumb-1").click();
+ await expect(page.getByTestId("pdp-gallery-viewport")).toHaveAttribute("data-active-index","1");
+ await page.locator(".pdp-gallery__slide").nth(1).click();
+ await expect(page.getByTestId("pdp-gallery-lightbox")).toBeVisible();
+ await page.getByRole("button",{name:"Close image zoom"}).click();
+ await expect(page.getByTestId("pdp-gallery-lightbox")).toHaveCount(0);
+});
+
+test("JEEVEDA 1L/2L/5L pack switcher links the three existing SKU records",async({page})=>{
+ await page.goto(APP+"/product/"+OIL_2L+"/");
+ const switcher=page.getByTestId("pdp-variant-switcher");
+ await expect(switcher).toBeVisible();
+ await expect(switcher.getByRole("link")).toHaveCount(3);
+ await expect(switcher.getByRole("link",{name:"1 LTR"})).toHaveAttribute("href",/awpl-jeeveda-rice-bran-oil-1l/);
+ await expect(switcher.getByRole("link",{name:"5 LTR"})).toHaveAttribute("href",/awpl-jeeveda-rice-bran-oil-5l/);
+});
+
+test("PDP information tabs expose highlights, specifications, ingredients and directions panels",async({page})=>{
+ await page.goto(APP+"/product/"+LAVENDER+"/");
+ const tabs=page.getByTestId("pdp-enrichment-tabs");
+ await expect(tabs).toBeVisible();
+ for(const tab of ["highlights","specifications","ingredients","directions"]){
+  await page.getByTestId("pdp-tab-"+tab).click();
+  await expect(page.getByTestId("pdp-tab-"+tab)).toHaveAttribute("aria-selected","true");
+  await expect(page.getByTestId("pdp-tab-panel")).toBeVisible();
+ }
+ await expect(page.getByTestId("pdp-related-products")).toBeVisible();
+ await expect(page.getByTestId("pdp-mobile-sticky-cta")).toHaveCount(1);
+});
+
+test("public product page retains official MRP and applies only the deterministic offer layer",async({page})=>{
+ const cases=[LAVENDER,OIL_2L,"awpl-cosmetic-diamond-bomb-highlighter-champagne","awpl-herbal-hairdoc-oil-200ml"];
+ for(const id of cases){
+  const source=awplProducts.find(item=>item.id===id);
+  expect(source, "master SKU "+id).toBeTruthy();
+  await page.goto(APP+"/product/"+id+"/");
+  const price=page.getByTestId("product-detail-pricing");
+  await expect(price).toBeVisible();
+  const data=await price.evaluate(node=>({mrp:Number(node.getAttribute("data-official-mrp")),offer:Number(node.getAttribute("data-offer-price"))}));
+  expect(data.mrp).toBe(source!.mrp);
+  expect(data.offer).toBe(getOfferPrice(source!.mrp));
+  expect(data.offer).toBeLessThan(data.mrp);
+  expect([1,9]).toContain(data.offer%10);
+  await expect(price.locator("del")).toContainText(data.mrp.toLocaleString("en-IN"));
+  await expect(price.locator("strong")).toContainText(data.offer.toLocaleString("en-IN"));
+ }
+});
