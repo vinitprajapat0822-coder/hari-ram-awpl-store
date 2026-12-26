@@ -2,7 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test("HariRam AWPL Hub branding, favicon fallbacks and install manifest are available", async ({ page, request }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("./");
+  const response = await page.goto("./");
+  expect(await response?.text()).toContain('data-testid="startup-glow-overlay"');
   const homeBrand = page.getByRole("link", { name: "HariRam AWPL Hub home" });
   await expect(homeBrand).toBeVisible();
   await expect(homeBrand.getByText("HR Wellness", { exact: true })).toBeVisible();
