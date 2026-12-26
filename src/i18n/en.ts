@@ -729,7 +729,7 @@ export const en = {
   enquiryMarkClosed: "Close enquiry",
   enquiryNoMessage: "No message was provided.",
   enquiryAllIndia: "All India enquiries accepted",
-  startupWelcome: "HariRam AWPL Hub",
+  startupWelcome: "HariRam Prajapat AWPL Store",
   close: "Close",
   gpsGeocodingLoading: "Finding GPS location and address…",
   reverseGeocodeSuccess: "GPS pin saved. City, PIN code and locality were filled from the reverse-geocoding result; please review them.",
