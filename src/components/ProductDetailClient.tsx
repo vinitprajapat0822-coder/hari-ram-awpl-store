@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import ProductEnquirySheet from "@/components/enquiries/ProductEnquirySheet";
 import { useLanguage } from "@/i18n/useLanguage";
-import ProductArtwork from "@/components/ProductArtwork";
+import { ProductEnrichmentTabs, ProductGallery, ProductVariantPills, RelatedProductsCarousel } from "@/components/ProductEnrichmentComponents";
 import GlassCard from "@/components/GlassCard";
 import type { Product } from "@/data/products";
 import { formatPrice } from "@/lib/utils";
@@ -114,7 +114,7 @@ export default function ProductDetailClient({ product }: Props) {
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(340px,.92fr)] lg:gap-7">
           <div className="space-y-4">
             <GlassCard className="rounded-[28px] p-3 sm:p-5">
-              <ProductArtwork product={product} />
+              <ProductGallery product={product} />
               <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-100/15 bg-teal-100/[0.06] px-3 py-1.5 text-[10px] font-bold text-teal-100/80">
                   <ShieldCheck size={13} aria-hidden="true" />
@@ -195,8 +195,10 @@ export default function ProductDetailClient({ product }: Props) {
                 <div data-testid="product-detail-pricing" className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <del className="text-sm font-medium text-white/55">{formatPrice(product.mrp, lang)}</del>
                   <strong className="text-2xl font-black tracking-tight text-white">{formatPrice(product.offerPrice, lang)}</strong>
+                  <span data-testid="pdp-savings" className="rounded-full bg-emerald-200/10 px-2 py-1 text-[10px] font-extrabold text-emerald-100">{Math.round((product.mrp-product.offerPrice)/product.mrp*100)}% off</span>
                   <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/70">{lang === "hi" ? "ऑफ़र मूल्य" : "Offer price"}</span>
                 </div>
+                <ProductVariantPills product={product} />
                 <p className="mt-2 text-[11px] leading-5 text-white/45">
                   {t("listedMrpContext")}
                 </p>
@@ -253,6 +255,9 @@ export default function ProductDetailClient({ product }: Props) {
             </GlassCard>
           </div>
         </div>
+
+        <ProductEnrichmentTabs product={product} />
+        <RelatedProductsCarousel product={product} />
 
         <div className="mt-5 grid items-start gap-5 lg:grid-cols-2">
           <GlassCard className="rounded-[25px] p-5 sm:p-6">
@@ -351,6 +356,7 @@ export default function ProductDetailClient({ product }: Props) {
           </GlassCard>
         </div>
       </div>
+      <div data-testid="pdp-mobile-sticky-cta" className="pdp-mobile-sticky-cta lg:hidden"><div className="pdp-mobile-sticky-cta__inner"><div className="min-w-0"><del className="block text-[10px] text-white/45">{formatPrice(product.mrp, lang)}</del><strong className="block truncate text-sm font-black text-teal-50">{formatPrice(product.offerPrice, lang)}</strong></div><button type="button" onClick={handleAddToCart} disabled={!authReady || !canOrder} className="btn-cyan min-h-11 flex-1 rounded-xl px-3 text-xs font-extrabold disabled:opacity-40">{added ? t("addedToCart") : t("addToCart")}</button><button type="button" onClick={openProductEnquiry} disabled={!authReady} className="min-h-11 rounded-xl border border-teal-100/25 bg-teal-100/10 px-3 text-xs font-bold text-teal-50 disabled:opacity-40">{lang === "hi" ? "पूछें" : "Enquire"}</button></div></div>
       {showEnquirySheet && <ProductEnquirySheet product={product} onClose={() => setShowEnquirySheet(false)} />}
     </main>
   );
