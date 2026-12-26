@@ -1829,3 +1829,29 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
   .home-hero-carousel__slide { transition: none !important; }
   .home-hero-carousel__track { scroll-behavior: auto !important; }
 }
+
+
+/* HARIRAM route loader uses compositor-friendly transform and opacity animation. */
+.hariram-brand-emblem { display:block; flex:0 0 auto; }
+.hariram-brand-loader__ring {
+  transform-origin:center;
+  animation:hariram-loader-rotate 1.08s linear infinite;
+  will-change:transform;
+}
+.hariram-brand-loader__halo {
+  transform:scale(.94);
+  border-radius:22px;
+  opacity:.42;
+  animation:hariram-loader-morph 2.8s ease-in-out infinite;
+  will-change:transform,opacity;
+}
+@keyframes hariram-loader-rotate { to { transform:rotate(360deg); } }
+@keyframes hariram-loader-morph {
+  0%,100% { opacity:.38; transform:scale(.94); border-radius:22px; }
+  50% { opacity:.88; transform:scale(1.035); border-radius:30px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hariram-brand-loader__ring,.hariram-brand-loader__halo {
+    animation:none!important; transform:none!important; opacity:.65; will-change:auto;
+  }
+}

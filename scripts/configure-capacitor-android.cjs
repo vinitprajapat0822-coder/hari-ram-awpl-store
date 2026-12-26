@@ -143,4 +143,6 @@ if (fs.existsSync(iconBackgroundPath)) {
   fs.writeFileSync(iconBackgroundPath, iconBackground);
 }
 
-console.log("Configured Morphe theme and native WebView location permissions.");
+const { generateAndroidIcons } = require("./generate-brand-icons.cjs");
+generateAndroidIcons(androidDir);
+console.log("Configured HARIRAM launcher icons, Morphe theme and native WebView location permissions.");

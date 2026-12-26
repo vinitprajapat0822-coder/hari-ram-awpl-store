@@ -83,6 +83,13 @@ jobs:
         run: |
           test -f ./public/.nojekyll
           test -f ./out/.nojekyll
+          test -s ./out/favicon.svg
+          test -s ./out/favicon-16x16.png
+          test -s ./out/favicon-32x32.png
+          test -s ./out/apple-touch-icon.png
+          test -s ./out/icon-192x192.png
+          test -s ./out/icon-512x512.png
+          test -s ./out/site.webmanifest
           test -s ./out/home-products/hairdoc-oil.webp
           test -s ./out/home-products/dentodoc-cream.webp
           test -s ./out/home-products/jeeveda-rice-bran-oil-2l.webp

@@ -7,6 +7,7 @@ import { useLanguage } from "@/i18n/useLanguage";
 import { formatPrice } from "@/lib/utils";
 import type { Product } from "@/data/products";
 import HomeAddButton from "@/components/HomeAddButton";
+import HariramBrandMark from "@/components/HariramBrandMark";
 import { getHomeProductImage } from "@/lib/home-product-images";
 
 type Props = { products: Product[] };
@@ -78,6 +79,10 @@ export default function ProductHeroCarousel({ products }: Props) {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
       }}
     >
+      <div className="mb-3 flex items-center gap-2 px-4 sm:px-6">
+        <HariramBrandMark className="h-8 w-8 shrink-0" />
+        <span className="text-xs font-black tracking-[0.16em] text-white sm:text-sm">HARIRAM</span>
+      </div>
       <div
         ref={trackRef}
         className="home-hero-carousel__track no-scrollbar"

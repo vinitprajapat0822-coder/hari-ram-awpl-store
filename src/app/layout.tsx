@@ -26,11 +26,20 @@ export const metadataDescriptions = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/"),
   alternates: { canonical: "https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/" },
-  title: "Hari Ram AWPL Store | Everyday Essentials",
+  title: "HARIRAM | Everyday Essentials",
   description: metadataDescriptions.en,
-  applicationName: "Hari Ram AWPL Store",
+  applicationName: "HARIRAM",
+  icons: {
+    icon: [
+      { url: "favicon.svg", type: "image/svg+xml" },
+      { url: "favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "favicon-16x16.png", type: "image/png", sizes: "16x16" },
+    ],
+    apple: "apple-touch-icon.png",
+  },
+  manifest: "site.webmanifest",
   openGraph: {
-    title: "Hari Ram AWPL Store",
+    title: "HARIRAM",
     description: "A clearer, calmer way to explore the AWPL catalogue.",
     type: "website",
     url: "https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/",

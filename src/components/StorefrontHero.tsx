@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, BadgeCheck, CheckCircle2, Layers3, PackageSearch, ShieldCheck, Sparkles } from "lucide-react";
 import { useLanguage } from "@/i18n/useLanguage";
+import HariramBrandMark from "@/components/HariramBrandMark";
 
 type Props = { productCount: number; categoryCount: number; populatedCategoryCount: number; featuredCategories: string[] };
 
@@ -17,8 +18,8 @@ export default function StorefrontHero({ productCount, categoryCount, populatedC
       <div className="storefront-hero__layout">
         <div className="storefront-hero__copy motion-enter motion-enter--left">
           <div className="storefront-hero__eyebrow">
-            <span className="storefront-hero__brand-mark">H</span>
-            <span>HARI RAM <i /> AWPL {t("authStoreSuffix").toUpperCase()}</span>
+            <HariramBrandMark className="h-8 w-8 shrink-0" />
+            <span className="font-black tracking-[0.16em] text-white">HARIRAM</span>
             <span className="storefront-hero__eyebrow-tag"><Sparkles size={12} aria-hidden="true" />{t("heroEyebrow")}</span>
           </div>
           <h1 id="storefront-hero-title" aria-label={t("heroTitle")} className="storefront-hero__title">

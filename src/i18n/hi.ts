@@ -78,6 +78,7 @@ export const hi: { [K in keyof typeof en]: string } = {
   productInfo: "उत्पाद जानकारी",
   notRecorded: "दर्ज नहीं है",
   loading: "लोड हो रहा है…",
+  brandLoading: "लोड हो रहा है...",
   loadingProfile: "प्रोफ़ाइल लोड हो रही है…",
   english: "अंग्रेज़ी",
   hindi: "हिंदी",

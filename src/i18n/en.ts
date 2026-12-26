@@ -76,6 +76,7 @@ export const en = {
   productInfo: "Product information",
   notRecorded: "Not recorded",
   loading: "Loading…",
+  brandLoading: "Loading...",
   loadingProfile: "Loading profile…",
   english: "English",
   hindi: "Hindi",
