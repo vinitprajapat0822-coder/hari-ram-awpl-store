@@ -13,28 +13,33 @@ export function PubgBrandLoader({
   label = "Loading...",
   minDurationMs = 500,
 }: PubgBrandLoaderProps) {
-  const startedAt = useRef<number | null>(null);
-  const [completedStart, setCompletedStart] = useState<number | null>(null);
+  const [visible, setVisible] = useState(active);
+  const shownAt = useRef<number | null>(null);
 
   useEffect(() => {
+    let showTimer: number | undefined;
+    let hideTimer: number | undefined;
+
     if (active) {
-      if (startedAt.current === null) startedAt.current = Date.now();
-      return;
+      if (shownAt.current === null) shownAt.current = Date.now();
+      if (!visible) showTimer = window.setTimeout(() => setVisible(true), 0);
+    } else if (shownAt.current !== null) {
+      const elapsed = Date.now() - shownAt.current;
+      const remaining = Math.max(0, minDurationMs - elapsed);
+
+      if (!visible) showTimer = window.setTimeout(() => setVisible(true), 0);
+      hideTimer = window.setTimeout(() => {
+        setVisible(false);
+        shownAt.current = null;
+      }, remaining);
     }
 
-    const start = startedAt.current;
-    if (start === null) return;
+    return () => {
+      if (showTimer !== undefined) window.clearTimeout(showTimer);
+      if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+    };
+  }, [active, minDurationMs, visible]);
 
-    const remaining = Math.max(0, minDurationMs - (Date.now() - start));
-    const timer = window.setTimeout(() => {
-      if (startedAt.current === start) startedAt.current = null;
-      setCompletedStart(start);
-    }, remaining);
-
-    return () => window.clearTimeout(timer);
-  }, [active, minDurationMs]);
-
-  const visible = active || (startedAt.current !== null && completedStart !== startedAt.current);
   if (!visible) return null;
 
   return (
