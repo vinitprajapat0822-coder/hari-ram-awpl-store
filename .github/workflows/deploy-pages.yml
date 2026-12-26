@@ -170,7 +170,6 @@ jobs:
             exit 1
           fi
           expected_apk_sha256="${release_digest#sha256:}"
-          IFS=
           # GitHub Pages/CDN propagation can lag the deployment action by several seconds.
           # Retry transient 404/5xx responses rather than treating a just-published route as absent.
           home_html="$(curl --fail --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 "$base_url/")"
