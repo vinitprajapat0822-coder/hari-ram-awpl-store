@@ -424,7 +424,7 @@ export const en = {
   assistantAskStoreWhatsapp: "Ask the store on WhatsApp",
   assistantMrpNotice: "MRP is as listed in this catalogue. Confirm with the store before ordering.",
   storeInfoLabel: "Store information",
-  storefrontName: "Hari Ram AWPL Store",
+  storefrontName: "HariRam AWPL Hub",
   authSignOutBusy: "Signing out…",
   emailPlaceholder: "name@example.com",
   priceReviewRequired: "MRP review",
