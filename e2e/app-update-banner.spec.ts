@@ -6,7 +6,7 @@ test("Refresh Now cleans app-owned caches, re-fetches app-version.json and reloa
   const manifestRequests: string[] = [];
   await page.addInitScript(() => {
     const key = "__hariramRefreshAudit";
-    const read = () => JSON.parse(window.sessionStorage.getItem(key) || '{"unregistered":0,"outOfScopeUnregistered":0,"deleted":[]}');
+    const read = () => JSON.parse(window.sessionStorage.getItem(key) || '{"updated":0,"outOfScopeUpdated":0,"unregistered":0,"refreshCacheMode":"","deleted":[]}');
     const write = (patch: Record<string, unknown>) => window.sessionStorage.setItem(key, JSON.stringify({ ...read(), ...patch }));
     Object.defineProperty(navigator, "serviceWorker", {
       configurable: true,
@@ -14,10 +14,12 @@ test("Refresh Now cleans app-owned caches, re-fetches app-version.json and reloa
         getRegistrations: async () => [
           {
             scope: window.location.origin + "/hari-ram-awpl-store/",
+            update: async () => { const audit = read(); write({ updated: Number(audit.updated) + 1 }); },
             unregister: async () => { const audit = read(); write({ unregistered: Number(audit.unregistered) + 1 }); return true; },
           },
           {
             scope: window.location.origin + "/another-site/",
+            update: async () => { const audit = read(); write({ outOfScopeUpdated: Number(audit.outOfScopeUpdated) + 1 }); },
             unregister: async () => { const audit = read(); write({ outOfScopeUnregistered: Number(audit.outOfScopeUnregistered) + 1 }); return true; },
           },
         ],
@@ -34,6 +36,19 @@ test("Refresh Now cleans app-owned caches, re-fetches app-version.json and reloa
         },
       },
     });
+    const originalFetch = window.fetch.bind(window);
+    window.fetch = (input, init) => {
+      const requestUrl = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      if (requestUrl.includes("app-version.json?refresh=")) {
+        const headers = new Headers(init?.headers);
+        write({
+          refreshCacheMode: init?.cache ?? (input instanceof Request ? input.cache : "default"),
+          refreshCacheControl: headers.get("Cache-Control"),
+          refreshPragma: headers.get("Pragma"),
+        });
+      }
+      return originalFetch(input, init);
+    };
   });
 
   await page.route("**/app-version.json**", async (route) => {
@@ -57,6 +72,7 @@ test("Refresh Now cleans app-owned caches, re-fetches app-version.json and reloa
   await expect.poll(() => manifestRequests.some((url) => /app-version\.json\?t=\d+$/.test(url))).toBe(true);
   await expect(banner.getByRole("button", { name: "Refresh Now" })).toBeVisible();
   await expect(banner.getByTestId("app-latest-apk-release")).toHaveAttribute("href", "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest");
+  await expect(banner.getByTestId("app-latest-apk-release")).toContainText("Download Latest APK");
 
   const refreshed = page.waitForURL(/_refresh=\d+/);
   await banner.getByTestId("app-refresh-now").click();
@@ -64,8 +80,12 @@ test("Refresh Now cleans app-owned caches, re-fetches app-version.json and reloa
 
   await expect.poll(() => manifestRequests.some((url) => /app-version\.json\?refresh=\d+$/.test(url))).toBe(true);
   await expect.poll(() => page.evaluate(() => JSON.parse(sessionStorage.getItem("__hariramRefreshAudit") || "{}"))).toMatchObject({
-    unregistered: 1,
-    outOfScopeUnregistered: 0,
+    updated: 1,
+    outOfScopeUpdated: 0,
+    unregistered: 0,
+    refreshCacheMode: "no-store",
+    refreshCacheControl: "no-cache",
+    refreshPragma: "no-cache",
     deleted: ["hari-ram-awpl-store-precache-v1"],
   });
   await expect(page.getByTestId("header-cart-link")).toBeVisible();
