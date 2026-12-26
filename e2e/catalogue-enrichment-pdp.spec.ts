@@ -19,8 +19,8 @@ test("all 147 master MRP records and review flags remain intact with valid offer
    expect([1,9]).toContain(offer%10);
   }
  }
- const reviews=awplProducts.filter(item=>item.status==="PRICE_REVIEW_REQUIRED").map(item=>item.name).sort();
- expect(reviews).toEqual(["JEEVEDA MUTTON MASALA (100 GM)","JEEVEDA RICE BRAN OIL (2 LTR)"].sort());
+ const reviews=awplProducts.filter(item=>item.status==="PRICE_REVIEW_REQUIRED").map(item=>item.id).sort();
+ expect(reviews).toEqual(["awpl-jeeveda-mutton-masala","awpl-jeeveda-rice-bran-oil-2l"].sort());
 });
 
 test("multi-image PDP gallery switches thumbnails and opens/closes zoom lightbox",async({page})=>{
@@ -43,8 +43,10 @@ test("JEEVEDA 1L/2L/5L pack switcher links the three existing SKU records",async
  const switcher=page.getByTestId("pdp-variant-switcher");
  await expect(switcher).toBeVisible();
  await expect(switcher.getByRole("link")).toHaveCount(3);
- await expect(switcher.getByRole("link",{name:"1 LTR"})).toHaveAttribute("href",/awpl-jeeveda-rice-bran-oil-1l/);
- await expect(switcher.getByRole("link",{name:"5 LTR"})).toHaveAttribute("href",/awpl-jeeveda-rice-bran-oil-5l/);
+ await expect(page.getByTestId("pdp-variant-awpl-jeeveda-rice-bran-oil-1l")).toHaveText("1 LTR");
+ await expect(page.getByTestId("pdp-variant-awpl-jeeveda-rice-bran-oil-5l")).toHaveText("5 LTR");
+ await expect(page.getByTestId("pdp-variant-awpl-jeeveda-rice-bran-oil-1l")).toHaveAttribute("href",/awpl-jeeveda-rice-bran-oil-1l/);
+ await expect(page.getByTestId("pdp-variant-awpl-jeeveda-rice-bran-oil-5l")).toHaveAttribute("href",/awpl-jeeveda-rice-bran-oil-5l/);
 });
 
 test("PDP information tabs expose highlights, specifications, ingredients and directions panels",async({page})=>{
