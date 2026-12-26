@@ -170,55 +170,6 @@ jobs:
             exit 1
           fi
           expected_apk_sha256="${release_digest#sha256:}"
-          # GitHub Pages/CDN propagation can lag the deployment action by several seconds.
-          # Retry transient 404/5xx responses rather than treating a just-published route as absent.
-          home_html="$(curl --fail --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 "$base_url/")"
-          grep -q 'home-hero-carousel' <<< "$home_html"
-
-          dashboard_status="$(curl --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 --output /dev/null --write-out '%{http_code}' "$base_url/store-dashboard/")"
-          test "$dashboard_status" = "200"
-
-          css_path="$(printf '%s' "$home_html" | grep -oE 'href="[^"]+\.css"' | head -n 1 | cut -d '"' -f 2)"
-          test -n "$css_path"
-          origin_url="https://vinitprajapat0822-coder.github.io"
-          case "$css_path" in
-            https://*) css_url="$css_path" ;;
-            /hari-ram-awpl-store/*) css_url="$origin_url$css_path" ;;
-            /*) css_url="$base_url$css_path" ;;
-            *) css_url="$base_url/$css_path" ;;
-          esac
-          curl --fail --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 --head --header 'Accept-Encoding: br, gzip' "$css_url" > /tmp/deployed-css-headers.txt
-          encoding="$(awk 'BEGIN { IGNORECASE=1 } /^content-encoding:/ { gsub("\\r", "", $2); value=tolower($2) } END { print value }' /tmp/deployed-css-headers.txt)"
-          if [[ "$encoding" != "gzip" && "$encoding" != "br" ]]; then
-            echo "Published CSS compression is missing or unexpected: ${encoding:-identity}"
-            exit 1
-          fi
-
-          echo "Published app-version.json: HTTP $version_status"
-          echo "Published /store-dashboard/: HTTP $dashboard_status"
-          echo "Published carousel and CSS compression: $encoding"
-
-      - name: Remove historical Pages build logs with unmasked contact environment
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPOSITORY: ${{ github.repository }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          for run_id in 51717529719 51713342450 51710932410 51738897347; do
-            response_file="$(mktemp)"
-            http_status="$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' \
-              --request DELETE \
-              -H "Authorization: Bearer ${GH_TOKEN}" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/${GH_REPOSITORY}/actions/runs/${run_id}")"
-            rm -f "$response_file"
-            if [[ "$http_status" != "204" && "$http_status" != "404" ]]; then
-              echo "Could not remove historical Pages run $run_id (HTTP $http_status)."
-              exit 1
-            fi
-            echo "Historical Pages run $run_id log cleanup: HTTP $http_status"
-          done
           apk_file="/tmp/hari-ram-awpl-store-latest.apk"
           apk_status="$(curl --silent --show-error --location --retry 5 --retry-delay 2 --output "$apk_file" --write-out '%{http_code}' "$apk_url")"
           test "$apk_status" = "200"
@@ -228,7 +179,6 @@ jobs:
           test "$apk_sha256" = "$expected_apk_sha256"
           unzip -t "$apk_file" >/dev/null
           echo "Permanent APK verified: HTTP $apk_status; size $apk_size; SHA-256 $apk_sha256"
-
           # GitHub Pages/CDN propagation can lag the deployment action by several seconds.
           # Retry transient 404/5xx responses rather than treating a just-published route as absent.
           home_html="$(curl --fail --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 "$base_url/")"
