@@ -80,7 +80,7 @@ function galleryUrls(data:Record<string,unknown>):string[]{
 async function productData(pdp:string):Promise<Record<string,unknown>|null>{
  const u=new URL(pdp),parts=u.pathname.split("/").filter(Boolean),code=parts.at(-1)??"",categoryDir="/"+parts.slice(0,-1).join("/")+"/";
  const body=JSON.stringify({productcode:code,size:"NA",color:"NA",itemcode:"NA",bysize:"0",bycolor:"0"});
- const endpoints=[new URL(categoryDir+"ProductDetails.aspx/getproductdetail",origin).toString(),new URL("/ProductDetails.aspx/getproductdetail",origin).toString()];
+ const endpoints=[new URL("ProductDetails.aspx/getproductdetail",pdp).toString(),new URL(categoryDir+"ProductDetails.aspx/getproductdetail",origin).toString(),new URL("/ProductDetails.aspx/getproductdetail",origin).toString()];
  for(const endpoint of endpoints){try{
   const r=await get(endpoint,{method:"POST",headers:{"content-type":"application/json;charset=utf-8","x-requested-with":"XMLHttpRequest","referer":pdp},body});
   if(!r.ok)continue;const envelope=await r.json() as {d?:unknown};const parsed=typeof envelope.d==="string"?JSON.parse(envelope.d):envelope.d;

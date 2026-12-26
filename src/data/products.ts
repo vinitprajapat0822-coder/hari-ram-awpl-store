@@ -48,8 +48,8 @@ export type Product = {
 const categoryNameBySlug = new Map(catalogueCategories.map((category) => [category.slug, category.name]));
 
 function getVariantGroup(name: string, category: string): string | null {
-  const base = name.replace(/\\s*\\(\\s*\\d+(?:\\.\\d+)?\\s*(?:LTR|L|ML|GM|G|KG|NUMBER)\\.?\\s*\\)\\s*$/i, "")
-    .replace(/\\s+\\d+(?:\\.\\d+)?\\s*(?:LTR|L|ML|GM|G|KG|NUMBER)\\.?\\s*$/i, "").trim();
+  const base = name.replace(/\s*\(\s*\d+(?:\.\d+)?\s*(?:LTR|L|ML|GM|G|KG|NUMBER)\.?\s*\)\s*$/i, "")
+    .replace(/\s+\d+(?:\.\d+)?\s*(?:LTR|L|ML|GM|G|KG|NUMBER)\.?\s*$/i, "").trim();
   if (base === name.trim()) return null;
   return category + ":" + base.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
@@ -80,10 +80,8 @@ const productRows: Product[] = awplProducts.flatMap((record) => {
     subcategory: record.subcategory ?? null,
     description: record.description ?? null,
     descriptionHi,
-    ingredients: record.ingredients ?? null,
     mrp: record.mrp,
     offerPrice: getOfferPrice(record.mrp),
-    qty: record.packSize ?? "",
     image: record.image.url,
     images: enrichment?.images?.length ? enrichment.images : fallbackImages,
     highlights: enrichment?.highlights ?? [],

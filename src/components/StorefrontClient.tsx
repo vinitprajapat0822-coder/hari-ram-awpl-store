@@ -30,6 +30,7 @@ type Props = {
 };
 
 const PAGE_SIZE = 24;
+const BASE_PATH = "/hari-ram-awpl-store";
 type SortMode = "recommended" | "name-asc" | "price-asc" | "price-desc";
 
 function HomeProductTile({ product, imagePriority = false }: { product: Product; imagePriority?: boolean }) {
@@ -40,7 +41,8 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
   const { user, authReady, openAuthGate } = useAuthGate();
   const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
   const canShowMrp = product.status === "VERIFIED" && Number.isFinite(product.mrp) && product.mrp > 0;
-  const imageSource = getHomeProductImage(product.image);
+  const firstEnrichedImage = product.images[0];
+  const imageSource = firstEnrichedImage?.startsWith("/products/") ? BASE_PATH + firstEnrichedImage : getHomeProductImage(product.image);
 
   useEffect(() => {
     if (imageInView || !product.image || product.imageStatus !== "VERIFIED") return;
