@@ -51,6 +51,7 @@ function generateAndroidIcons(androidMain){const res=path.join(androidMain,"res"
     '',
   ].join(String.fromCharCode(10));
  fs.writeFileSync(path.join(any,"ic_launcher.xml"),xml);fs.writeFileSync(path.join(any,"ic_launcher_round.xml"),xml);
+  const val=path.join(res,"values");fs.mkdirSync(val,{recursive:true});
   fs.writeFileSync(path.join(val,"ic_launcher_background.xml"), [
     '<?xml version="1.0" encoding="utf-8"?>',
     '<resources><color name="ic_launcher_background">#0B0F14</color></resources>',
