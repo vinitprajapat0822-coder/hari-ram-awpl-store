@@ -37,9 +37,8 @@ export default function StartupGlowOverlay() {
       className="startup-glow-overlay startup-glow-overlay--enter pointer-events-none fixed inset-0 z-[130] grid place-items-center overflow-hidden"
     >
       <span className="startup-glow-orb startup-glow-orb--animate" aria-hidden="true" />
-      <span className="startup-glow-copy relative z-10 text-center">
-        <span className="block text-xs font-bold uppercase tracking-[0.32em] text-cyan-100/80">HariRam AWPL Hub</span>
-        <span className="mt-2 block text-2xl font-black tracking-tight text-white sm:text-4xl">HR Wellness</span>
+      <span className="startup-glow-copy startup-glow-copy__script relative z-10 max-w-[90vw] px-4 text-center text-3xl font-semibold text-white sm:text-5xl">
+        HariRam Prajapat AWPL Store
       </span>
     </div>
   );
