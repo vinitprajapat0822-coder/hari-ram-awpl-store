@@ -29,6 +29,8 @@ type RouteResult = {
 
 function removeAllowedBrands(value: string) {
   return value
+    // Store-brand text is intentionally locale-invariant, not untranslated UI copy.
+    .replace(/HariRam Prajapat AWPL Store|HariRam AWPL Hub|HR Wellness/gi, "")
     .replace(/SNISS|Jeeveda|AWPL|HARI RAM/gi, "")
     // Product IDs are technical catalogue identifiers, not customer-facing copy.
     .replace(/\bawpl-[a-z0-9]+(?:-[a-z0-9]+)*\b/gi, "")
