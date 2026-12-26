@@ -2,7 +2,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import type { PluginListenerHandle } from "@capacitor/core";
 import type { User } from "@supabase/supabase-js";
+import { parseNativeOAuthCallback } from "@/lib/auth-redirect";
 
 const AuthGateModal = dynamic(() => import("@/components/auth/AuthGateModal"), { ssr: false });
 
@@ -26,7 +28,6 @@ export function useAuthGate() {
   return value;
 }
 
-// Keep the Supabase client and sign-in dialog out of the initial storefront bundle.
 export default function AuthGateProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -34,9 +35,6 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
   const [reason, setReason] = useState<AuthGateReason>("protected");
 
   useEffect(() => {
-    // Expose only the readiness state needed by document-level layout/scroll
-    // restoration. The protected-route gate can replace its placeholder main
-    // after the saved Supabase session resolves.
     document.documentElement.dataset.authReady = authReady ? "true" : "false";
     return () => {
       delete document.documentElement.dataset.authReady;
@@ -55,8 +53,13 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
 
     let active = true;
     let unsubscribe: (() => void) | null = null;
-    const initializeAuth = () => {
-      void import("@/lib/supabase").then(({ getSupabaseBrowserClient }) => {
+    let appUrlListener: PluginListenerHandle | null = null;
+    let idleHandle: number | null = null;
+    let timerHandle: number | null = null;
+
+    const initializeAuth = async (isNativePlatform: boolean) => {
+      try {
+        const { getSupabaseBrowserClient } = await import("@/lib/supabase");
         if (!active) return;
         const client = getSupabaseBrowserClient();
         const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
@@ -67,30 +70,73 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
         });
         unsubscribe = () => listener.subscription.unsubscribe();
 
-        void client.auth.getSession().then(({ data, error }) => {
-          if (!active) return;
+        const { data, error } = await client.auth.getSession();
+        if (active) {
           if (!error) setUser(data.session?.user ?? null);
           setAuthReady(true);
-        }).catch(() => {
-          if (active) setAuthReady(true);
+        }
+        if (!active || !isNativePlatform) return;
+
+        const { App } = await import("@capacitor/app");
+        const completeOAuthReturn = async (rawUrl: string) => {
+          const callback = parseNativeOAuthCallback(rawUrl);
+          if (!callback) return;
+
+          try {
+            if (callback.error || !callback.code) {
+              throw new Error("Google sign-in did not return an authorization code.");
+            }
+            const { error: exchangeError } = await client.auth.exchangeCodeForSession(callback.code);
+            if (exchangeError) throw exchangeError;
+            const { Browser } = await import("@capacitor/browser");
+            await Browser.close().catch(() => undefined);
+          } catch {
+            const { Browser } = await import("@capacitor/browser");
+            await Browser.close().catch(() => undefined);
+            window.dispatchEvent(new Event("hariram-google-oauth-error"));
+          }
+        };
+
+        appUrlListener = await App.addListener("appUrlOpen", ({ url }) => {
+          void completeOAuthReturn(url);
         });
-      }).catch(() => {
+        const launch = await App.getLaunchUrl();
+        if (launch?.url) void completeOAuthReturn(launch.url);
+      } catch {
         if (active) setAuthReady(true);
-      });
+      }
     };
 
-    const scheduler = window as Window & {
-      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
-      cancelIdleCallback?: (handle: number) => void;
+    const startAuth = async () => {
+      try {
+        const { Capacitor } = await import("@capacitor/core");
+        if (!active) return;
+        if (Capacitor.isNativePlatform()) {
+          // Register the deep-link listener before a user can launch the browser.
+          void initializeAuth(true);
+          return;
+        }
+      } catch {
+        // Continue with the browser auth bootstrap if native detection is unavailable.
+      }
+
+      const scheduler = window as Window & {
+        requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+        cancelIdleCallback?: (handle: number) => void;
+      };
+      idleHandle = scheduler.requestIdleCallback?.(() => { void initializeAuth(false); }, { timeout: 1500 }) ?? null;
+      timerHandle = idleHandle === null ? window.setTimeout(() => { void initializeAuth(false); }, 250) : null;
     };
-    const idleHandle = scheduler.requestIdleCallback?.(initializeAuth, { timeout: 1500 }) ?? null;
-    const timerHandle = idleHandle === null ? window.setTimeout(initializeAuth, 250) : null;
+
+    void startAuth();
 
     return () => {
       active = false;
+      const scheduler = window as Window & { cancelIdleCallback?: (handle: number) => void };
       if (idleHandle !== null) scheduler.cancelIdleCallback?.(idleHandle);
       if (timerHandle !== null) window.clearTimeout(timerHandle);
       unsubscribe?.();
+      if (appUrlListener) void appUrlListener.remove();
     };
   }, []);
 
@@ -102,7 +148,8 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
   const signOut = useCallback(async () => {
     try {
       const { getSupabaseBrowserClient } = await import("@/lib/supabase");
-      await getSupabaseBrowserClient().auth.signOut();
+      const { error } = await getSupabaseBrowserClient().auth.signOut();
+      if (error) throw error;
     } finally {
       setUser(null);
     }

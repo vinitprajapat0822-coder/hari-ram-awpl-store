@@ -14,14 +14,11 @@ import {
   UserRound,
 } from "lucide-react";
 import { getSupabaseBrowserClient, setAuthRememberPreference } from "@/lib/supabase";
+import { getWebAppRedirectUrl } from "@/lib/auth-redirect";
+import { startGoogleOAuth } from "@/lib/google-oauth";
 import { useLanguage } from "@/i18n/useLanguage";
 
 type Mode = "login" | "register" | "forgot";
-
-function appRedirect(path: string) {
-  const basePath = "/hari-ram-awpl-store";
-  return new URL(basePath + path, window.location.origin).toString();
-}
 
 function GoogleMark() {
   return (
@@ -133,6 +130,15 @@ export default function LoginExperience() {
   const [configWarning, setConfigWarning] = useState("");
 
   useEffect(() => {
+    const onOAuthError = () => {
+      setBusy(false);
+      setError(t("googleCouldNotStart"));
+    };
+    window.addEventListener("hariram-google-oauth-error", onOAuthError);
+    return () => window.removeEventListener("hariram-google-oauth-error", onOAuthError);
+  }, [t]);
+
+  useEffect(() => {
     const preferenceTimer = window.setTimeout(() => {
       setRememberMe(window.localStorage.getItem("hr-auth-remember") !== "false");
     }, 0);
@@ -192,7 +198,7 @@ export default function LoginExperience() {
       if (mode === "forgot") {
         const supabase = getSupabaseBrowserClient();
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
-          redirectTo: appRedirect("/reset-password/"),
+          redirectTo: getWebAppRedirectUrl("/reset-password/", window.location.origin),
         });
         if (resetError) throw resetError;
         setNotice(t("passwordResetSent"));
@@ -208,7 +214,7 @@ export default function LoginExperience() {
           password,
           options: {
             data: { display_name: name.trim() },
-            emailRedirectTo: appRedirect("/login/"),
+            emailRedirectTo: getWebAppRedirectUrl("/login/", window.location.origin),
           },
         });
         if (signUpError) throw signUpError;
@@ -240,17 +246,10 @@ export default function LoginExperience() {
     setNotice("");
     try {
       setAuthRememberPreference(rememberMe);
-      const supabase = getSupabaseBrowserClient();
-      const { error: oauthError } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: appRedirect("/login/"),
-          queryParams: { prompt: "select_account" },
-        },
-      });
-      if (oauthError) throw oauthError;
-    } catch (caught) {
+      await startGoogleOAuth();
+    } catch {
       setError(t("googleCouldNotStart"));
+    } finally {
       setBusy(false);
     }
   }
