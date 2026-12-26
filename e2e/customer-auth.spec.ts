@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { getGoogleOAuthRedirectUrl, NATIVE_AUTH_CALLBACK_URL, parseNativeOAuthCallback } from "../src/lib/auth-redirect";
 
 test("customer login page presents the animated Liquid Glass experience", async ({ page }) => {
   await page.goto("login/");
@@ -42,4 +43,51 @@ test("catalogue remains accessible without signing in", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Featured products" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByTestId("product-grid")).toBeVisible();
+});
+
+
+test("Google OAuth redirects use the Pages base path and dedicated Android callback", async () => {
+  expect(getGoogleOAuthRedirectUrl("https://vinitprajapat0822-coder.github.io", false)).toBe(
+    "https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/login/",
+  );
+  expect(getGoogleOAuthRedirectUrl("https://vinitprajapat0822-coder.github.io", true)).toBe(
+    NATIVE_AUTH_CALLBACK_URL,
+  );
+  expect(parseNativeOAuthCallback("com.hariram.awplstore://auth/callback?code=test-code")).toEqual({
+    code: "test-code",
+    error: null,
+  });
+  expect(parseNativeOAuthCallback("com.hariram.awplstore://other/callback?code=test-code")).toBeNull();
+});
+
+test("Google OAuth requests the account picker and the exact GitHub Pages login redirect", async ({ page }) => {
+  let authorizationUrl = "";
+  await page.route("**/auth/v1/authorize**", async (route) => {
+    authorizationUrl = route.request().url();
+    await route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: "<!doctype html><title>OAuth request intercepted by Playwright</title>",
+    });
+  });
+
+  await page.goto("login/");
+  await page.getByRole("button", { name: "Continue with Google" }).click();
+  await expect.poll(() => authorizationUrl).not.toBe("");
+  const authorization = new URL(authorizationUrl);
+  expect(authorization.searchParams.get("provider")).toBe("google");
+  expect(authorization.searchParams.get("prompt")).toBe("select_account");
+  expect(authorization.searchParams.get("redirect_to")).toBe(
+    "http://127.0.0.1:3000/hari-ram-awpl-store/login/",
+  );
+});
+
+test("Account Sidebar sign-in modal includes Google OAuth without requiring a password", async ({ page }) => {
+  await page.goto("./");
+  await page.getByTestId("open-account-sidebar").click();
+  await page.getByTestId("account-sidebar-drawer").getByRole("button", { name: "Sign in / Sign up" }).click();
+  const modal = page.getByTestId("auth-gate-modal");
+  await expect(modal).toBeVisible();
+  await expect(modal.getByTestId("auth-gate-google")).toBeVisible();
+  await expect(modal.getByTestId("auth-gate-google")).toContainText("Continue with Google");
 });

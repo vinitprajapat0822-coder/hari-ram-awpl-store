@@ -54,6 +54,7 @@ jobs:
         run: >
           npm install --no-save --package-lock=false --no-audit --no-fund
           @capacitor/core@6.2.1
+          @capacitor/browser@6.0.6
           @capacitor/cli@6.2.1
           @capacitor/android@6.2.1
 
@@ -90,6 +91,10 @@ jobs:
           grep -Fq 'android:name="android.permission.ACCESS_COARSE_LOCATION"' "$manifest"
           grep -Fq 'android:name="android.permission.ACCESS_FINE_LOCATION"' "$manifest"
           grep -Fq 'android:name="android.hardware.location.gps" android:required="false"' "$manifest"
+          grep -Fq 'android:launchMode="singleTask"' "$manifest"
+          grep -Fq 'android:scheme="com.hariram.awplstore"' "$manifest"
+          grep -Fq 'android:host="auth"' "$manifest"
+          grep -Fq 'android:path="/callback"' "$manifest"
 
       - name: Verify HariRam AWPL Hub Android launcher and adaptive icon layers
         run: |

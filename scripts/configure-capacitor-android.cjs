@@ -70,6 +70,56 @@ for (const required of [
     throw new Error("AndroidManifest.xml is missing required location declaration: " + required);
   }
 }
+const mainActivityName = 'android:name=".MainActivity"';
+const mainActivityNameIndex = manifest.indexOf(mainActivityName);
+if (mainActivityNameIndex < 0) {
+  throw new Error("AndroidManifest.xml has no MainActivity element for OAuth deep linking.");
+}
+const activityStart = manifest.lastIndexOf("<activity", mainActivityNameIndex);
+const activityOpenEnd = manifest.indexOf(">", mainActivityNameIndex);
+const activityCloseStart = manifest.indexOf("</activity>", activityOpenEnd);
+if (activityStart < 0 || activityOpenEnd < 0 || activityCloseStart < 0) {
+  throw new Error("Could not isolate the Android MainActivity element for OAuth deep linking.");
+}
+let activityOpen = manifest.slice(activityStart, activityOpenEnd + 1);
+const launchModeKey = 'android:launchMode="';
+const launchModeStart = activityOpen.indexOf(launchModeKey);
+if (launchModeStart >= 0) {
+  const launchModeEnd = activityOpen.indexOf('"', launchModeStart + launchModeKey.length);
+  activityOpen = activityOpen.slice(0, launchModeStart)
+    + 'android:launchMode="singleTask"'
+    + activityOpen.slice(launchModeEnd + 1);
+} else {
+  activityOpen = activityOpen.slice(0, -1) + ' android:launchMode="singleTask">';
+}
+let activityBody = manifest.slice(activityOpenEnd + 1, activityCloseStart);
+const nativeOAuthScheme = 'android:scheme="com.hariram.awplstore"';
+if (!activityBody.includes(nativeOAuthScheme)) {
+  const oauthIntentFilter = [
+    '    <intent-filter android:autoVerify="false">',
+    '      <action android:name="android.intent.action.VIEW" />',
+    '      <category android:name="android.intent.category.DEFAULT" />',
+    '      <category android:name="android.intent.category.BROWSABLE" />',
+    '      <data android:scheme="com.hariram.awplstore" android:host="auth" android:path="/callback" />',
+    '    </intent-filter>',
+  ].join("\n");
+  activityBody += "\n" + oauthIntentFilter + "\n  ";
+}
+const activityEnd = manifest.indexOf("</activity>", activityCloseStart) + "</activity>".length;
+const activityBlock = activityOpen + activityBody + "</activity>";
+manifest = manifest.slice(0, activityStart) + activityBlock + manifest.slice(activityEnd);
+for (const required of [
+  'android:launchMode="singleTask"',
+  nativeOAuthScheme,
+  'android:host="auth"',
+  'android:path="/callback"',
+]) {
+  if (!manifest.includes(required)) {
+    throw new Error("AndroidManifest.xml is missing Google OAuth deep-link declaration: " + required);
+  }
+}
+
+
 fs.writeFileSync(manifestPath, manifest);
 
 function escapeStyleName(value) {

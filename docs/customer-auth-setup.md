@@ -4,54 +4,67 @@ The storefront remains publicly browsable. Customer authentication is available 
 
 ## 1. Configure Supabase
 
-Create or select the Supabase project that will own customer authentication. In the project settings, copy:
+The production project is `hari-ram-awpl-store` (`arugzsebrhmkbswbrwtj`). In Supabase project settings, configure:
 
-- Project URL
-- Publishable key (or the legacy anon key)
+- Project URL: `https://arugzsebrhmkbswbrwtj.supabase.co`
+- Publishable key (or the legacy anon key).
 
 Set these in local `.env.local` and GitHub repository Actions Variables:
 
 - `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`).
 
 The browser receives only the publishable/anon key. Never expose a Supabase service-role key in frontend code, GitHub Pages artifacts, or `NEXT_PUBLIC_*` variables.
 
-## 2. Enable email/password authentication
+## 2. Supabase Auth URL Configuration
 
-In Supabase Authentication settings, enable Email provider. Choose whether email confirmation is required. The registration screen handles both confirmation-required and immediately signed-in responses.
+Set the Site URL to:
 
-Add these allowed redirect URLs under Authentication URL Configuration:
+```text
+https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/
+```
 
-- `https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/login/`
-- `https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/reset-password/`
-- `http://localhost:3000/hari-ram-awpl-store/login/`
-- `http://localhost:3000/hari-ram-awpl-store/reset-password/`
+Add these exact values to Authentication → URL Configuration → Redirect URLs:
 
-Set the production Site URL to the GitHub Pages project URL:
-`https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/`
+```text
+https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/login/
+https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/reset-password/
+http://localhost:3000/hari-ram-awpl-store/login/
+http://localhost:3000/hari-ram-awpl-store/reset-password/
+com.hariram.awplstore://auth/callback
+```
 
-## 3. Enable real Google sign-in
+The web redirect includes the GitHub Pages `/hari-ram-awpl-store/` base path. The Capacitor APK uses PKCE and returns through the custom scheme `com.hariram.awplstore://auth/callback`; Android registers that scheme on a single-task MainActivity and the app exchanges the returned authorization code with the same persisted Supabase PKCE verifier.
 
-The login page uses Supabase OAuth with the Google provider. To activate it:
+## 3. Google Cloud OAuth client
 
-1. In Google Cloud Console, create an OAuth 2.0 Client ID for a Web application.
-2. Add the GitHub Pages origin `https://vinitprajapat0822-coder.github.io` to Authorized JavaScript origins.
-3. Add the Supabase callback URL shown on the Supabase Google provider setup screen (format: `https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback`) to Authorized redirect URIs.
-4. Paste the Google Client ID and Client Secret into the Supabase Authentication → Providers → Google configuration and enable the provider.
-5. Save the provider configuration and test with a Google account.
+Create an OAuth 2.0 Client ID of type **Web application**. Configure:
 
-Do not put the Google Client Secret in this repository or in a frontend environment variable. Google sign-in cannot complete until the Supabase provider is enabled and the redirect URLs are allow-listed.
+**Authorized JavaScript origins**
+```text
+https://vinitprajapat0822-coder.github.io
+http://localhost:3000
+```
 
-## 4. GitHub Pages deployment
+**Authorized redirect URIs**
+```text
+https://arugzsebrhmkbswbrwtj.supabase.co/auth/v1/callback
+```
 
-The deploy workflow reads the two `NEXT_PUBLIC_SUPABASE_*` values from GitHub Actions Variables at build time. Add both variables in the repository's Settings → Secrets and variables → Actions → Variables, then run the Pages deployment workflow.
+Then open Supabase Authentication → Providers → Google, enable Google, and enter that Web client ID and client secret in the Supabase dashboard. The Google Cloud redirect URI is the Supabase Auth callback above; it is not the GitHub Pages URL or the Android custom-scheme URL. Supabase uses the configured `redirectTo` allow-list to send the user back to the web login route or native app callback.
 
-The login UI can build without these values, but authentication will show a configuration notice until they are supplied.
+The application requests `prompt=select_account` so the Google account picker is displayed. No Google client secret belongs in this repository, a frontend environment variable, or the APK.
 
-## 5. Session behavior and security
+## 4. Email authentication and deployment
 
-- Supabase manages password verification and session tokens; this site never stores or logs raw passwords.
-- "Remember me" stores the Supabase session in local storage when checked and session storage when unchecked.
-- Google sign-in uses Supabase OAuth and redirects back to the store login route.
-- Password reset sends a one-time Supabase email link and uses the dedicated `/reset-password/` page.
+Enable the Email provider in Supabase Authentication settings if password registration and reset are also required. Choose whether email confirmation is required; registration handles both confirmation-required and immediately signed-in responses.
+
+The Pages workflow reads `NEXT_PUBLIC_SUPABASE_URL` and the publishable/anon key from GitHub Actions Variables at build time. Add both variables in repository Settings → Secrets and variables → Actions → Variables, then deploy Pages.
+
+## 5. Session behavior and verification
+
+- The browser Supabase client uses PKCE, automatic URL session detection, and a persistent storage adapter. The remember preference moves the existing Supabase session and PKCE verifier without replacing the client or losing auth-state subscriptions.
+- Web OAuth returns to the GitHub Pages `/login/` route. Android OAuth opens the provider URL in Capacitor Browser, receives the custom-scheme `appUrlOpen` callback, exchanges its PKCE code, then updates the same AuthGate session used by the account drawer.
+- Google OAuth requests the account picker. A Google provider enabled in Supabase and the exact redirects above are required for a real account sign-in.
+- Password reset returns to the dedicated `/reset-password/` page.
 - The catalogue remains public. Authentication is not treated as proof of order, stock, payment or owner privileges.

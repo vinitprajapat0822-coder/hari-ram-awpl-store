@@ -5,7 +5,6 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 type StorageMode = "local" | "session";
 
 let browserClient: SupabaseClient | null = null;
-let browserClientMode: StorageMode | null = null;
 
 function getStorageMode(): StorageMode {
   return window.localStorage.getItem("hr-auth-remember") === "false"
@@ -13,16 +12,48 @@ function getStorageMode(): StorageMode {
     : "local";
 }
 
+function getActiveStorage(): Storage {
+  return getStorageMode() === "local" ? window.localStorage : window.sessionStorage;
+}
+
+const authStorage = {
+  getItem(key: string) {
+    return getActiveStorage().getItem(key);
+  },
+  setItem(key: string, value: string) {
+    getActiveStorage().setItem(key, value);
+  },
+  removeItem(key: string) {
+    getActiveStorage().removeItem(key);
+  },
+};
+
 /**
- * Choose whether this browser session survives a browser restart.
- * The preference itself is non-sensitive; Supabase stores the auth session
- * in localStorage or sessionStorage according to this choice.
+ * Move the current Supabase session and PKCE verifier when the user changes
+ * the remember preference. The storage adapter stays attached to the same
+ * client so global auth listeners (including the account drawer) remain live.
  */
 export function setAuthRememberPreference(rememberMe: boolean) {
   if (typeof window === "undefined") return;
+
+  const previousMode = getStorageMode();
+  const nextMode: StorageMode = rememberMe ? "local" : "session";
+  if (previousMode !== nextMode) {
+    const source = previousMode === "local" ? window.localStorage : window.sessionStorage;
+    const destination = nextMode === "local" ? window.localStorage : window.sessionStorage;
+    const keys: string[] = [];
+    for (let index = 0; index < source.length; index += 1) {
+      const key = source.key(index);
+      if (key?.startsWith("sb-")) keys.push(key);
+    }
+    for (const key of keys) {
+      const value = source.getItem(key);
+      if (value !== null) destination.setItem(key, value);
+      source.removeItem(key);
+    }
+  }
+
   window.localStorage.setItem("hr-auth-remember", rememberMe ? "true" : "false");
-  browserClient = null;
-  browserClientMode = null;
 }
 
 export function getSupabaseBrowserClient(): SupabaseClient {
@@ -39,17 +70,16 @@ export function getSupabaseBrowserClient(): SupabaseClient {
     );
   }
 
-  const mode = getStorageMode();
-  if (!browserClient || browserClientMode !== mode) {
+  if (!browserClient) {
     browserClient = createClient(url, anonKey, {
       auth: {
+        flowType: "pkce",
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true,
-        storage: mode === "local" ? window.localStorage : window.sessionStorage,
+        storage: authStorage,
       },
     });
-    browserClientMode = mode;
   }
 
   return browserClient;
