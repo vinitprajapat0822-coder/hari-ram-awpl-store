@@ -1,4 +1,5 @@
 import { awplProducts } from "./awpl-products";
+import { getOfferPrice } from "@/lib/offer-pricing";
 import { catalogueCategories, catalogueCategoryFilters } from "./catalogue";
 import type {
   ProductImageStatus,
@@ -24,6 +25,7 @@ export type Product = {
   descriptionHi: string;
   ingredients?: string[] | null;
   mrp: number;
+  offerPrice: number;
   qty: string;
   image: string | null;
   imageStatus: ProductImageStatus;
@@ -61,6 +63,7 @@ export const products: Product[] = awplProducts.flatMap((record) => {
     descriptionHi,
     ingredients: record.ingredients ?? null,
     mrp: record.mrp,
+    offerPrice: getOfferPrice(record.mrp),
     qty: record.packSize ?? "",
     image: record.image.url,
     imageStatus: record.image.status,
