@@ -109,9 +109,14 @@ async function main(){
  if(awplProducts.length!==147||new Set(awplProducts.map(x=>x.id)).size!==147)throw new Error("Expected exactly 147 unique master catalogue SKUs.");
  const sitemap=await get(origin+"/sitemap.xml");if(!sitemap.ok)throw new Error("Official sitemap request failed.");
  const llms=await get(origin+"/llms-full.txt");if(!llms.ok)throw new Error("Official llms-full.txt request failed.");
+ const indexText=(await sitemap.text())+"\\n"+(await llms.text());
+ const indexed=new Map<string,Candidate[]>();
+ for(const m of indexText.matchAll(/https?:\\/\\/[^\\s"<>]+\\/product\\/([^\\/]+)\\/([^\\/?#]+)\\/?/gi)){
+  try{const url=new URL(m[0].replace(/[),.;]+$/,""));const list=indexed.get(m[1])??[];list.push({url:url.origin+url.pathname.replace(/\\/+$/,"")+"/",slug:m[2]});indexed.set(m[1],list);}catch{}
+ }
  const pageMap=new Map<string,Candidate[]>();
  await parallel(categories,5,async category=>{
-  try{const r=await get(origin+"/product/"+category+"/");pageMap.set(category,r.ok?discover(await r.text(),category):[]);}catch{pageMap.set(category,[]);}
+  try{const r=await get(origin+"/product/"+category+"/");const pageRows=r.ok?discover(await r.text(),category):[];pageMap.set(category,[...new Map([...pageRows,...(indexed.get(category)??[])].map(x=>[x.url,x])).values()]);}catch{pageMap.set(category,indexed.get(category)??[]);}
  });
  const output:Record<string,Output>={};const warnings:string[]=[];let apiCount=0,webpCount=0;
  await parallel(awplProducts,7,async record=>{

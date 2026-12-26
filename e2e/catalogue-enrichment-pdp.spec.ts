@@ -6,6 +6,23 @@ const APP="/hari-ram-awpl-store";
 const LAVENDER="awpl-elite-lavender-sunscreen-stick";
 const OIL_2L="awpl-jeeveda-rice-bran-oil-2l";
 
+test("all 147 master MRP records and review flags remain intact with valid offer endings",()=>{
+ expect(awplProducts).toHaveLength(147);
+ expect(new Set(awplProducts.map(item=>item.id)).size).toBe(147);
+ for(const record of awplProducts){
+  expect(record.mrp, "official MRP for "+record.id).not.toBeNull();
+  const mrp=record.mrp as number;
+  const offer=getOfferPrice(mrp);
+  if(mrp>1){
+   expect(offer).toBeGreaterThanOrEqual(1);
+   expect(offer).toBeLessThan(mrp);
+   expect([1,9]).toContain(offer%10);
+  }
+ }
+ const reviews=awplProducts.filter(item=>item.status==="PRICE_REVIEW_REQUIRED").map(item=>item.name).sort();
+ expect(reviews).toEqual(["JEEVEDA MUTTON MASALA (100 GM)","JEEVEDA RICE BRAN OIL (2 LTR)"].sort());
+});
+
 test("multi-image PDP gallery switches thumbnails and opens/closes zoom lightbox",async({page})=>{
  await page.goto(APP+"/product/"+LAVENDER+"/");
  const gallery=page.getByTestId("pdp-gallery");
