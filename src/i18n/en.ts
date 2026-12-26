@@ -758,7 +758,7 @@ export const en = {
   aboutVersionHeading: "About & Version",
   appVersionLabel: "App version",
   appBuildLabel: "Build",
-  appLatestRelease: "Latest APK release",
+  appLatestRelease: "Download Latest APK",
 }
 
 export type TranslationKey = keyof typeof en;
