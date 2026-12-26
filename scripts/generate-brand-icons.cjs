@@ -26,10 +26,10 @@ function makePng(size,{background=true,adaptive=false}={}){
  const poly=(pts,c)=>fillPolygon(data,w,h,transform(pts),c);
  poly([[.5,.08],[.86,.29],[.86,.71],[.5,.92],[.14,.71],[.14,.29]],COLORS.outer);
  poly([[.5,.15],[.8,.325],[.8,.675],[.5,.85],[.2,.675],[.2,.325]],COLORS.inner);
- poly([[.3,.25],[.4,.305],[.4,.695],[.3,.75]],COLORS.left);
- poly([[.6,.305],[.7,.25],[.7,.75],[.6,.695]],COLORS.right);
- poly([[.39,.43],[.5,.47],[.5,.53],[.39,.57]],COLORS.left);
- poly([[.5,.47],[.61,.43],[.61,.57],[.5,.53]],COLORS.right);
+ poly([[.28,.24],[.43,.33],[.43,.67],[.28,.76]],COLORS.left);
+ poly([[.72,.24],[.57,.33],[.57,.67],[.72,.76]],COLORS.right);
+ poly([[.39,.40],[.5,.46],[.61,.40],[.61,.50],[.5,.56],[.39,.50]],COLORS.left);
+ poly([[.39,.60],[.5,.54],[.61,.60],[.61,.50],[.5,.44],[.39,.50]],COLORS.right);
  const out=Buffer.alloc(size*size*4);
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   let a=0,r=0,g=0,b=0;

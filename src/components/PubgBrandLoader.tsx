@@ -53,11 +53,6 @@ export function PubgBrandLoader({
       aria-label={label}
     >
       <div className="relative flex w-56 flex-col items-center gap-3 rounded-2xl border border-cyan-300/25 bg-[#0b0f14]/90 px-5 py-5 text-slate-100 shadow-2xl">
-        <div
-          aria-hidden="true"
-          data-testid="pubg-brand-loader-halo"
-          className="hariram-brand-loader__halo pointer-events-none absolute -inset-2 -z-10 rounded-[22px] border border-cyan-200/20 bg-gradient-to-r from-cyan-400/25 via-sky-300/35 to-indigo-400/25 blur-xl"
-        />
         <div className="relative flex h-16 w-16 items-center justify-center">
           <div
             aria-hidden="true"

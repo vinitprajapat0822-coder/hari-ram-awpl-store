@@ -1,8 +1,8 @@
 import StaticInfoPage from "@/components/StaticInfoPage";
 
 export const metadata = {
-  title: "About this Store | Hari Ram AWPL Store",
-  description: "How the independent product catalogue and enquiry storefront works.",
+  title: "About | HariRam AWPL Hub",
+  description: "About HariRam AWPL Hub and how the independent product catalogue and enquiry storefront works.",
 };
 
 export default function AboutPage() {

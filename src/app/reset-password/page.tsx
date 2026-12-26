@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ResetPasswordForm from "@/components/ResetPasswordForm";
 
 export const metadata: Metadata = {
-  title: "Reset Password | HARI RAM AWPL Store",
-  description: "Set a new password for your HARI RAM AWPL Store customer account.",
+  title: "Reset Password | HariRam AWPL Hub",
+  description: "Set a new password for your HariRam AWPL Hub customer account.",
 };
 
 export default function ResetPasswordPage() {

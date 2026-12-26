@@ -424,7 +424,7 @@ export const en = {
   assistantAskStoreWhatsapp: "Ask the store on WhatsApp",
   assistantMrpNotice: "MRP is as listed in this catalogue. Confirm with the store before ordering.",
   storeInfoLabel: "Store information",
-  storefrontName: "Hari Ram AWPL Store",
+  storefrontName: "HariRam AWPL Hub",
   authSignOutBusy: "Signing out…",
   emailPlaceholder: "name@example.com",
   priceReviewRequired: "MRP review",
@@ -729,7 +729,7 @@ export const en = {
   enquiryMarkClosed: "Close enquiry",
   enquiryNoMessage: "No message was provided.",
   enquiryAllIndia: "All India enquiries accepted",
-  startupWelcome: "Hari Ram AWPL Store",
+  startupWelcome: "HariRam Prajapat AWPL Store",
   close: "Close",
   gpsGeocodingLoading: "Finding GPS location and address…",
   reverseGeocodeSuccess: "GPS pin saved. City, PIN code and locality were filled from the reverse-geocoding result; please review them.",
@@ -755,6 +755,10 @@ export const en = {
   homeSearchHint: "Find a product",
   homeSearchPlaceholder: "Search products by name or pack size",
   homeGridHeading: "Shop products",
+  aboutVersionHeading: "About & Version",
+  appVersionLabel: "App version",
+  appBuildLabel: "Build",
+  appLatestRelease: "Download Latest APK",
 }
 
 export type TranslationKey = keyof typeof en;

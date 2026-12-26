@@ -29,10 +29,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const product = getProductByRouteId(id);
-  if (!product) return { title: "Product not found | Hari Ram AWPL Store" };
+  if (!product) return { title: "Product not found | HariRam AWPL Hub" };
 
   return {
-    title: product.name + " | Hari Ram AWPL Store",
+    title: product.name + " | HariRam AWPL Hub",
     alternates: {
       canonical: "https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/product/" + encodeURIComponent(product.id) + "/",
     },

@@ -67,13 +67,13 @@ jobs:
               <meta charset="utf-8">
               <meta name="viewport" content="width=device-width, initial-scale=1">
               <meta name="theme-color" content="#07111D">
-              <title>Hari Ram AWPL Store</title>
+              <title>HariRam AWPL Hub</title>
               <style>
                 html, body { margin: 0; min-height: 100%; background: #07111D; color: #E8FFFA; font: 16px system-ui, sans-serif; }
                 body { display: grid; min-height: 100vh; place-items: center; }
               </style>
             </head>
-            <body>Hari Ram AWPL Store</body>
+            <body>HariRam AWPL Hub</body>
           </html>
           HTML
 
@@ -91,7 +91,7 @@ jobs:
           grep -Fq 'android:name="android.permission.ACCESS_FINE_LOCATION"' "$manifest"
           grep -Fq 'android:name="android.hardware.location.gps" android:required="false"' "$manifest"
 
-      - name: Verify HARIRAM Android launcher and adaptive icon layers
+      - name: Verify HariRam AWPL Hub Android launcher and adaptive icon layers
         run: |
           resources=android/app/src/main/res
           for density in ldpi mdpi hdpi xhdpi xxhdpi xxxhdpi; do
