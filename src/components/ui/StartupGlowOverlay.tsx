@@ -11,8 +11,8 @@ export default function StartupGlowOverlay() {
   useEffect(() => {
     const shouldShow = document.documentElement.dataset.startupSplash === "show";
     if (!shouldShow) {
-      setVisible(false);
-      return;
+      const hideTimer = window.setTimeout(() => setVisible(false), 0);
+      return () => window.clearTimeout(hideTimer);
     }
     const timer = window.setTimeout(() => setVisible(false), 1200);
     return () => window.clearTimeout(timer);
