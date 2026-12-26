@@ -731,7 +731,7 @@ export const hi: { [K in keyof typeof en]: string } = {
   enquiryMarkClosed: "पूछताछ बंद करें",
   enquiryNoMessage: "कोई संदेश नहीं दिया गया।",
   enquiryAllIndia: "पूरे भारत से पूछताछ स्वीकार है",
-  startupWelcome: "HariRam AWPL Hub",
+  startupWelcome: "HariRam Prajapat AWPL Store",
   close: "बंद करें",
   gpsGeocodingLoading: "GPS लोकेशन और पता खोजा जा रहा है…",
   reverseGeocodeSuccess: "GPS पिन सेव हो गया। रिवर्स-जियोकोडिंग से शहर, पिन कोड और इलाका भरे गए हैं; कृपया जाँच लें।",
