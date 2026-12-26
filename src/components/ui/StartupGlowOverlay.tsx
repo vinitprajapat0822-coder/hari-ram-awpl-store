@@ -2,30 +2,20 @@
 
 import { useEffect, useState } from "react";
 
-const SESSION_KEY = "hari-ram-startup-glow-seen-v2";
-
 export default function StartupGlowOverlay() {
-  const [visible, setVisible] = useState(false);
+  // Server-render the splash so it is present on the first paint. The inline
+  // session gate in the root document hides this markup for repeat visits
+  // before the browser paints, without waiting for client hydration.
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    let frame = 0;
-    let timer = 0;
-
-    try {
-      if (window.sessionStorage.getItem(SESSION_KEY) === "1") return;
-      frame = window.requestAnimationFrame(() => {
-        window.sessionStorage.setItem(SESSION_KEY, "1");
-        setVisible(true);
-        timer = window.setTimeout(() => setVisible(false), 1200);
-      });
-    } catch {
+    const shouldShow = document.documentElement.dataset.startupSplash === "show";
+    if (!shouldShow) {
+      setVisible(false);
       return;
     }
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      if (timer) window.clearTimeout(timer);
-    };
+    const timer = window.setTimeout(() => setVisible(false), 1200);
+    return () => window.clearTimeout(timer);
   }, []);
 
   if (!visible) return null;
