@@ -9,7 +9,7 @@ export default function StartupGlowOverlay() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const shouldShow = document.documentElement.dataset.startupSplash === "show";
+    const shouldShow = (window as Window & { __hariramShowStartupSplash?: boolean }).__hariramShowStartupSplash === true;
     if (!shouldShow) {
       const hideTimer = window.setTimeout(() => setVisible(false), 0);
       return () => window.clearTimeout(hideTimer);
