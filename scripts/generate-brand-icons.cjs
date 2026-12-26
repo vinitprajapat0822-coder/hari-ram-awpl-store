@@ -42,9 +42,20 @@ function write(file,size,opts){fs.mkdirSync(path.dirname(file),{recursive:true})
 function generatePublicIcons(root=path.join(__dirname,"..")){const pub=path.join(root,"public");for(const [n,z] of [["favicon-16x16.png",16],["favicon-32x32.png",32],["apple-touch-icon.png",180],["icon-192x192.png",192],["icon-512x512.png",512]])write(path.join(pub,n),z,{background:true});}
 function generateAndroidIcons(androidMain){const res=path.join(androidMain,"res");for(const [d,legacy,fore] of [["ldpi",36,81],["mdpi",48,108],["hdpi",72,162],["xhdpi",96,216],["xxhdpi",144,324],["xxxhdpi",192,432]]){const dir=path.join(res,"mipmap-"+d);write(path.join(dir,"ic_launcher.png"),legacy,{background:true});write(path.join(dir,"ic_launcher_round.png"),legacy,{background:true});write(path.join(dir,"ic_launcher_foreground.png"),fore,{background:false,adaptive:true});}
  const any=path.join(res,"mipmap-anydpi-v26");fs.mkdirSync(any,{recursive:true});
- const xml='<?xml version="1.0" encoding="utf-8"?>\\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\\n <background android:drawable="@color/ic_launcher_background" />\\n <foreground android:drawable="@mipmap/ic_launcher_foreground" />\\n</adaptive-icon>\\n';
+  const xml = [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">',
+    '  <background android:drawable="@color/ic_launcher_background" />',
+    '  <foreground android:drawable="@mipmap/ic_launcher_foreground" />',
+    '</adaptive-icon>',
+    '',
+  ].join(String.fromCharCode(10));
  fs.writeFileSync(path.join(any,"ic_launcher.xml"),xml);fs.writeFileSync(path.join(any,"ic_launcher_round.xml"),xml);
- const val=path.join(res,"values");fs.mkdirSync(val,{recursive:true});fs.writeFileSync(path.join(val,"ic_launcher_background.xml"),'<?xml version="1.0" encoding="utf-8"?>\\n<resources><color name="ic_launcher_background">#0B0F14</color></resources>\\n');
+  fs.writeFileSync(path.join(val,"ic_launcher_background.xml"), [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    '<resources><color name="ic_launcher_background">#0B0F14</color></resources>',
+    '',
+  ].join(String.fromCharCode(10)));
 }
 if(require.main===module)generatePublicIcons();
 module.exports={generatePublicIcons,generateAndroidIcons};
