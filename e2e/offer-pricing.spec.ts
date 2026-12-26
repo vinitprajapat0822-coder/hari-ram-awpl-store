@@ -23,8 +23,8 @@ test("home card, carousel and product detail show struck MRP and bold offer", as
   const homeTile=page.getByTestId("home-product-tile-pricing").first();
   await expect(homeTile).toBeVisible(); await expect(homeTile.locator("del")).toBeVisible(); await expect(homeTile.locator("strong")).toBeVisible();
   await page.goto(APP+"/products/");
-  const card=page.getByTestId("product-card-pricing").first();
-  await expect(card).toBeVisible(); await expect(card.locator("del")).toBeVisible(); await expect(card.locator("strong")).toBeVisible();
+  const productsTile=page.getByTestId("home-product-tile-pricing").first();
+  await expect(productsTile).toBeVisible(); await expect(productsTile.locator("del")).toBeVisible(); await expect(productsTile.locator("strong")).toBeVisible();
   const carousel=page.getByTestId("carousel-product-pricing").first();
   await expect(carousel).toBeVisible(); await expect(carousel.locator("del")).toBeVisible(); await expect(carousel.locator("strong")).toBeVisible();
   await page.goto(APP+"/product/awpl-apparels-asclepius-women-saree-crape/");
