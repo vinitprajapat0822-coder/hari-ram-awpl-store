@@ -1629,9 +1629,6 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
   background: linear-gradient(155deg, rgba(20,34,53,.94), rgba(5,12,24,.94) 58%, rgba(10,17,34,.96));
   box-shadow: inset -1px 0 0 rgba(255,255,255,.13), 24px 0 80px rgba(0,0,0,.45);
 }
-html[data-startup-splash="hide"] .startup-glow-overlay {
-  display: none !important;
-}
 .startup-glow-overlay {
   border: 0;
   color: white;
