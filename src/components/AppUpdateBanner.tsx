@@ -107,16 +107,20 @@ export default function AppUpdateBanner() {
     try {
       if ("serviceWorker" in navigator) {
         const registrations = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(registrations.filter((registration) => {
+        const appRegistrations = registrations.filter((registration) => {
           try {
-            return new URL(registration.scope).pathname.startsWith(appScopePath);
+            const scopePath = new URL(registration.scope).pathname;
+            return scopePath === BASE_PATH || scopePath.startsWith(appScopePath);
           } catch {
             return false;
           }
-        }).map((registration) => registration.unregister()));
+        });
+        await Promise.all(appRegistrations.map((registration) =>
+          registration.update().catch(() => undefined)
+        ));
       }
     } catch {
-      // A service-worker cleanup failure must not block the live refresh.
+      // A service-worker update failure must not block the live refresh.
     }
 
     try {
@@ -130,10 +134,12 @@ export default function AppUpdateBanner() {
     }
 
     try {
-      await fetch(`${BASE_PATH}/app-version.json?refresh=${refreshTime}`, {
+      const response = await fetch(`${BASE_PATH}/app-version.json?refresh=${refreshTime}`, {
         cache: "no-store",
         headers: { "Cache-Control": "no-cache", Pragma: "no-cache" },
       });
+      if (!response.ok) throw new Error("Could not refresh the app version manifest.");
+      await response.json() as AppVersionDocument;
     } catch {
       // The page reload remains the final source of the latest published bundle.
     }
