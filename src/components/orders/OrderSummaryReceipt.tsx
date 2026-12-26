@@ -49,7 +49,7 @@ export default function OrderSummaryReceipt({ order }: Props) {
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4">
           <span className="text-xs font-bold text-white">{t("totalMrp")}</span>
-          <div data-testid="order-summary-price" className="flex flex-col items-end"><del className="text-[11px] text-white/55">{currency.format(order.mrp_total)}</del>{order.offer_total != null ? <strong data-testid="receipt-offer-total" className="text-lg font-black text-teal-100">{currency.format(order.offer_total)}</strong> : <strong className="text-lg font-black text-teal-100">{currency.format(order.mrp_total)}</strong>}</div>
+          <div data-testid="order-summary-price" className="flex flex-col items-end">{order.offer_total != null ? <><del className="text-[11px] text-white/55">{currency.format(order.mrp_total)}</del><strong data-testid="receipt-offer-total" className="text-lg font-black text-teal-100">{currency.format(order.offer_total)}</strong></> : <strong className="text-lg font-black text-teal-100">{currency.format(order.mrp_total)}</strong>}</div>
         </div>
         <div data-testid="receipt-cod-label" className="mt-4 rounded-xl border border-teal-100/20 bg-teal-100/[0.07] p-3">
           <p className="text-[10px] font-bold uppercase tracking-wide text-teal-100/70">{t("paymentMethod")}</p>

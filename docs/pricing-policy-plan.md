@@ -56,7 +56,7 @@ Retain a history rather than overwriting old values without an audit trail. A mi
 - Explain eligibility and applicable conditions in plain language.
 - Never describe SP or the difference between price types as guaranteed profit, income or earnings.
 - Revalidate the price server-side before any future order acceptance.
-- Keep the public MRP-only view operational when DP/SP data is absent.
+- Keep the customer offer-price view operational when DP/SP data is absent.
 
 ## 6. Distributor-price release gate
 
