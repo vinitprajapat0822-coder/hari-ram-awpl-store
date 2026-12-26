@@ -52,6 +52,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              const key = "hari-ram-startup-glow-seen-v3";
+              const show = window.sessionStorage.getItem(key) !== "1";
+              document.documentElement.dataset.startupSplash = show ? "show" : "hide";
+              if (show) window.sessionStorage.setItem(key, "1");
+            } catch {
+              document.documentElement.dataset.startupSplash = "hide";
+            }`,
+          }}
+        />
         <link rel="preconnect" href="https://awpl-kycdocs.s3.ap-south-1.amazonaws.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://awpl-kycdocs.s3.ap-south-1.amazonaws.com" />
       </head>
