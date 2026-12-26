@@ -139,7 +139,10 @@ export default function AppUpdateBanner() {
         headers: { "Cache-Control": "no-cache", Pragma: "no-cache" },
       });
       if (!response.ok) throw new Error("Could not refresh the app version manifest.");
-      await response.json() as AppVersionDocument;
+      const refreshedVersion = await response.json() as AppVersionDocument;
+      if (typeof refreshedVersion.latestWebVersion !== "string") {
+        throw new Error("App version manifest is missing latestWebVersion.");
+      }
     } catch {
       // The page reload remains the final source of the latest published bundle.
     }
