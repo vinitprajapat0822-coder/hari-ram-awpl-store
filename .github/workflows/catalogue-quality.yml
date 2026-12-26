@@ -41,6 +41,9 @@ jobs:
       - name: Generate catalogue audit report
         run: npm run audit:catalogue
 
+      - name: Audit deterministic offer prices across all 147 products
+        run: npm run audit:offer-pricing
+
       - name: Set up Python for official image discovery
         uses: actions/setup-python@v7
         with:

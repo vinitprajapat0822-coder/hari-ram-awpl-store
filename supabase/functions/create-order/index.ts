@@ -1,5 +1,6 @@
 // @ts-ignore -- Supabase Edge Runtime resolves npm: package imports.
 import { withSupabase } from "npm:@supabase/server@1";
+import { getOfferPrice } from "../_shared/offer-pricing.ts";
 
 declare const Deno: {
   serve(handler: (request: Request) => Response | Promise<Response>): void;
@@ -24,6 +25,7 @@ type PersistedOrderRow = {
   customer_locality: string | null;
   store_id: string | null;
   mrp_total: number;
+  offer_total: number;
   status: "pending";
   language: "en" | "hi";
   notes: string | null;
@@ -80,6 +82,7 @@ type ItemInput = {
   packSize: string;
   qty: number;
   unitMrp: number;
+  unitOfferPrice: number;
 };
 
 function json(body: unknown, status = 200) {
@@ -166,9 +169,12 @@ Deno.serve(withSupabase(
         || (item.qty as number) < 1
         || (item.qty as number) > 99
         || typeof item.unitMrp !== "number"
-        || !Number.isFinite(item.unitMrp)
-        || item.unitMrp < 0
-        || item.unitMrp > 10000000) {
+        || !Number.isSafeInteger(item.unitMrp)
+        || item.unitMrp < 1
+        || item.unitMrp > 10000000
+        || typeof item.unitOfferPrice !== "number"
+        || !Number.isSafeInteger(item.unitOfferPrice)
+        || item.unitOfferPrice !== getOfferPrice(item.unitMrp)) {
         return json({ error: "One or more order items are invalid." }, 400);
       }
 
@@ -178,6 +184,7 @@ Deno.serve(withSupabase(
         packSize: item.packSize,
         qty: item.qty as number,
         unitMrp: item.unitMrp,
+        unitOfferPrice: item.unitOfferPrice,
       });
     }
 
@@ -200,8 +207,9 @@ Deno.serve(withSupabase(
       }, 422);
     }
 
-    const total = items.reduce((sum, item) => sum + item.qty * item.unitMrp, 0);
-    if (!Number.isFinite(total) || total > 100000000) {
+    const mrpTotal = items.reduce((sum, item) => sum + item.qty * item.unitMrp, 0);
+    const offerTotal = items.reduce((sum, item) => sum + item.qty * item.unitOfferPrice, 0);
+    if (!Number.isFinite(mrpTotal) || mrpTotal > 100000000 || !Number.isFinite(offerTotal) || offerTotal > mrpTotal) {
       return json({ error: "Order total is invalid." }, 400);
     }
 
@@ -234,11 +242,12 @@ Deno.serve(withSupabase(
         customer_pin_code: customerPinCode || null,
         customer_locality: customerLocality || null,
         store_id: null,
-        mrp_total: total,
+        mrp_total: mrpTotal,
+        offer_total: offerTotal,
         status: "pending",
         language: body.language,
         notes,
-      }).select("id, order_code, customer_id, customer_name, customer_phone, delivery_address, customer_lat, customer_lng, maps_url, customer_landmark, customer_city, customer_pin_code, customer_locality, store_id, mrp_total, status, language, notes, created_at, updated_at").single();
+      }).select("id, order_code, customer_id, customer_name, customer_phone, delivery_address, customer_lat, customer_lng, maps_url, customer_landmark, customer_city, customer_pin_code, customer_locality, store_id, mrp_total, offer_total, status, language, notes, created_at, updated_at").single();
 
       if (orderError?.code === "23505") continue;
       if (orderError || !order) {
@@ -252,6 +261,7 @@ Deno.serve(withSupabase(
         pack_size: item.packSize,
         qty: item.qty,
         unit_mrp: item.unitMrp,
+        unit_offer_price: item.unitOfferPrice,
       }));
       const { error: itemsError } = await admin.from("order_items").insert(rows);
       if (itemsError) {

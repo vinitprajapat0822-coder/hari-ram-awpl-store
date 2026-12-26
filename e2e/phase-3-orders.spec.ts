@@ -26,6 +26,9 @@ test("Cart request creates a demo-safe order status record and bilingual WhatsAp
   });
   await addProductAndProfile(page);
   await page.goto(APP + "/cart/");
+  await expect(page.getByTestId("cart-item-pricing").first().locator("del")).toBeVisible();
+  await expect(page.getByTestId("cart-item-pricing").first().locator("strong")).toBeVisible();
+  await expect(page.getByTestId("checkout-offer-total")).toBeVisible();
   await expect(page.getByTestId("send-order-whatsapp")).toBeVisible();
   await page.getByTestId("send-order-whatsapp").click();
 
@@ -33,6 +36,8 @@ test("Cart request creates a demo-safe order status record and bilingual WhatsAp
   await expect(page.getByTestId("tracking-header").getByText("Order request code", { exact: true })).toBeVisible();
   await expect(page.getByText(/^AWPL-[A-Z0-9]{6}$/).first()).toBeVisible();
   await expect(page.getByText("DEMO ONLY. This is a local example", { exact: false })).toBeVisible();
+  await expect(page.getByTestId("order-summary-price").locator("del")).toBeVisible();
+  await expect(page.getByTestId("receipt-offer-total")).toBeVisible();
 
   const urls = await page.evaluate(() => (window as Window & { __openedOrderLinks?: string[] }).__openedOrderLinks ?? []);
   expect(urls.some((url) => url.includes("wa.me/"))).toBeTruthy();
