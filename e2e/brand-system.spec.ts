@@ -6,7 +6,7 @@ test("HariRam AWPL Hub branding, favicon fallbacks and install manifest are avai
   await expect(page.getByTestId("hariram-brand-mark")).toHaveCount(2);
   const startupGlow = page.getByTestId("startup-glow-overlay");
   await expect(startupGlow).toBeVisible();
-  await startupGlow.click();
+  await expect(startupGlow).toBeHidden({ timeout: 2000 });
 
   const base = new URL(page.url());
   for (const asset of ["favicon.svg", "favicon-16x16.png", "favicon-32x32.png", "apple-touch-icon.png", "icon-192x192.png", "icon-512x512.png", "site.webmanifest"]) {
@@ -23,7 +23,7 @@ test("startup morph/glow is session-gated and product navigation uses a clean lo
   await page.goto("./");
   const startupGlow = page.getByTestId("startup-glow-overlay");
   await expect(startupGlow).toBeVisible();
-  await startupGlow.click();
+  await expect(startupGlow).toBeHidden({ timeout: 2000 });
 
   const productLink = page.locator('a[href*="/product/"]').first();
   await expect(productLink).toBeVisible();
@@ -58,8 +58,7 @@ test("navigation loader keeps reduced-motion behavior without a morph halo", asy
 
 test("Account drawer contains About, Privacy, Product Information, version and release links", async ({ page }) => {
   await page.goto("./");
-  const startupGlow = page.getByTestId("startup-glow-overlay");
-  if (await startupGlow.count()) await startupGlow.click();
+  await expect(page.getByTestId("startup-glow-overlay")).toBeHidden({ timeout: 2000 });
   await page.getByTestId("open-account-sidebar").click();
 
   const drawer = page.getByTestId("account-sidebar-drawer");
