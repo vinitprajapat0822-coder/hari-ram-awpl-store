@@ -19,7 +19,7 @@ export default function StorefrontHero({ productCount, categoryCount, populatedC
         <div className="storefront-hero__copy motion-enter motion-enter--left">
           <div className="storefront-hero__eyebrow">
             <HariramBrandMark className="h-8 w-8 shrink-0" />
-            <span className="font-black tracking-[0.16em] text-white">HARIRAM</span>
+            <span className="font-black tracking-[0.08em] text-white">HariRam AWPL Hub</span>
             <span className="storefront-hero__eyebrow-tag"><Sparkles size={12} aria-hidden="true" />{t("heroEyebrow")}</span>
           </div>
           <h1 id="storefront-hero-title" aria-label={t("heroTitle")} className="storefront-hero__title">

@@ -145,4 +145,4 @@ if (fs.existsSync(iconBackgroundPath)) {
 
 const { generateAndroidIcons } = require("./generate-brand-icons.cjs");
 generateAndroidIcons(androidDir);
-console.log("Configured HARIRAM launcher icons, Morphe theme and native WebView location permissions.");
+console.log("Configured HariRam AWPL Hub launcher icons, Morphe theme and native WebView location permissions.");

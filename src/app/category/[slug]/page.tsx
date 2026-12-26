@@ -27,7 +27,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const category = getCategory(slug);
-  if (!category) return { title: "Category not found | Hari Ram AWPL Store" };
+  if (!category) return { title: "Category not found | HariRam AWPL Hub" };
 
   const coverage = catalogueCollectionCoverage.find((entry) => entry.slug === slug);
   const count = getCategoryProducts(slug).length;
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : "Browse " + count + " currently published " + category.name + " product records, with listed MRP and pack information. Confirm availability before ordering.";
 
   return {
-    title: category.name + " Products | Hari Ram AWPL Store",
+    title: category.name + " Products | HariRam AWPL Hub",
     description,
     alternates: {
       canonical: SITE_URL + "/category/" + category.slug + "/",

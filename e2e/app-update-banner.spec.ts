@@ -2,16 +2,48 @@ import { expect, test } from "@playwright/test";
 
 const APP = "/hari-ram-awpl-store/";
 
-test("AppUpdateBanner offers cache-safe web refresh when a newer bundle is published", async ({ page }) => {
-  let manifestRequestUrl = "";
+test("Refresh Now cleans app-owned caches, re-fetches app-version.json and reloads with cache busting", async ({ page }) => {
+  const manifestRequests: string[] = [];
+  await page.addInitScript(() => {
+    const key = "__hariramRefreshAudit";
+    const read = () => JSON.parse(window.sessionStorage.getItem(key) || '{"unregistered":0,"outOfScopeUnregistered":0,"deleted":[]}');
+    const write = (patch: Record<string, unknown>) => window.sessionStorage.setItem(key, JSON.stringify({ ...read(), ...patch }));
+    Object.defineProperty(navigator, "serviceWorker", {
+      configurable: true,
+      value: {
+        getRegistrations: async () => [
+          {
+            scope: window.location.origin + "/hari-ram-awpl-store/",
+            unregister: async () => { const audit = read(); write({ unregistered: Number(audit.unregistered) + 1 }); return true; },
+          },
+          {
+            scope: window.location.origin + "/another-site/",
+            unregister: async () => { const audit = read(); write({ outOfScopeUnregistered: Number(audit.outOfScopeUnregistered) + 1 }); return true; },
+          },
+        ],
+      },
+    });
+    Object.defineProperty(window, "caches", {
+      configurable: true,
+      value: {
+        keys: async () => ["hari-ram-awpl-store-precache-v1", "unrelated-site-cache"],
+        delete: async (name: string) => {
+          const audit = read();
+          write({ deleted: [...audit.deleted, name] });
+          return true;
+        },
+      },
+    });
+  });
+
   await page.route("**/app-version.json**", async (route) => {
-    manifestRequestUrl = route.request().url();
+    manifestRequests.push(route.request().url());
     await route.fulfill({
       status: 200,
       contentType: "application/json",
       headers: { "cache-control": "no-store" },
       body: JSON.stringify({
-        latestWebVersion: "1.11.0",
+        latestWebVersion: "1.12.0",
         minNativeApkVersion: "1.0.0",
         apkDownloadUrl: "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk",
       }),
@@ -22,11 +54,21 @@ test("AppUpdateBanner offers cache-safe web refresh when a newer bundle is publi
   const banner = page.getByTestId("app-update-banner");
   await expect(banner).toBeVisible();
   await expect(banner).toContainText("New update available");
-  await expect.poll(() => manifestRequestUrl).toMatch(/app-version\.json\?t=\d+$/);
+  await expect.poll(() => manifestRequests.some((url) => /app-version\.json\?t=\d+$/.test(url))).toBe(true);
   await expect(banner.getByRole("button", { name: "Refresh Now" })).toBeVisible();
+  await expect(banner.getByTestId("app-latest-apk-release")).toHaveAttribute("href", "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest");
 
-  await banner.getByRole("button", { name: "Refresh Now" }).click();
-  await expect.poll(() => new URL(page.url()).searchParams.get("_refresh")).toMatch(/^\d+$/);
+  const refreshed = page.waitForURL(/_refresh=\d+/);
+  await banner.getByTestId("app-refresh-now").click();
+  await refreshed;
+
+  await expect.poll(() => manifestRequests.some((url) => /app-version\.json\?refresh=\d+$/.test(url))).toBe(true);
+  await expect.poll(() => page.evaluate(() => JSON.parse(sessionStorage.getItem("__hariramRefreshAudit") || "{}"))).toMatchObject({
+    unregistered: 1,
+    outOfScopeUnregistered: 0,
+    deleted: ["hari-ram-awpl-store-precache-v1"],
+  });
+  await expect(page.getByTestId("header-cart-link")).toBeVisible();
 });
 
 test("AppUpdateBanner can be dismissed without blocking the page", async ({ page }) => {
@@ -37,7 +79,7 @@ test("AppUpdateBanner can be dismissed without blocking the page", async ({ page
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({
-        latestWebVersion: "1.11.0",
+        latestWebVersion: "1.12.0",
         minNativeApkVersion: "1.0.0",
         apkDownloadUrl: "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk",
       }),

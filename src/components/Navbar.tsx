@@ -28,9 +28,9 @@ export default function Navbar() {
           </button>
         </div>
 
-        <Link href="/" aria-label="HARIRAM home" className="flex min-w-0 items-center justify-center gap-2 text-center">
+        <Link href="/" aria-label="HariRam AWPL Hub home" className="flex min-w-0 items-center justify-center gap-2 text-center">
           <HariramBrandMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
-          <span className="truncate text-[12px] font-black tracking-[0.16em] text-white sm:text-sm">HARIRAM</span>
+          <span className="min-w-0 truncate text-[11px] font-black tracking-[0.04em] text-white sm:text-sm"><span className="hidden sm:inline">HariRam AWPL Hub</span><span className="sm:hidden">HR Wellness</span></span>
         </Link>
 
         <div className="flex items-center justify-end gap-2">

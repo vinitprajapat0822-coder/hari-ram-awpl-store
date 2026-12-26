@@ -5,7 +5,6 @@ import "@zakisheriff/liquid-glass/styles.css";
 import "./liquid-glass-theme.css";
 import "./responsive-experience.css";
 import StoreHydration from "@/components/StoreHydration";
-import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import AuthGateProvider from "@/components/auth/AuthGateProvider";
 import AuthRouteGate from "@/components/auth/AuthRouteGate";
@@ -26,9 +25,9 @@ export const metadataDescriptions = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/"),
   alternates: { canonical: "https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/" },
-  title: "HARIRAM | Everyday Essentials",
+  title: "HariRam AWPL Hub | Everyday Essentials",
   description: metadataDescriptions.en,
-  applicationName: "HARIRAM",
+  applicationName: "HariRam AWPL Hub",
   icons: {
     icon: [
       { url: "favicon.svg", type: "image/svg+xml" },
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
   },
   manifest: "site.webmanifest",
   openGraph: {
-    title: "HARIRAM",
+    title: "HariRam AWPL Hub",
     description: "A clearer, calmer way to explore the AWPL catalogue.",
     type: "website",
     url: "https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/",
@@ -101,7 +100,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <GlobalChrome />
             <AppUpdateBanner />
             <AuthRouteGate>{children}</AuthRouteGate>
-            <Footer />
           </AuthGateProvider>
         </LanguageProvider>
       </body>

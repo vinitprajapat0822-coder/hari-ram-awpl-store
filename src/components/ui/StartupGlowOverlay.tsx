@@ -1,20 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import { useLanguage } from "@/i18n/useLanguage";
 
-const SESSION_KEY = "hari-ram-startup-glow-seen-v1";
+const SESSION_KEY = "hari-ram-startup-glow-seen-v2";
 
 export default function StartupGlowOverlay() {
   const [visible, setVisible] = useState(false);
-  const pathname = usePathname();
   const { t } = useLanguage();
 
   useEffect(() => {
-    if (pathname === "/") return;
     let frame = 0;
     let timer = 0;
+
     try {
       if (window.sessionStorage.getItem(SESSION_KEY) === "1") return;
       window.sessionStorage.setItem(SESSION_KEY, "1");
@@ -25,13 +23,14 @@ export default function StartupGlowOverlay() {
     } catch {
       return;
     }
+
     return () => {
       window.cancelAnimationFrame(frame);
       if (timer) window.clearTimeout(timer);
     };
-  }, [pathname]);
+  }, []);
 
-  if (pathname === "/" || !visible) return null;
+  if (!visible) return null;
 
   return (
     <button
@@ -43,7 +42,7 @@ export default function StartupGlowOverlay() {
     >
       <span className="startup-glow-orb startup-glow-orb--animate" aria-hidden="true" />
       <span className="startup-glow-copy relative z-10 text-center">
-        <span className="block text-xs font-bold uppercase tracking-[0.32em] text-cyan-100/80">Morphe Color</span>
+        <span className="block text-xs font-bold uppercase tracking-[0.32em] text-cyan-100/80">HariRam AWPL Hub</span>
         <span className="mt-2 block text-2xl font-black tracking-tight text-white sm:text-4xl">{t("startupWelcome")}</span>
       </span>
     </button>

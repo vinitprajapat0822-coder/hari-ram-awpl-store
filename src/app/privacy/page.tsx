@@ -1,8 +1,8 @@
 import StaticInfoPage from "@/components/StaticInfoPage";
 
 export const metadata = {
-  title: "Privacy & Data Use | Hari Ram AWPL Store",
-  description: "Interim information about locally stored profile details and WhatsApp hand-off.",
+  title: "Privacy & Data Use | HariRam AWPL Hub",
+  description: "Privacy and data-use information for HariRam AWPL Hub.",
 };
 
 export default function PrivacyPage() {

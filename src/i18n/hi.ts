@@ -731,7 +731,7 @@ export const hi: { [K in keyof typeof en]: string } = {
   enquiryMarkClosed: "पूछताछ बंद करें",
   enquiryNoMessage: "कोई संदेश नहीं दिया गया।",
   enquiryAllIndia: "पूरे भारत से पूछताछ स्वीकार है",
-  startupWelcome: "हरि राम AWPL स्टोर",
+  startupWelcome: "HariRam AWPL Hub",
   close: "बंद करें",
   gpsGeocodingLoading: "GPS लोकेशन और पता खोजा जा रहा है…",
   reverseGeocodeSuccess: "GPS पिन सेव हो गया। रिवर्स-जियोकोडिंग से शहर, पिन कोड और इलाका भरे गए हैं; कृपया जाँच लें।",
@@ -757,4 +757,8 @@ export const hi: { [K in keyof typeof en]: string } = {
   homeSearchHint: "उत्पाद खोजें",
   homeSearchPlaceholder: "नाम या पैक आकार से उत्पाद खोजें",
   homeGridHeading: "उत्पाद देखें",
+  aboutVersionHeading: "जानकारी और वर्ज़न",
+  appVersionLabel: "ऐप वर्ज़न",
+  appBuildLabel: "बिल्ड",
+  appLatestRelease: "नवीनतम APK रिलीज़",
 };

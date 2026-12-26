@@ -3,7 +3,8 @@
 import { useEffect, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ChevronRight, CircleUserRound, Heart, LogOut, Package, MessageSquareText, X } from "lucide-react";
+import { BookOpen, ChevronRight, CircleUserRound, Download, Heart, Info, LogOut, Package, ShieldCheck, MessageSquareText, X } from "lucide-react";
+import { WEB_BUNDLE_VERSION } from "@/lib/app-version";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { useLanguage } from "@/i18n/useLanguage";
 import { closeAccountSidebar, getAccountSidebarServerSnapshot, getAccountSidebarSnapshot, subscribeAccountSidebar } from "@/components/nav/accountSidebarStore";
@@ -78,7 +79,20 @@ export default function AccountSidebarDrawer() {
               {hasDealerRole && <Link href="/store-dashboard/" data-testid="drawer-dealer-dashboard-link" onClick={() => closeAccountSidebar()} className="flex min-h-12 items-center gap-3 rounded-xl border border-cyan-100/20 bg-cyan-100/[0.07] px-3 text-sm font-semibold text-cyan-50"><Package size={17} /><span className="flex-1">{t("storeDashboard")}</span><ChevronRight size={15} /></Link>}
             </nav>
 
-            <div className="mt-5 min-h-0 flex-1 overflow-y-auto">
+            <div className="mt-5 min-h-0 flex-1 space-y-4 overflow-y-auto pb-2">
+              <section data-testid="drawer-about-version" aria-labelledby="drawer-about-version-heading" className="rounded-[20px] border border-cyan-100/15 bg-cyan-100/[0.045] p-3">
+                <h2 id="drawer-about-version-heading" className="text-xs font-black uppercase tracking-[0.12em] text-cyan-50">{t("aboutVersionHeading")}</h2>
+                <nav aria-label={t("aboutVersionHeading")} className="mt-2 space-y-1">
+                  <Link href="/about/" data-testid="drawer-about-link" onClick={() => closeAccountSidebar()} className="flex min-h-10 items-center gap-2 rounded-xl px-2 text-xs font-semibold text-white/85 hover:bg-white/[0.06]"><Info size={15} className="text-cyan-100" /><span className="flex-1">{t("footerAbout")}</span><ChevronRight size={14} /></Link>
+                  <Link href="/privacy/" data-testid="drawer-privacy-link" onClick={() => closeAccountSidebar()} className="flex min-h-10 items-center gap-2 rounded-xl px-2 text-xs font-semibold text-white/85 hover:bg-white/[0.06]"><ShieldCheck size={15} className="text-cyan-100" /><span className="flex-1">{t("footerPrivacy")}</span><ChevronRight size={14} /></Link>
+                  <Link href="/product-disclaimer/" data-testid="drawer-product-information-link" onClick={() => closeAccountSidebar()} className="flex min-h-10 items-center gap-2 rounded-xl px-2 text-xs font-semibold text-white/85 hover:bg-white/[0.06]"><BookOpen size={15} className="text-cyan-100" /><span className="flex-1">{t("footerProducts")}</span><ChevronRight size={14} /></Link>
+                </nav>
+                <div className="mt-2 border-t border-white/10 pt-3">
+                  <p data-testid="drawer-app-version" className="text-[11px] font-bold text-white/90">{t("appVersionLabel")} {WEB_BUNDLE_VERSION}</p>
+                  <p data-testid="drawer-build-info" className="mt-1 text-[10px] text-white/55">{t("appBuildLabel")}: GitHub Pages · static web</p>
+                  <a href="https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest" target="_blank" rel="noopener noreferrer" data-testid="drawer-latest-apk-release" className="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-cyan-100/20 bg-cyan-100/[0.08] px-3 text-xs font-extrabold text-cyan-50 hover:bg-cyan-100/[0.14]"><Download size={15} />{t("appLatestRelease")}</a>
+                </div>
+              </section>
               <SupportHelperBot />
             </div>
             {user && (

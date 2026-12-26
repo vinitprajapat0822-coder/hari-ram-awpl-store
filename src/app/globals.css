@@ -1838,20 +1838,9 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
   animation:hariram-loader-rotate 1.08s linear infinite;
   will-change:transform;
 }
-.hariram-brand-loader__halo {
-  transform:scale(.94);
-  border-radius:22px;
-  opacity:.42;
-  animation:hariram-loader-morph 2.8s ease-in-out infinite;
-  will-change:transform,opacity;
-}
 @keyframes hariram-loader-rotate { to { transform:rotate(360deg); } }
-@keyframes hariram-loader-morph {
-  0%,100% { opacity:.38; transform:scale(.94); border-radius:22px; }
-  50% { opacity:.88; transform:scale(1.035); border-radius:30px; }
-}
 @media (prefers-reduced-motion:reduce) {
-  .hariram-brand-loader__ring,.hariram-brand-loader__halo {
+  .hariram-brand-loader__ring {
     animation:none!important; transform:none!important; opacity:.65; will-change:auto;
   }
 }
