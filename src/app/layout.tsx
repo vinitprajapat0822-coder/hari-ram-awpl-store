@@ -5,7 +5,6 @@ import "@zakisheriff/liquid-glass/styles.css";
 import "./liquid-glass-theme.css";
 import "./responsive-experience.css";
 import StoreHydration from "@/components/StoreHydration";
-import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import AuthGateProvider from "@/components/auth/AuthGateProvider";
 import AuthRouteGate from "@/components/auth/AuthRouteGate";
@@ -19,16 +18,16 @@ const devanagari = Noto_Sans_Devanagari({ subsets: ["devanagari"], variable: "--
 // Static export emits English metadata. The in-page language toggle updates document.lang.
 // Both descriptions are retained here; GitHub Pages serves the English static metadata.
 export const metadataDescriptions = {
-  en: "Explore the Hari Ram AWPL product catalogue, review listed MRP and pack sizes, and send an order enquiry on WhatsApp.",
-  hi: "Hari Ram AWPL उत्पाद कैटलॉग देखें, सूचीबद्ध एमआरपी और पैक आकार जाँचें तथा WhatsApp पर ऑर्डर पूछताछ भेजें।",
+  en: "Explore the HariRam AWPL Hub product catalogue, review listed MRP and pack sizes, and send an order enquiry on WhatsApp.",
+  hi: "HariRam AWPL Hub उत्पाद कैटलॉग देखें, सूचीबद्ध एमआरपी और पैक आकार जाँचें तथा WhatsApp पर ऑर्डर पूछताछ भेजें।",
 } as const;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/"),
   alternates: { canonical: "https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/" },
-  title: "HARIRAM | Everyday Essentials",
+  title: "HariRam AWPL Hub | Everyday Essentials",
   description: metadataDescriptions.en,
-  applicationName: "HARIRAM",
+  applicationName: "HariRam AWPL Hub",
   icons: {
     icon: [
       { url: "favicon.svg", type: "image/svg+xml" },
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
   },
   manifest: "site.webmanifest",
   openGraph: {
-    title: "HARIRAM",
+    title: "HariRam AWPL Hub",
     description: "A clearer, calmer way to explore the AWPL catalogue.",
     type: "website",
     url: "https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/",
@@ -53,6 +52,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <style id="startup-splash-session-style" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              const key = "hari-ram-startup-glow-seen-v3";
+              const show = window.sessionStorage.getItem(key) !== "1";
+              window.__hariramShowStartupSplash = show;
+              if (show) window.sessionStorage.setItem(key, "1");
+              else document.getElementById("startup-splash-session-style")?.sheet?.insertRule(".startup-glow-overlay{display:none!important}", 0);
+            } catch {
+              window.__hariramShowStartupSplash = false;
+              document.getElementById("startup-splash-session-style")?.sheet?.insertRule(".startup-glow-overlay{display:none!important}", 0);
+            }`,
+          }}
+        />
         <link rel="preconnect" href="https://awpl-kycdocs.s3.ap-south-1.amazonaws.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://awpl-kycdocs.s3.ap-south-1.amazonaws.com" />
       </head>
@@ -101,7 +115,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <GlobalChrome />
             <AppUpdateBanner />
             <AuthRouteGate>{children}</AuthRouteGate>
-            <Footer />
           </AuthGateProvider>
         </LanguageProvider>
       </body>

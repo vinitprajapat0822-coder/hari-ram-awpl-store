@@ -1,7 +1,7 @@
 import StaticInfoPage from "@/components/StaticInfoPage";
 
 export const metadata = {
-  title: "Product Information | Hari Ram AWPL Store",
+  title: "Product Information | HariRam AWPL Hub",
   description: "Important information about listed product details, MRP, images and availability.",
 };
 

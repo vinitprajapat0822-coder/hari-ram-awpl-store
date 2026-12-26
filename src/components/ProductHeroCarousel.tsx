@@ -81,7 +81,7 @@ export default function ProductHeroCarousel({ products }: Props) {
     >
       <div className="mb-3 flex items-center gap-2 px-4 sm:px-6">
         <HariramBrandMark className="h-8 w-8 shrink-0" />
-        <span className="text-xs font-black tracking-[0.16em] text-white sm:text-sm">HARIRAM</span>
+        <span className="min-w-0 truncate text-[11px] font-black tracking-[0.04em] text-white sm:text-sm"><span className="hidden sm:inline">HariRam AWPL Hub</span><span className="sm:hidden">HR Wellness</span></span>
       </div>
       <div
         ref={trackRef}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Capacitor, type PluginListenerHandle } from "@capacitor/core";
-import { Download, RefreshCw, X } from "lucide-react";
+import { Download, ExternalLink, RefreshCw, X } from "lucide-react";
 import { useLanguage } from "@/i18n/useLanguage";
 import { WEB_BUNDLE_VERSION } from "@/lib/app-version";
 
@@ -13,6 +13,7 @@ type AppVersionDocument = {
 };
 
 const BASE_PATH = "/hari-ram-awpl-store";
+const LATEST_APK_RELEASE_URL = "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest";
 
 function compareVersions(left: string, right: string) {
   const a = left.split(".").map((part) => Number.parseInt(part, 10) || 0);
@@ -39,7 +40,7 @@ export default function AppUpdateBanner() {
       try {
         const response = await fetch(
           `${BASE_PATH}/app-version.json?t=${Date.now()}`,
-          { cache: "no-store" },
+          { cache: "no-store", headers: { "Cache-Control": "no-cache", Pragma: "no-cache" } },
         );
         if (!response.ok) return;
         const versionData = await response.json() as AppVersionDocument;
@@ -99,7 +100,53 @@ export default function AppUpdateBanner() {
     };
   }, []);
 
-  const refreshWebsite = () => {
+  const refreshWebsite = async () => {
+    const refreshTime = Date.now();
+    const appScopePath = `${BASE_PATH}/`;
+
+    try {
+      if ("serviceWorker" in navigator) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        const appRegistrations = registrations.filter((registration) => {
+          try {
+            const scopePath = new URL(registration.scope).pathname;
+            return scopePath === BASE_PATH || scopePath.startsWith(appScopePath);
+          } catch {
+            return false;
+          }
+        });
+        await Promise.all(appRegistrations.map((registration) =>
+          registration.update().catch(() => undefined)
+        ));
+      }
+    } catch {
+      // A service-worker update failure must not block the live refresh.
+    }
+
+    try {
+      if ("caches" in window) {
+        const cacheNames = await window.caches.keys();
+        const appCacheNames = cacheNames.filter((name) => /hariram|hari-ram-awpl-store/i.test(name));
+        await Promise.all(appCacheNames.map((name) => window.caches.delete(name)));
+      }
+    } catch {
+      // A Cache API cleanup failure must not block the live refresh.
+    }
+
+    try {
+      const response = await fetch(`${BASE_PATH}/app-version.json?refresh=${refreshTime}`, {
+        cache: "no-store",
+        headers: { "Cache-Control": "no-cache", Pragma: "no-cache" },
+      });
+      if (!response.ok) throw new Error("Could not refresh the app version manifest.");
+      const refreshedVersion = await response.json() as AppVersionDocument;
+      if (typeof refreshedVersion.latestWebVersion !== "string") {
+        throw new Error("App version manifest is missing latestWebVersion.");
+      }
+    } catch {
+      // The page reload remains the final source of the latest published bundle.
+    }
+
     const nextUrl = new URL(window.location.href);
     nextUrl.searchParams.set("_refresh", String(Date.now()));
     window.location.replace(nextUrl.toString());
@@ -119,13 +166,15 @@ export default function AppUpdateBanner() {
           {webUpdate && (
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
               <span className="flex min-w-0 flex-1 items-center gap-2"><RefreshCw size={14} className="shrink-0 text-teal-100" aria-hidden="true" />{t("appWebUpdateAvailable")}</span>
-              <button type="button" onClick={refreshWebsite} className="min-h-9 rounded-xl border border-teal-100/25 bg-teal-100/10 px-3 text-xs font-extrabold text-teal-50 transition-colors hover:bg-teal-100/20">{t("appRefreshNow")}</button>
+              <button type="button" data-testid="app-refresh-now" onClick={() => void refreshWebsite()} className="min-h-9 rounded-xl border border-teal-100/25 bg-teal-100/10 px-3 text-xs font-extrabold text-teal-50 transition-colors hover:bg-teal-100/20">{t("appRefreshNow")}</button>
+              <a href={LATEST_APK_RELEASE_URL} target="_blank" rel="noopener noreferrer" data-testid="app-latest-apk-release" className="inline-flex min-h-9 items-center gap-1 rounded-xl border border-white/15 px-3 text-[11px] font-bold text-white/80"><ExternalLink size={13} />{t("appLatestRelease")}</a>
             </div>
           )}
           {apkUpdateUrl && (
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
               <span className="flex min-w-0 flex-1 items-center gap-2"><Download size={14} className="shrink-0 text-cyan-100" aria-hidden="true" />{t("appApkUpdateAvailable")}</span>
               <a href={apkUpdateUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center rounded-xl border border-cyan-100/25 bg-cyan-100/10 px-3 text-xs font-extrabold text-cyan-50 transition-colors hover:bg-cyan-100/20">{t("appDownloadApk")}</a>
+              <a href={LATEST_APK_RELEASE_URL} target="_blank" rel="noopener noreferrer" data-testid="app-latest-apk-release" className="inline-flex min-h-9 items-center gap-1 rounded-xl border border-white/15 px-3 text-[11px] font-bold text-white/80"><ExternalLink size={13} />{t("appLatestRelease")}</a>
             </div>
           )}
         </div>
