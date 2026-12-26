@@ -162,7 +162,7 @@ jobs:
           test "$version_status" = "200"
           apk_url="$(jq -er '.apkDownloadUrl' /tmp/live-app-version.json)"
           test "$apk_url" = "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk"
-          release_json="$(curl --fail --silent --show-error --location --retry 5 --retry-delay 2 -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/vinitprajapat0822-coder/hari-ram-awpl-store/releases/tags/latest')"
+          release_json="$(curl --fail --silent --show-error --location --retry 5 --retry-delay 2 -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest')"
           release_asset="$(jq -er '.assets[] | select(.name == "hari-ram-awpl-store.apk") | [.size, .digest] | @tsv' <<< "$release_json")"
           IFS="$(printf '\t')" read -r expected_apk_size release_digest <<< "$release_asset"
           if [[ ! "$release_digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
