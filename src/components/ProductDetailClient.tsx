@@ -22,6 +22,7 @@ import {
   ShieldCheck,
   ShoppingBag,
   Star,
+  Share2,
   Store,
   Tag,
 } from "lucide-react";
@@ -51,6 +52,7 @@ export default function ProductDetailClient({ product }: Props) {
   const [quantity, setQuantity] = useState(1);
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewComment, setReviewComment] = useState("");
+  const [shareStatus, setShareStatus] = useState("");
 
   const canOrder = product.status === "VERIFIED";
 
@@ -92,6 +94,29 @@ export default function ProductDetailClient({ product }: Props) {
     addToCart(product, quantity);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1200);
+  };
+
+  const handleShareProduct = async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: productName,
+          text: lang === "hi" ? "इस उत्पाद को HariRam AWPL Hub पर देखें" : "View this product at HariRam AWPL Hub",
+          url,
+        });
+        setShareStatus(lang === "hi" ? "शेयर शीट खुल गई" : "Share sheet opened");
+        return;
+      }
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        setShareStatus(lang === "hi" ? "उत्पाद लिंक कॉपी हो गया" : "Product link copied");
+        return;
+      }
+      setShareStatus(lang === "hi" ? "लिंक साझा करने के लिए ब्राउज़र शेयर विकल्प उपयोग करें" : "Use your browser's share option to share this product link");
+    } catch {
+      setShareStatus(lang === "hi" ? "शेयर रद्द किया गया" : "Sharing was cancelled");
+    }
   };
 
   return (
@@ -190,6 +215,18 @@ export default function ProductDetailClient({ product }: Props) {
               <h1 className="text-[clamp(1.5rem,4vw,2.25rem)] font-black leading-tight tracking-[-0.04em] text-white">
                 {productName}
               </h1>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-testid="pdp-detail-share"
+                  onClick={handleShareProduct}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-3 text-xs font-bold text-white/85 transition-colors hover:border-amber-200/35 hover:bg-white/[0.09] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200"
+                >
+                  <Share2 size={14} aria-hidden="true" />
+                  {lang === "hi" ? "उत्पाद शेयर करें" : "Share product"}
+                </button>
+                <span data-testid="pdp-detail-share-status" aria-live="polite" className="text-[10px] text-white/55">{shareStatus}</span>
+              </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-white/45">
                 <span className="inline-flex items-center gap-1.5">
