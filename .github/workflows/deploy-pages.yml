@@ -58,6 +58,12 @@ jobs:
       - name: Generate compressed first-screen home images
         run: python scripts/prepare-home-images.py
 
+      - name: Install catalogue enrichment runtime
+        run: npm install --no-save --package-lock=false --no-audit --no-fund sharp tsx
+
+      - name: Enrich all 147 master SKUs and generate responsive WebP galleries
+        run: npx tsx scripts/enrich-catalogue.ts --write --strict
+
       - name: Build static site
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
