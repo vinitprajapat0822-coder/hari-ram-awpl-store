@@ -1,6 +1,6 @@
 import { awplProducts } from "./awpl-products";
 import { productEnrichmentGenerated } from "./product-enrichment.generated";
-import type { ProductSpecification } from "@/types/product-enrichment";
+import type { ProductEnrichment, ProductSourceStatus, ProductSpecification } from "@/types/product-enrichment";
 import { getOfferPrice } from "@/lib/offer-pricing";
 import { catalogueCategories, catalogueCategoryFilters } from "./catalogue";
 import type {
@@ -35,6 +35,7 @@ export type Product = {
   directions: string[];
   specifications: ProductSpecification[];
   enrichmentStatus: "VERIFIED" | "PARTIAL" | "UNVERIFIED";
+  sourceStatus: ProductSourceStatus;
   variantGroup: string | null;
   variantCount: number;
   imageStatus: ProductImageStatus;
@@ -46,6 +47,21 @@ export type Product = {
 };
 
 const categoryNameBySlug = new Map(catalogueCategories.map((category) => [category.slug, category.name]));
+const NR_UNVERIFIED_SKUS = new Set([
+  "awpl-cosmetic-diamond-bomb-highlighter-champagne",
+  "awpl-elite-lavender-sunscreen-stick",
+  "awpl-herbal-hairdoc-oil-200ml",
+]);
+
+function normalizePackSize(value: string | null | undefined): string {
+  return (value ?? "")
+    .replace(/(\d+)(?:\.(\d+))?(?=\s|$)/g, (_match, integer: string, fraction?: string) => {
+      const trimmed = (fraction ?? "").replace(/0+$/, "");
+      return trimmed ? integer + "." + trimmed : integer;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 function getVariantGroup(name: string, category: string): string | null {
   const base = name.replace(/\s*\(\s*\d+(?:\.\d+)?\s*(?:LTR|L|ML|GM|G|KG|NUMBER)\.?\s*\)\s*$/i, "")
@@ -67,8 +83,22 @@ const productRows: Product[] = awplProducts.flatMap((record) => {
   const nameHi = record.nameHi?.trim() || translateProductNameToHindi(record.name);
   const descriptionHi = record.descriptionHi?.trim() || translateProductDescriptionToHindi(nameHi, record.category, record.packSize ?? "");
   const translationStatus = getTranslationStatus(generatedNameHi || generatedDescriptionHi);
-  const enrichment = productEnrichmentGenerated[record.id];
   const fallbackImages = record.image.url && record.image.status !== "MISSING" && record.image.status !== "MISMATCH" ? [record.image.url] : [];
+  const normalizedPackSize = normalizePackSize(record.packSize);
+  const enrichment: ProductEnrichment = productEnrichmentGenerated[record.id] ?? {
+    images: fallbackImages,
+    highlights: [],
+    ingredients: record.ingredients ?? [],
+    directions: [],
+    packSize: normalizedPackSize || null,
+    specifications: normalizedPackSize ? [{ label: "Pack size", value: normalizedPackSize }] : [],
+    sourceUrl: null,
+    verifiedAt: null,
+    status: fallbackImages.length ? "PARTIAL" : "UNVERIFIED",
+    sourceStatus: NR_UNVERIFIED_SKUS.has(record.id)
+      ? "NR_UNVERIFIED"
+      : record.image.status === "VERIFIED" ? "PARTIAL" : "UNVERIFIED",
+  };
 
   return [{
     id: record.id,
@@ -87,11 +117,12 @@ const productRows: Product[] = awplProducts.flatMap((record) => {
     highlights: enrichment?.highlights ?? [],
     directions: enrichment?.directions ?? [],
     specifications: enrichment?.specifications ?? [],
-    enrichmentStatus: enrichment?.status ?? "UNVERIFIED",
+    enrichmentStatus: enrichment.status,
+    sourceStatus: NR_UNVERIFIED_SKUS.has(record.id) ? "NR_UNVERIFIED" : enrichment.sourceStatus,
     variantGroup: getVariantGroup(record.name, record.category),
     variantCount: 1,
     ingredients: enrichment?.ingredients?.length ? enrichment.ingredients : record.ingredients ?? [],
-    qty: enrichment?.packSize || record.packSize || "",
+    qty: normalizePackSize(enrichment.packSize || record.packSize || ""),
     imageStatus: record.image.status,
     status: record.status,
     availability: record.availability,
