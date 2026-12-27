@@ -111,7 +111,7 @@ export default function ProductHeroCarousel({ products }: Props) {
                 {imageSource && index === activeIndex ? (
                   <img
                     src={imageSource}
-                    srcSet={homeImageSrcSet(imageSource)}
+                    srcSet={imageSource.includes("/home-products/") ? homeImageSrcSet(imageSource) : undefined}
                     alt={name}
                     loading="eager"
                     decoding="async"
