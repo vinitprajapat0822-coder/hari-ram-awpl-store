@@ -234,8 +234,10 @@ export default function Product3DShowcase({ productName, packSize, imageSrc = ""
   }, [open, packSize, productName]);
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
-    if (event.key === "Escape") { event.preventDefault(); setOpen(false); return; }
-    if (event.key !== "Tab" || !dialogRef.current) return;
+    if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false); return; }
+    if (event.key !== "Tab") return;
+    event.stopPropagation();
+    if (!dialogRef.current) return;
     const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])'))
       .filter((element) => element.getClientRects().length > 0);
     const first = focusable[0]; const last = focusable[focusable.length - 1];
@@ -250,7 +252,7 @@ export default function Product3DShowcase({ productName, packSize, imageSrc = ""
         <Box size={15} aria-hidden="true" />{hindi ? "3D पैक प्रीव्यू" : "3D pack preview"}
       </button>
       {open && (
-        <div className="product-3d-modal-overlay" data-testid="product-3d-showcase"
+        <div className="product-3d-modal-overlay" data-gesture-ignore data-testid="product-3d-showcase"
           onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
           <section ref={dialogRef} className="product-3d-modal" role="dialog" aria-modal="true"
             aria-labelledby="product-3d-title" tabIndex={-1} onKeyDown={onKeyDown}>
