@@ -96,6 +96,7 @@ jobs:
           test -s ./out/icon-192x192.png
           test -s ./out/icon-512x512.png
           test -s ./out/site.webmanifest
+          test -s ./out/offline.html
           test -s ./out/home-products/hairdoc-oil.webp
           test -s ./out/home-products/dentodoc-cream.webp
           test -s ./out/home-products/jeeveda-rice-bran-oil-2l.webp
@@ -177,8 +178,28 @@ jobs:
           set -euo pipefail
           base_url="https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store"
 
-          version_status="$(curl --silent --show-error --output /tmp/live-app-version.json --write-out '%{http_code}' "$base_url/app-version.json")"
+          version_status="000"
+          for attempt in {1..12}; do
+            version_status="$(curl --silent --show-error --output /tmp/live-app-version.json --write-out '%{http_code}' "$base_url/app-version.json" 2>/dev/null || true)"
+            if [[ "$version_status" == "200" ]]; then
+              break
+            fi
+            sleep 5
+          done
+          echo "Published app-version.json: HTTP $version_status"
           test "$version_status" = "200"
+          offline_status="000"
+          for attempt in {1..12}; do
+            offline_status="$(curl --silent --show-error --output /tmp/live-offline.html --write-out '%{http_code}' "$base_url/offline.html" 2>/dev/null || true)"
+            if [[ "$offline_status" == "200" ]]; then
+              break
+            fi
+            sleep 5
+          done
+          echo "Published /offline.html: HTTP $offline_status"
+          test "$offline_status" = "200"
+          grep -q 'Browse bundled offline catalogue' /tmp/live-offline.html
+          grep -q 'https://localhost/hari-ram-awpl-store/' /tmp/live-offline.html
           apk_url="$(jq -er '.apkDownloadUrl' /tmp/live-app-version.json)"
           test "$apk_url" = "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk"
           release_json="$(curl --fail --silent --show-error --location --retry 5 --retry-delay 2 -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest')"
@@ -191,6 +212,7 @@ jobs:
           expected_apk_sha256="${release_digest#sha256:}"
           apk_file="/tmp/hari-ram-awpl-store-latest.apk"
           apk_status="$(curl --silent --show-error --location --retry 5 --retry-delay 2 --output "$apk_file" --write-out '%{http_code}' "$apk_url")"
+          echo "Published APK: HTTP $apk_status"
           test "$apk_status" = "200"
           apk_size="$(stat -c '%s' "$apk_file")"
           apk_sha256="$(sha256sum "$apk_file" | awk '{print $1}')"
@@ -204,6 +226,7 @@ jobs:
           grep -q 'home-hero-carousel' <<< "$home_html"
 
           dashboard_status="$(curl --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 --output /dev/null --write-out '%{http_code}' "$base_url/store-dashboard/")"
+          echo "Published /store-dashboard/: HTTP $dashboard_status"
           test "$dashboard_status" = "200"
 
           css_path="$(printf '%s' "$home_html" | grep -oE 'href="[^"]+\.css"' | head -n 1 | cut -d '"' -f 2)"
