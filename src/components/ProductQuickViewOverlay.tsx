@@ -98,7 +98,10 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    dialogRef.current?.focus();
+    const initialFocusable = dialogRef.current?.querySelector<HTMLElement>(
+      'button:not([disabled]),a[href],input:not([disabled]),summary,[tabindex]:not([tabindex="-1"])',
+    );
+    (initialFocusable ?? dialogRef.current)?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -117,7 +120,10 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
       }
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      if (document.activeElement === dialogRef.current) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -182,7 +188,7 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
     const edge = event.clientX <= 26 ? "left" : event.clientX >= window.innerWidth - 26 ? "right" : null;
     if (edge) gestureStart.current = { x: event.clientX, y: event.clientY, edge };
   };
-  const onGestureEnd = (event: React.PointerEvent<HTMLDivElement>) => {
+  const onGestureEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
     const start = gestureStart.current;
     gestureStart.current = null;
     if (!start || !start.edge) return;
