@@ -31,6 +31,7 @@ export type Product = {
   qty: string;
   image: string | null;
   images: string[];
+  imageSrcSets?: string[];
   highlights: string[];
   directions: string[];
   specifications: ProductSpecification[];
@@ -87,6 +88,7 @@ const productRows: Product[] = awplProducts.flatMap((record) => {
   const normalizedPackSize = normalizePackSize(record.packSize);
   const enrichment: ProductEnrichment = productEnrichmentGenerated[record.id] ?? {
     images: fallbackImages,
+    imageSrcSets: [],
     highlights: [],
     ingredients: record.ingredients ?? [],
     directions: [],
@@ -113,7 +115,8 @@ const productRows: Product[] = awplProducts.flatMap((record) => {
     mrp: record.mrp,
     offerPrice: getOfferPrice(record.mrp),
     image: record.image.url,
-    images: enrichment?.images?.length ? enrichment.images : fallbackImages,
+    images: enrichment.images.length ? enrichment.images : fallbackImages,
+    imageSrcSets: enrichment.imageSrcSets ?? [],
     highlights: enrichment?.highlights ?? [],
     directions: enrichment?.directions ?? [],
     specifications: enrichment?.specifications ?? [],
