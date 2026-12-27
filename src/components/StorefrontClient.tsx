@@ -35,7 +35,7 @@ function productImageSrcSet(product: Product): string | undefined {
   const value = product.imageSrcSets?.[0];
   if (!value) return undefined;
   return value.split(",").map((candidate) => {
-    const [src, width] = candidate.trim().split(/\\s+/);
+    const [src, width] = candidate.trim().split(/\s+/);
     return src && width ? BASE_PATH + src + " " + width : "";
   }).filter(Boolean).join(", ");
 }
