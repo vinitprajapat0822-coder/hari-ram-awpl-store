@@ -40,7 +40,7 @@ function productImageSrcSet(product: Product): string | undefined {
   }).filter(Boolean).join(", ");
 }
 function homeImageSrcSet(src: string): string {
-  const base = src.replace(/\\.webp$/i, "");
+  const base = src.replace(/\.webp$/i, "");
   return [160, 240, 320].map((width) => base + "-" + width + ".webp " + width + "w")
     .concat([src + " 420w"]).join(", ");
 }
