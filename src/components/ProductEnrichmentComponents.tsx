@@ -13,7 +13,7 @@ function imageSrcSet(product:Product,index:number):string|undefined{
  const value=product.imageSrcSets?.[index];
  if(!value)return undefined;
  return value.split(",").map(candidate=>{
-  const [src,width]=candidate.trim().split(/\\s+/);
+  const [src,width]=candidate.trim().split(/\s+/);
   return src&&width?imageUrl(src)+" "+width:"";
  }).filter(Boolean).join(", ");
 }
