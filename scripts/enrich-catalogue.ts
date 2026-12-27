@@ -5,7 +5,7 @@ import sharp from "sharp";
 import { awplProducts } from "../src/data/awpl-products.ts";
 
 type Output = {
-  images: string[]; highlights: string[]; ingredients: string[]; directions: string[];
+  images: string[]; imageSrcSets: string[]; highlights: string[]; ingredients: string[]; directions: string[];
   packSize: string | null; specifications: { label: string; value: string }[];
   sourceUrl: string | null; verifiedAt: string | null;
   status: "VERIFIED" | "PARTIAL" | "UNVERIFIED"; sourceStatus: "VERIFIED" | "PARTIAL" | "UNVERIFIED" | "NR_UNVERIFIED";
@@ -93,15 +93,27 @@ async function productData(pdp:string):Promise<Record<string,unknown>|null>{
  }catch{}}
  return null;
 }
-async function saveWebp(url:string,file:string):Promise<boolean>{
+async function saveWebp(url:string,file:string):Promise<{src:string;srcSet:string;count:number}|null>{
  try{
-  const r=await get(url);if(!r.ok||!(r.headers.get("content-type")??"").toLowerCase().startsWith("image/"))return false;
-  const input=Buffer.from(await r.arrayBuffer());if(input.length<100||input.length>15*1024*1024)return false;
-  const meta=await sharp(input,{failOn:"error"}).metadata();if(!meta.width||!meta.height||meta.width<120||meta.height<120)return false;
-  const output=await sharp(input).rotate().resize({width:1600,height:1600,fit:"inside",withoutEnlargement:true}).webp({quality:84,effort:4}).toBuffer();
-  await mkdir(path.dirname(file),{recursive:true});await writeFile(file,output);return true;
- }catch{return false;}
+  const r=await get(url);if(!r.ok||!(r.headers.get("content-type")??"").toLowerCase().startsWith("image/"))return null;
+  const input=Buffer.from(await r.arrayBuffer());if(input.length<100||input.length>15*1024*1024)return null;
+  const meta=await sharp(input,{failOn:"error"}).metadata();if(!meta.width||!meta.height||meta.width<120||meta.height<120)return null;
+  const variants:{url:string;width:number}[]=[];
+  for(const bound of [480,960,1440]){
+   const output=await sharp(input).rotate().resize({width:bound,height:bound,fit:"inside",withoutEnlargement:true}).webp({quality:84,effort:4}).toBuffer();
+   const outputMeta=await sharp(output).metadata();const actualWidth=outputMeta.width??bound;
+   if(variants.some(item=>item.width===actualWidth))continue;
+   const variantFile=file.replace(/\.webp$/,"-"+actualWidth+".webp");
+   await mkdir(path.dirname(variantFile),{recursive:true});await writeFile(variantFile,output);
+   const localUrl="/products/"+path.relative(publicRoot,variantFile).split(path.sep).join("/").replace(/^.+?\//,"");
+   variants.push({url:localUrl,width:actualWidth});
+  }
+  if(!variants.length)return null;
+  const primary=variants[variants.length-1];
+  return {src:primary.url,srcSet:variants.map(item=>item.url+" "+item.width+"w").join(", "),count:variants.length};
+ }catch{return null;}
 }
+
 async function fresh():Promise<boolean>{
  try{
   if(Date.now()-(await stat(outFile)).mtimeMs>6*60*60*1000)return false;
@@ -129,17 +141,17 @@ async function main(){
   if(pdp){try{const page=await get(pdp);if(page.ok)data=await productData(pdp);}catch{}}
   if(data)apiCount++;
   const sources=[...(data?galleryUrls(data):[]),...(nrGalleryFallbacks[record.id]??[]),...(record.image.url&&record.image.status!=="MISSING"&&record.image.status!=="MISMATCH"?[record.image.url]:[])];
-  const dir=path.join(publicRoot,slug(record.id)),images:string[]=[];
+  const dir=path.join(publicRoot,slug(record.id)),images:string[]=[],imageSrcSets:string[]=[];
   for(const source of Array.from(new Set(sources)).slice(0,4)){
    const file=path.join(dir,"image-"+String(images.length+1).padStart(2,"0")+".webp");
-   if(await saveWebp(source,file)){images.push("/products/"+slug(record.id)+"/"+path.basename(file));webpCount++;}
+   const saved=await saveWebp(source,file);if(saved){images.push(saved.src);imageSrcSets.push(saved.srcSet);webpCount+=saved.count;}
   }
   const pack=data&&typeof data.Productqty==="string"?[data.Productqty,typeof data.unit==="string"?data.unit:""].filter(Boolean).join(" ").trim():record.packSize;
   const approvedPack=pack&&slug(pack.replace(/\./g,""))&&similarity(record.packSize??"",pack)>0.45?pack:record.packSize;
   const highlights=data?facts(data.benefits):[],ingredients=data?facts(data.Ingrediants):[],directions=data?facts(data.howtouse):[];
   const apiImages=data?galleryUrls(data).length:0;
   const status:Output["status"]=data&&apiImages>1&&images.length>1?"VERIFIED":images.length?"PARTIAL":"UNVERIFIED";
-  output[record.id]={images,highlights,ingredients,directions,packSize:approvedPack||null,specifications:approvedPack?[{label:"Pack size",value:approvedPack}]:[],sourceUrl:pdp,verifiedAt:data?today:null,status,sourceStatus:nrUnverifiedIds.has(record.id)?"NR_UNVERIFIED":status};
+  output[record.id]={images,imageSrcSets,highlights,ingredients,directions,packSize:approvedPack||null,specifications:approvedPack?[{label:"Pack size",value:approvedPack}]:[],sourceUrl:pdp,verifiedAt:data?today:null,status,sourceStatus:nrUnverifiedIds.has(record.id)?"NR_UNVERIFIED":status};
   if(!images.length)warnings.push(record.id+" has no verified image");
  });
  const missing=awplProducts.filter(x=>!output[x.id]?.images.length).map(x=>x.id);
@@ -147,7 +159,7 @@ async function main(){
  const generated='import type { ProductEnrichment } from "@/types/product-enrichment";\n\nexport const productEnrichmentGenerated: Record<string, ProductEnrichment> = '+JSON.stringify(output,null,2)+";\n";
  if(write){
   await writeFile(outFile,generated,"utf8");
-  const report=["# Official catalogue enrichment report","","- Captured: "+today,"- Master SKUs: "+awplProducts.length,"- Official PDP API payloads: "+apiCount,"- Optimized and MIME/dimension-verified WebP images: "+webpCount,"- SKUs with at least one validated image: "+(awplProducts.length-missing.length),"- Master MRP fingerprint (ID + source MRP): "+sourceMprHash,"","The enrichment script never changes the master product source file. DP/SP fields are not read, generated, or emitted.","","## Warnings",...warnings.slice(0,100).map(x=>"- "+x)].join("\n");
+  const report=["# Official catalogue enrichment report","","- Captured: "+today,"- Master SKUs: "+awplProducts.length,"- Official PDP API payloads: "+apiCount,"- Optimized and MIME/dimension-verified responsive WebP variants: "+webpCount,"- SKUs with at least one validated image: "+(awplProducts.length-missing.length),"- Master MRP fingerprint (ID + source MRP): "+sourceMprHash,"","The enrichment script never changes the master product source file. DP/SP fields are not read, generated, or emitted.","","## Warnings",...warnings.slice(0,100).map(x=>"- "+x)].join("\n");
   await mkdir(path.dirname(root+"/docs/"),{recursive:true});await writeFile(path.join(root,"docs/catalogue-enrichment-report.md"),report+"\n","utf8");
  }
  console.log("Catalogue enrichment complete: "+awplProducts.length+" SKUs; PDP data "+apiCount+"; verified WebP "+webpCount+"; image gaps "+missing.length+".");
