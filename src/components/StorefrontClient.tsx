@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- Native srcSet selects exact local WebP widths in the static Pages export. */
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { KeyboardEvent } from "react";
@@ -16,6 +17,7 @@ import { formatPrice } from "@/lib/utils";
 import { useStore } from "@/store/useStore";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { getHomeProductImage } from "@/lib/home-product-images";
+import ProductQuickViewOverlay from "@/components/ProductQuickViewOverlay";
 
 type Props = {
   initialProducts: Product[];
@@ -46,7 +48,7 @@ function homeImageSrcSet(src: string): string {
 }
 type SortMode = "recommended" | "name-asc" | "price-asc" | "price-desc";
 
-function HomeProductTile({ product }: { product: Product }) {
+function HomeProductTile({ product, onQuickView }: { product: Product; onQuickView: (product: Product) => void }) {
   const { lang, t } = useLanguage();
   const isSaved = useStore((state) => state.wishlistIds.includes(product.id));
   const imageContainerRef = useRef<HTMLDivElement>(null);
@@ -79,7 +81,17 @@ function HomeProductTile({ product }: { product: Product }) {
 
   return (
     <article role="group" aria-label={t("productLabel") + " " + name} className="home-product-tile relative">
-      <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="home-product-tile__link product-card__details">
+      <Link
+        href={"/product/" + encodeURIComponent(product.id) + "/"}
+        prefetch={false}
+        className="home-product-tile__link product-card__details"
+        aria-haspopup="dialog"
+        onClick={(event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          onQuickView(product);
+        }}
+      >
         <div ref={imageContainerRef} className="home-product-tile__image">
           {imageSource && product.imageStatus === "VERIFIED" && imageInView ? (
             <img
@@ -149,6 +161,7 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
   const [activeSuggestion, setActiveSuggestion] = useState(0);
   const [page, setPage] = useState(1);
   const [sortMode, setSortMode] = useState<SortMode>("recommended");
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const router = useRouter();
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
 
@@ -339,7 +352,7 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
           ) : (
             <>
               <div className="home-product-grid" data-testid="product-grid" aria-busy={catalogueLoading}>
-                {visibleProducts.map((product) => <HomeProductTile key={product.id} product={product} />)}
+                {visibleProducts.map((product) => <HomeProductTile key={product.id} product={product} onQuickView={setQuickViewProduct} />)}
               </div>
               {catalogueLoading && <ProductGridSkeleton />}
               {hasMore && (
@@ -356,5 +369,15 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
         </section>
       </div>
       </main>
+      <AnimatePresence>
+        {quickViewProduct && (
+          <ProductQuickViewOverlay
+            key={quickViewProduct.id}
+            product={quickViewProduct}
+            onClose={() => setQuickViewProduct(null)}
+            onSelectProduct={setQuickViewProduct}
+          />
+        )}
+      </AnimatePresence>
   );
 }
