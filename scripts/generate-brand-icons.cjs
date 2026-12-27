@@ -2,7 +2,7 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const zlib=require("node:zlib");
-const COLORS={dark:[11,15,20,255],outer:[83,222,207,255],inner:[20,38,49,255],left:[193,255,246,255],right:[100,231,214,255]};
+const COLORS={dark:[26,46,34,255],outer:[13,76,60,255],inner:[26,46,34,255],left:[250,248,245,255],right:[198,155,60,255]};
 function fillPolygon(data,w,h,points,color){
  const p=points.map(([x,y])=>[x*w,y*h]);
  const minY=Math.max(0,Math.floor(Math.min(...p.map(v=>v[1]))));
@@ -54,7 +54,7 @@ function generateAndroidIcons(androidMain){const res=path.join(androidMain,"res"
   const val=path.join(res,"values");fs.mkdirSync(val,{recursive:true});
   fs.writeFileSync(path.join(val,"ic_launcher_background.xml"), [
     '<?xml version="1.0" encoding="utf-8"?>',
-    '<resources><color name="ic_launcher_background">#0B0F14</color></resources>',
+    '<resources><color name="ic_launcher_background">#1A2E22</color></resources>',
     '',
   ].join(String.fromCharCode(10)));
 }
