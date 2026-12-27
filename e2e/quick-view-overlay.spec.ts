@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { awplProducts } from "../src/data/awpl-products";
+import { products } from "../src/data/products";
 import { getOfferPrice } from "../src/lib/offer-pricing";
 import { getQuickViewRecommendations } from "../src/lib/product-recommendations";
 import { seedCustomerSession } from "./helpers/auth";
@@ -31,6 +32,9 @@ test("catalogue links open an accessible marketplace PDP overlay with pricing, g
 test("quick-view Add to Cart preserves the selected quantity and official prices", async ({ page }) => {
   await seedCustomerSession(page);
   await page.goto("./");
+  const search = page.getByRole("combobox", { name: "Search products" });
+  await search.fill("TOSHINE DETERGENT POWDER");
+  await expect(page.locator(".home-product-tile__link")).toHaveCount(1);
   await page.locator(".home-product-tile__link").first().click();
   const panel = page.getByTestId("pdp-quick-view-panel");
   await expect(panel).toBeVisible();
