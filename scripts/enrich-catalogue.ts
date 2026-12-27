@@ -8,7 +8,7 @@ type Output = {
   images: string[]; highlights: string[]; ingredients: string[]; directions: string[];
   packSize: string | null; specifications: { label: string; value: string }[];
   sourceUrl: string | null; verifiedAt: string | null;
-  status: "VERIFIED" | "PARTIAL" | "UNVERIFIED";
+  status: "VERIFIED" | "PARTIAL" | "UNVERIFIED"; sourceStatus: "VERIFIED" | "PARTIAL" | "UNVERIFIED" | "NR_UNVERIFIED";
 };
 type Candidate = { url: string; slug: string };
 const root = process.cwd();
@@ -21,6 +21,11 @@ const write = flags.has("--write");
 const strict = flags.has("--strict");
 const stale = flags.has("--if-stale");
 const categories = ["wellness","wellroot","agriculture","jeeveda","sniss-cosmetic","sniss-herbal","baby-care","sniss-fragrances","others","food","home-care","apparels","veterinary-","sniss-elite","oral-care"];
+const nrUnverifiedIds = new Set([
+ "awpl-cosmetic-diamond-bomb-highlighter-champagne",
+ "awpl-elite-lavender-sunscreen-stick",
+ "awpl-herbal-hairdoc-oil-200ml"
+]);
 const nrGalleryFallbacks: Record<string,string[]> = {
  "awpl-elite-lavender-sunscreen-stick": ["_T30011_959155.jpg","_T30022_568625.jpg","_T30033_568625.jpg","_T30044_959155.jpg"].map(name=>"https://awpl-kycdocs.s3.ap-south-1.amazonaws.com/upload1/product/"+name)
 };
@@ -134,7 +139,7 @@ async function main(){
   const highlights=data?facts(data.benefits):[],ingredients=data?facts(data.Ingrediants):[],directions=data?facts(data.howtouse):[];
   const apiImages=data?galleryUrls(data).length:0;
   const status:Output["status"]=data&&apiImages>1&&images.length>1?"VERIFIED":images.length?"PARTIAL":"UNVERIFIED";
-  output[record.id]={images,highlights,ingredients,directions,packSize:approvedPack||null,specifications:approvedPack?[{label:"Pack size",value:approvedPack}]:[],sourceUrl:pdp,verifiedAt:data?today:null,status};
+  output[record.id]={images,highlights,ingredients,directions,packSize:approvedPack||null,specifications:approvedPack?[{label:"Pack size",value:approvedPack}]:[],sourceUrl:pdp,verifiedAt:data?today:null,status,sourceStatus:nrUnverifiedIds.has(record.id)?"NR_UNVERIFIED":status};
   if(!images.length)warnings.push(record.id+" has no verified image");
  });
  const missing=awplProducts.filter(x=>!output[x.id]?.images.length).map(x=>x.id);
