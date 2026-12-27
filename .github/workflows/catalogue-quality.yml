@@ -21,7 +21,7 @@ jobs:
   quality:
     name: Typecheck, lint, build and browser tests
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -113,6 +113,35 @@ jobs:
           test "${category_pages}" -eq 15
           test -d ./out/_next
           grep -R -q '/hari-ram-awpl-store/_next/' ./out/index.html
+
+      - name: Install pinned Capacitor Android tooling for offline bundle verification
+        run: >
+          npm install --no-save --package-lock=false --no-audit --no-fund
+          @capacitor/core@6.2.1
+          @capacitor/browser@6.0.6
+          @capacitor/cli@6.2.1
+          @capacitor/android@6.2.1
+
+      - name: Generate and verify Android bundled offline WebView fallback
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf www android
+          mkdir -p www/hari-ram-awpl-store
+          cp -a ./out/. www/hari-ram-awpl-store/
+          cp ./public/offline.html www/offline.html
+          test -s www/offline.html
+          test -s www/hari-ram-awpl-store/index.html
+          test -d www/hari-ram-awpl-store/_next
+          npx cap add android
+          node scripts/configure-capacitor-android.cjs
+          config=android/app/src/main/assets/capacitor.config.json
+          test -s "$config"
+          node -e 'const c=require("./"+process.argv[1]); if(c.server?.errorPath!=="offline.html" || c.server?.hostname!=="localhost" || c.server?.androidScheme!=="https") process.exit(1)' "$config"
+          test -s android/app/src/main/assets/public/offline.html
+          test -s android/app/src/main/assets/public/hari-ram-awpl-store/index.html
+          grep -Fq 'Browse bundled offline catalogue' android/app/src/main/assets/public/offline.html
+          echo "Android local errorPath and bundled static catalogue verified."
 
       - name: Use last verified GitHub Pages CSS compression
         id: pages_compression
