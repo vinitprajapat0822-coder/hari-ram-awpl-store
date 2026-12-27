@@ -188,11 +188,11 @@ for (const styleName of styleNames) {
 fs.writeFileSync(stylesPath, styles);
 
 const colors = new Map([
-  ["colorPrimary", "#07111D"],
-  ["colorPrimaryDark", "#07111D"],
-  ["colorAccent", "#64E6D3"],
-  ["morphe_background", "#07111D"],
-  ["morphe_accent", "#64E6D3"],
+  ["colorPrimary", "#1A2E22"],
+  ["colorPrimaryDark", "#1A2E22"],
+  ["colorAccent", "#C69B3C"],
+  ["morphe_background", "#1A2E22"],
+  ["morphe_accent", "#C69B3C"],
 ]);
 let colorXml = fs.existsSync(colorsPath)
   ? fs.readFileSync(colorsPath, "utf8")
@@ -211,7 +211,7 @@ if (fs.existsSync(iconBackgroundPath)) {
   let iconBackground = fs.readFileSync(iconBackgroundPath, "utf8");
   iconBackground = iconBackground.replace(
     /<color\s+name="ic_launcher_background">[\s\S]*?<\/color>/,
-    '    <color name="ic_launcher_background">#07111D</color>',
+    '    <color name="ic_launcher_background">#1A2E22</color>',
   );
   fs.writeFileSync(iconBackgroundPath, iconBackground);
 }
