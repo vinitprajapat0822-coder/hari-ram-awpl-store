@@ -32,11 +32,12 @@ if (JSON.stringify(actualReviewFlags) !== JSON.stringify(expectedReviewFlags)) {
 }
 
 const products = awplProducts.map((record) => {
-  if (!Number.isSafeInteger(record.mrp) || record.mrp <= 0) {
+  const mrp = record.mrp;
+  if (mrp === null || !Number.isSafeInteger(mrp) || mrp <= 0) {
     throw new Error("Missing or invalid official MRP for offline SKU " + record.id);
   }
-  const offerPrice = getOfferPrice(record.mrp);
-  if (offerPrice > record.mrp || (record.mrp > 1 && offerPrice % 10 !== 9 && offerPrice % 10 !== 1)) {
+  const offerPrice = getOfferPrice(mrp);
+  if (offerPrice > record.mrp || (mrp > 1 && offerPrice % 10 !== 9 && offerPrice % 10 !== 1)) {
     throw new Error("Invalid deterministic offer price for offline SKU " + record.id);
   }
   return {
@@ -45,7 +46,7 @@ const products = awplProducts.map((record) => {
     nameHi: record.nameHi ?? "",
     category: record.category,
     packSize: record.packSize ?? "",
-    mrp: record.mrp,
+    mrp,
     offerPrice,
     status: record.status,
     availability: record.availability,
