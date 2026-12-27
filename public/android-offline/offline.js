@@ -6,6 +6,7 @@
   const note = document.getElementById("offline-note");
   const count = document.getElementById("catalogue-count");
   const retry = document.getElementById("retry-connection");
+  const heldList = document.getElementById("offline-held-categories");
   let products = [];
 
   function appendText(parent, tag, className, value) {
@@ -63,9 +64,17 @@
       return response.json();
     })
     .then((snapshot) => {
-      if (snapshot.schemaVersion !== 1 || !Array.isArray(snapshot.products) || snapshot.products.length !== 147) {
+      if (snapshot.schemaVersion !== 1 || !Array.isArray(snapshot.products) || snapshot.products.length !== 147 ||
+          !Array.isArray(snapshot.heldCategories) || snapshot.heldCategories.length !== 4) {
         throw new Error("The saved catalogue failed its integrity check.");
       }
+      heldList.replaceChildren();
+      snapshot.heldCategories.forEach((category) => {
+        const card = appendText(heldList, "article", "held-category-card", "");
+        appendText(card, "strong", "", category.name);
+        appendText(card, "span", "held-category-count", category.selectorEntries + " selector entries · " + category.capturedRows + " captured rows");
+        appendText(card, "span", "flag held", "Held for review · not orderable");
+      });
       products = snapshot.products;
       note.textContent = "147 saved SKUs · catalogue only · read-only while offline";
       render();
