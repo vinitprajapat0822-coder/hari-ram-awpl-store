@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111d">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>HariRam AWPL Hub — Offline catalogue</title>
+  <link rel="stylesheet" href="./offline.css">
+  <script src="./offline.js" defer></script>
+</head>
+<body>
+  <main class="offline-shell">
+    <header class="offline-header">
+      <div class="brand-mark" aria-hidden="true">HR</div>
+      <div>
+        <p class="eyebrow">HARI RAM AWPL HUB</p>
+        <h1>You're offline</h1>
+        <p class="muted">Your saved catalogue is available on this device.</p>
+      </div>
+    </header>
+    <section class="connection-card" aria-labelledby="connection-title">
+      <div class="connection-status"><span class="status-dot"></span><span id="connection-title" role="status" aria-live="polite">Connection unavailable</span></div>
+      <p>Browse the cached product list while the connection is unavailable. Orders, stock confirmation and account actions need an internet connection.</p>
+      <button id="retry-connection" class="retry-button" type="button">Retry connection</button>
+    </section>
+    <section class="catalogue-section" aria-labelledby="catalogue-title">
+      <div class="catalogue-heading">
+        <div>
+          <p class="eyebrow">ON-DEVICE SNAPSHOT</p>
+          <h2 id="catalogue-title">Saved catalogue</h2>
+        </div>
+        <span id="catalogue-count" class="count-pill">Loading…</span>
+      </div>
+      <section class="held-categories" aria-labelledby="held-categories-title">
+        <div class="held-categories-heading">
+          <h3 id="held-categories-title">Categories held for review</h3>
+          <span class="flag held">Not orderable</span>
+        </div>
+        <div id="offline-held-categories" data-testid="offline-held-categories" class="held-category-list" aria-label="Held categories"></div>
+      </section>
+      <label class="search-label" for="offline-search">Search saved products</label>
+      <input id="offline-search" type="search" autocomplete="off" placeholder="Search product name or pack size">
+      <p id="offline-note" class="muted" role="status" aria-live="polite">Reading the bundled catalogue…</p>
+      <div id="offline-products" data-testid="offline-product-list" class="product-list" aria-label="Saved products"></div>
+    </section>
+    <footer class="offline-footer">Offline mode is read-only. No order is placed or stock reserved.</footer>
+  </main>
+</body>
+</html>

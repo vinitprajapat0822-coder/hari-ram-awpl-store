@@ -50,6 +50,14 @@ jobs:
       - name: Audit deterministic offer prices across all 147 products
         run: npm run audit:offer-pricing
 
+      - name: Generate and verify bundled Android offline catalogue
+        run: |
+          node --experimental-strip-types scripts/generate-offline-catalogue.ts --output .tmp/offline-catalog.json
+          node scripts/verify-offline-catalogue.cjs .tmp/offline-catalog.json
+          test -s public/android-offline/offline.html
+          test -s public/android-offline/offline.css
+          test -s public/android-offline/offline.js
+
       - name: Set up Python for official image discovery
         uses: actions/setup-python@v7
         with:
@@ -99,6 +107,11 @@ jobs:
           test -s ./out/icon-192x192.png
           test -s ./out/icon-512x512.png
           test -s ./out/site.webmanifest
+          test -s ./out/android-offline/offline.html
+          test -s ./out/android-offline/offline.css
+          test -s ./out/android-offline/offline.js
+          test -s ./out/android-offline/offline-catalog.json
+          node scripts/verify-offline-catalogue.cjs ./out/android-offline/offline-catalog.json
           test -s ./out/home-products/hairdoc-oil.webp
           test -s ./out/home-products/dentodoc-cream.webp
           test -s ./out/home-products/jeeveda-rice-bran-oil-2l.webp

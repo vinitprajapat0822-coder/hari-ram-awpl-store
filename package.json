@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/generate-brand-icons.cjs && node --experimental-strip-types scripts/enrich-catalogue.ts --write --strict",
+    "prebuild": "node scripts/generate-brand-icons.cjs && node --experimental-strip-types scripts/enrich-catalogue.ts --write --strict && node --experimental-strip-types scripts/generate-offline-catalogue.ts --output public/android-offline/offline-catalog.json",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -12,7 +12,7 @@
     "test:e2e": "playwright test",
     "audit:catalogue": "node scripts/audit-catalogue.cjs --write",
     "audit:offer-pricing": "node scripts/audit-offer-pricing.cjs",
-    "predev": "node --experimental-strip-types scripts/enrich-catalogue.ts --write --strict --if-stale",
+    "predev": "node --experimental-strip-types scripts/enrich-catalogue.ts --write --strict --if-stale && node --experimental-strip-types scripts/generate-offline-catalogue.ts --output public/android-offline/offline-catalog.json",
     "enrich:catalogue": "node --experimental-strip-types scripts/enrich-catalogue.ts --write --strict"
   },
   "dependencies": {
