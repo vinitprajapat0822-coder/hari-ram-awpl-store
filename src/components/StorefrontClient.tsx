@@ -276,6 +276,7 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
   };
 
   return (
+    <>
       <main className="min-h-screen pb-28 md:pb-16">
       <div className="mx-auto max-w-6xl px-4 pb-6 pt-3 sm:px-6 sm:pt-5">
         <ProductHeroCarousel products={heroProducts} />
@@ -380,5 +381,6 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
           />
         )}
       </AnimatePresence>
+    </>
   );
 }
