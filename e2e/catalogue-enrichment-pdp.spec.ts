@@ -36,6 +36,8 @@ test("typed enrichment pipeline emits verified local WebP data for all 147 maste
   expect(Array.isArray(data.images)).toBe(true);
   expect(data.images.length, "local gallery images "+record.id).toBeGreaterThan(0);
   expect(data.images.every(src=>src.startsWith("/products/")&&src.endsWith(".webp"))).toBe(true);
+  expect(data.imageSrcSets).toHaveLength(data.images.length);
+  expect(data.imageSrcSets.every(srcSet=>srcSet.includes(".webp ")&&/\\d+w/.test(srcSet))).toBe(true);
   expect(Array.isArray(data.highlights)).toBe(true);
   expect(Array.isArray(data.specifications)).toBe(true);
   expect(Array.isArray(data.ingredients)).toBe(true);
