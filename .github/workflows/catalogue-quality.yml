@@ -107,6 +107,11 @@ jobs:
           test -s ./out/icon-192x192.png
           test -s ./out/icon-512x512.png
           test -s ./out/site.webmanifest
+          test -s ./out/android-offline/offline.html
+          test -s ./out/android-offline/offline.css
+          test -s ./out/android-offline/offline.js
+          test -s ./out/android-offline/offline-catalog.json
+          node scripts/verify-offline-catalogue.cjs ./out/android-offline/offline-catalog.json
           test -s ./out/home-products/hairdoc-oil.webp
           test -s ./out/home-products/dentodoc-cream.webp
           test -s ./out/home-products/jeeveda-rice-bran-oil-2l.webp
