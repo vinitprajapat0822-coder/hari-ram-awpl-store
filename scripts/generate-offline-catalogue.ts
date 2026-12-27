@@ -1,0 +1,67 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { awplProducts } from "../src/data/awpl-products.ts";
+import { getOfferPrice } from "../supabase/functions/_shared/offer-pricing.ts";
+
+const heldCategories = new Set(["wellness", "wellroot", "agriculture", "veterinary"]);
+const nrUnverified = new Set([
+  "awpl-cosmetic-diamond-bomb-highlighter-champagne",
+  "awpl-elite-lavender-sunscreen-stick",
+  "awpl-herbal-hairdoc-oil-200ml",
+]);
+const expectedReviewFlags = [
+  "awpl-jeeveda-mutton-masala",
+  "awpl-jeeveda-rice-bran-oil-2l",
+].sort();
+
+const outputIndex = process.argv.indexOf("--output");
+const outputPath = outputIndex >= 0 ? process.argv[outputIndex + 1] : undefined;
+if (!outputPath) {
+  throw new Error("Pass --output <path> to write the bundled offline catalogue.");
+}
+if (awplProducts.length !== 147 || new Set(awplProducts.map((item) => item.id)).size !== 147) {
+  throw new Error("The offline snapshot requires exactly 147 unique master SKUs.");
+}
+
+const actualReviewFlags = awplProducts
+  .filter((item) => item.status === "PRICE_REVIEW_REQUIRED")
+  .map((item) => item.id)
+  .sort();
+if (JSON.stringify(actualReviewFlags) !== JSON.stringify(expectedReviewFlags)) {
+  throw new Error("The protected PRICE_REVIEW_REQUIRED records changed.");
+}
+
+const products = awplProducts.map((record) => {
+  if (!Number.isSafeInteger(record.mrp) || record.mrp <= 0) {
+    throw new Error("Missing or invalid official MRP for offline SKU " + record.id);
+  }
+  const offerPrice = getOfferPrice(record.mrp);
+  if (offerPrice > record.mrp || (record.mrp > 1 && offerPrice % 10 !== 9 && offerPrice % 10 !== 1)) {
+    throw new Error("Invalid deterministic offer price for offline SKU " + record.id);
+  }
+  return {
+    id: record.id,
+    name: record.name,
+    nameHi: record.nameHi ?? "",
+    category: record.category,
+    packSize: record.packSize ?? "",
+    mrp: record.mrp,
+    offerPrice,
+    status: record.status,
+    availability: record.availability,
+    priceReviewRequired: record.status === "PRICE_REVIEW_REQUIRED",
+    heldCategory: heldCategories.has(record.category),
+    sourceStatus: nrUnverified.has(record.id) ? "NR_UNVERIFIED" : "CATALOGUE_SNAPSHOT",
+  };
+});
+
+const snapshot = {
+  schemaVersion: 1,
+  generatedAt: new Date().toISOString(),
+  sourceRecordCount: 147,
+  products,
+};
+const destination = path.resolve(outputPath);
+await mkdir(path.dirname(destination), { recursive: true });
+await writeFile(destination, JSON.stringify(snapshot), "utf8");
+console.log("Offline catalogue generated: " + products.length + " unique SKUs.");
