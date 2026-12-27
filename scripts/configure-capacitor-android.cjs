@@ -7,6 +7,29 @@ const valuesDir = path.join(androidDir, "res", "values");
 const stylesPath = path.join(valuesDir, "styles.xml");
 const colorsPath = path.join(valuesDir, "colors.xml");
 const iconBackgroundPath = path.join(valuesDir, "ic_launcher_background.xml");
+const projectRoot = path.join(__dirname, "..");
+const bundledOfflinePath = path.join(projectRoot, "www", "offline.html");
+const bundledStorePath = path.join(projectRoot, "www", "hari-ram-awpl-store", "index.html");
+const capacitorConfigPath = path.join(androidDir, "assets", "capacitor.config.json");
+
+for (const requiredPath of [bundledOfflinePath, bundledStorePath, capacitorConfigPath]) {
+  if (!fs.existsSync(requiredPath)) {
+    throw new Error("Android offline bundle is incomplete. Missing: " + path.relative(projectRoot, requiredPath));
+  }
+}
+const capacitorConfig = JSON.parse(fs.readFileSync(capacitorConfigPath, "utf8"));
+if (capacitorConfig.appId !== "com.hariram.awplstore") {
+  throw new Error("Unexpected Capacitor application identifier.");
+}
+if (
+  capacitorConfig.server?.url !== "https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/" ||
+  capacitorConfig.server?.errorPath !== "offline.html" ||
+  capacitorConfig.server?.hostname !== "localhost" ||
+  capacitorConfig.server?.androidScheme !== "https"
+) {
+  throw new Error("Capacitor is missing the verified live URL or local Android WebView error fallback configuration.");
+}
+
 
 if (!fs.existsSync(manifestPath)) {
   throw new Error("Capacitor Android AndroidManifest.xml was not generated. Run 'npx cap add android' first.");
