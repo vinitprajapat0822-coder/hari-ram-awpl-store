@@ -10,6 +10,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
   highlights: [], ingredients: [], directions: [], packSize: "20 GM",
   specifications: [{label:"Pack size",value:"20 GM"}],
   sourceUrl: "https://www.asclepiuswellness.com/product/sniss-elite/lavender-sunsreen-stickbroad-specturm-spf50-pa/",
-  verifiedAt: "2026-12-26", status: "PARTIAL"
+  verifiedAt: "2026-12-26", status: "PARTIAL", sourceStatus: "NR_UNVERIFIED"
  }
 };
