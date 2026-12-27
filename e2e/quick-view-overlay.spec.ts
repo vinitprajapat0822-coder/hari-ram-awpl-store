@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { products } from "../src/data/products";
+import { awplProducts } from "../src/data/awpl-products";
+import { getOfferPrice } from "../src/lib/offer-pricing";
 import { getQuickViewRecommendations } from "../src/lib/product-recommendations";
 import { seedCustomerSession } from "./helpers/auth";
 
@@ -72,9 +73,6 @@ test("offline HTML renders the cached 147-SKU catalogue, held flags and NR marke
     "awpl-elite-lavender-sunscreen-stick",
     "awpl-herbal-hairdoc-oil-200ml",
   ]);
-  const offlineProducts = products; // Public storefront excludes held categories; master fixture below supplies the complete offline snapshot.
-  const { awplProducts } = await import("../src/data/awpl-products");
-  const { getOfferPrice } = await import("../src/lib/offer-pricing");
   const snapshotProducts = awplProducts.map((record) => ({
     id: record.id,
     name: record.name,
@@ -90,17 +88,16 @@ test("offline HTML renders the cached 147-SKU catalogue, held flags and NR marke
     sourceStatus: nrIds.has(record.id) ? "NR_UNVERIFIED" : "CATALOGUE_SNAPSHOT",
   }));
   expect(snapshotProducts).toHaveLength(147);
-  expect(offlineProducts.length).toBeGreaterThan(0);
 
   await page.route("**/offline-catalog.json", (route) => route.fulfill({
     status: 200,
     contentType: "application/json",
     body: JSON.stringify({ schemaVersion: 1, sourceRecordCount: 147, products: snapshotProducts }),
   }));
-  await page.goto("/android-offline/offline.html");
+  await page.goto("/hari-ram-awpl-store/android-offline/offline.html");
   await expect(page.getByRole("heading", { name: "Saved catalogue" })).toBeVisible();
   await expect(page.locator("#offline-note")).toContainText("147 saved SKUs");
-  await expect(page.getByTestId("offline-product-list")).toHaveCount(0);
+  await expect(page.getByTestId("offline-product-list")).toBeVisible();
   const search = page.getByRole("searchbox", { name: "Search saved products" });
   await search.fill("DIAMOND BOMB");
   await expect(page.getByText("Source unverified")).toBeVisible();
