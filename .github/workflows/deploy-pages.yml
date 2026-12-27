@@ -8,7 +8,7 @@ on:
 
 permissions:
   actions: write
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -58,12 +58,31 @@ jobs:
       - name: Generate compressed first-screen home images
         run: python scripts/prepare-home-images.py
 
+      - name: Install catalogue enrichment runtime
+        run: npm install --no-save --package-lock=false --no-audit --no-fund sharp tsx
+
+      - name: Enrich all 147 master SKUs and generate responsive WebP galleries
+        run: npx tsx scripts/enrich-catalogue.ts --write --strict
+
       - name: Build static site
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run build
+
+      - name: Persist generated catalogue WebP galleries
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/products src/data/product-enrichment.generated.ts
+          if git diff --cached --quiet; then
+            echo "Generated catalogue assets are already committed."
+          else
+            git commit -m "chore: persist generated catalogue WebP assets"
+            git push origin HEAD:main
+          fi
 
       - name: Verify and preserve GitHub Pages .nojekyll marker
         run: |

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import ProductEnquirySheet from "@/components/enquiries/ProductEnquirySheet";
 import { useLanguage } from "@/i18n/useLanguage";
-import ProductArtwork from "@/components/ProductArtwork";
+import { ProductEnrichmentTabs, ProductGallery, ProductVariantPills, RelatedProductsCarousel } from "@/components/ProductEnrichmentComponents";
 import GlassCard from "@/components/GlassCard";
 import type { Product } from "@/data/products";
 import { formatPrice } from "@/lib/utils";
@@ -47,6 +47,7 @@ export default function ProductDetailClient({ product }: Props) {
     ? t("categoryApparels")
     : categoryLabel(product.category);
   const [added, setAdded] = useState(false);
+  const [quantity, setQuantity] = useState(1);
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewComment, setReviewComment] = useState("");
 
@@ -87,7 +88,7 @@ export default function ProductDetailClient({ product }: Props) {
     if (!authReady) return;
     if (!authUser) { openAuthGate("checkout"); return; }
     if (!canOrder) return;
-    addToCart(product);
+    addToCart(product, quantity);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1200);
   };
@@ -114,7 +115,7 @@ export default function ProductDetailClient({ product }: Props) {
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(340px,.92fr)] lg:gap-7">
           <div className="space-y-4">
             <GlassCard className="rounded-[28px] p-3 sm:p-5">
-              <ProductArtwork product={product} />
+              <ProductGallery product={product} />
               <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-100/15 bg-teal-100/[0.06] px-3 py-1.5 text-[10px] font-bold text-teal-100/80">
                   <ShieldCheck size={13} aria-hidden="true" />
@@ -192,10 +193,34 @@ export default function ProductDetailClient({ product }: Props) {
 
               <div className="my-5 rounded-2xl border border-white/[0.09] bg-white/[0.035] p-4">
                 <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/40">{t("priceInformation")}</p>
-                <div data-testid="product-detail-pricing" className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <div data-testid="product-detail-pricing" data-official-mrp={product.mrp} data-offer-price={product.offerPrice} className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <del className="text-sm font-medium text-white/55">{formatPrice(product.mrp, lang)}</del>
                   <strong className="text-2xl font-black tracking-tight text-white">{formatPrice(product.offerPrice, lang)}</strong>
+                  <span data-testid="pdp-savings" className="rounded-full bg-emerald-200/10 px-2 py-1 text-[10px] font-extrabold text-emerald-100">{Math.round((product.mrp-product.offerPrice)/product.mrp*100)}% off</span>
                   <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/70">{lang === "hi" ? "ऑफ़र मूल्य" : "Offer price"}</span>
+                </div>
+                <ProductVariantPills product={product} />
+                <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.025] px-3 py-2" data-testid="pdp-quantity-selector">
+                  <span className="text-xs font-semibold text-white/65">{lang === "hi" ? "मात्रा" : "Quantity"}</span>
+                  <div className="flex items-center gap-2" role="group" aria-label={lang === "hi" ? "उत्पाद मात्रा चुनें" : "Choose product quantity"}>
+                    <button
+                      type="button"
+                      data-testid="pdp-quantity-decrease"
+                      aria-label={lang === "hi" ? "मात्रा घटाएँ" : "Decrease quantity"}
+                      disabled={!canOrder || quantity <= 1}
+                      onClick={() => setQuantity((current) => Math.max(1, current - 1))}
+                      className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-lg font-bold text-white disabled:opacity-35"
+                    >−</button>
+                    <output data-testid="pdp-quantity-value" aria-live="polite" className="min-w-8 text-center text-sm font-extrabold text-white">{quantity}</output>
+                    <button
+                      type="button"
+                      data-testid="pdp-quantity-increase"
+                      aria-label={lang === "hi" ? "मात्रा बढ़ाएँ" : "Increase quantity"}
+                      disabled={!canOrder || quantity >= 99}
+                      onClick={() => setQuantity((current) => Math.min(99, current + 1))}
+                      className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-lg font-bold text-white disabled:opacity-35"
+                    >+</button>
+                  </div>
                 </div>
                 <p className="mt-2 text-[11px] leading-5 text-white/45">
                   {t("listedMrpContext")}
@@ -253,6 +278,9 @@ export default function ProductDetailClient({ product }: Props) {
             </GlassCard>
           </div>
         </div>
+
+        <ProductEnrichmentTabs product={product} />
+        <RelatedProductsCarousel product={product} />
 
         <div className="mt-5 grid items-start gap-5 lg:grid-cols-2">
           <GlassCard className="rounded-[25px] p-5 sm:p-6">
@@ -351,6 +379,7 @@ export default function ProductDetailClient({ product }: Props) {
           </GlassCard>
         </div>
       </div>
+      <div data-testid="pdp-mobile-sticky-cta" className="pdp-mobile-sticky-cta lg:hidden"><div className="pdp-mobile-sticky-cta__inner"><div className="min-w-0"><del className="block text-[10px] text-white/45">{formatPrice(product.mrp, lang)}</del><strong className="block truncate text-sm font-black text-teal-50">{formatPrice(product.offerPrice, lang)}</strong></div><button type="button" aria-label={lang === "hi" ? "कार्ट में जल्दी जोड़ें" : "Quick add to cart"} onClick={handleAddToCart} disabled={!authReady || !canOrder} className="btn-cyan min-h-11 flex-1 rounded-xl px-3 text-xs font-extrabold disabled:opacity-40">{added ? t("addedToCart") : (lang === "hi" ? "जल्दी जोड़ें" : "Quick add")}</button><button type="button" onClick={openProductEnquiry} disabled={!authReady} className="min-h-11 rounded-xl border border-teal-100/25 bg-teal-100/10 px-3 text-xs font-bold text-teal-50 disabled:opacity-40">{lang === "hi" ? "पूछें" : "Enquire"}</button></div></div>
       {showEnquirySheet && <ProductEnquirySheet product={product} onClose={() => setShowEnquirySheet(false)} />}
     </main>
   );

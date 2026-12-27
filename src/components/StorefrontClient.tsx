@@ -30,6 +30,7 @@ type Props = {
 };
 
 const PAGE_SIZE = 24;
+const BASE_PATH = "/hari-ram-awpl-store";
 type SortMode = "recommended" | "name-asc" | "price-asc" | "price-desc";
 
 function HomeProductTile({ product, imagePriority = false }: { product: Product; imagePriority?: boolean }) {
@@ -40,7 +41,8 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
   const { user, authReady, openAuthGate } = useAuthGate();
   const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
   const canShowMrp = product.status === "VERIFIED" && Number.isFinite(product.mrp) && product.mrp > 0;
-  const imageSource = getHomeProductImage(product.image);
+  const firstEnrichedImage = product.images[0];
+  const imageSource = firstEnrichedImage?.startsWith("/products/") ? BASE_PATH + firstEnrichedImage : getHomeProductImage(product.image);
 
   useEffect(() => {
     if (imageInView || !product.image || product.imageStatus !== "VERIFIED") return;
@@ -81,6 +83,10 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
           ) : (
             <span className="home-product-tile__image-placeholder px-2 text-center text-[10px] text-white/50" aria-hidden="true">{imageSource ? "" : t("imageUnavailable")}</span>
           )}
+          <div className="pointer-events-none absolute left-2 top-2 z-10 flex flex-wrap gap-1">
+            {product.images.length > 1 && <span data-testid="home-image-count" className="rounded-full border border-white/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-white">{product.images.length} {lang === "hi" ? "तस्वीरें" : "photos"}</span>}
+            {product.variantCount > 1 ? <span data-testid="home-variant-badge" className="rounded-full border border-sky-200/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-sky-100">{product.variantCount} {lang === "hi" ? "विकल्प" : "variants"}</span> : <span data-testid="home-quick-view-badge" className="rounded-full border border-white/15 bg-slate-950/80 px-2 py-1 text-[9px] font-bold text-white/85">{lang === "hi" ? "त्वरित देखें" : "Quick view"}</span>}
+          </div>
         </div>
         <h2 className="home-product-tile__name">{name}</h2>
       </Link>
@@ -97,7 +103,7 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
       </button>
       <div className="home-product-tile__bottom">
         <div data-testid="home-product-tile-pricing" className="home-product-tile__price">
-          {canShowMrp ? <><span>{t("mrp")}</span><del>{formatPrice(product.mrp, lang)}</del><strong>{formatPrice(product.offerPrice, lang)}</strong><span>{lang === "hi" ? "ऑफ़र मूल्य" : "Offer price"}</span></> : <strong>{t("priceReviewRequired")}</strong>}
+          {canShowMrp ? <><span>{t("mrp")}</span><del>{formatPrice(product.mrp, lang)}</del><strong>{formatPrice(product.offerPrice, lang)}</strong>{product.mrp > product.offerPrice && <span data-testid="home-discount" className="rounded-full bg-emerald-200/10 px-2 py-1 font-extrabold text-emerald-100">-{Math.round((product.mrp-product.offerPrice)/product.mrp*100)}%</span>}<span>{lang === "hi" ? "ऑफ़र मूल्य" : "Offer price"}</span></> : <strong>{t("priceReviewRequired")}</strong>}
         </div>
         <HomeAddButton product={product} compact />
       </div>

@@ -102,7 +102,7 @@ function CartContent() {
                                 <button type="button" onClick={() => removeFromCart(item.product.id)} aria-label={t("delete") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-xl text-white/75 transition-colors hover:bg-rose-400/10 hover:text-rose-300"><Trash2 size={15} aria-hidden="true" /></button>
                                 <div className="flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.045] p-1">
                                   <motion.button type="button" whileTap={{ scale: 0.88 }} onClick={() => updateQuantity(item.product.id, item.quantity - 1)} aria-label={t("decrease") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white"><Minus size={13} aria-hidden="true" /></motion.button>
-                                  <span className="min-w-6 text-center text-xs font-bold text-white" aria-live="polite">{formatNumber(item.quantity)}</span>
+                                  <span data-testid="cart-item-quantity" className="min-w-6 text-center text-xs font-bold text-white" aria-live="polite">{formatNumber(item.quantity)}</span>
                                   <motion.button type="button" whileTap={{ scale: 0.88 }} onClick={() => updateQuantity(item.product.id, item.quantity + 1)} aria-label={t("increase") + " " + name} className="focus-visible:amber grid h-11 w-11 place-items-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white"><Plus size={13} aria-hidden="true" /></motion.button>
                                 </div>
                               </div>

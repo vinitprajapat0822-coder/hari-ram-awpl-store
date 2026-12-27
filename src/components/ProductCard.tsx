@@ -63,8 +63,13 @@ function ProductCard({ product }: Props) {
         <Heart size={17} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
       </button>
       <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="product-card__details block min-w-0 flex-1 rounded-xl focus-visible:amber">
-        <div onPointerMove={handlePointerMove}>
+        <div onPointerMove={handlePointerMove} className="relative">
           <ProductArtwork product={product} showAttribution={false} />
+          <div className="pointer-events-none absolute left-2 top-2 z-10 flex flex-wrap gap-1.5">
+            {product.images.length > 1 && <span data-testid="product-card-image-count" className="rounded-full border border-white/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-white">{product.images.length} {lang === "hi" ? "तस्वीरें" : "photos"}</span>}
+            {product.variantCount > 1 && <span data-testid="product-card-variant-badge" className="rounded-full border border-sky-200/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-sky-100">{product.variantCount} {lang === "hi" ? "विकल्प" : "variants"}</span>}
+            {product.variantCount <= 1 && <span className="rounded-full border border-white/15 bg-slate-950/80 px-2 py-1 text-[9px] font-bold text-white/85">{lang === "hi" ? "त्वरित देखें" : "Quick view"}</span>}
+          </div>
         </div>
         <div className="flex min-w-0 flex-col px-1 pb-2">
           <p className="mb-2 truncate text-[9px] font-bold uppercase tracking-[0.16em] text-teal-100/85">{categoryLabel(product.category)}</p>
@@ -74,9 +79,9 @@ function ProductCard({ product }: Props) {
         </div>
         <div className="mb-3 border-t border-white/[0.075] px-1 pt-3">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-            <div data-testid="product-card-pricing" className="flex flex-wrap items-baseline gap-x-2 gap-y-1"><del className="text-[11px] font-medium text-white/55">{formatPrice(listedMrp, lang)}</del><strong className="price-architecture__selling text-base">{formatPrice(product.offerPrice, lang)}</strong></div>
+            <div data-testid="product-card-pricing" data-official-mrp={product.mrp} data-offer-price={product.offerPrice} className="flex flex-wrap items-baseline gap-x-2 gap-y-1"><del className="text-[11px] font-medium text-white/55">{formatPrice(listedMrp, lang)}</del><strong className="price-architecture__selling text-base">{formatPrice(product.offerPrice, lang)}</strong></div>
           </div>
-          <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.13em] text-white/75">{lang === "hi" ? "ऑफ़र मूल्य" : "Offer price"}</p>
+          <div className="mt-1 flex flex-wrap items-center gap-2"><p className="text-[9px] font-medium uppercase tracking-[0.13em] text-white/75">{lang === "hi" ? "ऑफ़र मूल्य" : "Offer price"}</p>{listedMrp > product.offerPrice && <span data-testid="product-card-discount" className="rounded-full bg-emerald-200/10 px-2 py-1 text-[9px] font-extrabold text-emerald-100">-{Math.round((listedMrp-product.offerPrice)/listedMrp*100)}%</span>}</div>
         </div>
       </Link>
       <button

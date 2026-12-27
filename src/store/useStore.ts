@@ -12,7 +12,7 @@ type StoreState = {
   cart: CartItem[];
   user: UserDetails;
   wishlistIds: string[];
-  addToCart: (product: Product) => void;
+  addToCart: (product: Product, quantity?: number) => void;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
@@ -48,20 +48,23 @@ export const useStore = create<StoreState>()(
       user: { ...emptyUser },
       wishlistIds: [],
 
-      addToCart: (product) => {
+      addToCart: (product, requestedQuantity = 1) => {
         if (!isOrderableProduct(product)) return;
+        const quantity = Number.isFinite(requestedQuantity)
+          ? Math.max(1, Math.min(MAX_CART_QUANTITY, Math.floor(requestedQuantity)))
+          : 1;
         const existing = get().cart.find((item) => item.product.id === product.id);
         if (existing) {
           if (existing.quantity >= MAX_CART_QUANTITY) return;
           set({
             cart: get().cart.map((item) =>
               item.product.id === product.id
-                ? { ...item, quantity: Math.min(MAX_CART_QUANTITY, item.quantity + 1) }
+                ? { ...item, quantity: Math.min(MAX_CART_QUANTITY, item.quantity + quantity) }
                 : item
             ),
           });
         } else {
-          set({ cart: [...get().cart, { product, quantity: 1 }] });
+          set({ cart: [...get().cart, { product, quantity }] });
         }
       },
 

@@ -4,14 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/generate-brand-icons.cjs",
+    "prebuild": "node scripts/generate-brand-icons.cjs && node --experimental-strip-types scripts/enrich-catalogue.ts --write --strict",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "audit:catalogue": "node scripts/audit-catalogue.cjs --write",
-    "audit:offer-pricing": "node scripts/audit-offer-pricing.cjs"
+    "audit:offer-pricing": "node scripts/audit-offer-pricing.cjs",
+    "predev": "node --experimental-strip-types scripts/enrich-catalogue.ts --write --strict --if-stale",
+    "enrich:catalogue": "node --experimental-strip-types scripts/enrich-catalogue.ts --write --strict"
   },
   "dependencies": {
     "@capacitor/core": "6.2.1",
