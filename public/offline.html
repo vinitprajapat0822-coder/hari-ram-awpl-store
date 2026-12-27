@@ -3,18 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07111d">
+  <meta name="theme-color" content="#0D4C3C">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex,nofollow">
   <title>HariRam AWPL Hub — Offline</title>
   <style>
     :root {
       color-scheme: dark;
-      --ink: #f2fffc;
-      --muted: #adc5c4;
-      --teal: #8ef8e8;
-      --line: rgba(190, 239, 231, .18);
-      --panel: rgba(10, 26, 36, .82);
+      --brand-emerald: #0D4C3C;
+      --brand-ivory: #FAF8F5;
+      --brand-white: #FFFFFF;
+      --brand-forest: #1A2E22;
+      --brand-gold: #C69B3C;
+      --ink: var(--brand-ivory);
+      --muted: rgba(250,248,245,.72);
+      --teal: var(--brand-gold);
+      --line: rgba(250,248,245,.18);
+      --panel: rgba(13,76,60,.92);
     }
     * { box-sizing: border-box; }
     html, body { min-height: 100%; margin: 0; }
@@ -26,10 +31,10 @@
       overflow-x: hidden;
       color: var(--ink);
       background:
-        radial-gradient(ellipse 65% 48% at 12% 6%, rgba(63, 207, 189, .19), transparent 72%),
-        radial-gradient(ellipse 52% 45% at 94% 82%, rgba(81, 123, 204, .17), transparent 70%),
-        radial-gradient(ellipse 40% 30% at 48% 100%, rgba(24, 148, 142, .12), transparent 75%),
-        linear-gradient(155deg, #050a12 0%, #0b1a28 52%, #07111d 100%);
+        radial-gradient(ellipse 65% 48% at 12% 6%, rgba(13, 76, 60, .36), transparent 72%),
+        radial-gradient(ellipse 52% 45% at 94% 82%, rgba(198, 155, 60, .10), transparent 70%),
+        radial-gradient(ellipse 40% 30% at 48% 100%, rgba(13, 76, 60, .2), transparent 75%),
+        linear-gradient(155deg, #1A2E22 0%, #0D4C3C 52%, #1A2E22 100%);
       font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     body::before {
@@ -90,7 +95,7 @@
       border: 1px solid rgba(222,255,250,.58);
       border-radius: 12px;
       color: #061310;
-      background: linear-gradient(145deg, #c1fff3, #5cdbc9 58%, #399eaf);
+      background: linear-gradient(145deg, #FAF8F5, #C69B3C 58%, #0D4C3C);
       box-shadow: 0 8px 22px -10px rgba(89,235,211,.72), inset 0 1px 0 rgba(255,255,255,.7);
       font-size: 16px;
       font-weight: 950;
@@ -134,7 +139,7 @@
       height: 8px;
       margin-top: 5px;
       border-radius: 50%;
-      background: #e5bc74;
+      background: #C69B3C;
       box-shadow: 0 0 0 4px rgba(229,188,116,.12);
     }
     .actions { display: grid; gap: 11px; margin-top: 23px; }
@@ -159,7 +164,7 @@
     .action:focus-visible { outline: 3px solid #c4fff5; outline-offset: 3px; }
     .primary {
       color: #041310;
-      background: linear-gradient(135deg, #c1fff3, #66ead7 62%, #55c9cb);
+      background: linear-gradient(135deg, #FAF8F5, #66ead7 62%, #55c9cb);
       box-shadow: 0 12px 26px -17px rgba(88,242,216,.72), inset 0 1px 0 rgba(255,255,255,.72);
     }
     .secondary {
@@ -189,9 +194,9 @@
       <div class="brand"><span class="mark" aria-hidden="true">H</span><span>HariRam AWPL Hub</span></div>
       <div class="signal" aria-hidden="true">
         <svg viewBox="0 0 32 32" fill="none">
-          <path d="M4 11.5a18.2 18.2 0 0 1 24 0M8.5 16a11.5 11.5 0 0 1 15 0M13 20.5a4.7 4.7 0 0 1 6 0" stroke="#8ef8e8" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="m5 5 22 22" stroke="#f4c981" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="16" cy="26" r="1.7" fill="#8ef8e8"/>
+          <path d="M4 11.5a18.2 18.2 0 0 1 24 0M8.5 16a11.5 11.5 0 0 1 15 0M13 20.5a4.7 4.7 0 0 1 6 0" stroke="#C69B3C" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="m5 5 22 22" stroke="#C69B3C" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="16" cy="26" r="1.7" fill="#C69B3C"/>
         </svg>
       </div>
       <h1 id="offline-title">The live store could not be reached.</h1>
