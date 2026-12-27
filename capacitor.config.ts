@@ -8,6 +8,9 @@ const config = {
   server: {
     url: "https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/",
     cleartext: false,
+    // Capacitor BridgeWebViewClient loads this bundled asset for main-frame
+    // DNS/connect/HTTP failures, preserving the native bridge and plugins.
+    errorPath: "offline.html",
   },
 };
 
