@@ -76,7 +76,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/products public/android-offline/offline-catalog.json src/data/product-enrichment.generated.ts
+          git add public/products src/data/product-enrichment.generated.ts
           if git diff --cached --quiet; then
             echo "Generated catalogue assets are already committed."
           else
@@ -96,6 +96,7 @@ jobs:
           test -s ./out/icon-192x192.png
           test -s ./out/icon-512x512.png
           test -s ./out/site.webmanifest
+          test -s ./out/offline.html
           test -s ./out/home-products/hairdoc-oil.webp
           test -s ./out/home-products/dentodoc-cream.webp
           test -s ./out/home-products/jeeveda-rice-bran-oil-2l.webp
@@ -187,6 +188,18 @@ jobs:
           done
           echo "Published app-version.json: HTTP $version_status"
           test "$version_status" = "200"
+          offline_status="000"
+          for attempt in {1..12}; do
+            offline_status="$(curl --silent --show-error --output /tmp/live-offline.html --write-out '%{http_code}' "$base_url/offline.html" 2>/dev/null || true)"
+            if [[ "$offline_status" == "200" ]]; then
+              break
+            fi
+            sleep 5
+          done
+          echo "Published /offline.html: HTTP $offline_status"
+          test "$offline_status" = "200"
+          grep -q 'Browse bundled offline catalogue' /tmp/live-offline.html
+          grep -q 'https://localhost/hari-ram-awpl-store/' /tmp/live-offline.html
           apk_url="$(jq -er '.apkDownloadUrl' /tmp/live-app-version.json)"
           test "$apk_url" = "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk"
           release_json="$(curl --fail --silent --show-error --location --retry 5 --retry-delay 2 -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest')"

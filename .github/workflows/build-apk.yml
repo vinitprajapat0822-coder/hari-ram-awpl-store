@@ -8,11 +8,11 @@ on:
     paths:
       - capacitor.config.ts
       - scripts/configure-capacitor-android.cjs
-      - scripts/generate-offline-catalogue.ts
-      - scripts/verify-offline-catalogue.cjs
-      - public/android-offline/**
       - scripts/generate-brand-icons.cjs
       - public/favicon.svg
+      - public/offline.html
+      - next.config.mjs
+      - scripts/enrich-catalogue.ts
       - package.json
       - src/**
       - public/products/**
@@ -32,7 +32,7 @@ jobs:
   build-apk:
     name: Build Capacitor debug APK
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -58,42 +58,54 @@ jobs:
       - name: Install project dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Install pinned Capacitor 6 packages without changing the web lockfile
+      - name: Resolve and mask seller destination
+        uses: actions/github-script@v7
+        env:
+          SELLER_DESTINATION: ${{ vars[format('{0}_{1}_{2}_{3}_{4}', 'NEXT', 'PUBLIC', 'SELLER', 'WHATSAPP', 'NUMBER')] }}
+        with:
+          script: |
+            const destination = String(process.env.SELLER_DESTINATION || "").trim();
+            if (!/^[1-9][0-9]{9,14}$/.test(destination)) {
+              throw new Error("Seller destination configuration is missing or malformed.");
+            }
+            core.setSecret(destination);
+            const variableName = ["NEXT", "PUBLIC", "SELLER", "WHATSAPP", "NUMBER"].join("_");
+            core.exportVariable(variableName, destination);
+
+      - name: Install pinned Capacitor 6 and image build packages without changing the web lockfile
         run: >
           npm install --no-save --package-lock=false --no-audit --no-fund
           @capacitor/core@6.2.1
           @capacitor/browser@6.0.6
           @capacitor/cli@6.2.1
           @capacitor/android@6.2.1
+          sharp
 
-      - name: Prepare placeholder webDir
+      - name: Build full static export for bundled offline browsing
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: npm run build
+
+      - name: Assemble bundled static snapshot and branded error fallback
+        shell: bash
         run: |
-          mkdir -p www
-          cat > www/index.html <<'HTML'
-          <!doctype html>
-          <html lang="en">
-            <head>
-              <meta charset="utf-8">
-              <meta name="viewport" content="width=device-width, initial-scale=1">
-              <meta name="theme-color" content="#07111D">
-              <title>HariRam AWPL Hub</title>
-              <style>
-                html, body { margin: 0; min-height: 100%; background: #07111D; color: #E8FFFA; font: 16px system-ui, sans-serif; }
-                body { display: grid; min-height: 100vh; place-items: center; }
-              </style>
-            </head>
-            <body>HariRam AWPL Hub</body>
-          </html>
-          HTML
-          cp public/android-offline/offline.html www/offline.html
-          cp public/android-offline/offline.css www/offline.css
-          cp public/android-offline/offline.js www/offline.js
-          node --experimental-strip-types scripts/generate-offline-catalogue.ts --output www/offline-catalog.json
-          node scripts/verify-offline-catalogue.cjs www/offline-catalog.json
+          set -euo pipefail
+          test -s ./out/index.html
+          test -s ./out/offline.html
+          rm -rf www
+          mkdir -p www/hari-ram-awpl-store
+          cp -a ./out/. www/hari-ram-awpl-store/
+          cp ./public/offline.html www/offline.html
           test -s www/offline.html
-          test -s www/offline.css
-          test -s www/offline.js
-          test -s www/offline-catalog.json
+          test -s www/hari-ram-awpl-store/index.html
+          test -d www/hari-ram-awpl-store/_next
+          test -s www/hari-ram-awpl-store/product/awpl-elite-lavender-sunscreen-stick/index.html
+          product_pages=$(find www/hari-ram-awpl-store/product -mindepth 2 -maxdepth 2 -name index.html | wc -l)
+          echo "Bundled static product pages: ${product_pages}"
+          test "${product_pages}" -ge 148
+          grep -Fq 'https://localhost/hari-ram-awpl-store/' www/offline.html
 
       - name: Generate Capacitor Android platform
         run: npx cap add android
@@ -156,12 +168,14 @@ jobs:
           test -s "$apk"
           unzip -t "$apk"
           unzip -p "$apk" assets/capacitor.config.json > /tmp/capacitor.config.json
-          node -e 'const c=require("/tmp/capacitor.config.json"); if(c.appId!=="com.hariram.awplstore" || c.server?.url!=="https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/" || c.server?.errorPath!=="offline.html") process.exit(1); console.log("APK embeds the live URL and bundled offline error path.")'
-          for asset in offline.html offline.css offline.js offline-catalog.json; do
-            unzip -p "$apk" "assets/public/$asset" > "/tmp/$asset"
-            test -s "/tmp/$asset"
-          done
-          node scripts/verify-offline-catalogue.cjs /tmp/offline-catalog.json
+          node -e 'const c=require("/tmp/capacitor.config.json"); if(c.appId!=="com.hariram.awplstore" || c.server?.url!=="https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/" || c.server?.hostname!=="localhost" || c.server?.androidScheme!=="https" || c.server?.errorPath!=="offline.html") process.exit(1); console.log("APK embeds the live URL and local Android main-frame error fallback.")'
+          unzip -p "$apk" assets/public/offline.html > /tmp/hariram-offline.html
+          test -s /tmp/hariram-offline.html
+          grep -Fq 'Browse bundled offline catalogue' /tmp/hariram-offline.html
+          grep -Fq 'https://localhost/hari-ram-awpl-store/' /tmp/hariram-offline.html
+          unzip -p "$apk" assets/public/hari-ram-awpl-store/index.html > /tmp/hariram-offline-index.html
+          test -s /tmp/hariram-offline-index.html
+          unzip -l "$apk" | grep -Fq 'assets/public/hari-ram-awpl-store/_next/'
 
       - name: Publish permanent latest GitHub Release APK
         uses: softprops/action-gh-release@v3

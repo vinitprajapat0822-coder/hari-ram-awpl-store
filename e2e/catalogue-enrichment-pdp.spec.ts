@@ -82,6 +82,16 @@ test("held categories remain excluded from storefront catalogue",()=>{
  expect(products.some(item=>held.has(item.category))).toBe(false);
 });
 
+test("home product tiles select responsive local WebP variants",async({page})=>{
+ await page.goto(APP+"/");
+ const image=page.locator(".home-product-tile__image img[srcset]").first();
+ await expect(image).toBeAttached();
+ await expect(image).toHaveAttribute("srcset",/480w/);
+ await expect(image).toHaveAttribute("srcset",/960w/);
+ await expect(image).toHaveAttribute("sizes","(max-width: 640px) 42vw, 22vw");
+ await expect(image).toHaveAttribute("srcset",/\/hari-ram-awpl-store\/products\//);
+});
+
 test("multi-image PDP gallery switches thumbnails and opens/closes zoom lightbox",async({page})=>{
  await page.goto(APP+"/product/"+LAVENDER+"/");
  const gallery=page.getByTestId("pdp-gallery");

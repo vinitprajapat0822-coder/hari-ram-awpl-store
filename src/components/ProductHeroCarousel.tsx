@@ -47,13 +47,16 @@ export default function ProductHeroCarousel({ products }: Props) {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || paused || products.length < 2) return;
+    // Keep the initial mobile viewport stable while the first-screen product
+    // images finish rendering; preserve the faster carousel cadence on desktop.
+    const intervalMs = window.matchMedia("(max-width: 640px)").matches ? 12000 : 4500;
     const timer = window.setInterval(() => {
       const track = trackRef.current;
       if (!track) return;
       const next = (activeIndex + 1) % products.length;
       track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
       setActiveIndex(next);
-    }, 4500);
+    }, intervalMs);
     return () => window.clearInterval(timer);
   }, [activeIndex, paused, products.length]);
 
