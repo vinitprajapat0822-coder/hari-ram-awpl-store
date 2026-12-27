@@ -167,7 +167,14 @@ jobs:
           test -s "$apk"
           unzip -t "$apk"
           unzip -p "$apk" assets/capacitor.config.json > /tmp/capacitor.config.json
-          node -e 'const c=require("/tmp/capacitor.config.json"); if(c.appId!=="com.hariram.awplstore" || c.server?.url!=="https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/") process.exit(1); console.log("APK embeds the expected live GitHub Pages URL and application ID.")'
+          node -e 'const c=require("/tmp/capacitor.config.json"); if(c.appId!=="com.hariram.awplstore" || c.server?.url!=="https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/" || c.server?.hostname!=="localhost" || c.server?.androidScheme!=="https" || c.server?.errorPath!=="offline.html") process.exit(1); console.log("APK embeds the live URL and local Android main-frame error fallback.")'
+          unzip -p "$apk" assets/public/offline.html > /tmp/hariram-offline.html
+          test -s /tmp/hariram-offline.html
+          grep -Fq 'Browse bundled offline catalogue' /tmp/hariram-offline.html
+          grep -Fq 'https://localhost/hari-ram-awpl-store/' /tmp/hariram-offline.html
+          unzip -p "$apk" assets/public/hari-ram-awpl-store/index.html > /tmp/hariram-offline-index.html
+          test -s /tmp/hariram-offline-index.html
+          unzip -l "$apk" | grep -Fq 'assets/public/hari-ram-awpl-store/_next/'
 
       - name: Publish permanent latest GitHub Release APK
         uses: softprops/action-gh-release@v3
