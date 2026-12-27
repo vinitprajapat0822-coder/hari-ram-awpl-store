@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { awplProducts } from "../src/data/awpl-products";
 import { getOfferPrice } from "../src/lib/offer-pricing";
 import { products } from "../src/data/products";
+import { productEnrichmentGenerated } from "../src/data/product-enrichment.generated";
 
 const APP="/hari-ram-awpl-store";
 const LAVENDER="awpl-elite-lavender-sunscreen-stick";
@@ -22,6 +23,25 @@ test("all 147 master MRP records and review flags remain intact with valid offer
  }
  const reviews=awplProducts.filter(item=>item.status==="PRICE_REVIEW_REQUIRED").map(item=>item.id).sort();
  expect(reviews).toEqual(["awpl-jeeveda-mutton-masala","awpl-jeeveda-rice-bran-oil-2l"].sort());
+});
+
+test("typed enrichment pipeline emits verified local WebP data for all 147 master SKUs",()=>{
+ const masterIds=awplProducts.map(item=>item.id).sort();
+ const enrichedIds=Object.keys(productEnrichmentGenerated).sort();
+ expect(enrichedIds).toHaveLength(147);
+ expect(enrichedIds).toEqual(masterIds);
+ awplProducts.forEach(record=>{
+  const data=productEnrichmentGenerated[record.id];
+  expect(data, "enrichment record "+record.id).toBeTruthy();
+  expect(Array.isArray(data.images)).toBe(true);
+  expect(data.images.length, "local gallery images "+record.id).toBeGreaterThan(0);
+  expect(data.images.every(src=>src.startsWith("/products/")&&src.endsWith(".webp"))).toBe(true);
+  expect(Array.isArray(data.highlights)).toBe(true);
+  expect(Array.isArray(data.specifications)).toBe(true);
+  expect(Array.isArray(data.ingredients)).toBe(true);
+  expect(Array.isArray(data.directions)).toBe(true);
+  expect(["VERIFIED","PARTIAL","UNVERIFIED","NR_UNVERIFIED"]).toContain(data.sourceStatus);
+ });
 });
 
 test("three NR SKUs retain exact master MRPs and explicit unverified source status",()=>{
