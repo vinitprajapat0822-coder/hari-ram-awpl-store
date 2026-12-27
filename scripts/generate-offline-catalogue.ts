@@ -58,7 +58,6 @@ const products = awplProducts.map((record) => {
 
 const snapshot = {
   schemaVersion: 1,
-  generatedAt: new Date().toISOString(),
   sourceRecordCount: 147,
   products,
 };
