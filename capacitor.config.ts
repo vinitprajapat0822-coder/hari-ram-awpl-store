@@ -8,8 +8,10 @@ const config = {
   server: {
     url: "https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/",
     cleartext: false,
-    // Capacitor serves this local asset when the remote GitHub Pages main frame fails.
-    // It runs without native plugins and provides retry plus bundled read-only browsing.
+    // Pin Capacitor local asset origin for a predictable bundled fallback URL.
+    hostname: "localhost",
+    androidScheme: "https",
+    // BridgeWebViewClient redirects main-frame network/HTTP failures to this local asset.
     errorPath: "offline.html",
   },
 };
