@@ -1,7 +1,7 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- Native srcSet selects responsive local home WebP variants. */
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/i18n/useLanguage";
 import { formatPrice } from "@/lib/utils";
@@ -11,6 +11,11 @@ import HariramBrandMark from "@/components/HariramBrandMark";
 import { getHomeProductImage } from "@/lib/home-product-images";
 
 type Props = { products: Product[] };
+function homeImageSrcSet(src: string): string {
+  const base = src.replace(/\\.webp$/i, "");
+  return [160, 240, 320].map((width) => base + "-" + width + ".webp " + width + "w")
+    .concat([src + " 420w"]).join(", ");
+}
 
 function keyInfoFor(product: Product, lang: "en" | "hi", fallback: string) {
   const description = lang === "hi" ? product.descriptionHi : product.description || product.descriptionHi;
@@ -104,16 +109,15 @@ export default function ProductHeroCarousel({ products }: Props) {
             >
               <div className="home-hero-carousel__image">
                 {imageSource && index === activeIndex ? (
-                  <Image
+                  <img
                     src={imageSource}
+                    srcSet={homeImageSrcSet(imageSource)}
                     alt={name}
-                    fill
-                    priority={index === 0}
                     loading="eager"
+                    decoding="async"
                     fetchPriority={index === 0 ? "high" : "auto"}
-                    unoptimized
                     sizes="(max-width: 640px) 42vw, 280px"
-                    className="object-contain p-3"
+                    className="absolute inset-0 h-full w-full object-contain p-3"
                   />
                 ) : (
                   <span className="home-hero-carousel__image-placeholder" aria-hidden="true">{imageSource ? "" : t("imageUnavailable")}</span>
