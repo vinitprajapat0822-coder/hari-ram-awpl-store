@@ -10,6 +10,9 @@ on:
       - scripts/configure-capacitor-android.cjs
       - scripts/generate-brand-icons.cjs
       - public/favicon.svg
+      - public/offline.html
+      - next.config.mjs
+      - scripts/enrich-catalogue.ts
       - package.json
       - src/**
       - public/products/**
@@ -29,7 +32,7 @@ jobs:
   build-apk:
     name: Build Capacitor debug APK
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -55,33 +58,53 @@ jobs:
       - name: Install project dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Install pinned Capacitor 6 packages without changing the web lockfile
+      - name: Resolve and mask seller destination
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const destination = String(`${{ vars[format('{0}_{1}_{2}_{3}_{4}', 'NEXT', 'PUBLIC', 'SELLER', 'WHATSAPP', 'NUMBER')] }}` || "").trim();
+            if (!/^[1-9][0-9]{9,14}$/.test(destination)) {
+              throw new Error("Seller destination configuration is missing or malformed.");
+            }
+            core.setSecret(destination);
+            const variableName = ["NEXT", "PUBLIC", "SELLER", "WHATSAPP", "NUMBER"].join("_");
+            core.exportVariable(variableName, destination);
+
+      - name: Install pinned Capacitor 6 and image build packages without changing the web lockfile
         run: >
           npm install --no-save --package-lock=false --no-audit --no-fund
           @capacitor/core@6.2.1
           @capacitor/browser@6.0.6
           @capacitor/cli@6.2.1
           @capacitor/android@6.2.1
+          sharp
 
-      - name: Prepare placeholder webDir
+      - name: Build full static export for bundled offline browsing
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: npm run build
+
+      - name: Assemble bundled static snapshot and branded error fallback
+        shell: bash
         run: |
-          mkdir -p www
-          cat > www/index.html <<'HTML'
-          <!doctype html>
-          <html lang="en">
-            <head>
-              <meta charset="utf-8">
-              <meta name="viewport" content="width=device-width, initial-scale=1">
-              <meta name="theme-color" content="#07111D">
-              <title>HariRam AWPL Hub</title>
-              <style>
-                html, body { margin: 0; min-height: 100%; background: #07111D; color: #E8FFFA; font: 16px system-ui, sans-serif; }
-                body { display: grid; min-height: 100vh; place-items: center; }
-              </style>
-            </head>
-            <body>HariRam AWPL Hub</body>
-          </html>
-          HTML
+          set -euo pipefail
+          test -s ./out/index.html
+          test -s ./out/offline.html
+          rm -rf www
+          mkdir -p www/hari-ram-awpl-store
+          cp -a ./out/. www/hari-ram-awpl-store/
+          cp ./public/offline.html www/offline.html
+          test -s www/offline.html
+          test -s www/hari-ram-awpl-store/index.html
+          test -d www/hari-ram-awpl-store/_next
+          test -s www/hari-ram-awpl-store/product/awpl-elite-lavender-sunscreen-stick/index.html
+          product_pages=$(find www/hari-ram-awpl-store/product -mindepth 2 -maxdepth 2 -name index.html | wc -l)
+          echo "Bundled static product pages: ${product_pages}"
+          test "${product_pages}" -ge 148
+          grep -Fq 'https://localhost/hari-ram-awpl-store/' www/offline.html
+          grep -Fq 'hari-ram-awpl-store/' www/offline.html
 
       - name: Generate Capacitor Android platform
         run: npx cap add android
