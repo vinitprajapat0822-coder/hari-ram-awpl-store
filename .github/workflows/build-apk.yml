@@ -11,6 +11,11 @@ on:
       - scripts/generate-brand-icons.cjs
       - public/favicon.svg
       - package.json
+      - src/**
+      - public/products/**
+      - public/app-version.json
+      - .github/workflows/catalogue-quality.yml
+      - .github/workflows/deploy-pages.yml
       - .github/workflows/build-apk.yml
 
 permissions:
