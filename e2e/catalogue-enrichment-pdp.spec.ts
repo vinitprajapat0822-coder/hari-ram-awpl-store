@@ -150,3 +150,14 @@ test("public product page retains official MRP and applies only the deterministi
   await expect(price.locator("strong")).toContainText(data.offer.toLocaleString("en-IN"));
  }
 });
+
+test("dedicated product detail page exposes a working share action", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "share", { configurable: true, value: async () => undefined });
+  });
+  await page.goto(APP + "/product/" + LAVENDER + "/");
+  const share = page.getByTestId("pdp-detail-share");
+  await expect(share).toBeVisible();
+  await share.click();
+  await expect(page.getByTestId("pdp-detail-share-status")).toHaveText("Share sheet opened");
+});
