@@ -35,15 +35,19 @@ def prepare_image(filename: str, url: str) -> None:
         original.verify()
     with Image.open(BytesIO(source)) as original:
         image = original.convert("RGB")
-        image.thumbnail((420, 420), Image.Resampling.LANCZOS)
         OUTPUT.mkdir(parents=True, exist_ok=True)
-        destination = OUTPUT / filename
-        image.save(destination, "WEBP", quality=78, method=5)
-        size = destination.stat().st_size
-        if size > MAX_OUTPUT_BYTES:
-            destination.unlink(missing_ok=True)
-            raise RuntimeError(f"Optimized image exceeds {MAX_OUTPUT_BYTES} bytes: {filename}")
-        print(f"Prepared {filename}: {size} bytes from {len(source)} source bytes")
+        stem = Path(filename).stem
+        for bound in (160, 240, 320, 420):
+            variant = image.copy()
+            variant.thumbnail((bound, bound), Image.Resampling.LANCZOS)
+            suffix = "" if bound == 420 else f"-{bound}"
+            destination = OUTPUT / f"{stem}{suffix}.webp"
+            variant.save(destination, "WEBP", quality=78, method=5)
+            size = destination.stat().st_size
+            if size > MAX_OUTPUT_BYTES:
+                destination.unlink(missing_ok=True)
+                raise RuntimeError(f"Optimized image exceeds {MAX_OUTPUT_BYTES} bytes: {destination.name}")
+            print(f"Prepared {destination.name}: {size} bytes from {len(source)} source bytes")
 
 
 def main() -> None:
