@@ -2,7 +2,8 @@
 /* eslint-disable @next/next/no-img-element -- Responsive local WebP galleries are intentionally rendered without runtime image optimization. */
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import type { ReactNode, PointerEvent as ReactPointerEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import {
   Check,
@@ -46,7 +47,7 @@ function Disclosure({
   testId,
 }: {
   title: string;
-  children: React.ReactNode;
+  children: ReactNode;
   defaultOpen?: boolean;
   testId: string;
 }) {
@@ -174,7 +175,7 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
     }
   };
 
-  const onGestureStart = (event: React.PointerEvent<HTMLDivElement>) => {
+  const onGestureStart = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "touch") return;
     const target = event.target as HTMLElement;
     if (target.closest("button,a,input,textarea,select,summary,[data-gesture-ignore]")) return;
@@ -196,8 +197,7 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
   const motionDuration = reducedMotion ? 0 : 0.24;
 
   return (
-    <AnimatePresence>
-      <motion.div
+    <motion.div
         data-testid="pdp-quick-view-overlay"
         className="quick-view-backdrop"
         initial={{ opacity: 0 }}
@@ -305,7 +305,7 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
                     <p>{availabilityText(product, lang)}</p>
                     <p>{hindi ? "सटीक स्टॉक और डिलीवरी की पुष्टि स्टोर से करें।" : "Confirm live stock and delivery with the store. Stock is not reserved offline."}</p>
                     {product.sourceStatus === "NR_UNVERIFIED" && <p className="quick-view-warning">{hindi ? "उत्पाद स्रोत की पुष्टि लंबित है।" : "Product source is unverified; do not infer missing details."}</p>}
-                    {product.priceStatus === "PRICE_REVIEW_REQUIRED" && <p className="quick-view-warning">{hindi ? "कीमत की समीक्षा आवश्यक है।" : "Price review is required before ordering."}</p>}
+                    {product.status === "PRICE_REVIEW_REQUIRED" && <p className="quick-view-warning">{hindi ? "कीमत की समीक्षा आवश्यक है।" : "Price review is required before ordering."}</p>}
                   </Disclosure>
 
                   <Disclosure title={hindi ? "मुख्य विशेषताएँ" : "Highlights"} testId="quick-view-highlights">
@@ -374,7 +374,6 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
             </section>
           </div>
         </motion.div>
-      </motion.div>
-    </AnimatePresence>
+    </motion.div>
   );
 }
