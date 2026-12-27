@@ -105,7 +105,7 @@ async function saveWebp(url:string,file:string):Promise<{src:string;srcSet:strin
    if(variants.some(item=>item.width===actualWidth))continue;
    const variantFile=file.replace(/\.webp$/,"-"+actualWidth+".webp");
    await mkdir(path.dirname(variantFile),{recursive:true});await writeFile(variantFile,output);
-   const localUrl="/products/"+path.relative(publicRoot,variantFile).split(path.sep).join("/").replace(/^.+?\//,"");
+   const localUrl="/products/"+path.relative(publicRoot,variantFile).split(path.sep).join("/");
    variants.push({url:localUrl,width:actualWidth});
   }
   if(!variants.length)return null;
