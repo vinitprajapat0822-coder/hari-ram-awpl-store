@@ -31,6 +31,15 @@ type Props = {
 
 const PAGE_SIZE = 24;
 const BASE_PATH = "/hari-ram-awpl-store";
+
+function withBasePathSrcSet(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  return value.split(",").map((candidate) => {
+    const [source, width] = candidate.trim().split(/\\s+/);
+    if (!source || !width) return "";
+    return (source.startsWith("/") ? BASE_PATH + source : source) + " " + width;
+  }).filter(Boolean).join(", ");
+}
 type SortMode = "recommended" | "name-asc" | "price-asc" | "price-desc";
 
 function HomeProductTile({ product, imagePriority = false }: { product: Product; imagePriority?: boolean }) {
@@ -43,6 +52,7 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
   const canShowMrp = product.status === "VERIFIED" && Number.isFinite(product.mrp) && product.mrp > 0;
   const firstEnrichedImage = product.images[0];
   const imageSource = firstEnrichedImage?.startsWith("/products/") ? BASE_PATH + firstEnrichedImage : getHomeProductImage(product.image);
+  const responsiveImageSrcSet = withBasePathSrcSet(product.imageSrcSets?.[0]);
 
   useEffect(() => {
     if (imageInView || !product.image || product.imageStatus !== "VERIFIED") return;
@@ -69,17 +79,26 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
       <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="home-product-tile__link product-card__details">
         <div ref={imageContainerRef} className="home-product-tile__image">
           {imageSource && product.imageStatus === "VERIFIED" && imageInView ? (
-            <Image
-              src={imageSource}
-              alt={name}
-              fill
-              priority={imagePriority}
-              loading={imagePriority ? "eager" : "lazy"}
-              fetchPriority={imagePriority ? "high" : "auto"}
-              unoptimized
-              sizes="(max-width: 640px) 50vw, 25vw"
-              className="object-contain p-2.5"
-            />
+            <picture className="contents">
+              {responsiveImageSrcSet && (
+                <source
+                  type="image/webp"
+                  srcSet={responsiveImageSrcSet}
+                  sizes="(max-width: 640px) 50vw, 25vw"
+                />
+              )}
+              <Image
+                src={imageSource}
+                alt={name}
+                fill
+                priority={imagePriority}
+                loading={imagePriority ? "eager" : "lazy"}
+                fetchPriority={imagePriority ? "high" : "auto"}
+                unoptimized
+                sizes="(max-width: 640px) 50vw, 25vw"
+                className="object-contain p-2.5"
+              />
+            </picture>
           ) : (
             <span className="home-product-tile__image-placeholder px-2 text-center text-[10px] text-white/50" aria-hidden="true">{imageSource ? "" : t("imageUnavailable")}</span>
           )}
