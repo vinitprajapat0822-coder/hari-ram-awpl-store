@@ -20,6 +20,17 @@ test("all 147 master MRP records and review flags remain intact with valid offer
    expect(offer).toBeLessThan(mrp);
    expect([1,9]).toContain(offer%10);
   }
+  const held = ["wellness","wellroot","agriculture","veterinary"].includes(record.category);
+  const excluded = held || record.id === "awpl-baby-protein";
+  const storefront = products.find(item => item.id === record.id);
+  if (excluded) {
+   expect(storefront, "held/excluded SKU " + record.id).toBeUndefined();
+  } else {
+   expect(storefront, "published SKU " + record.id).toBeTruthy();
+   expect(storefront!.mrp, "unchanged official MRP " + record.id).toBe(record.mrp);
+   expect(storefront!.offerPrice, "deterministic offer " + record.id).toBe(offer);
+   expect(storefront!.status, "order/review guard " + record.id).toBe(record.status);
+  }
  }
  const reviews=awplProducts.filter(item=>item.status==="PRICE_REVIEW_REQUIRED").map(item=>item.id).sort();
  expect(reviews).toEqual(["awpl-jeeveda-mutton-masala","awpl-jeeveda-rice-bran-oil-2l"].sort());
