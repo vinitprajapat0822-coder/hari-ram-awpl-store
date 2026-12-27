@@ -9,6 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        brand: { emerald: "#0D4C3C", ivory: "#FAF8F5", white: "#FFFFFF", forest: "#1A2E22", gold: "#C69B3C" },
         glass: {
           bg: "rgba(255,255,255,0.06)",
           border: "rgba(255,255,255,0.18)",
