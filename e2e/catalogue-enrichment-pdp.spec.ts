@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { awplProducts } from "../src/data/awpl-products";
 import { getOfferPrice } from "../src/lib/offer-pricing";
+import { products } from "../src/data/products";
 
 const APP="/hari-ram-awpl-store";
 const LAVENDER="awpl-elite-lavender-sunscreen-stick";
@@ -21,6 +22,31 @@ test("all 147 master MRP records and review flags remain intact with valid offer
  }
  const reviews=awplProducts.filter(item=>item.status==="PRICE_REVIEW_REQUIRED").map(item=>item.id).sort();
  expect(reviews).toEqual(["awpl-jeeveda-mutton-masala","awpl-jeeveda-rice-bran-oil-2l"].sort());
+});
+
+test("three NR SKUs retain exact master MRPs and explicit unverified source status",()=>{
+ const expected=new Map([
+  ["awpl-cosmetic-diamond-bomb-highlighter-champagne",419],
+  ["awpl-elite-lavender-sunscreen-stick",769],
+  ["awpl-herbal-hairdoc-oil-200ml",431]
+ ]);
+ for(const [id,mrp] of expected){
+  const master=awplProducts.find(item=>item.id===id);
+  const storefront=products.find(item=>item.id===id);
+  expect(master?.mrp).toBe(mrp);
+  expect(storefront?.mrp).toBe(mrp);
+  expect(storefront?.sourceStatus).toBe("NR_UNVERIFIED");
+ }
+});
+
+test("held categories remain excluded from storefront catalogue",()=>{
+ const held=new Set(["wellness","wellroot","agriculture","veterinary"]);
+ for(const record of awplProducts){
+  if(held.has(record.category)){
+   expect(products.some(item=>item.id===record.id)).toBe(false);
+  }
+ }
+ expect(products.some(item=>held.has(item.category))).toBe(false);
 });
 
 test("multi-image PDP gallery switches thumbnails and opens/closes zoom lightbox",async({page})=>{
