@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Responsive local WebP galleries are intentionally rendered without runtime image optimization. */
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode, PointerEvent as ReactPointerEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
@@ -84,10 +84,7 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
   const { lang } = useLanguage();
   const hindi = lang === "hi";
   const name = hindi && product.nameHi ? product.nameHi : product.name;
-  const recommendations = useMemo(
-    () => getQuickViewRecommendations(product.id, products, 4),
-    [product.id],
-  );
+  const [recommendations, setRecommendations] = useState<Product[]>([]);
   const orderable = product.status === "VERIFIED";
   const mrp = formatPrice(product.mrp, lang);
   const offer = formatPrice(product.offerPrice, lang);
@@ -141,6 +138,7 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
   }, [product.id]);
 
   useEffect(() => {
+    setRecommendations(getQuickViewRecommendations(product.id, products, 4));
     setQuantity(1);
     setAdded(false);
     setShareStatus("");
