@@ -120,6 +120,13 @@ test("product detail and cart retain the selected verified SKU", async ({ page }
   await seedCustomerSession(page);
   await page.goto("product/awpl-apparels-asclepius-women-saree-crape/");
   await expect(page.getByRole("heading", { name: "ASCLEPIUS WOMEN SAREE CRAPE", exact: true })).toBeVisible();
+  const decrease = page.getByTestId("pdp-quantity-decrease");
+  const increase = page.getByTestId("pdp-quantity-increase");
+  await expect(page.getByTestId("pdp-quantity-value")).toHaveText("1");
+  await expect(decrease).toBeDisabled();
+  await increase.click();
+  await increase.click();
+  await expect(page.getByTestId("pdp-quantity-value")).toHaveText("3");
   const add = page.getByRole("button", { name: "Add to cart", exact: true });
   await expect(add).toBeEnabled();
   await add.click();
@@ -130,6 +137,7 @@ test("product detail and cart retain the selected verified SKU", async ({ page }
   await expect(page.getByRole("heading", { name: "Your Cart", exact: true })).toBeVisible();
   await expect(page.getByText("Your cart is waiting", { exact: true })).toHaveCount(0);
   await expect(page.getByText("1 NUMBER", { exact: true })).toBeVisible();
+  await expect(page.getByTestId("cart-item-quantity")).toHaveText("3");
 });
 
 test("profile route renders labelled delivery fields", async ({ page }) => {
