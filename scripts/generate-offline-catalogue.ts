@@ -1,9 +1,36 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { awplProducts } from "../src/data/awpl-products.ts";
+import { catalogueCategories, catalogueCollectionCoverage } from "../src/data/catalogue.ts";
 import { getOfferPrice } from "../supabase/functions/_shared/offer-pricing.ts";
 
-const heldCategories = new Set(["wellness", "wellroot", "agriculture", "veterinary"]);
+const expectedHeldCategoryCounts = [
+  { slug: "wellness", selectorEntries: 48 },
+  { slug: "wellroot", selectorEntries: 47 },
+  { slug: "agriculture", selectorEntries: 4 },
+  { slug: "veterinary", selectorEntries: 2 },
+];
+const heldCategorySlugs = new Set(expectedHeldCategoryCounts.map((item) => item.slug));
+const heldCategories = catalogueCollectionCoverage
+  .filter((item) => item.coverage === "HELD_FOR_REVIEW")
+  .map((item) => {
+    const category = catalogueCategories.find((entry) => entry.slug === item.slug);
+    if (!category) throw new Error("Missing official label for held category " + item.slug);
+    return {
+      slug: item.slug,
+      name: category.name,
+      selectorEntries: item.selectorEntries,
+      capturedRows: item.capturedRows,
+      coverage: "HELD_FOR_REVIEW" as const,
+      orderable: false as const,
+    };
+  })
+  .sort((a, b) => a.slug.localeCompare(b.slug));
+const expectedHeld = [...expectedHeldCategoryCounts].sort((a, b) => a.slug.localeCompare(b.slug));
+const actualHeld = heldCategories.map(({ slug, selectorEntries }) => ({ slug, selectorEntries }));
+if (JSON.stringify(actualHeld) !== JSON.stringify(expectedHeld) || heldCategories.some((item) => item.capturedRows !== 0 || item.orderable)) {
+  throw new Error("The four protected HELD_FOR_REVIEW categories changed.");
+}
 const nrUnverified = new Set([
   "awpl-cosmetic-diamond-bomb-highlighter-champagne",
   "awpl-elite-lavender-sunscreen-stick",
@@ -52,7 +79,7 @@ const products = awplProducts.map((record) => {
     status: record.status,
     availability: record.availability,
     priceReviewRequired: record.status === "PRICE_REVIEW_REQUIRED",
-    heldCategory: heldCategories.has(record.category),
+    heldCategory: heldCategorySlugs.has(record.category),
     sourceStatus: nrUnverified.has(record.id) ? "NR_UNVERIFIED" : "CATALOGUE_SNAPSHOT",
   };
 });
@@ -60,6 +87,7 @@ const products = awplProducts.map((record) => {
 const snapshot = {
   schemaVersion: 1,
   sourceRecordCount: 147,
+  heldCategories,
   products,
 };
 const destination = path.resolve(outputPath);
