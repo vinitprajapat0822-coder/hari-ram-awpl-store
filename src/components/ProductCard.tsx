@@ -66,9 +66,9 @@ function ProductCard({ product }: Props) {
         <div onPointerMove={handlePointerMove} className="relative">
           <ProductArtwork product={product} showAttribution={false} />
           <div className="pointer-events-none absolute left-2 top-2 z-10 flex flex-wrap gap-1.5">
-            {product.images.length > 1 && <span data-testid="product-card-image-count" className="rounded-full border border-white/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-white">{product.images.length} photos</span>}
-            {product.variantCount > 1 && <span data-testid="product-card-variant-badge" className="rounded-full border border-sky-200/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-sky-100">{product.variantCount} variants</span>}
-            {product.variantCount <= 1 && <span className="rounded-full border border-white/15 bg-slate-950/80 px-2 py-1 text-[9px] font-bold text-white/85">Quick view</span>}
+            {product.images.length > 1 && <span data-testid="product-card-image-count" className="rounded-full border border-white/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-white">{product.images.length} {lang === "hi" ? "तस्वीरें" : "photos"}</span>}
+            {product.variantCount > 1 && <span data-testid="product-card-variant-badge" className="rounded-full border border-sky-200/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-sky-100">{product.variantCount} {lang === "hi" ? "विकल्प" : "variants"}</span>}
+            {product.variantCount <= 1 && <span className="rounded-full border border-white/15 bg-slate-950/80 px-2 py-1 text-[9px] font-bold text-white/85">{lang === "hi" ? "त्वरित देखें" : "Quick view"}</span>}
           </div>
         </div>
         <div className="flex min-w-0 flex-col px-1 pb-2">
