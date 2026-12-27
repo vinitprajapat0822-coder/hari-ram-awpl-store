@@ -1,0 +1,123 @@
+import { expect, test } from "@playwright/test";
+import { products } from "../src/data/products";
+import { getQuickViewRecommendations } from "../src/lib/product-recommendations";
+import { seedCustomerSession } from "./helpers/auth";
+
+test("catalogue links open an accessible marketplace PDP overlay with pricing, galleries and disclosures", async ({ page }) => {
+  await page.goto("./");
+  const productLink = page.locator(".home-product-tile__link").first();
+  const productHref = await productLink.getAttribute("href");
+  expect(productHref).toBeTruthy();
+  await productLink.click();
+
+  const overlay = page.getByTestId("pdp-quick-view-overlay");
+  await expect(overlay).toBeVisible();
+  await expect(overlay.getByRole("dialog")).toBeVisible();
+  await expect(page.getByTestId("pdp-gallery")).toBeVisible();
+  await expect(page.getByTestId("quick-view-pricing")).toBeVisible();
+  await expect(page.getByTestId("pdp-share")).toBeVisible();
+  await expect(page.getByTestId("quick-view-stock")).toBeVisible();
+  await expect(page.getByTestId("quick-view-specifications")).toBeVisible();
+  await expect(page.getByTestId("quick-view-ingredients")).toBeVisible();
+  await expect(page.getByTestId("quick-view-directions")).toBeVisible();
+  await expect(page.getByTestId("quick-view-review-stats")).toContainText("No verified ratings");
+  await expect(page.getByTestId("quick-view-recommendations").getByTestId("quick-view-recommendation").first()).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(overlay).toHaveCount(0);
+});
+
+test("quick-view Add to Cart preserves the selected quantity and official prices", async ({ page }) => {
+  await seedCustomerSession(page);
+  await page.goto("./");
+  await page.locator(".home-product-tile__link").first().click();
+  const panel = page.getByTestId("pdp-quick-view-panel");
+  await expect(panel).toBeVisible();
+  const price = page.getByTestId("quick-view-pricing");
+  const values = await price.evaluate((element) => ({
+    mrp: Number(element.getAttribute("data-official-mrp")),
+    offer: Number(element.getAttribute("data-offer-price")),
+  }));
+  expect(values.offer).toBeLessThanOrEqual(values.mrp);
+  await page.getByTestId("quick-view-quantity-increase").click();
+  await expect(page.getByTestId("quick-view-quantity")).toHaveText("2");
+  const add = page.getByTestId("quick-view-add-to-cart");
+  await expect(add).toBeEnabled();
+  await add.click();
+  await expect(add).toContainText("Added to cart");
+  await page.goto("cart/");
+  await expect(page.getByTestId("cart-item-quantity")).toHaveText("2");
+});
+
+test("recommendation selection is shuffled independently for each overlay open", () => {
+  const current = products[0];
+  const catalogue = products.slice(0, 36);
+  const sequenceA = [0.01, 0.87, 0.12, 0.73, 0.25, 0.64, 0.31, 0.94, 0.43, 0.55, 0.18, 0.8, 0.4, 0.6, 0.2, 0.9, 0.3, 0.7, 0.5, 0.1, 0.8, 0.2, 0.6, 0.4, 0.9, 0.1, 0.7, 0.3, 0.5, 0.2, 0.8, 0.4, 0.6, 0.9, 0.1, 0.7];
+  const sequenceB = [...sequenceA].reverse();
+  let indexA = 0;
+  let indexB = 0;
+  const firstOpen = getQuickViewRecommendations(current.id, catalogue, 4, () => sequenceA[indexA++ % sequenceA.length]);
+  const secondOpen = getQuickViewRecommendations(current.id, catalogue, 4, () => sequenceB[indexB++ % sequenceB.length]);
+  expect(firstOpen).toHaveLength(4);
+  expect(secondOpen).toHaveLength(4);
+  expect(new Set(firstOpen.map((item) => item.id)).size).toBe(4);
+  expect(new Set(secondOpen.map((item) => item.id)).size).toBe(4);
+  expect(firstOpen.map((item) => item.id)).not.toEqual(secondOpen.map((item) => item.id));
+});
+
+test("offline HTML renders the cached 147-SKU catalogue, held flags and NR markers with a retry action", async ({ page }) => {
+  const heldCategories = new Set(["wellness", "wellroot", "agriculture", "veterinary"]);
+  const nrIds = new Set([
+    "awpl-cosmetic-diamond-bomb-highlighter-champagne",
+    "awpl-elite-lavender-sunscreen-stick",
+    "awpl-herbal-hairdoc-oil-200ml",
+  ]);
+  const offlineProducts = products; // Public storefront excludes held categories; master fixture below supplies the complete offline snapshot.
+  const { awplProducts } = await import("../src/data/awpl-products");
+  const { getOfferPrice } = await import("../src/lib/offer-pricing");
+  const snapshotProducts = awplProducts.map((record) => ({
+    id: record.id,
+    name: record.name,
+    nameHi: record.nameHi ?? "",
+    category: record.category,
+    packSize: record.packSize ?? "",
+    mrp: record.mrp as number,
+    offerPrice: getOfferPrice(record.mrp as number),
+    status: record.status,
+    availability: record.availability,
+    priceReviewRequired: record.status === "PRICE_REVIEW_REQUIRED",
+    heldCategory: heldCategories.has(record.category),
+    sourceStatus: nrIds.has(record.id) ? "NR_UNVERIFIED" : "CATALOGUE_SNAPSHOT",
+  }));
+  expect(snapshotProducts).toHaveLength(147);
+  expect(offlineProducts.length).toBeGreaterThan(0);
+
+  await page.route("**/offline-catalog.json", (route) => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ schemaVersion: 1, sourceRecordCount: 147, products: snapshotProducts }),
+  }));
+  await page.goto("/android-offline/offline.html");
+  await expect(page.getByRole("heading", { name: "Saved catalogue" })).toBeVisible();
+  await expect(page.locator("#offline-note")).toContainText("147 saved SKUs");
+  await expect(page.getByTestId("offline-product-list")).toHaveCount(0);
+  const search = page.getByRole("searchbox", { name: "Search saved products" });
+  await search.fill("DIAMOND BOMB");
+  await expect(page.getByText("Source unverified")).toBeVisible();
+
+  await search.fill("JEEVEDA RICE BRAN OIL (2 LTR)");
+  await expect(page.getByText("Price review required")).toBeVisible();
+
+  const wellnessProduct = awplProducts.find((item) => item.category === "wellness");
+  expect(wellnessProduct).toBeTruthy();
+  await search.fill(wellnessProduct!.name);
+  await expect(page.getByText("Held — not orderable")).toBeVisible();
+
+  await page.route("https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/", (route) => route.fulfill({
+    status: 200,
+    contentType: "text/html",
+    body: "<!doctype html><title>Live reconnected</title><h1>Live reconnected</h1>",
+  }));
+  await page.getByRole("button", { name: "Retry connection" }).click();
+  await expect(page.getByRole("heading", { name: "Live reconnected" })).toBeVisible();
+});
