@@ -12,7 +12,7 @@ import { getHomeProductImage } from "@/lib/home-product-images";
 
 type Props = { products: Product[] };
 function homeImageSrcSet(src: string): string {
-  const base = src.replace(/\\.webp$/i, "");
+  const base = src.replace(/\.webp$/i, "");
   return [160, 240, 320].map((width) => base + "-" + width + ".webp " + width + "w")
     .concat([src + " 420w"]).join(", ");
 }
