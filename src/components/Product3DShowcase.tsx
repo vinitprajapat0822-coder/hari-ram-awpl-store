@@ -214,9 +214,12 @@ export default function Product3DShowcase({ productName, packSize, imageSrc = ""
     const start = async () => {
       try {
         await loadThree();
-        if (cancelled || !canvasRef.current?.parentElement || !window.THREE) return;
+        const canvas = canvasRef.current;
+        const host = canvas?.parentElement;
+        const api = window.THREE;
+        if (cancelled || !canvas || !host || !api) return;
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        cleanupScene = mountScene(window.THREE, canvasRef.current, canvasRef.current.parentElement, productName, packSize, reduced);
+        cleanupScene = mountScene(api, canvas, host, productName, packSize, reduced);
         if (!cancelled) setStatus("ready");
       } catch {
         if (!cancelled) setStatus("fallback");
