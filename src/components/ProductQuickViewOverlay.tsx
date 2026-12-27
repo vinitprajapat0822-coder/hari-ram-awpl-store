@@ -75,7 +75,6 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
   const reducedMotion = useReducedMotion();
   const dialogRef = useRef<HTMLDivElement>(null);
   const gestureStart = useRef<{ x: number; y: number; edge: "left" | "right" | null } | null>(null);
-  const closeRef = useRef(onClose);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const [shareStatus, setShareStatus] = useState("");
@@ -84,12 +83,11 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
   const { lang } = useLanguage();
   const hindi = lang === "hi";
   const name = hindi && product.nameHi ? product.nameHi : product.name;
-  const [recommendations, setRecommendations] = useState<Product[]>([]);
+  const [recommendations] = useState<Product[]>(() => getQuickViewRecommendations(product.id, products, 4));
   const orderable = product.status === "VERIFIED";
   const mrp = formatPrice(product.mrp, lang);
   const offer = formatPrice(product.offerPrice, lang);
 
-  closeRef.current = onClose;
 
   useEffect(() => {
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -103,7 +101,7 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        closeRef.current();
+        onClose();
         return;
       }
       if (event.key !== "Tab" || !dialogRef.current) return;
@@ -135,14 +133,7 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
       document.body.style.overflow = previousOverflow;
       previousFocus?.focus();
     };
-  }, [product.id]);
-
-  useEffect(() => {
-    setRecommendations(getQuickViewRecommendations(product.id, products, 4));
-    setQuantity(1);
-    setAdded(false);
-    setShareStatus("");
-  }, [product.id]);
+  }, [onClose, product.id]);
 
   const handleAddToCart = () => {
     if (!authReady) return;
@@ -194,7 +185,7 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
     const dy = Math.abs(event.clientY - start.y);
     if (dy > 76) return;
     if ((start.edge === "left" && dx > 112) || (start.edge === "right" && dx < -112)) {
-      closeRef.current();
+      onClose();
     }
   };
 
@@ -209,7 +200,7 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
         exit={{ opacity: 0 }}
         transition={{ duration: motionDuration }}
         onMouseDown={(event) => {
-          if (event.target === event.currentTarget) closeRef.current();
+          if (event.target === event.currentTarget) onClose();
         }}
       >
         <motion.div
