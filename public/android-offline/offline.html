@@ -33,6 +33,13 @@
         </div>
         <span id="catalogue-count" class="count-pill">Loading…</span>
       </div>
+      <section class="held-categories" aria-labelledby="held-categories-title">
+        <div class="held-categories-heading">
+          <h3 id="held-categories-title">Categories held for review</h3>
+          <span class="flag held">Not orderable</span>
+        </div>
+        <div id="offline-held-categories" data-testid="offline-held-categories" class="held-category-list" aria-label="Held categories"></div>
+      </section>
       <label class="search-label" for="offline-search">Search saved products</label>
       <input id="offline-search" type="search" autocomplete="off" placeholder="Search product name or pack size">
       <p id="offline-note" class="muted" role="status" aria-live="polite">Reading the bundled catalogue…</p>
