@@ -99,7 +99,7 @@ async function saveWebp(url:string,file:string):Promise<{src:string;srcSet:strin
   const input=Buffer.from(await r.arrayBuffer());if(input.length<100||input.length>15*1024*1024)return null;
   const meta=await sharp(input,{failOn:"error"}).metadata();if(!meta.width||!meta.height||meta.width<120||meta.height<120)return null;
   const variants:{url:string;width:number}[]=[];
-  for(const bound of [480,960,1440]){
+  for(const bound of [240,480,640,960,1440]){
    const output=await sharp(input).rotate().resize({width:bound,height:bound,fit:"inside",withoutEnlargement:true}).webp({quality:84,effort:4}).toBuffer();
    const outputMeta=await sharp(output).metadata();const actualWidth=outputMeta.width??bound;
    if(variants.some(item=>item.width===actualWidth))continue;
