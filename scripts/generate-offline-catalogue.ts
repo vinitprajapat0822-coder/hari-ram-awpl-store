@@ -14,6 +14,7 @@ const expectedReviewFlags = [
   "awpl-jeeveda-rice-bran-oil-2l",
 ].sort();
 
+async function main(): Promise<void> {
 const outputIndex = process.argv.indexOf("--output");
 const outputPath = outputIndex >= 0 ? process.argv[outputIndex + 1] : undefined;
 if (!outputPath) {
@@ -37,7 +38,7 @@ const products = awplProducts.map((record) => {
     throw new Error("Missing or invalid official MRP for offline SKU " + record.id);
   }
   const offerPrice = getOfferPrice(mrp);
-  if (offerPrice > record.mrp || (mrp > 1 && offerPrice % 10 !== 9 && offerPrice % 10 !== 1)) {
+  if (offerPrice > mrp || (mrp > 1 && offerPrice % 10 !== 9 && offerPrice % 10 !== 1)) {
     throw new Error("Invalid deterministic offer price for offline SKU " + record.id);
   }
   return {
@@ -65,3 +66,9 @@ const destination = path.resolve(outputPath);
 await mkdir(path.dirname(destination), { recursive: true });
 await writeFile(destination, JSON.stringify(snapshot), "utf8");
 console.log("Offline catalogue generated: " + products.length + " unique SKUs.");
+}
+
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : "Offline catalogue generation failed.");
+  process.exitCode = 1;
+});
