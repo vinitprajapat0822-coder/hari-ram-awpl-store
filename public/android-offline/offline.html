@@ -36,7 +36,7 @@
       <label class="search-label" for="offline-search">Search saved products</label>
       <input id="offline-search" type="search" autocomplete="off" placeholder="Search product name or pack size">
       <p id="offline-note" class="muted" role="status" aria-live="polite">Reading the bundled catalogue…</p>
-      <div id="offline-products" class="product-list" aria-label="Saved products"></div>
+      <div id="offline-products" data-testid="offline-product-list" class="product-list" aria-label="Saved products"></div>
     </section>
     <footer class="offline-footer">Offline mode is read-only. No order is placed or stock reserved.</footer>
   </main>
