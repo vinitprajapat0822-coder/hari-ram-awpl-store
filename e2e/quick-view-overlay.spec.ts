@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { awplProducts } from "../src/data/awpl-products";
 import { products } from "../src/data/products";
@@ -24,6 +25,15 @@ test("catalogue links open an accessible marketplace PDP overlay with pricing, g
   await expect(page.getByTestId("quick-view-directions")).toBeVisible();
   await expect(page.getByTestId("quick-view-review-stats")).toContainText("No verified ratings");
   await expect(page.getByTestId("quick-view-recommendations").getByTestId("quick-view-recommendation").first()).toBeVisible();
+
+  const accessibility = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .include("[data-testid='pdp-quick-view-panel']")
+    .analyze();
+  expect(accessibility.violations.map((violation) => violation.id)).toEqual([]);
+
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.getByTestId("pdp-quick-view-close")).toBeFocused();
 
   await page.keyboard.press("Escape");
   await expect(overlay).toHaveCount(0);
