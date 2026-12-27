@@ -38,6 +38,12 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Install catalogue enrichment runtime
+        run: npm install --no-save --package-lock=false --no-audit --no-fund sharp tsx
+
+      - name: Enrich all 147 master SKUs and generate responsive WebP galleries
+        run: npx tsx scripts/enrich-catalogue.ts --write --strict
+
       - name: Generate catalogue audit report
         run: npm run audit:catalogue
 
