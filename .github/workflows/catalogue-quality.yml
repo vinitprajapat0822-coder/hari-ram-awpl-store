@@ -50,6 +50,14 @@ jobs:
       - name: Audit deterministic offer prices across all 147 products
         run: npm run audit:offer-pricing
 
+      - name: Generate and verify bundled Android offline catalogue
+        run: |
+          node --experimental-strip-types scripts/generate-offline-catalogue.ts --output .tmp/offline-catalog.json
+          node scripts/verify-offline-catalogue.cjs .tmp/offline-catalog.json
+          test -s public/android-offline/offline.html
+          test -s public/android-offline/offline.css
+          test -s public/android-offline/offline.js
+
       - name: Set up Python for official image discovery
         uses: actions/setup-python@v7
         with:
