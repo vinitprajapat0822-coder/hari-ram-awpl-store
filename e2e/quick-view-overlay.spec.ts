@@ -67,6 +67,30 @@ test("quick-view Add to Cart preserves the selected quantity and official prices
   await expect(page.getByTestId("cart-item-quantity")).toHaveText("2");
 });
 
+test("quick-view supports a touch edge-swipe close and reduced-motion preference", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await page.locator(".home-product-tile__link").first().click();
+  const panel = page.getByTestId("pdp-quick-view-panel");
+  await expect(panel).toBeVisible();
+  await panel.dispatchEvent("pointerdown", {
+    pointerType: "touch",
+    pointerId: 7,
+    isPrimary: true,
+    clientX: 2,
+    clientY: 360,
+  });
+  await panel.dispatchEvent("pointerup", {
+    pointerType: "touch",
+    pointerId: 7,
+    isPrimary: true,
+    clientX: 150,
+    clientY: 362,
+  });
+  await expect(page.getByTestId("pdp-quick-view-overlay")).toHaveCount(0);
+});
+
 test("recommendation selection is shuffled independently for each overlay open", () => {
   const current = products[0];
   const catalogue = products.slice(0, 36);
