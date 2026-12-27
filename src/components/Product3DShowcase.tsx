@@ -46,7 +46,7 @@ function loadThree(): Promise<void> {
       script.async = true;
       script.crossOrigin = "anonymous";
       script.onload = () => window.THREE?.WebGLRenderer ? resolve() : reject(new Error("Three.js runtime unavailable."));
-      script.onerror = () => { script.remove(); threePromise = null; reject(new Error("Three.js CDN unavailable.")); };
+      script.onerror = () => { threePromise = null; reject(new Error("Three.js CDN unavailable.")); };
       document.head.appendChild(script);
     });
   }
