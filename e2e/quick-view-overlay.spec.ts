@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { awplProducts } from "../src/data/awpl-products";
+import { catalogueCategories, catalogueCollectionCoverage } from "../src/data/catalogue";
 import { products } from "../src/data/products";
 import { getOfferPrice } from "../src/lib/offer-pricing";
 import { getQuickViewRecommendations } from "../src/lib/product-recommendations";
@@ -114,6 +115,21 @@ test("offline HTML renders the cached 147-SKU catalogue, held flags and NR marke
     "awpl-elite-lavender-sunscreen-stick",
     "awpl-herbal-hairdoc-oil-200ml",
   ]);
+  const heldCategorySnapshot = catalogueCollectionCoverage
+    .filter((item) => item.coverage === "HELD_FOR_REVIEW")
+    .map((item) => {
+      const category = catalogueCategories.find((entry) => entry.slug === item.slug);
+      return {
+        slug: item.slug,
+        name: category?.name ?? item.slug,
+        selectorEntries: item.selectorEntries,
+        capturedRows: item.capturedRows,
+        coverage: item.coverage,
+        orderable: false,
+      };
+    });
+  expect(heldCategorySnapshot.map((item) => item.slug).sort()).toEqual(["agriculture", "veterinary", "wellness", "wellroot"]);
+
   const snapshotProducts = awplProducts.map((record) => ({
     id: record.id,
     name: record.name,
@@ -133,7 +149,7 @@ test("offline HTML renders the cached 147-SKU catalogue, held flags and NR marke
   await page.route("**/offline-catalog.json", (route) => route.fulfill({
     status: 200,
     contentType: "application/json",
-    body: JSON.stringify({ schemaVersion: 1, sourceRecordCount: 147, products: snapshotProducts }),
+    body: JSON.stringify({ schemaVersion: 1, sourceRecordCount: 147, heldCategories: heldCategorySnapshot, products: snapshotProducts }),
   }));
   await page.goto("/hari-ram-awpl-store/android-offline/offline.html");
   await expect(page.getByRole("heading", { name: "Saved catalogue" })).toBeVisible();
@@ -146,10 +162,14 @@ test("offline HTML renders the cached 147-SKU catalogue, held flags and NR marke
   await search.fill("JEEVEDA RICE BRAN OIL (2 LTR)");
   await expect(page.getByText("Price review required")).toBeVisible();
 
-  const wellnessProduct = awplProducts.find((item) => item.category === "wellness");
-  expect(wellnessProduct).toBeTruthy();
-  await search.fill(wellnessProduct!.name);
-  await expect(page.getByText("Held — not orderable")).toBeVisible();
+  const heldPanel = page.getByTestId("offline-held-categories");
+  await expect(heldPanel.getByText("Wellness")).toBeVisible();
+  await expect(heldPanel.getByText("Wellroot")).toBeVisible();
+  await expect(heldPanel.getByText("Agriculture")).toBeVisible();
+  await expect(heldPanel.getByText("Veterinary")).toBeVisible();
+  await expect(heldPanel.getByText("48 selector entries · 0 captured rows")).toBeVisible();
+  await expect(heldPanel.getByText("47 selector entries · 0 captured rows")).toBeVisible();
+  await expect(heldPanel.getByText("Held for review · not orderable").first()).toBeVisible();
 
   await page.route("https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/", (route) => route.fulfill({
     status: 200,
