@@ -32,8 +32,11 @@ test("catalogue links open an accessible marketplace PDP overlay with pricing, g
     .analyze();
   expect(accessibility.violations.map((violation) => violation.id)).toEqual([]);
 
+  await expect(page.getByTestId("pdp-share")).toBeFocused();
   await page.keyboard.press("Shift+Tab");
-  await expect(page.getByTestId("pdp-quick-view-close")).toBeFocused();
+  await expect(page.getByTestId("quick-view-recommendation").last()).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByTestId("pdp-share")).toBeFocused();
 
   await page.keyboard.press("Escape");
   await expect(overlay).toHaveCount(0);
