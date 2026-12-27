@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import type { KeyboardEvent } from "react";
 import { Search, X, ArrowRight, Heart } from "lucide-react";
 import type { Product } from "@/data/products";
@@ -17,7 +18,7 @@ import { formatPrice } from "@/lib/utils";
 import { useStore } from "@/store/useStore";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { getHomeProductImage } from "@/lib/home-product-images";
-import ProductQuickViewOverlay from "@/components/ProductQuickViewOverlay";
+const ProductQuickViewOverlay = dynamic(() => import("@/components/ProductQuickViewOverlay"), { ssr: false });
 
 type Props = {
   initialProducts: Product[];
