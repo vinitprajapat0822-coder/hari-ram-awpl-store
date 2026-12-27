@@ -84,7 +84,7 @@ function HomeProductTile({ product }: { product: Product }) {
           {imageSource && product.imageStatus === "VERIFIED" && imageInView ? (
             <img
               src={imageSource}
-              srcSet={productImageSrcSet(product) ?? homeImageSrcSet(imageSource)}
+              srcSet={productImageSrcSet(product) ?? (imageSource.includes("/home-products/") ? homeImageSrcSet(imageSource) : undefined)}
               alt={name}
               loading="lazy"
               decoding="async"
