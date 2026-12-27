@@ -25,18 +25,18 @@ test("all 147 master MRP records and review flags remain intact with valid offer
 });
 
 test("three NR SKUs retain exact master MRPs and explicit unverified source status",()=>{
- const expected=new Map([
+ const expected=[
   ["awpl-cosmetic-diamond-bomb-highlighter-champagne",419],
   ["awpl-elite-lavender-sunscreen-stick",769],
   ["awpl-herbal-hairdoc-oil-200ml",431]
- ]);
- for(const [id,mrp] of expected){
+ ] as const;
+ expected.forEach(([id,mrp])=>{
   const master=awplProducts.find(item=>item.id===id);
   const storefront=products.find(item=>item.id===id);
   expect(master?.mrp).toBe(mrp);
   expect(storefront?.mrp).toBe(mrp);
   expect(storefront?.sourceStatus).toBe("NR_UNVERIFIED");
- }
+ });
 });
 
 test("held categories remain excluded from storefront catalogue",()=>{
