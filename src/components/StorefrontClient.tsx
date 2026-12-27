@@ -1,7 +1,7 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- Native srcSet selects exact local WebP widths in the static Pages export. */
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { KeyboardEvent } from "react";
@@ -31,13 +31,26 @@ type Props = {
 
 const PAGE_SIZE = 24;
 const BASE_PATH = "/hari-ram-awpl-store";
+function productImageSrcSet(product: Product): string | undefined {
+  const value = product.imageSrcSets?.[0];
+  if (!value) return undefined;
+  return value.split(",").map((candidate) => {
+    const [src, width] = candidate.trim().split(/\\s+/);
+    return src && width ? BASE_PATH + src + " " + width : "";
+  }).filter(Boolean).join(", ");
+}
+function homeImageSrcSet(src: string): string {
+  const base = src.replace(/\\.webp$/i, "");
+  return [160, 240, 320].map((width) => base + "-" + width + ".webp " + width + "w")
+    .concat([src + " 420w"]).join(", ");
+}
 type SortMode = "recommended" | "name-asc" | "price-asc" | "price-desc";
 
-function HomeProductTile({ product, imagePriority = false }: { product: Product; imagePriority?: boolean }) {
+function HomeProductTile({ product }: { product: Product }) {
   const { lang, t } = useLanguage();
   const isSaved = useStore((state) => state.wishlistIds.includes(product.id));
   const imageContainerRef = useRef<HTMLDivElement>(null);
-  const [imageInView, setImageInView] = useState(imagePriority);
+  const [imageInView, setImageInView] = useState(false);
   const { user, authReady, openAuthGate } = useAuthGate();
   const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
   const canShowMrp = product.status === "VERIFIED" && Number.isFinite(product.mrp) && product.mrp > 0;
@@ -53,7 +66,7 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
         setImageInView(true);
         observer.disconnect();
       }
-    }, { rootMargin: "0px" });
+    }, { rootMargin: "160px 0px" });
     observer.observe(target);
     return () => observer.disconnect();
   }, [imageInView, product.image, product.imageStatus]);
@@ -69,16 +82,15 @@ function HomeProductTile({ product, imagePriority = false }: { product: Product;
       <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="home-product-tile__link product-card__details">
         <div ref={imageContainerRef} className="home-product-tile__image">
           {imageSource && product.imageStatus === "VERIFIED" && imageInView ? (
-            <Image
+            <img
               src={imageSource}
+              srcSet={productImageSrcSet(product) ?? homeImageSrcSet(imageSource)}
               alt={name}
-              fill
-              priority={imagePriority}
-              loading={imagePriority ? "eager" : "lazy"}
-              fetchPriority={imagePriority ? "high" : "auto"}
-              unoptimized
-              sizes="(max-width: 640px) 50vw, 25vw"
-              className="object-contain p-2.5"
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+              sizes="(max-width: 640px) 42vw, 22vw"
+              className="absolute inset-0 h-full w-full object-contain p-2.5"
             />
           ) : (
             <span className="home-product-tile__image-placeholder px-2 text-center text-[10px] text-white/50" aria-hidden="true">{imageSource ? "" : t("imageUnavailable")}</span>
@@ -327,7 +339,7 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
           ) : (
             <>
               <div className="home-product-grid" data-testid="product-grid" aria-busy={catalogueLoading}>
-                {visibleProducts.map((product, index) => <HomeProductTile key={product.id} product={product} imagePriority={index < 2} />)}
+                {visibleProducts.map((product) => <HomeProductTile key={product.id} product={product} />)}
               </div>
               {catalogueLoading && <ProductGridSkeleton />}
               {hasMore && (
