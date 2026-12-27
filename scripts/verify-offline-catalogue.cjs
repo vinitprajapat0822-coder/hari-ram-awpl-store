@@ -8,6 +8,12 @@ const expectedReview = [
   "awpl-jeeveda-mutton-masala",
   "awpl-jeeveda-rice-bran-oil-2l",
 ].sort();
+const expectedHeld = [
+  { slug: "wellness", selectorEntries: 48 },
+  { slug: "wellroot", selectorEntries: 47 },
+  { slug: "agriculture", selectorEntries: 4 },
+  { slug: "veterinary", selectorEntries: 2 },
+].sort((a, b) => a.slug.localeCompare(b.slug));
 const expectedNr = [
   "awpl-cosmetic-diamond-bomb-highlighter-champagne",
   "awpl-elite-lavender-sunscreen-stick",
@@ -17,6 +23,17 @@ const expectedNr = [
 if (snapshot.schemaVersion !== 1 || snapshot.sourceRecordCount !== 147 || !Array.isArray(products) || products.length !== 147) {
   throw new Error("Offline catalogue must contain exactly 147 version-1 records.");
 }
+const held = snapshot.heldCategories;
+if (!Array.isArray(held) || held.length !== expectedHeld.length) {
+  throw new Error("Offline snapshot must preserve all four held category records.");
+}
+const actualHeld = held.map((item) => ({ slug: item.slug, selectorEntries: item.selectorEntries }))
+  .sort((a, b) => a.slug.localeCompare(b.slug));
+if (JSON.stringify(actualHeld) !== JSON.stringify(expectedHeld) ||
+    held.some((item) => item.coverage !== "HELD_FOR_REVIEW" || item.capturedRows !== 0 || item.orderable !== false || !item.name)) {
+  throw new Error("Held category metadata or orderability guard changed.");
+}
+const heldSlugs = new Set(expectedHeld.map((item) => item.slug));
 const ids = products.map((item) => item.id);
 if (new Set(ids).size !== 147) throw new Error("Offline catalogue contains duplicate SKU IDs.");
 
@@ -26,8 +43,8 @@ for (const item of products) {
   if (item.mrp > 1 && item.offerPrice % 10 !== 9 && item.offerPrice % 10 !== 1) {
     throw new Error("Offer price ending invariant failed: " + item.id);
   }
-  if (["wellness", "wellroot", "agriculture", "veterinary"].includes(item.category) && !item.heldCategory) {
-    throw new Error("Held category was not marked as held: " + item.id);
+  if (heldSlugs.has(item.category) || item.heldCategory) {
+    throw new Error("A held category was incorrectly populated with an orderable product row: " + item.id);
   }
 }
 
