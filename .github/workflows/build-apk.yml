@@ -18,8 +18,6 @@ on:
       - public/products/**
       - public/app-version.json
       - .github/workflows/catalogue-quality.yml
-      - .github/workflows/deploy-pages.yml
-      - .github/workflows/build-apk.yml
 
 permissions:
   contents: write
