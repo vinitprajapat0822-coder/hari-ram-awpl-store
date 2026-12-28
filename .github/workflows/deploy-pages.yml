@@ -84,6 +84,38 @@ jobs:
             git push origin HEAD:main
           fi
 
+      - name: Ensure permanent APK release targets current main head
+        if: github.ref == 'refs/heads/main'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const { data: mainRef } = await github.rest.git.getRef({ owner, repo, ref: "heads/main" });
+            const mainSha = mainRef.object.sha;
+            let release = null;
+            try {
+              const response = await github.rest.repos.getLatestRelease({ owner, repo });
+              release = response.data;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+
+            const apk = release?.assets?.find((asset) => asset.name === "hari-ram-awpl-store.apk");
+            const currentDigest = typeof apk?.digest === "string" && /^sha256:[0-9a-f]{64}$/.test(apk.digest);
+            if (release?.target_commitish === mainSha && currentDigest) {
+              core.info("Permanent APK already targets current main and has a SHA-256 digest.");
+              return;
+            }
+
+            core.info("Permanent APK is missing, stale, or lacks a SHA-256 digest. Dispatching a build for current main.");
+            await github.rest.actions.createWorkflowDispatch({
+              owner,
+              repo,
+              workflow_id: "build-apk.yml",
+              ref: "main",
+            });
+            core.info("Android APK workflow dispatched for current main head " + mainSha + ".");
       - name: Verify and preserve GitHub Pages .nojekyll marker
         run: |
           test -f ./public/.nojekyll
