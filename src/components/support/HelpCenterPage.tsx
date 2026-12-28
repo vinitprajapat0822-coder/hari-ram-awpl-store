@@ -14,8 +14,8 @@ function redactUserText(value: string) {
     .replace(/\bBearer\s+[^\s]+/gi, "[redacted credential]")
     .replace(/\b(password|passcode|token|secret|api[\s_-]*key|authorization)\b\s*[:=]\s*[^\s,;]+/gi, "$1=[redacted]")
     .replace(/eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g, "[redacted token]")
-    .replace(/\\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})\\b/gi, "[redacted token]")
-    .replace(/\\b(?:sk|pk)_(?:live|test)_[A-Za-z0-9_-]{8,}\\b/gi, "[redacted token]")
+    .replace(/\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})\b/gi, "[redacted token]")
+    .replace(/\b(?:sk|pk)_(?:live|test)_[A-Za-z0-9_-]{8,}\b/gi, "[redacted token]")
     .replace(/https?:\/\/[^\s]+/gi, "[URL redacted]")
     .replace(/(?:\+?\d[\d\s().-]{8,}\d)/g, "[redacted number]")
     .replace(/\s+/g, " ").trim().slice(0, 2400);

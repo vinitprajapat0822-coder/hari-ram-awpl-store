@@ -33,7 +33,7 @@ test.describe("Settings, Help and Legal Hub", () => {
     await page.evaluate(() => history.replaceState(null, "", location.pathname + "?session=private-test#private-fragment"));
     await page.getByTestId("open-issue-report").click();
     await page.getByLabel(/Short summary|संक्षिप्त सार/i).fill("Help search does not open");
-    await page.getByLabel(/Details/).fill("The issue started after changing the filter. password=not-a-real-secret");
+    await page.getByLabel(/Details/).fill("The issue started after changing the filter. password=not-a-real-secret ghp_abcdefghijklmnopqrstuvwxyz1234567890");
     await page.getByRole("button", { name: /Prepare sanitized report|साफ़ रिपोर्ट तैयार करें/i }).click();
     const report = page.getByTestId("issue-report-preview");
     await expect(report).toContainText("Build:");
@@ -43,6 +43,7 @@ test.describe("Settings, Help and Legal Hub", () => {
     await expect(report).not.toContainText("session=private-test");
     await expect(report).not.toContainText("#private-fragment");
     await expect(report).not.toContainText("not-a-real-secret");
+    await expect(report).not.toContainText("ghp_");
   });
 
   test("terms, privacy and third-party licenses are reachable", async ({ page }) => {
