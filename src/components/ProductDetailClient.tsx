@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import ProductEnquirySheet from "@/components/enquiries/ProductEnquirySheet";
-import Product3DShowcase from "@/components/Product3DShowcase";
 import { useLanguage } from "@/i18n/useLanguage";
 import { ProductEnrichmentTabs, ProductGallery, ProductVariantPills, RelatedProductsCarousel } from "@/components/ProductEnrichmentComponents";
 import GlassCard from "@/components/GlassCard";
@@ -142,14 +141,6 @@ export default function ProductDetailClient({ product }: Props) {
           <div className="space-y-4">
             <GlassCard className="rounded-[28px] p-3 sm:p-5">
               <ProductGallery product={product} />
-              <div className="px-1 pt-2">
-                <Product3DShowcase
-                  productName={productName}
-                  packSize={product.qty || t("notListed")}
-                  imageSrc={product.images[0]?.startsWith("/products/") ? "/hari-ram-awpl-store" + product.images[0] : product.image ?? ""}
-                  lang={lang}
-                />
-              </div>
               <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-100/15 bg-teal-100/[0.06] px-3 py-1.5 text-[10px] font-bold text-teal-100/80">
                   <ShieldCheck size={13} aria-hidden="true" />
