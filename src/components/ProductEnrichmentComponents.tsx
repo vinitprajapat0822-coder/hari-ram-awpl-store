@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Native WebP srcSet avoids runtime image APIs in the static export. */
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/data/products";
@@ -44,7 +45,33 @@ export function ProductVariantPills({product}:{product:Product}){
   </div>
  </div>;
 }
-type Tab="highlights"|"specifications"|"ingredients"|"directions";
+type Tab="highlights"|"specifications"|"ingredients"|"directions"|"3d";
+const LazyProduct3DShowcase=dynamic(()=>import("@/components/Product3DShowcase"),{
+ ssr:false,
+ loading:()=> <p className="rounded-2xl border border-[#C69B3C]/20 bg-[#0D4C3C]/30 p-4 text-xs text-white/65" role="status">Loading optional 3D viewer…</p>,
+});
 
-export function ProductEnrichmentTabs({product}:{product:Product}){const {lang}=useLanguage();const hi=lang==="hi";const [active,setActive]=useState<Tab>("highlights");const tabs:{id:Tab;label:string}[]=[{id:"highlights",label:hi?"मुख्य विशेषताएँ":"Key highlights"},{id:"specifications",label:hi?"विशेष विवरण":"Specifications"},{id:"ingredients",label:hi?"मुख्य सामग्री":"Key ingredients"},{id:"directions",label:hi?"दिशा-निर्देश / उपयोग":"Directions / usage"}];return <section data-testid="pdp-enrichment-tabs" className="mt-6 rounded-[25px] border border-white/10 bg-white/[0.035] p-4 sm:p-6"><div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label={hi?"उत्पाद की जानकारी":"Product information"}>{tabs.map(x=><button key={x.id} type="button" role="tab" data-testid={`pdp-tab-${x.id}`} aria-selected={active===x.id} onClick={()=>setActive(x.id)} className={"rounded-xl border px-3 py-2 text-[11px] font-bold "+(active===x.id?"border-teal-100/35 bg-teal-100/10 text-teal-50":"border-white/10 bg-white/[0.02] text-white/60")}>{x.label}</button>)}</div><div role="tabpanel" data-testid="pdp-tab-panel" className="min-h-16">{active==="specifications"&&product.specifications.length>0?<dl className="divide-y divide-white/[0.08]">{product.specifications.map(x=><div key={x.label} className="flex flex-wrap justify-between gap-3 py-2 text-xs"><dt className="text-white/50">{x.label}</dt><dd className="font-semibold text-white/90">{x.value}</dd></div>)}</dl>:active==="highlights"&&product.highlights.length>0?<ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-white/75">{product.highlights.map((x,i)=><li key={i}>{x}</li>)}</ul>:active==="ingredients"&&(product.ingredients?.length??0)>0?<ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-white/75">{product.ingredients?.map((x,i)=><li key={i}>{x}</li>)}</ul>:active==="directions"&&product.directions.length>0?<ol className="list-decimal space-y-2 pl-5 text-sm leading-6 text-white/75">{product.directions.map((x,i)=><li key={i}>{x}</li>)}</ol>:<p className="text-sm leading-6 text-white/50">{hi?"इस अनुभाग के लिए अतिरिक्त आधिकारिक जानकारी उपलब्ध नहीं है।":"No additional official details are available for this section yet."}</p>}</div><p className="mt-4 text-[10px] text-white/35">{hi?"अनुपलब्ध उत्पाद जानकारी का अनुमान नहीं लगाया गया है।":"Unavailable product facts are left blank instead of inferred."}</p></section>}
+export function ProductEnrichmentTabs({product}:{product:Product}){
+ const {lang}=useLanguage();const hi=lang==="hi";const [active,setActive]=useState<Tab>("highlights");
+ const tabs:{id:Tab;label:string}[]=[
+  {id:"highlights",label:hi?"मुख्य विशेषताएँ":"Key highlights"},
+  {id:"specifications",label:hi?"विशेष विवरण":"Specifications"},
+  {id:"ingredients",label:hi?"मुख्य सामग्री":"Key ingredients"},
+  {id:"directions",label:hi?"दिशा-निर्देश / उपयोग":"Directions / usage"},
+  {id:"3d",label:hi?"3D दृश्य":"3D View"},
+ ];
+ const imageSrc=product.images[0]?imageUrl(product.images[0]):product.image??"";
+ return <section data-testid="pdp-enrichment-tabs" className="mt-6 rounded-[25px] border border-[#C69B3C]/20 bg-[#0D4C3C]/15 p-4 sm:p-6">
+  <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label={hi?"उत्पाद की जानकारी":"Product information"}>
+   {tabs.map(x=><button key={x.id} type="button" role="tab" id={"pdp-tab-"+x.id} data-testid={"pdp-tab-"+x.id} aria-controls="pdp-enrichment-tab-panel" aria-selected={active===x.id} onClick={()=>setActive(x.id)} className={"min-h-10 rounded-xl border px-3 py-2 text-[11px] font-bold "+(active===x.id?"border-[#C69B3C]/55 bg-[#C69B3C]/15 text-[#FAF8F5]":"border-white/10 bg-white/[0.02] text-white/60")}>{x.label}</button>)}
+  </div>
+  <div role="tabpanel" id="pdp-enrichment-tab-panel" aria-labelledby={"pdp-tab-"+active} data-testid="pdp-tab-panel" className="min-h-16">
+   {active==="3d"?<div data-testid="pdp-3d-tab" className="rounded-2xl border border-[#C69B3C]/20 bg-[#0D4C3C]/20 p-3 sm:p-4">
+     <p className="mb-3 text-xs leading-5 text-white/65">{hi?"वैकल्पिक 3D व्यू केवल चुनने पर लोड होता है। मूल उत्पाद तस्वीर अपरिवर्तित रहती है।":"Optional 3D view loads only when opened. Original product photography remains untouched."}</p>
+     <LazyProduct3DShowcase productName={hi&&product.nameHi?product.nameHi:product.name} packSize={product.qty||(hi?"पैक आकार दर्ज नहीं":"Pack size not recorded")} imageSrc={imageSrc} lang={lang}/>
+    </div>:active==="specifications"&&product.specifications.length>0?<dl className="divide-y divide-white/[0.08]">{product.specifications.map(x=><div key={x.label} className="flex flex-wrap justify-between gap-3 py-2 text-xs"><dt className="text-white/50">{x.label}</dt><dd className="font-semibold text-white/90">{x.value}</dd></div>)}</dl>:active==="highlights"&&product.highlights.length>0?<ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-white/75">{product.highlights.map((x,i)=><li key={i}>{x}</li>)}</ul>:active==="ingredients"&&(product.ingredients?.length??0)>0?<ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-white/75">{product.ingredients?.map((x,i)=><li key={i}>{x}</li>)}</ul>:active==="directions"&&product.directions.length>0?<ol className="list-decimal space-y-2 pl-5 text-sm leading-6 text-white/75">{product.directions.map((x,i)=><li key={i}>{x}</li>)}</ol>:<p className="text-sm leading-6 text-white/50">{hi?"इस अनुभाग के लिए अतिरिक्त आधिकारिक जानकारी उपलब्ध नहीं है।":"No additional official details are available for this section yet."}</p>}
+  </div>
+  <p className="mt-4 text-[10px] text-white/35">{hi?"अनुपलब्ध उत्पाद जानकारी का अनुमान नहीं लगाया गया है।":"Unavailable product facts are left blank instead of inferred."}</p>
+ </section>;
+}
 export function RelatedProductsCarousel({product}:{product:Product}){const {lang}=useLanguage();const peers=products.filter(x=>x.id!==product.id&&x.category===product.category).slice(0,8);if(!peers.length)return null;return <section data-testid="pdp-related-products" className="mt-6"><h2 className="mb-3 text-lg font-black text-white">{lang==="hi"?"संबंधित उत्पाद":"Related products"}</h2><div className="flex gap-3 overflow-x-auto pb-3">{peers.map(x=><Link key={x.id} href={"/product/"+encodeURIComponent(x.id)+"/"} className="w-36 flex-none rounded-2xl border border-white/10 bg-white/[0.035] p-3">{x.images[0]&&<Image src={imageUrl(x.images[0])} alt="" width={112} height={112} unoptimized className="mx-auto h-24 w-24 object-contain"/>}<p className="mt-2 line-clamp-2 min-h-9 text-[11px] font-bold text-white">{lang==="hi"?x.nameHi:x.name}</p><strong className="mt-1 block text-xs text-teal-100">{formatPrice(x.offerPrice,lang)}</strong></Link>)}</div></section>}
