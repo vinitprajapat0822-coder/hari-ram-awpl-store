@@ -76,9 +76,10 @@ export default function AccountSidebarDrawer() {
           </div>
         </section>
 
+        <div data-testid="drawer-about-version" className="space-y-3">
         <section className={section} data-testid="drawer-legal-section">
           <h3 className={sectionTitle}>{text("Legal & Privacy", "कानूनी जानकारी और गोपनीयता")}</h3>
-          <nav data-testid="drawer-about-version" className="space-y-2" aria-label={text("Legal and privacy", "कानूनी जानकारी और गोपनीयता")}>
+          <nav className="space-y-2" aria-label={text("Legal and privacy", "कानूनी जानकारी और गोपनीयता")}>
             <Link href="/about/" data-testid="drawer-about-link" onClick={close} className={navLink}><BookOpen size={15} /><span className="flex-1">{t("footerAbout")}</span><ChevronRight size={14} /></Link>
             <Link href="/privacy/" data-testid="drawer-privacy-link" onClick={close} className={navLink}><ShieldCheck size={15} /><span className="flex-1">{t("footerPrivacy")}</span><ChevronRight size={14} /></Link>
             <Link href="/terms/" data-testid="drawer-terms-link" onClick={close} className={navLink}><FileText size={15} /><span className="flex-1">{text("Terms of Use", "उपयोग की शर्तें")}</span><ChevronRight size={14} /></Link>
@@ -93,6 +94,7 @@ export default function AccountSidebarDrawer() {
           <p data-testid="drawer-build-info" className="mt-1 px-2 text-[10px] text-[#FAF8F5]/55">{t("appBuildLabel")}: GitHub Pages · static web</p>
           <a href="https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest" target="_blank" rel="noopener noreferrer" data-testid="drawer-latest-apk-release" className={navLink + " mt-2 justify-center"}><Download size={15} />{t("appLatestRelease")}</a>
         </section>
+        </div>
       </div>
 
       {user && <button type="button" onClick={() => { close(); void signOut(); }} className="mt-3 flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-[#C69B3C]/25 bg-[#C69B3C]/[0.06] text-xs font-extrabold text-[#FAF8F5]"><LogOut size={16} />{t("signOut")}</button>}
