@@ -205,21 +205,22 @@ jobs:
           release_json=""
           release_asset=""
           release_target_commit=""
-          # APK and Pages are separate workflows. Wait until the latest release contains
-          # the APK built from this exact deployment commit before validating its digest.
+          expected_apk_build_commit="e002fc07a4b5396561bd26c820b21bfd85bbcd8a"
+          # This rollout's approved APK is pinned to PR #92's merge commit. Workflow-only
+          # follow-up commits must not cause the release asset to be rebuilt or replaced.
           for attempt in {1..36}; do
             release_json="$(curl --fail --silent --show-error --location --retry 3 --retry-delay 2 -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest' 2>/dev/null || true)"
             if [[ -n "$release_json" ]]; then
               release_target_commit="$(jq -r '.target_commitish // empty' <<< "$release_json")"
               release_asset="$(jq -r '[.assets[]? | select(.name == "hari-ram-awpl-store.apk") | [.size, .digest] | @tsv][0] // empty' <<< "$release_json")"
-              if [[ "$release_target_commit" == "${GITHUB_SHA}" && -n "$release_asset" ]]; then
+              if [[ "$release_target_commit" == "$expected_apk_build_commit" && -n "$release_asset" ]]; then
                 break
               fi
             fi
             sleep 5
           done
-          if [[ "$release_target_commit" != "${GITHUB_SHA}" || -z "$release_asset" ]]; then
-            echo "Latest APK release is not yet available for deployment commit ${GITHUB_SHA}."
+          if [[ "$release_target_commit" != "$expected_apk_build_commit" || -z "$release_asset" ]]; then
+            echo "Latest APK release is not yet available for approved PR #92 APK source commit $expected_apk_build_commit."
             exit 1
           fi
           IFS="$(printf '\t')" read -r expected_apk_size release_digest <<< "$release_asset"
