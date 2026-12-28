@@ -49,8 +49,12 @@ function loadThree(): Promise<void> {
   if (window.THREE?.WebGLRenderer) return Promise.resolve();
   if (!threePromise) {
     const moduleUrl = "https://esm.sh/three@0.152.2";
-    threePromise = import(/* webpackIgnore: true */ moduleUrl).then((moduleValue) => {
-      window.THREE = moduleValue as ThreeRuntime;
+    const reflectorUrl = "https://esm.sh/three@0.152.2/examples/jsm/objects/Reflector.js";
+    threePromise = Promise.all([
+      import(/* webpackIgnore: true */ moduleUrl),
+      import(/* webpackIgnore: true */ reflectorUrl),
+    ]).then(([moduleValue, reflectorModule]) => {
+      window.THREE = Object.assign({}, moduleValue, { Reflector: reflectorModule.Reflector }) as ThreeRuntime;
       if (!window.THREE.WebGLRenderer) throw new Error("Three.js runtime unavailable.");
     }).catch((error: unknown) => {
       threePromise = null;
@@ -164,10 +168,27 @@ function mountScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLElem
   resources.push(floorGeo, floorMat);
   const floor = make<Mesh>(api, "Mesh", floorGeo, floorMat); floor.rotation.x = -Math.PI / 2; floor.position.y = .08; floor.receiveShadow = true; scene.add(floor);
 
-  const reflectGeo = make<Geometry>(api, "PlaneGeometry", 1.4, 1.85);
-  const reflectMat = make<Disposable>(api, "MeshPhysicalMaterial", { color: "#0D4C3C", roughness: .16, metalness: .7, transparent: true, opacity: .22, side: api.DoubleSide });
-  resources.push(reflectGeo, reflectMat);
-  const reflection = make<Mesh>(api, "Mesh", reflectGeo, reflectMat); reflection.rotation.x = -Math.PI / 2; reflection.position.set(0, .085, -.96); scene.add(reflection);
+  const reflectGeo = make<Geometry>(api, "PlaneGeometry", 9, 9);
+  try {
+    const reflection = make<Mesh & Disposable>(api, "Reflector", reflectGeo, {
+      clipBias: .003,
+      textureWidth: 512,
+      textureHeight: 512,
+      color: 0x778878,
+    });
+    reflection.rotation.x = -Math.PI / 2;
+    reflection.position.y = .082;
+    reflection.receiveShadow = true;
+    resources.push(reflectGeo, reflection);
+    scene.add(reflection);
+  } catch {
+    const reflectMat = make<Disposable>(api, "MeshPhysicalMaterial", { color: "#0D4C3C", roughness: .2, metalness: .54, transparent: true, opacity: .34, side: api.DoubleSide });
+    resources.push(reflectGeo, reflectMat);
+    const reflection = make<Mesh>(api, "Mesh", reflectGeo, reflectMat);
+    reflection.rotation.x = -Math.PI / 2;
+    reflection.position.y = .082;
+    scene.add(reflection);
+  }
 
   const fogGeo = make<Geometry>(api, "PlaneGeometry", 7, 2.5);
   const fogMat = make<Disposable>(api, "ShaderMaterial", {
