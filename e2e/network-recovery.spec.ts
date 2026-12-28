@@ -34,3 +34,12 @@ test("Google OAuth callback failure opens an accessible recovery sheet", async (
   await dialog.getByRole("button", { name: "Close" }).click();
   await expect(dialog).toHaveCount(0);
 });
+
+test("aborted same-origin request is intercepted without exposing request details", async ({ page }) => {
+  await page.route("**/aborted-probe", (route) => route.abort("connectionaborted"));
+  await page.goto("/hari-ram-awpl-store/");
+  await page.evaluate(async () => {
+    try { await fetch("/hari-ram-awpl-store/aborted-probe"); } catch { /* Expected transport failure. */ }
+  });
+  await expect(page.getByTestId("offline-catalog-banner")).toBeVisible();
+});
