@@ -52,7 +52,8 @@ export default function HelpCenterPage() {
     const safeSummary = redactUserText(summary);
     const safeDetails = redactUserText(details);
     if (!safeSummary) { setNotice(copy(isHindi, "Add a short issue summary first.", "पहले समस्या का संक्षिप्त सार लिखें।")); return; }
-    const safeRoute = pathname.replace(/[^a-zA-Z0-9/_-]/g, "").slice(0, 220) || "/";
+    const currentPath = typeof window !== "undefined" ? window.location.pathname : pathname;
+    const safeRoute = currentPath.split(/[?#]/, 1)[0].replace(/[^a-zA-Z0-9/_-]/g, "").slice(0, 220) || "/";
     setReport([
       "HariRam AWPL Hub — Support report",
       "Build: " + WEB_BUNDLE_VERSION,
