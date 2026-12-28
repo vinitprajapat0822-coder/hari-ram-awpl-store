@@ -100,6 +100,7 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        if (document.querySelector("[data-testid='pdp-gallery-lightbox']")) return;
         event.preventDefault();
         onClose();
         return;
