@@ -227,7 +227,7 @@ export const en = {
   noCustomerReviews: "No customer reviews published",
   priceInformation: "Price information",
   listedMrpContext: "DP and SP are not displayed. Confirm the current pack-label MRP, stock and delivery with the store before order.",
-  finalPriceNote: "The listed MRP is catalogue information. Final selling price, stock and delivery are confirmed by the store.",
+  finalPriceNote: "The listed MRP is catalogue information. Final price and delivery details must be confirmed with the store.",
   sellerStock: "Seller & stock",
   storeOwnerNotListed: "Store owner name is not listed in the product catalogue.",
   contactSellerWhatsapp: "Contact seller on WhatsApp",

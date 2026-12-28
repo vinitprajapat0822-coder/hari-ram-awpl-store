@@ -17,7 +17,8 @@ export default function CategorySurfer({ categories, activeCategory, onSelect }:
     const verticalRail = window.matchMedia("(min-width: 761px)").matches;
     const containerRect = container.getBoundingClientRect();
     const buttonRect = activeButton.getBoundingClientRect();
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    const manualReducedMotion = document.documentElement.dataset.reducedMotion === "true";
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches || manualReducedMotion ? "auto" : "smooth";
     if (verticalRail) {
       const targetTop = container.scrollTop + buttonRect.top - containerRect.top -
         (container.clientHeight - activeButton.offsetHeight) / 2;

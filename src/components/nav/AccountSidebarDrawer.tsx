@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   BookOpen, ChevronRight, CircleHelp, CircleUserRound, Download, FileText,
   Heart, LogOut, MessageSquareText, Package, Settings, ShieldCheck, UserRound, X,
 } from "lucide-react";
-import { WEB_BUNDLE_VERSION } from "@/lib/app-version";
+import { BUILD_COMMIT, WEB_BUNDLE_VERSION } from "@/lib/app-version";
 
-const SupportHelperBot = dynamic(() => import("@/components/support/SupportHelperBot"), { ssr: false });
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { useLanguage } from "@/i18n/useLanguage";
 import { closeAccountSidebar, getAccountSidebarServerSnapshot, getAccountSidebarSnapshot, subscribeAccountSidebar } from "@/components/nav/accountSidebarStore";
@@ -71,8 +69,15 @@ export default function AccountSidebarDrawer() {
           <h3 className={sectionTitle}>{text("Help & FAQ", "सहायता और सामान्य प्रश्न")}</h3>
           <p className="px-2 pb-2 text-[11px] leading-5 text-[#FAF8F5]/60">{text("Find account, catalogue, order and offline-use guidance. Support reports are prepared locally.", "खाता, कैटलॉग, ऑर्डर और ऑफ़लाइन उपयोग की जानकारी देखें। सहायता रिपोर्ट डिवाइस पर तैयार होती है।")}</p>
           <Link href="/help/#faq" data-testid="drawer-help-link" onClick={close} className={navLink}><CircleHelp size={15} className="text-[#C69B3C]" /><span className="flex-1">{text("Help Center & Report Issue", "सहायता केंद्र और समस्या रिपोर्ट")}</span><ChevronRight size={14} /></Link>
-          <div className="mt-3" data-testid="drawer-help-faq-assistant">
-            <SupportHelperBot />
+          <div className="mt-3 grid gap-2" data-testid="drawer-help-faq-cards">
+            <article className="rounded-xl border border-white/10 bg-white/[0.035] p-3">
+              <h4 className="text-[11px] font-extrabold text-[#FAF8F5]">{text("When is an order confirmed?", "ऑर्डर की पुष्टि कब होती है?")}</h4>
+              <p className="mt-1 text-[10px] leading-5 text-[#FAF8F5]/60">{text("A message or cart is an enquiry, not an accepted order. The store confirms order details before acceptance.", "संदेश या कार्ट पूछताछ है, स्वीकृत ऑर्डर नहीं। स्वीकृति से पहले स्टोर विवरण की पुष्टि करता है।")}</p>
+            </article>
+            <article className="rounded-xl border border-white/10 bg-white/[0.035] p-3">
+              <h4 className="text-[11px] font-extrabold text-[#FAF8F5]">{text("Can I browse offline?", "क्या ऑफ़लाइन कैटलॉग देख सकते हैं?")}</h4>
+              <p className="mt-1 text-[10px] leading-5 text-[#FAF8F5]/60">{text("The bundled catalogue can be browsed offline. Sign-in and order actions require a connection.", "बंडल कैटलॉग ऑफ़लाइन देखा जा सकता है। साइन-इन और ऑर्डर के लिए नेटवर्क चाहिए।")}</p>
+            </article>
           </div>
         </section>
 
@@ -91,7 +96,7 @@ export default function AccountSidebarDrawer() {
         <section className={section} data-testid="drawer-app-info-section">
           <h3 className={sectionTitle}>{text("App Info", "ऐप जानकारी")}</h3>
           <p data-testid="drawer-app-version" className="px-2 text-xs font-extrabold text-[#FAF8F5]">{t("appVersionLabel")} {WEB_BUNDLE_VERSION}</p>
-          <p data-testid="drawer-build-info" className="mt-1 px-2 text-[10px] text-[#FAF8F5]/55">{t("appBuildLabel")}: GitHub Pages · static web</p>
+          <p data-testid="drawer-build-info" className="mt-1 px-2 text-[10px] text-[#FAF8F5]/55">{t("appBuildLabel")}: {BUILD_COMMIT}</p>
           <a href="https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest" target="_blank" rel="noopener noreferrer" data-testid="drawer-latest-apk-release" className={navLink + " mt-2 justify-center"}><Download size={15} />{t("appLatestRelease")}</a>
         </section>
         </div>

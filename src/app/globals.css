@@ -1899,9 +1899,9 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
 .pdp-gallery__thumb{position:relative;flex:0 0 72px;width:72px;aspect-ratio:1;overflow:hidden;border:1px solid rgba(198,155,60,.2);border-radius:12px;background:rgba(13,76,60,.25)}
 .pdp-gallery__thumb-image{display:block;width:100%;height:100%;object-fit:contain;padding:.25rem}
 .pdp-gallery__thumb[aria-pressed="true"]{border-color:rgba(198,155,60,.85);box-shadow:0 0 0 2px rgba(198,155,60,.2)}
-.pdp-gallery__lightbox{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 68px) calc(env(safe-area-inset-right,0px) + 14px) calc(env(safe-area-inset-bottom,0px) + 20px) calc(env(safe-area-inset-left,0px) + 14px);background:rgba(26,46,34,.985);backdrop-filter:blur(18px) saturate(1.04);-webkit-backdrop-filter:blur(18px) saturate(1.04);overscroll-behavior:contain}
+.pdp-gallery__lightbox{position:fixed;inset:0;z-index:2147483000;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 68px) calc(env(safe-area-inset-right,0px) + 14px) calc(env(safe-area-inset-bottom,0px) + 20px) calc(env(safe-area-inset-left,0px) + 14px);background:rgba(26,46,34,.985);backdrop-filter:blur(18px) saturate(1.04);-webkit-backdrop-filter:blur(18px) saturate(1.04);overscroll-behavior:contain}
 .pdp-gallery__lightbox-image{position:relative;width:min(100%,1000px);height:min(76dvh,900px);min-height:0}
-.pdp-gallery__lightbox-close{position:fixed;z-index:10002;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 14px);display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(198,155,60,.58);border-radius:14px;color:#FAF8F5;background:rgba(26,46,34,.94);box-shadow:0 8px 28px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.12)}
+.pdp-gallery__lightbox-close{position:fixed;z-index:2147483001;top:max(14px,calc(env(safe-area-inset-top,0px) + 12px));right:max(14px,calc(env(safe-area-inset-right,0px) + 14px));display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(198,155,60,.58);border-radius:14px;color:#FAF8F5;background:rgba(26,46,34,.94);box-shadow:0 8px 28px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.12)}
 .pdp-gallery__lightbox-close:focus-visible{outline:3px solid #C69B3C;outline-offset:3px}
 .pdp-mobile-sticky-cta{position:fixed;z-index:60;right:0;bottom:0;left:0;padding:10px 12px max(10px,env(safe-area-inset-bottom));border-top:1px solid rgba(193,242,233,.15);background:rgba(3,12,22,.94);backdrop-filter:blur(18px)}
 .pdp-mobile-sticky-cta__inner{display:flex;max-width:720px;align-items:center;gap:9px;margin:0 auto}
@@ -2022,3 +2022,42 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
 .empty-cart-preview__bag{display:grid;width:68px;height:54px;place-items:center;border:1px solid rgba(198,155,60,.32);border-radius:16px;color:#FAF8F5;background:linear-gradient(145deg,rgba(13,76,60,.88),rgba(26,46,34,.96));box-shadow:0 12px 28px -18px rgba(0,0,0,.88),inset 0 1px 0 rgba(250,248,245,.16)}
 .empty-cart-preview__bag svg{filter:drop-shadow(0 2px 5px rgba(198,155,60,.2))}
 @media(prefers-reduced-motion:reduce){.empty-cart-preview__parcel,.empty-cart-preview__arrow{animation:none!important}}
+
+
+/* Persisted in-app reduced motion applies to non-Framer CSS animations and transitions too. */
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+}
+html[data-reduced-motion="true"] .account-sidebar-drawer--enter,
+html[data-reduced-motion="true"] .quick-view-backdrop {
+  animation: none !important;
+}
+
+/* Botanical surfaces with neutral white controls; source product photos remain untouched. */
+.home-product-tile {
+  border-color: rgba(198,155,60,.24);
+  background: linear-gradient(150deg, rgba(13,76,60,.44), rgba(26,46,34,.96));
+}
+.home-product-tile__image {
+  border-color: rgba(198,155,60,.28);
+  background: radial-gradient(circle at 50% 18%, rgba(250,248,245,.1), transparent 66%), #1A2E22;
+}
+.home-product-tile__name { color: #FAF8F5; }
+.home-product-tile__price strong { color: #FAF8F5; }
+.home-product-tile__wishlist {
+  border-color: rgba(198,155,60,.4);
+  color: #FAF8F5;
+  background: rgba(26,46,34,.94);
+}
+.quick-view-panel {
+  border-color: rgba(198,155,60,.34);
+  background: radial-gradient(ellipse at 8% -4%, rgba(13,76,60,.5), transparent 38%), linear-gradient(148deg, #1A2E22, #0D4C3C 58%, #1A2E22);
+}
+.product-card {
+  border-color: rgba(198,155,60,.2);
+}
