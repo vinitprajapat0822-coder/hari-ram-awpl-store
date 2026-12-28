@@ -202,8 +202,26 @@ jobs:
           grep -q 'https://localhost/hari-ram-awpl-store/' /tmp/live-offline.html
           apk_url="$(jq -er '.apkDownloadUrl' /tmp/live-app-version.json)"
           test "$apk_url" = "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk"
-          release_json="$(curl --fail --silent --show-error --location --retry 5 --retry-delay 2 -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest')"
-          release_asset="$(jq -er '.assets[] | select(.name == "hari-ram-awpl-store.apk") | [.size, .digest] | @tsv' <<< "$release_json")"
+          release_json=""
+          release_asset=""
+          release_target_commit=""
+          # APK and Pages are separate workflows. Wait until the latest release contains
+          # the APK built from this exact deployment commit before validating its digest.
+          for attempt in {1..36}; do
+            release_json="$(curl --fail --silent --show-error --location --retry 3 --retry-delay 2 -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest' 2>/dev/null || true)"
+            if [[ -n "$release_json" ]]; then
+              release_target_commit="$(jq -r '.target_commitish // empty' <<< "$release_json")"
+              release_asset="$(jq -r '[.assets[]? | select(.name == "hari-ram-awpl-store.apk") | [.size, .digest] | @tsv][0] // empty' <<< "$release_json")"
+              if [[ "$release_target_commit" == "${GITHUB_SHA}" && -n "$release_asset" ]]; then
+                break
+              fi
+            fi
+            sleep 5
+          done
+          if [[ "$release_target_commit" != "${GITHUB_SHA}" || -z "$release_asset" ]]; then
+            echo "Latest APK release is not yet available for deployment commit ${GITHUB_SHA}."
+            exit 1
+          fi
           IFS="$(printf '\t')" read -r expected_apk_size release_digest <<< "$release_asset"
           if [[ ! "$release_digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
             echo "Latest APK release is missing GitHub's SHA-256 asset digest."
