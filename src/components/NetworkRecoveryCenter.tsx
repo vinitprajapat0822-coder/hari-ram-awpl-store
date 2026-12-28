@@ -138,12 +138,14 @@ export default function NetworkRecoveryCenter() {
     window.addEventListener("online", onOnline);
     window.addEventListener("hariram-google-oauth-error", onOAuthError);
     window.addEventListener("error", onResourceError, true);
+    document.documentElement.dataset.networkRecoveryReady = "true";
     return () => {
       if (window.fetch === wrappedFetch) window.fetch = originalFetch;
       window.removeEventListener("offline", onOffline);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("hariram-google-oauth-error", onOAuthError);
       window.removeEventListener("error", onResourceError, true);
+      delete document.documentElement.dataset.networkRecoveryReady;
     };
   }, []);
 
