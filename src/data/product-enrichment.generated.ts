@@ -1,36 +1,36 @@
 import type { ProductEnrichment } from "@/types/product-enrichment";
 
 export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
-  "awpl-oral-dentodoc": {
+  "awpl-jeeveda-rice-bran-oil-5l": {
     "images": [
-      "/products/awpl-oral-dentodoc/image-01-1024.webp",
-      "/products/awpl-oral-dentodoc/image-02-1024.webp",
-      "/products/awpl-oral-dentodoc/image-03-1024.webp",
-      "/products/awpl-oral-dentodoc/image-04-1024.webp"
+      "/products/awpl-jeeveda-rice-bran-oil-5l/image-01-1024.webp",
+      "/products/awpl-jeeveda-rice-bran-oil-5l/image-02-1024.webp",
+      "/products/awpl-jeeveda-rice-bran-oil-5l/image-03-1024.webp",
+      "/products/awpl-jeeveda-rice-bran-oil-5l/image-04-1024.webp"
     ],
     "imageSrcSets": [
-      "/products/awpl-oral-dentodoc/image-01-240.webp 240w, /products/awpl-oral-dentodoc/image-01-480.webp 480w, /products/awpl-oral-dentodoc/image-01-640.webp 640w, /products/awpl-oral-dentodoc/image-01-960.webp 960w, /products/awpl-oral-dentodoc/image-01-1024.webp 1024w",
-      "/products/awpl-oral-dentodoc/image-02-240.webp 240w, /products/awpl-oral-dentodoc/image-02-480.webp 480w, /products/awpl-oral-dentodoc/image-02-640.webp 640w, /products/awpl-oral-dentodoc/image-02-960.webp 960w, /products/awpl-oral-dentodoc/image-02-1024.webp 1024w",
-      "/products/awpl-oral-dentodoc/image-03-240.webp 240w, /products/awpl-oral-dentodoc/image-03-480.webp 480w, /products/awpl-oral-dentodoc/image-03-640.webp 640w, /products/awpl-oral-dentodoc/image-03-960.webp 960w, /products/awpl-oral-dentodoc/image-03-1024.webp 1024w",
-      "/products/awpl-oral-dentodoc/image-04-240.webp 240w, /products/awpl-oral-dentodoc/image-04-480.webp 480w, /products/awpl-oral-dentodoc/image-04-640.webp 640w, /products/awpl-oral-dentodoc/image-04-960.webp 960w, /products/awpl-oral-dentodoc/image-04-1024.webp 1024w"
+      "/products/awpl-jeeveda-rice-bran-oil-5l/image-01-240.webp 240w, /products/awpl-jeeveda-rice-bran-oil-5l/image-01-480.webp 480w, /products/awpl-jeeveda-rice-bran-oil-5l/image-01-640.webp 640w, /products/awpl-jeeveda-rice-bran-oil-5l/image-01-960.webp 960w, /products/awpl-jeeveda-rice-bran-oil-5l/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-rice-bran-oil-5l/image-02-240.webp 240w, /products/awpl-jeeveda-rice-bran-oil-5l/image-02-480.webp 480w, /products/awpl-jeeveda-rice-bran-oil-5l/image-02-640.webp 640w, /products/awpl-jeeveda-rice-bran-oil-5l/image-02-960.webp 960w, /products/awpl-jeeveda-rice-bran-oil-5l/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-rice-bran-oil-5l/image-03-240.webp 240w, /products/awpl-jeeveda-rice-bran-oil-5l/image-03-480.webp 480w, /products/awpl-jeeveda-rice-bran-oil-5l/image-03-640.webp 640w, /products/awpl-jeeveda-rice-bran-oil-5l/image-03-960.webp 960w, /products/awpl-jeeveda-rice-bran-oil-5l/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-rice-bran-oil-5l/image-04-240.webp 240w, /products/awpl-jeeveda-rice-bran-oil-5l/image-04-480.webp 480w, /products/awpl-jeeveda-rice-bran-oil-5l/image-04-640.webp 640w, /products/awpl-jeeveda-rice-bran-oil-5l/image-04-960.webp 960w, /products/awpl-jeeveda-rice-bran-oil-5l/image-04-1024.webp 1024w"
     ],
     "highlights": [
-      "1. It helps in Strengthening teeth & gums. 2. It helps Whitening teeth. 3. It helps in Relieving toothache. 4. It helps in Fighting germs, cavities, and pyorrhea."
+      "Supports heart health due to high content of unsaturated fatty acids. Helps reduce cholesterol levels."
     ],
     "ingredients": [
-      "Sharkara Crystals, Katsaraiya (Barleria prionitis) Root C. Powder, Laung (Syzygium aromaticum) Flower Bud C. Powder, Akarkara (Anacyclus pyrethrum) Root C. Powder, Mulethi (Glycyrrhiza glabra) Stem C. Powder, Babula (Acacia arabica) Bark C. Powder, Haldi (Curcuma longa) Rhizome C. Powder, Sendha Namak (Sodii Chloridun) Powder, Fitkari (Potash alum) Powder, Peppermint Satva (Mentha piperita) Flakes, Kapur (Cinnamomum camphora) Flakes, Majuphal (Quercus infectoria) Fruit C. Powder, Pippali (Piper longum) Fruit C. Powder, Tejphal (Zanthoxylum alatum) Fruit C. Powder, Pilu (Salvadora persica) Whole Plant C. Powder, Neem (Azadirachta indica) Leaf C. Powder"
+      "Physically Refined Rice Bran Oil, Contains permitted antioxidant (E319),/ Vitamin A (Retinyl Palmitate), Antifoaming Agent (E900a), Vitamin D (Ergocalciferol)"
     ],
     "directions": [
-      "1.Use as per requirement. 2.Use as directed by the physician."
+      "Ideal For: Daily cooking needs including deep frying due to its high smoke point. Serving Size (Suggestion): As per your dietary fat requirements- typically 2-3 teaspoon per meal."
     ],
-    "packSize": "100.00 GM",
+    "packSize": "5.00 LTR",
     "specifications": [
       {
         "label": "Pack size",
-        "value": "100.00 GM"
+        "value": "5.00 LTR"
       }
     ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/oral-care/dentodoc-cream/",
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-rice-bran-oil-5-ltr/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -87,40 +87,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-jeeveda-rice-bran-oil-5l": {
-    "images": [
-      "/products/awpl-jeeveda-rice-bran-oil-5l/image-01-1024.webp",
-      "/products/awpl-jeeveda-rice-bran-oil-5l/image-02-1024.webp",
-      "/products/awpl-jeeveda-rice-bran-oil-5l/image-03-1024.webp",
-      "/products/awpl-jeeveda-rice-bran-oil-5l/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-jeeveda-rice-bran-oil-5l/image-01-240.webp 240w, /products/awpl-jeeveda-rice-bran-oil-5l/image-01-480.webp 480w, /products/awpl-jeeveda-rice-bran-oil-5l/image-01-640.webp 640w, /products/awpl-jeeveda-rice-bran-oil-5l/image-01-960.webp 960w, /products/awpl-jeeveda-rice-bran-oil-5l/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-rice-bran-oil-5l/image-02-240.webp 240w, /products/awpl-jeeveda-rice-bran-oil-5l/image-02-480.webp 480w, /products/awpl-jeeveda-rice-bran-oil-5l/image-02-640.webp 640w, /products/awpl-jeeveda-rice-bran-oil-5l/image-02-960.webp 960w, /products/awpl-jeeveda-rice-bran-oil-5l/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-rice-bran-oil-5l/image-03-240.webp 240w, /products/awpl-jeeveda-rice-bran-oil-5l/image-03-480.webp 480w, /products/awpl-jeeveda-rice-bran-oil-5l/image-03-640.webp 640w, /products/awpl-jeeveda-rice-bran-oil-5l/image-03-960.webp 960w, /products/awpl-jeeveda-rice-bran-oil-5l/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-rice-bran-oil-5l/image-04-240.webp 240w, /products/awpl-jeeveda-rice-bran-oil-5l/image-04-480.webp 480w, /products/awpl-jeeveda-rice-bran-oil-5l/image-04-640.webp 640w, /products/awpl-jeeveda-rice-bran-oil-5l/image-04-960.webp 960w, /products/awpl-jeeveda-rice-bran-oil-5l/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "Supports heart health due to high content of unsaturated fatty acids. Helps reduce cholesterol levels."
-    ],
-    "ingredients": [
-      "Physically Refined Rice Bran Oil, Contains permitted antioxidant (E319),/ Vitamin A (Retinyl Palmitate), Antifoaming Agent (E900a), Vitamin D (Ergocalciferol)"
-    ],
-    "directions": [
-      "Ideal For: Daily cooking needs including deep frying due to its high smoke point. Serving Size (Suggestion): As per your dietary fat requirements- typically 2-3 teaspoon per meal."
-    ],
-    "packSize": "5.00 LTR",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "5.00 LTR"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-rice-bran-oil-5-ltr/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-jeeveda-rice-bran-oil-2l": {
     "images": [
       "/products/awpl-jeeveda-rice-bran-oil-2l/image-01-1024.webp",
@@ -155,24 +121,28 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-jeeveda-chicken-masala": {
+  "awpl-oral-dentodoc": {
     "images": [
-      "/products/awpl-jeeveda-chicken-masala/image-01-1024.webp",
-      "/products/awpl-jeeveda-chicken-masala/image-02-1024.webp",
-      "/products/awpl-jeeveda-chicken-masala/image-03-1024.webp",
-      "/products/awpl-jeeveda-chicken-masala/image-04-1024.webp"
+      "/products/awpl-oral-dentodoc/image-01-1024.webp",
+      "/products/awpl-oral-dentodoc/image-02-1024.webp",
+      "/products/awpl-oral-dentodoc/image-03-1024.webp",
+      "/products/awpl-oral-dentodoc/image-04-1024.webp"
     ],
     "imageSrcSets": [
-      "/products/awpl-jeeveda-chicken-masala/image-01-240.webp 240w, /products/awpl-jeeveda-chicken-masala/image-01-480.webp 480w, /products/awpl-jeeveda-chicken-masala/image-01-640.webp 640w, /products/awpl-jeeveda-chicken-masala/image-01-960.webp 960w, /products/awpl-jeeveda-chicken-masala/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-chicken-masala/image-02-240.webp 240w, /products/awpl-jeeveda-chicken-masala/image-02-480.webp 480w, /products/awpl-jeeveda-chicken-masala/image-02-640.webp 640w, /products/awpl-jeeveda-chicken-masala/image-02-960.webp 960w, /products/awpl-jeeveda-chicken-masala/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-chicken-masala/image-03-240.webp 240w, /products/awpl-jeeveda-chicken-masala/image-03-480.webp 480w, /products/awpl-jeeveda-chicken-masala/image-03-640.webp 640w, /products/awpl-jeeveda-chicken-masala/image-03-960.webp 960w, /products/awpl-jeeveda-chicken-masala/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-chicken-masala/image-04-240.webp 240w, /products/awpl-jeeveda-chicken-masala/image-04-480.webp 480w, /products/awpl-jeeveda-chicken-masala/image-04-640.webp 640w, /products/awpl-jeeveda-chicken-masala/image-04-960.webp 960w, /products/awpl-jeeveda-chicken-masala/image-04-1024.webp 1024w"
+      "/products/awpl-oral-dentodoc/image-01-240.webp 240w, /products/awpl-oral-dentodoc/image-01-480.webp 480w, /products/awpl-oral-dentodoc/image-01-640.webp 640w, /products/awpl-oral-dentodoc/image-01-960.webp 960w, /products/awpl-oral-dentodoc/image-01-1024.webp 1024w",
+      "/products/awpl-oral-dentodoc/image-02-240.webp 240w, /products/awpl-oral-dentodoc/image-02-480.webp 480w, /products/awpl-oral-dentodoc/image-02-640.webp 640w, /products/awpl-oral-dentodoc/image-02-960.webp 960w, /products/awpl-oral-dentodoc/image-02-1024.webp 1024w",
+      "/products/awpl-oral-dentodoc/image-03-240.webp 240w, /products/awpl-oral-dentodoc/image-03-480.webp 480w, /products/awpl-oral-dentodoc/image-03-640.webp 640w, /products/awpl-oral-dentodoc/image-03-960.webp 960w, /products/awpl-oral-dentodoc/image-03-1024.webp 1024w",
+      "/products/awpl-oral-dentodoc/image-04-240.webp 240w, /products/awpl-oral-dentodoc/image-04-480.webp 480w, /products/awpl-oral-dentodoc/image-04-640.webp 640w, /products/awpl-oral-dentodoc/image-04-960.webp 960w, /products/awpl-oral-dentodoc/image-04-1024.webp 1024w"
     ],
-    "highlights": [],
+    "highlights": [
+      "1. It helps in Strengthening teeth & gums. 2. It helps Whitening teeth. 3. It helps in Relieving toothache. 4. It helps in Fighting germs, cavities, and pyorrhea."
+    ],
     "ingredients": [
-      "Coriander, Chana Dal, Rice, Black Pepper, Red Chilli Powder, Turmeric Powder, Dry Garlic Powder, Ginger, White Chickpea, Fenugreek, Clove, Black Cardamom, Common Salt, Asafoetida, Nutmeg, Fenugreek Leaves, Mace Bay Leaves"
+      "Sharkara Crystals, Katsaraiya (Barleria prionitis) Root C. Powder, Laung (Syzygium aromaticum) Flower Bud C. Powder, Akarkara (Anacyclus pyrethrum) Root C. Powder, Mulethi (Glycyrrhiza glabra) Stem C. Powder, Babula (Acacia arabica) Bark C. Powder, Haldi (Curcuma longa) Rhizome C. Powder, Sendha Namak (Sodii Chloridun) Powder, Fitkari (Potash alum) Powder, Peppermint Satva (Mentha piperita) Flakes, Kapur (Cinnamomum camphora) Flakes, Majuphal (Quercus infectoria) Fruit C. Powder, Pippali (Piper longum) Fruit C. Powder, Tejphal (Zanthoxylum alatum) Fruit C. Powder, Pilu (Salvadora persica) Whole Plant C. Powder, Neem (Azadirachta indica) Leaf C. Powder"
     ],
-    "directions": [],
+    "directions": [
+      "1.Use as per requirement. 2.Use as directed by the physician."
+    ],
     "packSize": "100.00 GM",
     "specifications": [
       {
@@ -180,37 +150,7 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
         "value": "100.00 GM"
       }
     ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-chicken-masala/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-jeeveda-dal-makhani-masala": {
-    "images": [
-      "/products/awpl-jeeveda-dal-makhani-masala/image-01-1024.webp",
-      "/products/awpl-jeeveda-dal-makhani-masala/image-02-1024.webp",
-      "/products/awpl-jeeveda-dal-makhani-masala/image-03-1024.webp",
-      "/products/awpl-jeeveda-dal-makhani-masala/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-jeeveda-dal-makhani-masala/image-01-240.webp 240w, /products/awpl-jeeveda-dal-makhani-masala/image-01-480.webp 480w, /products/awpl-jeeveda-dal-makhani-masala/image-01-640.webp 640w, /products/awpl-jeeveda-dal-makhani-masala/image-01-960.webp 960w, /products/awpl-jeeveda-dal-makhani-masala/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-dal-makhani-masala/image-02-240.webp 240w, /products/awpl-jeeveda-dal-makhani-masala/image-02-480.webp 480w, /products/awpl-jeeveda-dal-makhani-masala/image-02-640.webp 640w, /products/awpl-jeeveda-dal-makhani-masala/image-02-960.webp 960w, /products/awpl-jeeveda-dal-makhani-masala/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-dal-makhani-masala/image-03-240.webp 240w, /products/awpl-jeeveda-dal-makhani-masala/image-03-480.webp 480w, /products/awpl-jeeveda-dal-makhani-masala/image-03-640.webp 640w, /products/awpl-jeeveda-dal-makhani-masala/image-03-960.webp 960w, /products/awpl-jeeveda-dal-makhani-masala/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-dal-makhani-masala/image-04-240.webp 240w, /products/awpl-jeeveda-dal-makhani-masala/image-04-480.webp 480w, /products/awpl-jeeveda-dal-makhani-masala/image-04-640.webp 640w, /products/awpl-jeeveda-dal-makhani-masala/image-04-960.webp 960w, /products/awpl-jeeveda-dal-makhani-masala/image-04-1024.webp 1024w"
-    ],
-    "highlights": [],
-    "ingredients": [
-      "Coriander, Cumin, Black Cardamom, Black Pepper, Red Chilli Powder, Turmeric Powder, Asafoetida, Clove, Star Anise, Common Salt, Dry Mango, Dry Ginger"
-    ],
-    "directions": [],
-    "packSize": "100.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-dal-makhani-masala/",
+    "sourceUrl": "https://www.asclepiuswellness.com/product/oral-care/dentodoc-cream/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -245,6 +185,66 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
+  "awpl-jeeveda-dal-makhani-masala": {
+    "images": [
+      "/products/awpl-jeeveda-dal-makhani-masala/image-01-1024.webp",
+      "/products/awpl-jeeveda-dal-makhani-masala/image-02-1024.webp",
+      "/products/awpl-jeeveda-dal-makhani-masala/image-03-1024.webp",
+      "/products/awpl-jeeveda-dal-makhani-masala/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-jeeveda-dal-makhani-masala/image-01-240.webp 240w, /products/awpl-jeeveda-dal-makhani-masala/image-01-480.webp 480w, /products/awpl-jeeveda-dal-makhani-masala/image-01-640.webp 640w, /products/awpl-jeeveda-dal-makhani-masala/image-01-960.webp 960w, /products/awpl-jeeveda-dal-makhani-masala/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-dal-makhani-masala/image-02-240.webp 240w, /products/awpl-jeeveda-dal-makhani-masala/image-02-480.webp 480w, /products/awpl-jeeveda-dal-makhani-masala/image-02-640.webp 640w, /products/awpl-jeeveda-dal-makhani-masala/image-02-960.webp 960w, /products/awpl-jeeveda-dal-makhani-masala/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-dal-makhani-masala/image-03-240.webp 240w, /products/awpl-jeeveda-dal-makhani-masala/image-03-480.webp 480w, /products/awpl-jeeveda-dal-makhani-masala/image-03-640.webp 640w, /products/awpl-jeeveda-dal-makhani-masala/image-03-960.webp 960w, /products/awpl-jeeveda-dal-makhani-masala/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-dal-makhani-masala/image-04-240.webp 240w, /products/awpl-jeeveda-dal-makhani-masala/image-04-480.webp 480w, /products/awpl-jeeveda-dal-makhani-masala/image-04-640.webp 640w, /products/awpl-jeeveda-dal-makhani-masala/image-04-960.webp 960w, /products/awpl-jeeveda-dal-makhani-masala/image-04-1024.webp 1024w"
+    ],
+    "highlights": [],
+    "ingredients": [
+      "Coriander, Cumin, Black Cardamom, Black Pepper, Red Chilli Powder, Turmeric Powder, Asafoetida, Clove, Star Anise, Common Salt, Dry Mango, Dry Ginger"
+    ],
+    "directions": [],
+    "packSize": "100.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-dal-makhani-masala/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-jeeveda-chicken-masala": {
+    "images": [
+      "/products/awpl-jeeveda-chicken-masala/image-01-1024.webp",
+      "/products/awpl-jeeveda-chicken-masala/image-02-1024.webp",
+      "/products/awpl-jeeveda-chicken-masala/image-03-1024.webp",
+      "/products/awpl-jeeveda-chicken-masala/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-jeeveda-chicken-masala/image-01-240.webp 240w, /products/awpl-jeeveda-chicken-masala/image-01-480.webp 480w, /products/awpl-jeeveda-chicken-masala/image-01-640.webp 640w, /products/awpl-jeeveda-chicken-masala/image-01-960.webp 960w, /products/awpl-jeeveda-chicken-masala/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-chicken-masala/image-02-240.webp 240w, /products/awpl-jeeveda-chicken-masala/image-02-480.webp 480w, /products/awpl-jeeveda-chicken-masala/image-02-640.webp 640w, /products/awpl-jeeveda-chicken-masala/image-02-960.webp 960w, /products/awpl-jeeveda-chicken-masala/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-chicken-masala/image-03-240.webp 240w, /products/awpl-jeeveda-chicken-masala/image-03-480.webp 480w, /products/awpl-jeeveda-chicken-masala/image-03-640.webp 640w, /products/awpl-jeeveda-chicken-masala/image-03-960.webp 960w, /products/awpl-jeeveda-chicken-masala/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-chicken-masala/image-04-240.webp 240w, /products/awpl-jeeveda-chicken-masala/image-04-480.webp 480w, /products/awpl-jeeveda-chicken-masala/image-04-640.webp 640w, /products/awpl-jeeveda-chicken-masala/image-04-960.webp 960w, /products/awpl-jeeveda-chicken-masala/image-04-1024.webp 1024w"
+    ],
+    "highlights": [],
+    "ingredients": [
+      "Coriander, Chana Dal, Rice, Black Pepper, Red Chilli Powder, Turmeric Powder, Dry Garlic Powder, Ginger, White Chickpea, Fenugreek, Clove, Black Cardamom, Common Salt, Asafoetida, Nutmeg, Fenugreek Leaves, Mace Bay Leaves"
+    ],
+    "directions": [],
+    "packSize": "100.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-chicken-masala/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
   "awpl-jeeveda-fish-masala": {
     "images": [
       "/products/awpl-jeeveda-fish-masala/image-01-1024.webp",
@@ -271,96 +271,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-fish-masala/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-jeeveda-kitchen-king-masala": {
-    "images": [
-      "/products/awpl-jeeveda-kitchen-king-masala/image-01-1024.webp",
-      "/products/awpl-jeeveda-kitchen-king-masala/image-02-1024.webp",
-      "/products/awpl-jeeveda-kitchen-king-masala/image-03-1024.webp",
-      "/products/awpl-jeeveda-kitchen-king-masala/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-jeeveda-kitchen-king-masala/image-01-240.webp 240w, /products/awpl-jeeveda-kitchen-king-masala/image-01-480.webp 480w, /products/awpl-jeeveda-kitchen-king-masala/image-01-640.webp 640w, /products/awpl-jeeveda-kitchen-king-masala/image-01-960.webp 960w, /products/awpl-jeeveda-kitchen-king-masala/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-kitchen-king-masala/image-02-240.webp 240w, /products/awpl-jeeveda-kitchen-king-masala/image-02-480.webp 480w, /products/awpl-jeeveda-kitchen-king-masala/image-02-640.webp 640w, /products/awpl-jeeveda-kitchen-king-masala/image-02-960.webp 960w, /products/awpl-jeeveda-kitchen-king-masala/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-kitchen-king-masala/image-03-240.webp 240w, /products/awpl-jeeveda-kitchen-king-masala/image-03-480.webp 480w, /products/awpl-jeeveda-kitchen-king-masala/image-03-640.webp 640w, /products/awpl-jeeveda-kitchen-king-masala/image-03-960.webp 960w, /products/awpl-jeeveda-kitchen-king-masala/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-kitchen-king-masala/image-04-240.webp 240w, /products/awpl-jeeveda-kitchen-king-masala/image-04-480.webp 480w, /products/awpl-jeeveda-kitchen-king-masala/image-04-640.webp 640w, /products/awpl-jeeveda-kitchen-king-masala/image-04-960.webp 960w, /products/awpl-jeeveda-kitchen-king-masala/image-04-1024.webp 1024w"
-    ],
-    "highlights": [],
-    "ingredients": [
-      "Coriander, Chana Dal, Rice, Fennel Seeds, Garlic Dry Powder, Fenugreek, Ginger, Red Chilli Powder, Cinnamon, Caraway, Black Pepper, Turmeric Powder, Black Salt, Star Anise, Black Cardamom, Clove, Mace, Nutmeg"
-    ],
-    "directions": [],
-    "packSize": "100.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-kitchen-king-masala/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-jeeveda-pav-bhaji-masala": {
-    "images": [
-      "/products/awpl-jeeveda-pav-bhaji-masala/image-01-1024.webp",
-      "/products/awpl-jeeveda-pav-bhaji-masala/image-02-1024.webp",
-      "/products/awpl-jeeveda-pav-bhaji-masala/image-03-1024.webp",
-      "/products/awpl-jeeveda-pav-bhaji-masala/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-jeeveda-pav-bhaji-masala/image-01-240.webp 240w, /products/awpl-jeeveda-pav-bhaji-masala/image-01-480.webp 480w, /products/awpl-jeeveda-pav-bhaji-masala/image-01-640.webp 640w, /products/awpl-jeeveda-pav-bhaji-masala/image-01-960.webp 960w, /products/awpl-jeeveda-pav-bhaji-masala/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-pav-bhaji-masala/image-02-240.webp 240w, /products/awpl-jeeveda-pav-bhaji-masala/image-02-480.webp 480w, /products/awpl-jeeveda-pav-bhaji-masala/image-02-640.webp 640w, /products/awpl-jeeveda-pav-bhaji-masala/image-02-960.webp 960w, /products/awpl-jeeveda-pav-bhaji-masala/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-pav-bhaji-masala/image-03-240.webp 240w, /products/awpl-jeeveda-pav-bhaji-masala/image-03-480.webp 480w, /products/awpl-jeeveda-pav-bhaji-masala/image-03-640.webp 640w, /products/awpl-jeeveda-pav-bhaji-masala/image-03-960.webp 960w, /products/awpl-jeeveda-pav-bhaji-masala/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-pav-bhaji-masala/image-04-240.webp 240w, /products/awpl-jeeveda-pav-bhaji-masala/image-04-480.webp 480w, /products/awpl-jeeveda-pav-bhaji-masala/image-04-640.webp 640w, /products/awpl-jeeveda-pav-bhaji-masala/image-04-960.webp 960w, /products/awpl-jeeveda-pav-bhaji-masala/image-04-1024.webp 1024w"
-    ],
-    "highlights": [],
-    "ingredients": [
-      "Coriander, Rice, Tomato Dry Powder, Black Pepper, Turmeric Powder, Red Chilli Powder, Fennel Seeds, Dry Mango, Ginger, Black Cardamom, Dry Onion Powder, Black Salt, Common Salt"
-    ],
-    "directions": [],
-    "packSize": "100.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-pav-bhaji-masala/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-jeeveda-garam-masala": {
-    "images": [
-      "/products/awpl-jeeveda-garam-masala/image-01-1024.webp",
-      "/products/awpl-jeeveda-garam-masala/image-02-1024.webp",
-      "/products/awpl-jeeveda-garam-masala/image-03-1024.webp",
-      "/products/awpl-jeeveda-garam-masala/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-jeeveda-garam-masala/image-01-240.webp 240w, /products/awpl-jeeveda-garam-masala/image-01-480.webp 480w, /products/awpl-jeeveda-garam-masala/image-01-640.webp 640w, /products/awpl-jeeveda-garam-masala/image-01-960.webp 960w, /products/awpl-jeeveda-garam-masala/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-garam-masala/image-02-240.webp 240w, /products/awpl-jeeveda-garam-masala/image-02-480.webp 480w, /products/awpl-jeeveda-garam-masala/image-02-640.webp 640w, /products/awpl-jeeveda-garam-masala/image-02-960.webp 960w, /products/awpl-jeeveda-garam-masala/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-garam-masala/image-03-240.webp 240w, /products/awpl-jeeveda-garam-masala/image-03-480.webp 480w, /products/awpl-jeeveda-garam-masala/image-03-640.webp 640w, /products/awpl-jeeveda-garam-masala/image-03-960.webp 960w, /products/awpl-jeeveda-garam-masala/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-garam-masala/image-04-240.webp 240w, /products/awpl-jeeveda-garam-masala/image-04-480.webp 480w, /products/awpl-jeeveda-garam-masala/image-04-640.webp 640w, /products/awpl-jeeveda-garam-masala/image-04-960.webp 960w, /products/awpl-jeeveda-garam-masala/image-04-1024.webp 1024w"
-    ],
-    "highlights": [],
-    "ingredients": [
-      "Coriander, Cumin, Dry Ginger, Cinnamon, Fennel Seeds, Black Cardamom, Green Cardamom, Common Salt, Bay Leaves, Clove, Black Pepper, Mace"
-    ],
-    "directions": [],
-    "packSize": "100.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-garam-masala/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -395,6 +305,66 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
+  "awpl-jeeveda-garam-masala": {
+    "images": [
+      "/products/awpl-jeeveda-garam-masala/image-01-1024.webp",
+      "/products/awpl-jeeveda-garam-masala/image-02-1024.webp",
+      "/products/awpl-jeeveda-garam-masala/image-03-1024.webp",
+      "/products/awpl-jeeveda-garam-masala/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-jeeveda-garam-masala/image-01-240.webp 240w, /products/awpl-jeeveda-garam-masala/image-01-480.webp 480w, /products/awpl-jeeveda-garam-masala/image-01-640.webp 640w, /products/awpl-jeeveda-garam-masala/image-01-960.webp 960w, /products/awpl-jeeveda-garam-masala/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-garam-masala/image-02-240.webp 240w, /products/awpl-jeeveda-garam-masala/image-02-480.webp 480w, /products/awpl-jeeveda-garam-masala/image-02-640.webp 640w, /products/awpl-jeeveda-garam-masala/image-02-960.webp 960w, /products/awpl-jeeveda-garam-masala/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-garam-masala/image-03-240.webp 240w, /products/awpl-jeeveda-garam-masala/image-03-480.webp 480w, /products/awpl-jeeveda-garam-masala/image-03-640.webp 640w, /products/awpl-jeeveda-garam-masala/image-03-960.webp 960w, /products/awpl-jeeveda-garam-masala/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-garam-masala/image-04-240.webp 240w, /products/awpl-jeeveda-garam-masala/image-04-480.webp 480w, /products/awpl-jeeveda-garam-masala/image-04-640.webp 640w, /products/awpl-jeeveda-garam-masala/image-04-960.webp 960w, /products/awpl-jeeveda-garam-masala/image-04-1024.webp 1024w"
+    ],
+    "highlights": [],
+    "ingredients": [
+      "Coriander, Cumin, Dry Ginger, Cinnamon, Fennel Seeds, Black Cardamom, Green Cardamom, Common Salt, Bay Leaves, Clove, Black Pepper, Mace"
+    ],
+    "directions": [],
+    "packSize": "100.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-garam-masala/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-jeeveda-kitchen-king-masala": {
+    "images": [
+      "/products/awpl-jeeveda-kitchen-king-masala/image-01-1024.webp",
+      "/products/awpl-jeeveda-kitchen-king-masala/image-02-1024.webp",
+      "/products/awpl-jeeveda-kitchen-king-masala/image-03-1024.webp",
+      "/products/awpl-jeeveda-kitchen-king-masala/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-jeeveda-kitchen-king-masala/image-01-240.webp 240w, /products/awpl-jeeveda-kitchen-king-masala/image-01-480.webp 480w, /products/awpl-jeeveda-kitchen-king-masala/image-01-640.webp 640w, /products/awpl-jeeveda-kitchen-king-masala/image-01-960.webp 960w, /products/awpl-jeeveda-kitchen-king-masala/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-kitchen-king-masala/image-02-240.webp 240w, /products/awpl-jeeveda-kitchen-king-masala/image-02-480.webp 480w, /products/awpl-jeeveda-kitchen-king-masala/image-02-640.webp 640w, /products/awpl-jeeveda-kitchen-king-masala/image-02-960.webp 960w, /products/awpl-jeeveda-kitchen-king-masala/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-kitchen-king-masala/image-03-240.webp 240w, /products/awpl-jeeveda-kitchen-king-masala/image-03-480.webp 480w, /products/awpl-jeeveda-kitchen-king-masala/image-03-640.webp 640w, /products/awpl-jeeveda-kitchen-king-masala/image-03-960.webp 960w, /products/awpl-jeeveda-kitchen-king-masala/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-kitchen-king-masala/image-04-240.webp 240w, /products/awpl-jeeveda-kitchen-king-masala/image-04-480.webp 480w, /products/awpl-jeeveda-kitchen-king-masala/image-04-640.webp 640w, /products/awpl-jeeveda-kitchen-king-masala/image-04-960.webp 960w, /products/awpl-jeeveda-kitchen-king-masala/image-04-1024.webp 1024w"
+    ],
+    "highlights": [],
+    "ingredients": [
+      "Coriander, Chana Dal, Rice, Fennel Seeds, Garlic Dry Powder, Fenugreek, Ginger, Red Chilli Powder, Cinnamon, Caraway, Black Pepper, Turmeric Powder, Black Salt, Star Anise, Black Cardamom, Clove, Mace, Nutmeg"
+    ],
+    "directions": [],
+    "packSize": "100.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-kitchen-king-masala/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
   "awpl-jeeveda-shahi-paneer-masala": {
     "images": [
       "/products/awpl-jeeveda-shahi-paneer-masala/image-01-1024.webp",
@@ -421,6 +391,36 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-shahi-paneer-masala/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-jeeveda-pav-bhaji-masala": {
+    "images": [
+      "/products/awpl-jeeveda-pav-bhaji-masala/image-01-1024.webp",
+      "/products/awpl-jeeveda-pav-bhaji-masala/image-02-1024.webp",
+      "/products/awpl-jeeveda-pav-bhaji-masala/image-03-1024.webp",
+      "/products/awpl-jeeveda-pav-bhaji-masala/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-jeeveda-pav-bhaji-masala/image-01-240.webp 240w, /products/awpl-jeeveda-pav-bhaji-masala/image-01-480.webp 480w, /products/awpl-jeeveda-pav-bhaji-masala/image-01-640.webp 640w, /products/awpl-jeeveda-pav-bhaji-masala/image-01-960.webp 960w, /products/awpl-jeeveda-pav-bhaji-masala/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-pav-bhaji-masala/image-02-240.webp 240w, /products/awpl-jeeveda-pav-bhaji-masala/image-02-480.webp 480w, /products/awpl-jeeveda-pav-bhaji-masala/image-02-640.webp 640w, /products/awpl-jeeveda-pav-bhaji-masala/image-02-960.webp 960w, /products/awpl-jeeveda-pav-bhaji-masala/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-pav-bhaji-masala/image-03-240.webp 240w, /products/awpl-jeeveda-pav-bhaji-masala/image-03-480.webp 480w, /products/awpl-jeeveda-pav-bhaji-masala/image-03-640.webp 640w, /products/awpl-jeeveda-pav-bhaji-masala/image-03-960.webp 960w, /products/awpl-jeeveda-pav-bhaji-masala/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-pav-bhaji-masala/image-04-240.webp 240w, /products/awpl-jeeveda-pav-bhaji-masala/image-04-480.webp 480w, /products/awpl-jeeveda-pav-bhaji-masala/image-04-640.webp 640w, /products/awpl-jeeveda-pav-bhaji-masala/image-04-960.webp 960w, /products/awpl-jeeveda-pav-bhaji-masala/image-04-1024.webp 1024w"
+    ],
+    "highlights": [],
+    "ingredients": [
+      "Coriander, Rice, Tomato Dry Powder, Black Pepper, Turmeric Powder, Red Chilli Powder, Fennel Seeds, Dry Mango, Ginger, Black Cardamom, Dry Onion Powder, Black Salt, Common Salt"
+    ],
+    "directions": [],
+    "packSize": "100.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-pav-bhaji-masala/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -485,6 +485,34 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
+  "awpl-jeeveda-black-cardamom": {
+    "images": [
+      "/products/awpl-jeeveda-black-cardamom/image-01-1024.webp",
+      "/products/awpl-jeeveda-black-cardamom/image-02-1024.webp",
+      "/products/awpl-jeeveda-black-cardamom/image-03-1024.webp",
+      "/products/awpl-jeeveda-black-cardamom/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-jeeveda-black-cardamom/image-01-240.webp 240w, /products/awpl-jeeveda-black-cardamom/image-01-480.webp 480w, /products/awpl-jeeveda-black-cardamom/image-01-640.webp 640w, /products/awpl-jeeveda-black-cardamom/image-01-960.webp 960w, /products/awpl-jeeveda-black-cardamom/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-black-cardamom/image-02-240.webp 240w, /products/awpl-jeeveda-black-cardamom/image-02-480.webp 480w, /products/awpl-jeeveda-black-cardamom/image-02-640.webp 640w, /products/awpl-jeeveda-black-cardamom/image-02-960.webp 960w, /products/awpl-jeeveda-black-cardamom/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-black-cardamom/image-03-240.webp 240w, /products/awpl-jeeveda-black-cardamom/image-03-480.webp 480w, /products/awpl-jeeveda-black-cardamom/image-03-640.webp 640w, /products/awpl-jeeveda-black-cardamom/image-03-960.webp 960w, /products/awpl-jeeveda-black-cardamom/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-black-cardamom/image-04-240.webp 240w, /products/awpl-jeeveda-black-cardamom/image-04-480.webp 480w, /products/awpl-jeeveda-black-cardamom/image-04-600.webp 600w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "50.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "50.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-black-cardamom-badi-elaic/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
   "awpl-jeeveda-tandoori-chicken-masala": {
     "images": [
       "/products/awpl-jeeveda-tandoori-chicken-masala/image-01-1024.webp",
@@ -515,34 +543,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-jeeveda-ajwain": {
-    "images": [
-      "/products/awpl-jeeveda-ajwain/image-01-1024.webp",
-      "/products/awpl-jeeveda-ajwain/image-02-1024.webp",
-      "/products/awpl-jeeveda-ajwain/image-03-1024.webp",
-      "/products/awpl-jeeveda-ajwain/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-jeeveda-ajwain/image-01-240.webp 240w, /products/awpl-jeeveda-ajwain/image-01-480.webp 480w, /products/awpl-jeeveda-ajwain/image-01-640.webp 640w, /products/awpl-jeeveda-ajwain/image-01-960.webp 960w, /products/awpl-jeeveda-ajwain/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-ajwain/image-02-240.webp 240w, /products/awpl-jeeveda-ajwain/image-02-480.webp 480w, /products/awpl-jeeveda-ajwain/image-02-640.webp 640w, /products/awpl-jeeveda-ajwain/image-02-960.webp 960w, /products/awpl-jeeveda-ajwain/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-ajwain/image-03-240.webp 240w, /products/awpl-jeeveda-ajwain/image-03-480.webp 480w, /products/awpl-jeeveda-ajwain/image-03-640.webp 640w, /products/awpl-jeeveda-ajwain/image-03-960.webp 960w, /products/awpl-jeeveda-ajwain/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-ajwain/image-04-240.webp 240w, /products/awpl-jeeveda-ajwain/image-04-480.webp 480w, /products/awpl-jeeveda-ajwain/image-04-600.webp 600w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "50.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "50.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-carom-seeds-ajwain/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-jeeveda-black-pepper": {
     "images": [
       "/products/awpl-jeeveda-black-pepper/image-01-1024.webp",
@@ -567,34 +567,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-black-pepper-kali-mirchi/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-jeeveda-black-cardamom": {
-    "images": [
-      "/products/awpl-jeeveda-black-cardamom/image-01-1024.webp",
-      "/products/awpl-jeeveda-black-cardamom/image-02-1024.webp",
-      "/products/awpl-jeeveda-black-cardamom/image-03-1024.webp",
-      "/products/awpl-jeeveda-black-cardamom/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-jeeveda-black-cardamom/image-01-240.webp 240w, /products/awpl-jeeveda-black-cardamom/image-01-480.webp 480w, /products/awpl-jeeveda-black-cardamom/image-01-640.webp 640w, /products/awpl-jeeveda-black-cardamom/image-01-960.webp 960w, /products/awpl-jeeveda-black-cardamom/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-black-cardamom/image-02-240.webp 240w, /products/awpl-jeeveda-black-cardamom/image-02-480.webp 480w, /products/awpl-jeeveda-black-cardamom/image-02-640.webp 640w, /products/awpl-jeeveda-black-cardamom/image-02-960.webp 960w, /products/awpl-jeeveda-black-cardamom/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-black-cardamom/image-03-240.webp 240w, /products/awpl-jeeveda-black-cardamom/image-03-480.webp 480w, /products/awpl-jeeveda-black-cardamom/image-03-640.webp 640w, /products/awpl-jeeveda-black-cardamom/image-03-960.webp 960w, /products/awpl-jeeveda-black-cardamom/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-black-cardamom/image-04-240.webp 240w, /products/awpl-jeeveda-black-cardamom/image-04-480.webp 480w, /products/awpl-jeeveda-black-cardamom/image-04-600.webp 600w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "50.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "50.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-black-cardamom-badi-elaic/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -655,6 +627,34 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
+  "awpl-jeeveda-ajwain": {
+    "images": [
+      "/products/awpl-jeeveda-ajwain/image-01-1024.webp",
+      "/products/awpl-jeeveda-ajwain/image-02-1024.webp",
+      "/products/awpl-jeeveda-ajwain/image-03-1024.webp",
+      "/products/awpl-jeeveda-ajwain/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-jeeveda-ajwain/image-01-240.webp 240w, /products/awpl-jeeveda-ajwain/image-01-480.webp 480w, /products/awpl-jeeveda-ajwain/image-01-640.webp 640w, /products/awpl-jeeveda-ajwain/image-01-960.webp 960w, /products/awpl-jeeveda-ajwain/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-ajwain/image-02-240.webp 240w, /products/awpl-jeeveda-ajwain/image-02-480.webp 480w, /products/awpl-jeeveda-ajwain/image-02-640.webp 640w, /products/awpl-jeeveda-ajwain/image-02-960.webp 960w, /products/awpl-jeeveda-ajwain/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-ajwain/image-03-240.webp 240w, /products/awpl-jeeveda-ajwain/image-03-480.webp 480w, /products/awpl-jeeveda-ajwain/image-03-640.webp 640w, /products/awpl-jeeveda-ajwain/image-03-960.webp 960w, /products/awpl-jeeveda-ajwain/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-ajwain/image-04-240.webp 240w, /products/awpl-jeeveda-ajwain/image-04-480.webp 480w, /products/awpl-jeeveda-ajwain/image-04-600.webp 600w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "50.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "50.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-carom-seeds-ajwain/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
   "awpl-jeeveda-nigella-seeds": {
     "images": [
       "/products/awpl-jeeveda-nigella-seeds/image-01-1024.webp",
@@ -679,118 +679,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-nigella-seeds-kalonji/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-jeeveda-mustard-seeds": {
-    "images": [
-      "/products/awpl-jeeveda-mustard-seeds/image-01-1024.webp",
-      "/products/awpl-jeeveda-mustard-seeds/image-02-1024.webp",
-      "/products/awpl-jeeveda-mustard-seeds/image-03-1024.webp",
-      "/products/awpl-jeeveda-mustard-seeds/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-jeeveda-mustard-seeds/image-01-240.webp 240w, /products/awpl-jeeveda-mustard-seeds/image-01-480.webp 480w, /products/awpl-jeeveda-mustard-seeds/image-01-640.webp 640w, /products/awpl-jeeveda-mustard-seeds/image-01-960.webp 960w, /products/awpl-jeeveda-mustard-seeds/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-mustard-seeds/image-02-240.webp 240w, /products/awpl-jeeveda-mustard-seeds/image-02-480.webp 480w, /products/awpl-jeeveda-mustard-seeds/image-02-640.webp 640w, /products/awpl-jeeveda-mustard-seeds/image-02-960.webp 960w, /products/awpl-jeeveda-mustard-seeds/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-mustard-seeds/image-03-240.webp 240w, /products/awpl-jeeveda-mustard-seeds/image-03-480.webp 480w, /products/awpl-jeeveda-mustard-seeds/image-03-640.webp 640w, /products/awpl-jeeveda-mustard-seeds/image-03-960.webp 960w, /products/awpl-jeeveda-mustard-seeds/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-mustard-seeds/image-04-240.webp 240w, /products/awpl-jeeveda-mustard-seeds/image-04-480.webp 480w, /products/awpl-jeeveda-mustard-seeds/image-04-600.webp 600w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "100.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-mustard-seeds-rai/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-jeeveda-clove": {
-    "images": [
-      "/products/awpl-jeeveda-clove/image-01-1024.webp",
-      "/products/awpl-jeeveda-clove/image-02-1024.webp",
-      "/products/awpl-jeeveda-clove/image-03-1024.webp",
-      "/products/awpl-jeeveda-clove/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-jeeveda-clove/image-01-240.webp 240w, /products/awpl-jeeveda-clove/image-01-480.webp 480w, /products/awpl-jeeveda-clove/image-01-640.webp 640w, /products/awpl-jeeveda-clove/image-01-960.webp 960w, /products/awpl-jeeveda-clove/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-clove/image-02-240.webp 240w, /products/awpl-jeeveda-clove/image-02-480.webp 480w, /products/awpl-jeeveda-clove/image-02-640.webp 640w, /products/awpl-jeeveda-clove/image-02-960.webp 960w, /products/awpl-jeeveda-clove/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-clove/image-03-240.webp 240w, /products/awpl-jeeveda-clove/image-03-480.webp 480w, /products/awpl-jeeveda-clove/image-03-640.webp 640w, /products/awpl-jeeveda-clove/image-03-960.webp 960w, /products/awpl-jeeveda-clove/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-clove/image-04-240.webp 240w, /products/awpl-jeeveda-clove/image-04-480.webp 480w, /products/awpl-jeeveda-clove/image-04-600.webp 600w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "50.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "50.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-clove-laung/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-jeeveda-cinnamon": {
-    "images": [
-      "/products/awpl-jeeveda-cinnamon/image-01-1024.webp",
-      "/products/awpl-jeeveda-cinnamon/image-02-1024.webp",
-      "/products/awpl-jeeveda-cinnamon/image-03-1024.webp",
-      "/products/awpl-jeeveda-cinnamon/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-jeeveda-cinnamon/image-01-240.webp 240w, /products/awpl-jeeveda-cinnamon/image-01-480.webp 480w, /products/awpl-jeeveda-cinnamon/image-01-640.webp 640w, /products/awpl-jeeveda-cinnamon/image-01-960.webp 960w, /products/awpl-jeeveda-cinnamon/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-cinnamon/image-02-240.webp 240w, /products/awpl-jeeveda-cinnamon/image-02-480.webp 480w, /products/awpl-jeeveda-cinnamon/image-02-640.webp 640w, /products/awpl-jeeveda-cinnamon/image-02-960.webp 960w, /products/awpl-jeeveda-cinnamon/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-cinnamon/image-03-240.webp 240w, /products/awpl-jeeveda-cinnamon/image-03-480.webp 480w, /products/awpl-jeeveda-cinnamon/image-03-640.webp 640w, /products/awpl-jeeveda-cinnamon/image-03-960.webp 960w, /products/awpl-jeeveda-cinnamon/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-cinnamon/image-04-240.webp 240w, /products/awpl-jeeveda-cinnamon/image-04-480.webp 480w, /products/awpl-jeeveda-cinnamon/image-04-600.webp 600w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "50.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "50.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-cinnamon-sticks-dalchini/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-jeeveda-bay-leaf": {
-    "images": [
-      "/products/awpl-jeeveda-bay-leaf/image-01-1024.webp",
-      "/products/awpl-jeeveda-bay-leaf/image-02-1024.webp",
-      "/products/awpl-jeeveda-bay-leaf/image-03-1024.webp",
-      "/products/awpl-jeeveda-bay-leaf/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-jeeveda-bay-leaf/image-01-240.webp 240w, /products/awpl-jeeveda-bay-leaf/image-01-480.webp 480w, /products/awpl-jeeveda-bay-leaf/image-01-640.webp 640w, /products/awpl-jeeveda-bay-leaf/image-01-960.webp 960w, /products/awpl-jeeveda-bay-leaf/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-bay-leaf/image-02-240.webp 240w, /products/awpl-jeeveda-bay-leaf/image-02-480.webp 480w, /products/awpl-jeeveda-bay-leaf/image-02-640.webp 640w, /products/awpl-jeeveda-bay-leaf/image-02-960.webp 960w, /products/awpl-jeeveda-bay-leaf/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-bay-leaf/image-03-240.webp 240w, /products/awpl-jeeveda-bay-leaf/image-03-480.webp 480w, /products/awpl-jeeveda-bay-leaf/image-03-640.webp 640w, /products/awpl-jeeveda-bay-leaf/image-03-960.webp 960w, /products/awpl-jeeveda-bay-leaf/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-bay-leaf/image-04-240.webp 240w, /products/awpl-jeeveda-bay-leaf/image-04-480.webp 480w, /products/awpl-jeeveda-bay-leaf/image-04-600.webp 600w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "25.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "25.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-bay-leaf-tej-patta/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -845,6 +733,118 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-fenugreek-seeds--methi-dana/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-jeeveda-mustard-seeds": {
+    "images": [
+      "/products/awpl-jeeveda-mustard-seeds/image-01-1024.webp",
+      "/products/awpl-jeeveda-mustard-seeds/image-02-1024.webp",
+      "/products/awpl-jeeveda-mustard-seeds/image-03-1024.webp",
+      "/products/awpl-jeeveda-mustard-seeds/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-jeeveda-mustard-seeds/image-01-240.webp 240w, /products/awpl-jeeveda-mustard-seeds/image-01-480.webp 480w, /products/awpl-jeeveda-mustard-seeds/image-01-640.webp 640w, /products/awpl-jeeveda-mustard-seeds/image-01-960.webp 960w, /products/awpl-jeeveda-mustard-seeds/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-mustard-seeds/image-02-240.webp 240w, /products/awpl-jeeveda-mustard-seeds/image-02-480.webp 480w, /products/awpl-jeeveda-mustard-seeds/image-02-640.webp 640w, /products/awpl-jeeveda-mustard-seeds/image-02-960.webp 960w, /products/awpl-jeeveda-mustard-seeds/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-mustard-seeds/image-03-240.webp 240w, /products/awpl-jeeveda-mustard-seeds/image-03-480.webp 480w, /products/awpl-jeeveda-mustard-seeds/image-03-640.webp 640w, /products/awpl-jeeveda-mustard-seeds/image-03-960.webp 960w, /products/awpl-jeeveda-mustard-seeds/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-mustard-seeds/image-04-240.webp 240w, /products/awpl-jeeveda-mustard-seeds/image-04-480.webp 480w, /products/awpl-jeeveda-mustard-seeds/image-04-600.webp 600w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "100.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-mustard-seeds-rai/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-jeeveda-bay-leaf": {
+    "images": [
+      "/products/awpl-jeeveda-bay-leaf/image-01-1024.webp",
+      "/products/awpl-jeeveda-bay-leaf/image-02-1024.webp",
+      "/products/awpl-jeeveda-bay-leaf/image-03-1024.webp",
+      "/products/awpl-jeeveda-bay-leaf/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-jeeveda-bay-leaf/image-01-240.webp 240w, /products/awpl-jeeveda-bay-leaf/image-01-480.webp 480w, /products/awpl-jeeveda-bay-leaf/image-01-640.webp 640w, /products/awpl-jeeveda-bay-leaf/image-01-960.webp 960w, /products/awpl-jeeveda-bay-leaf/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-bay-leaf/image-02-240.webp 240w, /products/awpl-jeeveda-bay-leaf/image-02-480.webp 480w, /products/awpl-jeeveda-bay-leaf/image-02-640.webp 640w, /products/awpl-jeeveda-bay-leaf/image-02-960.webp 960w, /products/awpl-jeeveda-bay-leaf/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-bay-leaf/image-03-240.webp 240w, /products/awpl-jeeveda-bay-leaf/image-03-480.webp 480w, /products/awpl-jeeveda-bay-leaf/image-03-640.webp 640w, /products/awpl-jeeveda-bay-leaf/image-03-960.webp 960w, /products/awpl-jeeveda-bay-leaf/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-bay-leaf/image-04-240.webp 240w, /products/awpl-jeeveda-bay-leaf/image-04-480.webp 480w, /products/awpl-jeeveda-bay-leaf/image-04-600.webp 600w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "25.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "25.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-bay-leaf-tej-patta/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-jeeveda-cinnamon": {
+    "images": [
+      "/products/awpl-jeeveda-cinnamon/image-01-1024.webp",
+      "/products/awpl-jeeveda-cinnamon/image-02-1024.webp",
+      "/products/awpl-jeeveda-cinnamon/image-03-1024.webp",
+      "/products/awpl-jeeveda-cinnamon/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-jeeveda-cinnamon/image-01-240.webp 240w, /products/awpl-jeeveda-cinnamon/image-01-480.webp 480w, /products/awpl-jeeveda-cinnamon/image-01-640.webp 640w, /products/awpl-jeeveda-cinnamon/image-01-960.webp 960w, /products/awpl-jeeveda-cinnamon/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-cinnamon/image-02-240.webp 240w, /products/awpl-jeeveda-cinnamon/image-02-480.webp 480w, /products/awpl-jeeveda-cinnamon/image-02-640.webp 640w, /products/awpl-jeeveda-cinnamon/image-02-960.webp 960w, /products/awpl-jeeveda-cinnamon/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-cinnamon/image-03-240.webp 240w, /products/awpl-jeeveda-cinnamon/image-03-480.webp 480w, /products/awpl-jeeveda-cinnamon/image-03-640.webp 640w, /products/awpl-jeeveda-cinnamon/image-03-960.webp 960w, /products/awpl-jeeveda-cinnamon/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-cinnamon/image-04-240.webp 240w, /products/awpl-jeeveda-cinnamon/image-04-480.webp 480w, /products/awpl-jeeveda-cinnamon/image-04-600.webp 600w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "50.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "50.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-cinnamon-sticks-dalchini/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-jeeveda-clove": {
+    "images": [
+      "/products/awpl-jeeveda-clove/image-01-1024.webp",
+      "/products/awpl-jeeveda-clove/image-02-1024.webp",
+      "/products/awpl-jeeveda-clove/image-03-1024.webp",
+      "/products/awpl-jeeveda-clove/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-jeeveda-clove/image-01-240.webp 240w, /products/awpl-jeeveda-clove/image-01-480.webp 480w, /products/awpl-jeeveda-clove/image-01-640.webp 640w, /products/awpl-jeeveda-clove/image-01-960.webp 960w, /products/awpl-jeeveda-clove/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-clove/image-02-240.webp 240w, /products/awpl-jeeveda-clove/image-02-480.webp 480w, /products/awpl-jeeveda-clove/image-02-640.webp 640w, /products/awpl-jeeveda-clove/image-02-960.webp 960w, /products/awpl-jeeveda-clove/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-clove/image-03-240.webp 240w, /products/awpl-jeeveda-clove/image-03-480.webp 480w, /products/awpl-jeeveda-clove/image-03-640.webp 640w, /products/awpl-jeeveda-clove/image-03-960.webp 960w, /products/awpl-jeeveda-clove/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-clove/image-04-240.webp 240w, /products/awpl-jeeveda-clove/image-04-480.webp 480w, /products/awpl-jeeveda-clove/image-04-600.webp 600w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "50.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "50.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/jeeveda-clove-laung/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -911,90 +911,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-jeeveda-coriander-powder": {
-    "images": [
-      "/products/awpl-jeeveda-coriander-powder/image-01-1024.webp",
-      "/products/awpl-jeeveda-coriander-powder/image-02-1024.webp",
-      "/products/awpl-jeeveda-coriander-powder/image-03-1024.webp",
-      "/products/awpl-jeeveda-coriander-powder/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-jeeveda-coriander-powder/image-01-240.webp 240w, /products/awpl-jeeveda-coriander-powder/image-01-480.webp 480w, /products/awpl-jeeveda-coriander-powder/image-01-640.webp 640w, /products/awpl-jeeveda-coriander-powder/image-01-960.webp 960w, /products/awpl-jeeveda-coriander-powder/image-01-1024.webp 1024w",
-      "/products/awpl-jeeveda-coriander-powder/image-02-240.webp 240w, /products/awpl-jeeveda-coriander-powder/image-02-480.webp 480w, /products/awpl-jeeveda-coriander-powder/image-02-640.webp 640w, /products/awpl-jeeveda-coriander-powder/image-02-960.webp 960w, /products/awpl-jeeveda-coriander-powder/image-02-1024.webp 1024w",
-      "/products/awpl-jeeveda-coriander-powder/image-03-240.webp 240w, /products/awpl-jeeveda-coriander-powder/image-03-480.webp 480w, /products/awpl-jeeveda-coriander-powder/image-03-640.webp 640w, /products/awpl-jeeveda-coriander-powder/image-03-960.webp 960w, /products/awpl-jeeveda-coriander-powder/image-03-1024.webp 1024w",
-      "/products/awpl-jeeveda-coriander-powder/image-04-240.webp 240w, /products/awpl-jeeveda-coriander-powder/image-04-480.webp 480w, /products/awpl-jeeveda-coriander-powder/image-04-600.webp 600w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "100.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/chilli-powder-100-gm/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-cosmetic-prep-it-primer": {
-    "images": [
-      "/products/awpl-cosmetic-prep-it-primer/image-01-1024.webp",
-      "/products/awpl-cosmetic-prep-it-primer/image-02-1024.webp",
-      "/products/awpl-cosmetic-prep-it-primer/image-03-1024.webp",
-      "/products/awpl-cosmetic-prep-it-primer/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-cosmetic-prep-it-primer/image-01-240.webp 240w, /products/awpl-cosmetic-prep-it-primer/image-01-480.webp 480w, /products/awpl-cosmetic-prep-it-primer/image-01-640.webp 640w, /products/awpl-cosmetic-prep-it-primer/image-01-960.webp 960w, /products/awpl-cosmetic-prep-it-primer/image-01-1024.webp 1024w",
-      "/products/awpl-cosmetic-prep-it-primer/image-02-240.webp 240w, /products/awpl-cosmetic-prep-it-primer/image-02-480.webp 480w, /products/awpl-cosmetic-prep-it-primer/image-02-640.webp 640w, /products/awpl-cosmetic-prep-it-primer/image-02-960.webp 960w, /products/awpl-cosmetic-prep-it-primer/image-02-1024.webp 1024w",
-      "/products/awpl-cosmetic-prep-it-primer/image-03-240.webp 240w, /products/awpl-cosmetic-prep-it-primer/image-03-480.webp 480w, /products/awpl-cosmetic-prep-it-primer/image-03-640.webp 640w, /products/awpl-cosmetic-prep-it-primer/image-03-960.webp 960w, /products/awpl-cosmetic-prep-it-primer/image-03-1024.webp 1024w",
-      "/products/awpl-cosmetic-prep-it-primer/image-04-240.webp 240w, /products/awpl-cosmetic-prep-it-primer/image-04-480.webp 480w, /products/awpl-cosmetic-prep-it-primer/image-04-640.webp 640w, /products/awpl-cosmetic-prep-it-primer/image-04-960.webp 960w, /products/awpl-cosmetic-prep-it-primer/image-04-1024.webp 1024w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "30.00 ML",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "30.00 ML"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/prep-it-primer/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-cosmetic-lift-sculpt-concealer-ivory-play": {
-    "images": [
-      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-01-1024.webp",
-      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-02-1024.webp",
-      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-03-1024.webp",
-      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-01-240.webp 240w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-01-480.webp 480w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-01-640.webp 640w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-01-960.webp 960w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-01-1024.webp 1024w",
-      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-02-240.webp 240w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-02-480.webp 480w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-02-640.webp 640w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-02-960.webp 960w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-02-1024.webp 1024w",
-      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-03-240.webp 240w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-03-480.webp 480w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-03-640.webp 640w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-03-960.webp 960w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-03-1024.webp 1024w",
-      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-04-240.webp 240w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-04-480.webp 480w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-04-640.webp 640w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-04-960.webp 960w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-04-1024.webp 1024w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "4.00 ML",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "4.00 ML"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/lift-and-sculpt-concealer--ivory-play/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-jeeveda-rice-bran-oil-1l": {
     "images": [
       "/products/awpl-jeeveda-rice-bran-oil-1l/image-01-1024.webp",
@@ -1029,6 +945,34 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
+  "awpl-cosmetic-prep-it-primer": {
+    "images": [
+      "/products/awpl-cosmetic-prep-it-primer/image-01-1024.webp",
+      "/products/awpl-cosmetic-prep-it-primer/image-02-1024.webp",
+      "/products/awpl-cosmetic-prep-it-primer/image-03-1024.webp",
+      "/products/awpl-cosmetic-prep-it-primer/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-cosmetic-prep-it-primer/image-01-240.webp 240w, /products/awpl-cosmetic-prep-it-primer/image-01-480.webp 480w, /products/awpl-cosmetic-prep-it-primer/image-01-640.webp 640w, /products/awpl-cosmetic-prep-it-primer/image-01-960.webp 960w, /products/awpl-cosmetic-prep-it-primer/image-01-1024.webp 1024w",
+      "/products/awpl-cosmetic-prep-it-primer/image-02-240.webp 240w, /products/awpl-cosmetic-prep-it-primer/image-02-480.webp 480w, /products/awpl-cosmetic-prep-it-primer/image-02-640.webp 640w, /products/awpl-cosmetic-prep-it-primer/image-02-960.webp 960w, /products/awpl-cosmetic-prep-it-primer/image-02-1024.webp 1024w",
+      "/products/awpl-cosmetic-prep-it-primer/image-03-240.webp 240w, /products/awpl-cosmetic-prep-it-primer/image-03-480.webp 480w, /products/awpl-cosmetic-prep-it-primer/image-03-640.webp 640w, /products/awpl-cosmetic-prep-it-primer/image-03-960.webp 960w, /products/awpl-cosmetic-prep-it-primer/image-03-1024.webp 1024w",
+      "/products/awpl-cosmetic-prep-it-primer/image-04-240.webp 240w, /products/awpl-cosmetic-prep-it-primer/image-04-480.webp 480w, /products/awpl-cosmetic-prep-it-primer/image-04-640.webp 640w, /products/awpl-cosmetic-prep-it-primer/image-04-960.webp 960w, /products/awpl-cosmetic-prep-it-primer/image-04-1024.webp 1024w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "30.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "30.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/prep-it-primer/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
   "awpl-cosmetic-ultra-smooth-foundation-creamy-vanilla": {
     "images": [
       "/products/awpl-cosmetic-ultra-smooth-foundation-creamy-vanilla/image-01-1024.webp",
@@ -1053,6 +997,62 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/ultra-smooth-foundation-for-radiant-glow-creamy-vanilla/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-cosmetic-lift-sculpt-concealer-ivory-play": {
+    "images": [
+      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-01-1024.webp",
+      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-02-1024.webp",
+      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-03-1024.webp",
+      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-01-240.webp 240w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-01-480.webp 480w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-01-640.webp 640w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-01-960.webp 960w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-01-1024.webp 1024w",
+      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-02-240.webp 240w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-02-480.webp 480w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-02-640.webp 640w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-02-960.webp 960w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-02-1024.webp 1024w",
+      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-03-240.webp 240w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-03-480.webp 480w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-03-640.webp 640w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-03-960.webp 960w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-03-1024.webp 1024w",
+      "/products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-04-240.webp 240w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-04-480.webp 480w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-04-640.webp 640w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-04-960.webp 960w, /products/awpl-cosmetic-lift-sculpt-concealer-ivory-play/image-04-1024.webp 1024w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "4.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "4.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/lift-and-sculpt-concealer--ivory-play/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-jeeveda-coriander-powder": {
+    "images": [
+      "/products/awpl-jeeveda-coriander-powder/image-01-1024.webp",
+      "/products/awpl-jeeveda-coriander-powder/image-02-1024.webp",
+      "/products/awpl-jeeveda-coriander-powder/image-03-1024.webp",
+      "/products/awpl-jeeveda-coriander-powder/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-jeeveda-coriander-powder/image-01-240.webp 240w, /products/awpl-jeeveda-coriander-powder/image-01-480.webp 480w, /products/awpl-jeeveda-coriander-powder/image-01-640.webp 640w, /products/awpl-jeeveda-coriander-powder/image-01-960.webp 960w, /products/awpl-jeeveda-coriander-powder/image-01-1024.webp 1024w",
+      "/products/awpl-jeeveda-coriander-powder/image-02-240.webp 240w, /products/awpl-jeeveda-coriander-powder/image-02-480.webp 480w, /products/awpl-jeeveda-coriander-powder/image-02-640.webp 640w, /products/awpl-jeeveda-coriander-powder/image-02-960.webp 960w, /products/awpl-jeeveda-coriander-powder/image-02-1024.webp 1024w",
+      "/products/awpl-jeeveda-coriander-powder/image-03-240.webp 240w, /products/awpl-jeeveda-coriander-powder/image-03-480.webp 480w, /products/awpl-jeeveda-coriander-powder/image-03-640.webp 640w, /products/awpl-jeeveda-coriander-powder/image-03-960.webp 960w, /products/awpl-jeeveda-coriander-powder/image-03-1024.webp 1024w",
+      "/products/awpl-jeeveda-coriander-powder/image-04-240.webp 240w, /products/awpl-jeeveda-coriander-powder/image-04-480.webp 480w, /products/awpl-jeeveda-coriander-powder/image-04-600.webp 600w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "100.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/jeeveda/chilli-powder-100-gm/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -1103,6 +1103,62 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/color-drew-blush-stick--flirty/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-cosmetic-eyeliner-holographic-peacock": {
+    "images": [
+      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-01-1024.webp",
+      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-02-1024.webp",
+      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-03-600.webp",
+      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-04-500.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-01-240.webp 240w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-01-480.webp 480w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-01-640.webp 640w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-01-960.webp 960w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-01-1024.webp 1024w",
+      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-02-240.webp 240w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-02-480.webp 480w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-02-640.webp 640w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-02-960.webp 960w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-02-1024.webp 1024w",
+      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-03-240.webp 240w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-03-480.webp 480w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-03-600.webp 600w",
+      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-04-240.webp 240w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-04-480.webp 480w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-04-500.webp 500w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "1.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "1.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/eyeliner-holographic--peacock-green-halo/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-cosmetic-blurr-loose-powder-white-touch": {
+    "images": [
+      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-01-1024.webp",
+      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-02-1024.webp",
+      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-03-1024.webp",
+      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-01-240.webp 240w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-01-480.webp 480w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-01-640.webp 640w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-01-960.webp 960w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-01-1024.webp 1024w",
+      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-02-240.webp 240w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-02-480.webp 480w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-02-640.webp 640w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-02-960.webp 960w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-02-1024.webp 1024w",
+      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-03-240.webp 240w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-03-480.webp 480w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-03-640.webp 640w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-03-960.webp 960w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-03-1024.webp 1024w",
+      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-04-240.webp 240w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-04-480.webp 480w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-04-640.webp 640w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-04-960.webp 960w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-04-1024.webp 1024w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "15.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "15.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/blurr-loose-powder-white-touch/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -1191,34 +1247,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-cosmetic-blurr-loose-powder-white-touch": {
-    "images": [
-      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-01-1024.webp",
-      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-02-1024.webp",
-      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-03-1024.webp",
-      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-01-240.webp 240w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-01-480.webp 480w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-01-640.webp 640w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-01-960.webp 960w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-01-1024.webp 1024w",
-      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-02-240.webp 240w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-02-480.webp 480w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-02-640.webp 640w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-02-960.webp 960w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-02-1024.webp 1024w",
-      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-03-240.webp 240w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-03-480.webp 480w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-03-640.webp 640w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-03-960.webp 960w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-03-1024.webp 1024w",
-      "/products/awpl-cosmetic-blurr-loose-powder-white-touch/image-04-240.webp 240w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-04-480.webp 480w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-04-640.webp 640w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-04-960.webp 960w, /products/awpl-cosmetic-blurr-loose-powder-white-touch/image-04-1024.webp 1024w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "15.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "15.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/blurr-loose-powder-white-touch/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-cosmetic-flick-lift-mascara": {
     "images": [
       "/products/awpl-cosmetic-flick-lift-mascara/image-01-1024.webp"
@@ -1240,34 +1268,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "verifiedAt": null,
     "status": "PARTIAL",
     "sourceStatus": "PARTIAL"
-  },
-  "awpl-cosmetic-eyeliner-holographic-peacock": {
-    "images": [
-      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-01-1024.webp",
-      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-02-1024.webp",
-      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-03-600.webp",
-      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-04-500.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-01-240.webp 240w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-01-480.webp 480w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-01-640.webp 640w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-01-960.webp 960w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-01-1024.webp 1024w",
-      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-02-240.webp 240w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-02-480.webp 480w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-02-640.webp 640w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-02-960.webp 960w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-02-1024.webp 1024w",
-      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-03-240.webp 240w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-03-480.webp 480w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-03-600.webp 600w",
-      "/products/awpl-cosmetic-eyeliner-holographic-peacock/image-04-240.webp 240w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-04-480.webp 480w, /products/awpl-cosmetic-eyeliner-holographic-peacock/image-04-500.webp 500w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "1.00 ML",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "1.00 ML"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/eyeliner-holographic--peacock-green-halo/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
   },
   "awpl-cosmetic-eyeliner-metallic-rose-gold": {
     "images": [
@@ -1351,34 +1351,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-cosmetic-kajal-with-sharpner": {
-    "images": [
-      "/products/awpl-cosmetic-kajal-with-sharpner/image-01-1024.webp",
-      "/products/awpl-cosmetic-kajal-with-sharpner/image-02-1024.webp",
-      "/products/awpl-cosmetic-kajal-with-sharpner/image-03-1024.webp",
-      "/products/awpl-cosmetic-kajal-with-sharpner/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-cosmetic-kajal-with-sharpner/image-01-240.webp 240w, /products/awpl-cosmetic-kajal-with-sharpner/image-01-480.webp 480w, /products/awpl-cosmetic-kajal-with-sharpner/image-01-640.webp 640w, /products/awpl-cosmetic-kajal-with-sharpner/image-01-960.webp 960w, /products/awpl-cosmetic-kajal-with-sharpner/image-01-1024.webp 1024w",
-      "/products/awpl-cosmetic-kajal-with-sharpner/image-02-240.webp 240w, /products/awpl-cosmetic-kajal-with-sharpner/image-02-480.webp 480w, /products/awpl-cosmetic-kajal-with-sharpner/image-02-640.webp 640w, /products/awpl-cosmetic-kajal-with-sharpner/image-02-960.webp 960w, /products/awpl-cosmetic-kajal-with-sharpner/image-02-1024.webp 1024w",
-      "/products/awpl-cosmetic-kajal-with-sharpner/image-03-240.webp 240w, /products/awpl-cosmetic-kajal-with-sharpner/image-03-480.webp 480w, /products/awpl-cosmetic-kajal-with-sharpner/image-03-640.webp 640w, /products/awpl-cosmetic-kajal-with-sharpner/image-03-960.webp 960w, /products/awpl-cosmetic-kajal-with-sharpner/image-03-1024.webp 1024w",
-      "/products/awpl-cosmetic-kajal-with-sharpner/image-04-240.webp 240w, /products/awpl-cosmetic-kajal-with-sharpner/image-04-480.webp 480w, /products/awpl-cosmetic-kajal-with-sharpner/image-04-640.webp 640w, /products/awpl-cosmetic-kajal-with-sharpner/image-04-960.webp 960w, /products/awpl-cosmetic-kajal-with-sharpner/image-04-1024.webp 1024w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "1.50 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "1.50 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/kajal-with-sharpner/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-cosmetic-cream-lipstick-dusky-rose": {
     "images": [
       "/products/awpl-cosmetic-cream-lipstick-dusky-rose/image-01-1024.webp",
@@ -1406,6 +1378,34 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/all-day-luxe-cream-lipstick-dusky-rose/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-cosmetic-kajal-with-sharpner": {
+    "images": [
+      "/products/awpl-cosmetic-kajal-with-sharpner/image-01-1024.webp",
+      "/products/awpl-cosmetic-kajal-with-sharpner/image-02-1024.webp",
+      "/products/awpl-cosmetic-kajal-with-sharpner/image-03-1024.webp",
+      "/products/awpl-cosmetic-kajal-with-sharpner/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-cosmetic-kajal-with-sharpner/image-01-240.webp 240w, /products/awpl-cosmetic-kajal-with-sharpner/image-01-480.webp 480w, /products/awpl-cosmetic-kajal-with-sharpner/image-01-640.webp 640w, /products/awpl-cosmetic-kajal-with-sharpner/image-01-960.webp 960w, /products/awpl-cosmetic-kajal-with-sharpner/image-01-1024.webp 1024w",
+      "/products/awpl-cosmetic-kajal-with-sharpner/image-02-240.webp 240w, /products/awpl-cosmetic-kajal-with-sharpner/image-02-480.webp 480w, /products/awpl-cosmetic-kajal-with-sharpner/image-02-640.webp 640w, /products/awpl-cosmetic-kajal-with-sharpner/image-02-960.webp 960w, /products/awpl-cosmetic-kajal-with-sharpner/image-02-1024.webp 1024w",
+      "/products/awpl-cosmetic-kajal-with-sharpner/image-03-240.webp 240w, /products/awpl-cosmetic-kajal-with-sharpner/image-03-480.webp 480w, /products/awpl-cosmetic-kajal-with-sharpner/image-03-640.webp 640w, /products/awpl-cosmetic-kajal-with-sharpner/image-03-960.webp 960w, /products/awpl-cosmetic-kajal-with-sharpner/image-03-1024.webp 1024w",
+      "/products/awpl-cosmetic-kajal-with-sharpner/image-04-240.webp 240w, /products/awpl-cosmetic-kajal-with-sharpner/image-04-480.webp 480w, /products/awpl-cosmetic-kajal-with-sharpner/image-04-640.webp 640w, /products/awpl-cosmetic-kajal-with-sharpner/image-04-960.webp 960w, /products/awpl-cosmetic-kajal-with-sharpner/image-04-1024.webp 1024w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "1.50 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "1.50 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-cosmetic/kajal-with-sharpner/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -1636,6 +1636,48 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
+  "awpl-elite-vitamin-c-face-wash": {
+    "images": [
+      "/products/awpl-elite-vitamin-c-face-wash/image-01-1024.webp",
+      "/products/awpl-elite-vitamin-c-face-wash/image-02-1024.webp",
+      "/products/awpl-elite-vitamin-c-face-wash/image-03-1024.webp",
+      "/products/awpl-elite-vitamin-c-face-wash/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-elite-vitamin-c-face-wash/image-01-240.webp 240w, /products/awpl-elite-vitamin-c-face-wash/image-01-480.webp 480w, /products/awpl-elite-vitamin-c-face-wash/image-01-640.webp 640w, /products/awpl-elite-vitamin-c-face-wash/image-01-960.webp 960w, /products/awpl-elite-vitamin-c-face-wash/image-01-1024.webp 1024w",
+      "/products/awpl-elite-vitamin-c-face-wash/image-02-240.webp 240w, /products/awpl-elite-vitamin-c-face-wash/image-02-480.webp 480w, /products/awpl-elite-vitamin-c-face-wash/image-02-640.webp 640w, /products/awpl-elite-vitamin-c-face-wash/image-02-960.webp 960w, /products/awpl-elite-vitamin-c-face-wash/image-02-1024.webp 1024w",
+      "/products/awpl-elite-vitamin-c-face-wash/image-03-240.webp 240w, /products/awpl-elite-vitamin-c-face-wash/image-03-480.webp 480w, /products/awpl-elite-vitamin-c-face-wash/image-03-640.webp 640w, /products/awpl-elite-vitamin-c-face-wash/image-03-960.webp 960w, /products/awpl-elite-vitamin-c-face-wash/image-03-1024.webp 1024w",
+      "/products/awpl-elite-vitamin-c-face-wash/image-04-240.webp 240w, /products/awpl-elite-vitamin-c-face-wash/image-04-480.webp 480w, /products/awpl-elite-vitamin-c-face-wash/image-04-640.webp 640w, /products/awpl-elite-vitamin-c-face-wash/image-04-960.webp 960w, /products/awpl-elite-vitamin-c-face-wash/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "Brightens and evens skin tone with 5% Vitamin C & 5% Niacinamide &bull",
+      "Fades dark spots and pigmentation &bull",
+      "Hydrates and soothes with Aloe, Cucumber, and Strawberry extracts &bull",
+      "Strengthens skin barrier with hyaluronic acid complex and Vitamin E &bull",
+      "Menthol provides a refreshing sensation &bull",
+      "Enhances radiance and improves skin texture"
+    ],
+    "ingredients": [
+      "Aqua, Decyl Glucoside, Cocamidopropyl Betaine, Glycerin, Acrylates Copolymer, 3-O-Ethyl Ascorbic Acid (Vitamin C), Vitamin B3 (Niacinamide), Sodium Cocoyl Glycinate, Sodium Cocoyl Isethionate, Aloe Barbadensis (Aloe Vera) Extract, Cucumis Sativus (Cucumber) Fruit Extract, Fragaria Vesca (Strawberry) Fruit Extract, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Pentylene Glycol, Ethylhexylglycerin, Aqua (Hymagic&trade",
+      "-4D), 1,3 Propanediol, Polyquaternium-7, Tocopherol (Vitamin E), Polysorbate 20, Xylitylglucoside & Anhydroxylitol & Xylitol, Phenoxyethanol & Ethylhexylglycerin, Fragrance, Triethanolamine, Sodium Gluconate, Cellulose, Menthol, CI 15985"
+    ],
+    "directions": [
+      "Wet face with water &bull",
+      "Apply a small amount and massage gently over forehead, nose, and chin &bull",
+      "Rinse thoroughly. Use twice daily for best results."
+    ],
+    "packSize": "100.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/vitamin-c-face-wash/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
   "awpl-elite-charcoal-face-wash": {
     "images": [
       "/products/awpl-elite-charcoal-face-wash/image-01-1024.webp",
@@ -1677,35 +1719,33 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-elite-vitamin-c-face-wash": {
+  "awpl-elite-hydrating-face-wash": {
     "images": [
-      "/products/awpl-elite-vitamin-c-face-wash/image-01-1024.webp",
-      "/products/awpl-elite-vitamin-c-face-wash/image-02-1024.webp",
-      "/products/awpl-elite-vitamin-c-face-wash/image-03-1024.webp",
-      "/products/awpl-elite-vitamin-c-face-wash/image-04-1024.webp"
+      "/products/awpl-elite-hydrating-face-wash/image-01-1024.webp",
+      "/products/awpl-elite-hydrating-face-wash/image-02-1024.webp",
+      "/products/awpl-elite-hydrating-face-wash/image-03-1024.webp",
+      "/products/awpl-elite-hydrating-face-wash/image-04-1024.webp"
     ],
     "imageSrcSets": [
-      "/products/awpl-elite-vitamin-c-face-wash/image-01-240.webp 240w, /products/awpl-elite-vitamin-c-face-wash/image-01-480.webp 480w, /products/awpl-elite-vitamin-c-face-wash/image-01-640.webp 640w, /products/awpl-elite-vitamin-c-face-wash/image-01-960.webp 960w, /products/awpl-elite-vitamin-c-face-wash/image-01-1024.webp 1024w",
-      "/products/awpl-elite-vitamin-c-face-wash/image-02-240.webp 240w, /products/awpl-elite-vitamin-c-face-wash/image-02-480.webp 480w, /products/awpl-elite-vitamin-c-face-wash/image-02-640.webp 640w, /products/awpl-elite-vitamin-c-face-wash/image-02-960.webp 960w, /products/awpl-elite-vitamin-c-face-wash/image-02-1024.webp 1024w",
-      "/products/awpl-elite-vitamin-c-face-wash/image-03-240.webp 240w, /products/awpl-elite-vitamin-c-face-wash/image-03-480.webp 480w, /products/awpl-elite-vitamin-c-face-wash/image-03-640.webp 640w, /products/awpl-elite-vitamin-c-face-wash/image-03-960.webp 960w, /products/awpl-elite-vitamin-c-face-wash/image-03-1024.webp 1024w",
-      "/products/awpl-elite-vitamin-c-face-wash/image-04-240.webp 240w, /products/awpl-elite-vitamin-c-face-wash/image-04-480.webp 480w, /products/awpl-elite-vitamin-c-face-wash/image-04-640.webp 640w, /products/awpl-elite-vitamin-c-face-wash/image-04-960.webp 960w, /products/awpl-elite-vitamin-c-face-wash/image-04-1024.webp 1024w"
+      "/products/awpl-elite-hydrating-face-wash/image-01-240.webp 240w, /products/awpl-elite-hydrating-face-wash/image-01-480.webp 480w, /products/awpl-elite-hydrating-face-wash/image-01-640.webp 640w, /products/awpl-elite-hydrating-face-wash/image-01-960.webp 960w, /products/awpl-elite-hydrating-face-wash/image-01-1024.webp 1024w",
+      "/products/awpl-elite-hydrating-face-wash/image-02-240.webp 240w, /products/awpl-elite-hydrating-face-wash/image-02-480.webp 480w, /products/awpl-elite-hydrating-face-wash/image-02-640.webp 640w, /products/awpl-elite-hydrating-face-wash/image-02-960.webp 960w, /products/awpl-elite-hydrating-face-wash/image-02-1024.webp 1024w",
+      "/products/awpl-elite-hydrating-face-wash/image-03-240.webp 240w, /products/awpl-elite-hydrating-face-wash/image-03-480.webp 480w, /products/awpl-elite-hydrating-face-wash/image-03-640.webp 640w, /products/awpl-elite-hydrating-face-wash/image-03-960.webp 960w, /products/awpl-elite-hydrating-face-wash/image-03-1024.webp 1024w",
+      "/products/awpl-elite-hydrating-face-wash/image-04-240.webp 240w, /products/awpl-elite-hydrating-face-wash/image-04-480.webp 480w, /products/awpl-elite-hydrating-face-wash/image-04-640.webp 640w, /products/awpl-elite-hydrating-face-wash/image-04-960.webp 960w, /products/awpl-elite-hydrating-face-wash/image-04-1024.webp 1024w"
     ],
     "highlights": [
-      "Brightens and evens skin tone with 5% Vitamin C & 5% Niacinamide &bull",
-      "Fades dark spots and pigmentation &bull",
-      "Hydrates and soothes with Aloe, Cucumber, and Strawberry extracts &bull",
-      "Strengthens skin barrier with hyaluronic acid complex and Vitamin E &bull",
-      "Menthol provides a refreshing sensation &bull",
-      "Enhances radiance and improves skin texture"
+      "Gently cleanses without over-drying the skin &bull",
+      "Hydrates deeply with 2% Hymagic&trade",
+      "-4D (multi-layer hyaluronic acid) &bull",
+      "3% Aloe Vera & Cucumber Extract soothe and calm sensitive skin, Ceramide Complex restores skin&rsquo",
+      "s moisture barrier &bull",
+      "Vitamin E provides antioxidant protection, Leaves skin"
     ],
     "ingredients": [
-      "Aqua, Decyl Glucoside, Cocamidopropyl Betaine, Glycerin, Acrylates Copolymer, 3-O-Ethyl Ascorbic Acid (Vitamin C), Vitamin B3 (Niacinamide), Sodium Cocoyl Glycinate, Sodium Cocoyl Isethionate, Aloe Barbadensis (Aloe Vera) Extract, Cucumis Sativus (Cucumber) Fruit Extract, Fragaria Vesca (Strawberry) Fruit Extract, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Pentylene Glycol, Ethylhexylglycerin, Aqua (Hymagic&trade",
-      "-4D), 1,3 Propanediol, Polyquaternium-7, Tocopherol (Vitamin E), Polysorbate 20, Xylitylglucoside & Anhydroxylitol & Xylitol, Phenoxyethanol & Ethylhexylglycerin, Fragrance, Triethanolamine, Sodium Gluconate, Cellulose, Menthol, CI 15985"
+      "Aqua, 1,3 Propanediol, Fragaria Vesca (Strawberry) Fruit Extract, Aqua, Decyl Glucoside, Cocamidopropyl Betaine, Coco-Glucoside, Sodium Cocoyl Glutamate, Sodium Cocoyl Isethionate, Glycerin, Acrylates Copolymer, Ceramide 1, Ceramide 2, Ceramide 3, Ceramide 6 II, Butylene Glycol, Hydrogenated Lecithin, Caprylic/Capric Glycerides, Polyglyceryl-10 Esters, Pentylene Glycol, Water, Aloe Barbadensis (Aloe Vera) Extract, Cucumis Sativus (Cucumber) Fruit Extract, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Aqua (Hymagic&trade",
+      "-4D), 1,3 Propanediol, Polyquaternium-7, Tocopherol (Vitamin E), Polysorbate 20, Xylitylglucoside & Anhydroxylitol & Xylitol, Phenoxyethanol & Ethylhexylglycerin, Fragrance, Triethanolamine, Cellulose, Sodium Gluconate, CI 42090"
     ],
     "directions": [
-      "Wet face with water &bull",
-      "Apply a small amount and massage gently over forehead, nose, and chin &bull",
-      "Rinse thoroughly. Use twice daily for best results."
+      "Apply to wet face. Gently massage, focusing on forehead, nose, and chin. Rinse thoroughly with water. Use twice daily for best results"
     ],
     "packSize": "100.00 ML",
     "specifications": [
@@ -1714,7 +1754,7 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
         "value": "100.00 ML"
       }
     ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/vitamin-c-face-wash/",
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/hydrating-face-wash/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -1763,46 +1803,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-elite-hydrating-face-wash": {
-    "images": [
-      "/products/awpl-elite-hydrating-face-wash/image-01-1024.webp",
-      "/products/awpl-elite-hydrating-face-wash/image-02-1024.webp",
-      "/products/awpl-elite-hydrating-face-wash/image-03-1024.webp",
-      "/products/awpl-elite-hydrating-face-wash/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-elite-hydrating-face-wash/image-01-240.webp 240w, /products/awpl-elite-hydrating-face-wash/image-01-480.webp 480w, /products/awpl-elite-hydrating-face-wash/image-01-640.webp 640w, /products/awpl-elite-hydrating-face-wash/image-01-960.webp 960w, /products/awpl-elite-hydrating-face-wash/image-01-1024.webp 1024w",
-      "/products/awpl-elite-hydrating-face-wash/image-02-240.webp 240w, /products/awpl-elite-hydrating-face-wash/image-02-480.webp 480w, /products/awpl-elite-hydrating-face-wash/image-02-640.webp 640w, /products/awpl-elite-hydrating-face-wash/image-02-960.webp 960w, /products/awpl-elite-hydrating-face-wash/image-02-1024.webp 1024w",
-      "/products/awpl-elite-hydrating-face-wash/image-03-240.webp 240w, /products/awpl-elite-hydrating-face-wash/image-03-480.webp 480w, /products/awpl-elite-hydrating-face-wash/image-03-640.webp 640w, /products/awpl-elite-hydrating-face-wash/image-03-960.webp 960w, /products/awpl-elite-hydrating-face-wash/image-03-1024.webp 1024w",
-      "/products/awpl-elite-hydrating-face-wash/image-04-240.webp 240w, /products/awpl-elite-hydrating-face-wash/image-04-480.webp 480w, /products/awpl-elite-hydrating-face-wash/image-04-640.webp 640w, /products/awpl-elite-hydrating-face-wash/image-04-960.webp 960w, /products/awpl-elite-hydrating-face-wash/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "Gently cleanses without over-drying the skin &bull",
-      "Hydrates deeply with 2% Hymagic&trade",
-      "-4D (multi-layer hyaluronic acid) &bull",
-      "3% Aloe Vera & Cucumber Extract soothe and calm sensitive skin, Ceramide Complex restores skin&rsquo",
-      "s moisture barrier &bull",
-      "Vitamin E provides antioxidant protection, Leaves skin"
-    ],
-    "ingredients": [
-      "Aqua, 1,3 Propanediol, Fragaria Vesca (Strawberry) Fruit Extract, Aqua, Decyl Glucoside, Cocamidopropyl Betaine, Coco-Glucoside, Sodium Cocoyl Glutamate, Sodium Cocoyl Isethionate, Glycerin, Acrylates Copolymer, Ceramide 1, Ceramide 2, Ceramide 3, Ceramide 6 II, Butylene Glycol, Hydrogenated Lecithin, Caprylic/Capric Glycerides, Polyglyceryl-10 Esters, Pentylene Glycol, Water, Aloe Barbadensis (Aloe Vera) Extract, Cucumis Sativus (Cucumber) Fruit Extract, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Aqua (Hymagic&trade",
-      "-4D), 1,3 Propanediol, Polyquaternium-7, Tocopherol (Vitamin E), Polysorbate 20, Xylitylglucoside & Anhydroxylitol & Xylitol, Phenoxyethanol & Ethylhexylglycerin, Fragrance, Triethanolamine, Cellulose, Sodium Gluconate, CI 42090"
-    ],
-    "directions": [
-      "Apply to wet face. Gently massage, focusing on forehead, nose, and chin. Rinse thoroughly with water. Use twice daily for best results"
-    ],
-    "packSize": "100.00 ML",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 ML"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/hydrating-face-wash/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-elite-aloevera-pink-gel": {
     "images": [
       "/products/awpl-elite-aloevera-pink-gel/image-01-1024.webp",
@@ -1842,50 +1842,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/aloevera-pink-gel/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-elite-hyaluronic-moisturizer": {
-    "images": [
-      "/products/awpl-elite-hyaluronic-moisturizer/image-01-1024.webp",
-      "/products/awpl-elite-hyaluronic-moisturizer/image-02-1024.webp",
-      "/products/awpl-elite-hyaluronic-moisturizer/image-03-1024.webp",
-      "/products/awpl-elite-hyaluronic-moisturizer/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-elite-hyaluronic-moisturizer/image-01-240.webp 240w, /products/awpl-elite-hyaluronic-moisturizer/image-01-480.webp 480w, /products/awpl-elite-hyaluronic-moisturizer/image-01-640.webp 640w, /products/awpl-elite-hyaluronic-moisturizer/image-01-960.webp 960w, /products/awpl-elite-hyaluronic-moisturizer/image-01-1024.webp 1024w",
-      "/products/awpl-elite-hyaluronic-moisturizer/image-02-240.webp 240w, /products/awpl-elite-hyaluronic-moisturizer/image-02-480.webp 480w, /products/awpl-elite-hyaluronic-moisturizer/image-02-640.webp 640w, /products/awpl-elite-hyaluronic-moisturizer/image-02-960.webp 960w, /products/awpl-elite-hyaluronic-moisturizer/image-02-1024.webp 1024w",
-      "/products/awpl-elite-hyaluronic-moisturizer/image-03-240.webp 240w, /products/awpl-elite-hyaluronic-moisturizer/image-03-480.webp 480w, /products/awpl-elite-hyaluronic-moisturizer/image-03-640.webp 640w, /products/awpl-elite-hyaluronic-moisturizer/image-03-960.webp 960w, /products/awpl-elite-hyaluronic-moisturizer/image-03-1024.webp 1024w",
-      "/products/awpl-elite-hyaluronic-moisturizer/image-04-240.webp 240w, /products/awpl-elite-hyaluronic-moisturizer/image-04-480.webp 480w, /products/awpl-elite-hyaluronic-moisturizer/image-04-640.webp 640w, /products/awpl-elite-hyaluronic-moisturizer/image-04-960.webp 960w, /products/awpl-elite-hyaluronic-moisturizer/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "Restores moisture and promotes long-lasting hydration &bull",
-      "Boosts collagen production and improves skin elasticity &bull",
-      "Smooths skin texture and brightens complexion &bull",
-      "Reduces dullness and melanin buildup &bull",
-      "Strengthens skin barrier with Ceramides & Squalane &bull",
-      "Hymagic&trade",
-      "4D Complex delivers multi-layered hydration &bull",
-      "Antioxidant-rich Lactobacillus/Radish Root Ferment supports skin repair &bull",
-      "Enriched with Niacinamide & Vitamin E for radiant, healthy skin"
-    ],
-    "ingredients": [
-      "Aqua, Propanediol, PEG-7 Glyceryl Cocoate, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Pentylene Glycol, Ethylhexylglycerin, Glycerin, Lactobacillus/Radish Root Ferment Filtrate, Caprylic/Capric Triglyceride, Isopropyl Myristate, Vitamin B3 (Niacinamide), Ceramide NP, AP, and EOP, Phytosphingosine, Cholesterol, Sodium Lauroyl Lactylate, Xanthan Gum, Carbomer, Ammonium Acryloyldimethyltaurate/VP Copolymer, Ammonium Acryloyldimethyltaurate/Beheneth-25 Methacrylate Crosspolymer, Dipentarythrityl Hexa C5-9 Acid Esters, Tocopherol (Vitamin E), Squalane, Fragrance, Sodium Gluconate, CI 19410, CI 42052"
-    ],
-    "directions": [
-      "Apply a small amount of the gel moisturizer to clean, dry skin &bull",
-      "Gently massage in upward circular motions until fully absorbed &bull",
-      "Use twice daily, morning and night, for best results"
-    ],
-    "packSize": "50.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "50.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/hyaluronic-acid-face-moisturizer/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -1975,44 +1931,46 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-elite-under-eye-cream": {
+  "awpl-elite-hyaluronic-moisturizer": {
     "images": [
-      "/products/awpl-elite-under-eye-cream/image-01-1024.webp",
-      "/products/awpl-elite-under-eye-cream/image-02-1024.webp",
-      "/products/awpl-elite-under-eye-cream/image-03-1024.webp",
-      "/products/awpl-elite-under-eye-cream/image-04-1024.webp"
+      "/products/awpl-elite-hyaluronic-moisturizer/image-01-1024.webp",
+      "/products/awpl-elite-hyaluronic-moisturizer/image-02-1024.webp",
+      "/products/awpl-elite-hyaluronic-moisturizer/image-03-1024.webp",
+      "/products/awpl-elite-hyaluronic-moisturizer/image-04-1024.webp"
     ],
     "imageSrcSets": [
-      "/products/awpl-elite-under-eye-cream/image-01-240.webp 240w, /products/awpl-elite-under-eye-cream/image-01-480.webp 480w, /products/awpl-elite-under-eye-cream/image-01-640.webp 640w, /products/awpl-elite-under-eye-cream/image-01-960.webp 960w, /products/awpl-elite-under-eye-cream/image-01-1024.webp 1024w",
-      "/products/awpl-elite-under-eye-cream/image-02-240.webp 240w, /products/awpl-elite-under-eye-cream/image-02-480.webp 480w, /products/awpl-elite-under-eye-cream/image-02-640.webp 640w, /products/awpl-elite-under-eye-cream/image-02-960.webp 960w, /products/awpl-elite-under-eye-cream/image-02-1024.webp 1024w",
-      "/products/awpl-elite-under-eye-cream/image-03-240.webp 240w, /products/awpl-elite-under-eye-cream/image-03-480.webp 480w, /products/awpl-elite-under-eye-cream/image-03-640.webp 640w, /products/awpl-elite-under-eye-cream/image-03-960.webp 960w, /products/awpl-elite-under-eye-cream/image-03-1024.webp 1024w",
-      "/products/awpl-elite-under-eye-cream/image-04-240.webp 240w, /products/awpl-elite-under-eye-cream/image-04-480.webp 480w, /products/awpl-elite-under-eye-cream/image-04-640.webp 640w, /products/awpl-elite-under-eye-cream/image-04-960.webp 960w, /products/awpl-elite-under-eye-cream/image-04-1024.webp 1024w"
+      "/products/awpl-elite-hyaluronic-moisturizer/image-01-240.webp 240w, /products/awpl-elite-hyaluronic-moisturizer/image-01-480.webp 480w, /products/awpl-elite-hyaluronic-moisturizer/image-01-640.webp 640w, /products/awpl-elite-hyaluronic-moisturizer/image-01-960.webp 960w, /products/awpl-elite-hyaluronic-moisturizer/image-01-1024.webp 1024w",
+      "/products/awpl-elite-hyaluronic-moisturizer/image-02-240.webp 240w, /products/awpl-elite-hyaluronic-moisturizer/image-02-480.webp 480w, /products/awpl-elite-hyaluronic-moisturizer/image-02-640.webp 640w, /products/awpl-elite-hyaluronic-moisturizer/image-02-960.webp 960w, /products/awpl-elite-hyaluronic-moisturizer/image-02-1024.webp 1024w",
+      "/products/awpl-elite-hyaluronic-moisturizer/image-03-240.webp 240w, /products/awpl-elite-hyaluronic-moisturizer/image-03-480.webp 480w, /products/awpl-elite-hyaluronic-moisturizer/image-03-640.webp 640w, /products/awpl-elite-hyaluronic-moisturizer/image-03-960.webp 960w, /products/awpl-elite-hyaluronic-moisturizer/image-03-1024.webp 1024w",
+      "/products/awpl-elite-hyaluronic-moisturizer/image-04-240.webp 240w, /products/awpl-elite-hyaluronic-moisturizer/image-04-480.webp 480w, /products/awpl-elite-hyaluronic-moisturizer/image-04-640.webp 640w, /products/awpl-elite-hyaluronic-moisturizer/image-04-960.webp 960w, /products/awpl-elite-hyaluronic-moisturizer/image-04-1024.webp 1024w"
     ],
     "highlights": [
-      "Reduces puffiness and dark circles &bull",
-      "Brightens the under-eye area for a more youthful appearance &bull",
-      "Firms and smooths the skin under the eyes &bull",
-      "Hydrates and nourishes delicate skin. Lightweight and fast-absorbing formula &bull",
-      "Enriched with Retinol, Aloe Vera, Caffeine, Witch Hazel, and Chamomile"
+      "Restores moisture and promotes long-lasting hydration &bull",
+      "Boosts collagen production and improves skin elasticity &bull",
+      "Smooths skin texture and brightens complexion &bull",
+      "Reduces dullness and melanin buildup &bull",
+      "Strengthens skin barrier with Ceramides & Squalane &bull",
+      "Hymagic&trade",
+      "4D Complex delivers multi-layered hydration &bull",
+      "Antioxidant-rich Lactobacillus/Radish Root Ferment supports skin repair &bull",
+      "Enriched with Niacinamide & Vitamin E for radiant, healthy skin"
     ],
     "ingredients": [
-      "Aqua, Propanediol (1,3), Glycerin, Sodium Acrylates Copolymer, Lecithin, Polysorbate 20, Aloe Barbadensis (Aloe Vera) Extract, Cucumis Sativus (Cucumber) Fruit Extract, Acetyl Tetrapeptide-5, Water, Hamamelis Virginiana (Witch Hazel) Leaf Extract, Chamomilla Recutita (German Chamomile) Flower Extract, Squalane, Caffeine, Retinol (Vitamin A), Phenoxyethanol, Ethylhexylglycerin, Prunus Amygdalus Dulcis (Almond) Oil, Fragrance, Rosa Damascena (Damask Rose) Flower Oil, Sodium Gluconate"
+      "Aqua, Propanediol, PEG-7 Glyceryl Cocoate, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Pentylene Glycol, Ethylhexylglycerin, Glycerin, Lactobacillus/Radish Root Ferment Filtrate, Caprylic/Capric Triglyceride, Isopropyl Myristate, Vitamin B3 (Niacinamide), Ceramide NP, AP, and EOP, Phytosphingosine, Cholesterol, Sodium Lauroyl Lactylate, Xanthan Gum, Carbomer, Ammonium Acryloyldimethyltaurate/VP Copolymer, Ammonium Acryloyldimethyltaurate/Beheneth-25 Methacrylate Crosspolymer, Dipentarythrityl Hexa C5-9 Acid Esters, Tocopherol (Vitamin E), Squalane, Fragrance, Sodium Gluconate, CI 19410, CI 42052"
     ],
     "directions": [
-      "Cleanse your face thoroughly before application &bull",
-      "Gently roll the applicator under your eyes, starting from the inner corner and moving outward &bull",
-      "Lightly massage with fingertips to enhance absorption &bull",
-      "Use morning and night for best results &bull",
-      "If applying during the day, follow with moisturizer or sunscreen."
+      "Apply a small amount of the gel moisturizer to clean, dry skin &bull",
+      "Gently massage in upward circular motions until fully absorbed &bull",
+      "Use twice daily, morning and night, for best results"
     ],
-    "packSize": "15.00 GM",
+    "packSize": "50.00 GM",
     "specifications": [
       {
         "label": "Pack size",
-        "value": "15.00 GM"
+        "value": "50.00 GM"
       }
     ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/under-eye-cream/",
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/hyaluronic-acid-face-moisturizer/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -2060,83 +2018,44 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-elite-vitamin-c-serum": {
+  "awpl-elite-under-eye-cream": {
     "images": [
-      "/products/awpl-elite-vitamin-c-serum/image-01-1024.webp",
-      "/products/awpl-elite-vitamin-c-serum/image-02-1024.webp",
-      "/products/awpl-elite-vitamin-c-serum/image-03-1024.webp",
-      "/products/awpl-elite-vitamin-c-serum/image-04-1024.webp"
+      "/products/awpl-elite-under-eye-cream/image-01-1024.webp",
+      "/products/awpl-elite-under-eye-cream/image-02-1024.webp",
+      "/products/awpl-elite-under-eye-cream/image-03-1024.webp",
+      "/products/awpl-elite-under-eye-cream/image-04-1024.webp"
     ],
     "imageSrcSets": [
-      "/products/awpl-elite-vitamin-c-serum/image-01-240.webp 240w, /products/awpl-elite-vitamin-c-serum/image-01-480.webp 480w, /products/awpl-elite-vitamin-c-serum/image-01-640.webp 640w, /products/awpl-elite-vitamin-c-serum/image-01-960.webp 960w, /products/awpl-elite-vitamin-c-serum/image-01-1024.webp 1024w",
-      "/products/awpl-elite-vitamin-c-serum/image-02-240.webp 240w, /products/awpl-elite-vitamin-c-serum/image-02-480.webp 480w, /products/awpl-elite-vitamin-c-serum/image-02-640.webp 640w, /products/awpl-elite-vitamin-c-serum/image-02-960.webp 960w, /products/awpl-elite-vitamin-c-serum/image-02-1024.webp 1024w",
-      "/products/awpl-elite-vitamin-c-serum/image-03-240.webp 240w, /products/awpl-elite-vitamin-c-serum/image-03-480.webp 480w, /products/awpl-elite-vitamin-c-serum/image-03-640.webp 640w, /products/awpl-elite-vitamin-c-serum/image-03-960.webp 960w, /products/awpl-elite-vitamin-c-serum/image-03-1024.webp 1024w",
-      "/products/awpl-elite-vitamin-c-serum/image-04-240.webp 240w, /products/awpl-elite-vitamin-c-serum/image-04-480.webp 480w, /products/awpl-elite-vitamin-c-serum/image-04-640.webp 640w, /products/awpl-elite-vitamin-c-serum/image-04-960.webp 960w, /products/awpl-elite-vitamin-c-serum/image-04-1024.webp 1024w"
+      "/products/awpl-elite-under-eye-cream/image-01-240.webp 240w, /products/awpl-elite-under-eye-cream/image-01-480.webp 480w, /products/awpl-elite-under-eye-cream/image-01-640.webp 640w, /products/awpl-elite-under-eye-cream/image-01-960.webp 960w, /products/awpl-elite-under-eye-cream/image-01-1024.webp 1024w",
+      "/products/awpl-elite-under-eye-cream/image-02-240.webp 240w, /products/awpl-elite-under-eye-cream/image-02-480.webp 480w, /products/awpl-elite-under-eye-cream/image-02-640.webp 640w, /products/awpl-elite-under-eye-cream/image-02-960.webp 960w, /products/awpl-elite-under-eye-cream/image-02-1024.webp 1024w",
+      "/products/awpl-elite-under-eye-cream/image-03-240.webp 240w, /products/awpl-elite-under-eye-cream/image-03-480.webp 480w, /products/awpl-elite-under-eye-cream/image-03-640.webp 640w, /products/awpl-elite-under-eye-cream/image-03-960.webp 960w, /products/awpl-elite-under-eye-cream/image-03-1024.webp 1024w",
+      "/products/awpl-elite-under-eye-cream/image-04-240.webp 240w, /products/awpl-elite-under-eye-cream/image-04-480.webp 480w, /products/awpl-elite-under-eye-cream/image-04-640.webp 640w, /products/awpl-elite-under-eye-cream/image-04-960.webp 960w, /products/awpl-elite-under-eye-cream/image-04-1024.webp 1024w"
     ],
     "highlights": [
-      "Brightens and evens skin tone (Vitamin C, Bearberry) &bull",
-      "Fades dark spots and hyperpigmentation &bull",
-      "Enhances collagen productio &bull",
-      "Provides antioxidant protection &bull",
-      "Deeply hydrates"
+      "Reduces puffiness and dark circles &bull",
+      "Brightens the under-eye area for a more youthful appearance &bull",
+      "Firms and smooths the skin under the eyes &bull",
+      "Hydrates and nourishes delicate skin. Lightweight and fast-absorbing formula &bull",
+      "Enriched with Retinol, Aloe Vera, Caffeine, Witch Hazel, and Chamomile"
     ],
     "ingredients": [
-      "Aqua, Propanediol 1-3, Glycerin, Salicylic Acid, Salix Alba (Willow) Aqua, 3-O-Ethyl Ascorbic Acid, Propanediol 1,3, Glycerin, Arctostaphylos Uva Ursi (Bearberry) Leaf Extract, Citrus Limon (Lemon) Peel Extract, Citrus Sinensis (Orange) Peel Extract, Terminalia Ferdinandiana (Kakadu Plum) Fruit Extract, Sodium PCA, Ferulic Acid, Phenoxyethanol, Hyaluronic Acid, Hydroxyethyl Cellulose, Perfume, Sodium Benzotriazolyl Butylphenol Sulfonate & Buteth-3 & Tributyl Citrate, Triethanolamine, Sodium Gluconate, Retinol (Vitamin A), Tri-collagen, Betain"
+      "Aqua, Propanediol (1,3), Glycerin, Sodium Acrylates Copolymer, Lecithin, Polysorbate 20, Aloe Barbadensis (Aloe Vera) Extract, Cucumis Sativus (Cucumber) Fruit Extract, Acetyl Tetrapeptide-5, Water, Hamamelis Virginiana (Witch Hazel) Leaf Extract, Chamomilla Recutita (German Chamomile) Flower Extract, Squalane, Caffeine, Retinol (Vitamin A), Phenoxyethanol, Ethylhexylglycerin, Prunus Amygdalus Dulcis (Almond) Oil, Fragrance, Rosa Damascena (Damask Rose) Flower Oil, Sodium Gluconate"
     ],
     "directions": [
-      "Apply a few drops to clean, dry skin &bull",
-      "Massage gently until absorbed. &bull",
-      "Use sunscreen during the day after application"
+      "Cleanse your face thoroughly before application &bull",
+      "Gently roll the applicator under your eyes, starting from the inner corner and moving outward &bull",
+      "Lightly massage with fingertips to enhance absorption &bull",
+      "Use morning and night for best results &bull",
+      "If applying during the day, follow with moisturizer or sunscreen."
     ],
-    "packSize": "30.00 ML",
+    "packSize": "15.00 GM",
     "specifications": [
       {
         "label": "Pack size",
-        "value": "30.00 ML"
+        "value": "15.00 GM"
       }
     ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/vitamin-c-face-serum/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-elite-niacinamide-serum": {
-    "images": [
-      "/products/awpl-elite-niacinamide-serum/image-01-1024.webp",
-      "/products/awpl-elite-niacinamide-serum/image-02-1024.webp",
-      "/products/awpl-elite-niacinamide-serum/image-03-1024.webp",
-      "/products/awpl-elite-niacinamide-serum/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-elite-niacinamide-serum/image-01-240.webp 240w, /products/awpl-elite-niacinamide-serum/image-01-480.webp 480w, /products/awpl-elite-niacinamide-serum/image-01-640.webp 640w, /products/awpl-elite-niacinamide-serum/image-01-960.webp 960w, /products/awpl-elite-niacinamide-serum/image-01-1024.webp 1024w",
-      "/products/awpl-elite-niacinamide-serum/image-02-240.webp 240w, /products/awpl-elite-niacinamide-serum/image-02-480.webp 480w, /products/awpl-elite-niacinamide-serum/image-02-640.webp 640w, /products/awpl-elite-niacinamide-serum/image-02-960.webp 960w, /products/awpl-elite-niacinamide-serum/image-02-1024.webp 1024w",
-      "/products/awpl-elite-niacinamide-serum/image-03-240.webp 240w, /products/awpl-elite-niacinamide-serum/image-03-480.webp 480w, /products/awpl-elite-niacinamide-serum/image-03-640.webp 640w, /products/awpl-elite-niacinamide-serum/image-03-960.webp 960w, /products/awpl-elite-niacinamide-serum/image-03-1024.webp 1024w",
-      "/products/awpl-elite-niacinamide-serum/image-04-240.webp 240w, /products/awpl-elite-niacinamide-serum/image-04-480.webp 480w, /products/awpl-elite-niacinamide-serum/image-04-640.webp 640w, /products/awpl-elite-niacinamide-serum/image-04-960.webp 960w, /products/awpl-elite-niacinamide-serum/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "Detoxifies skin from pollutants and UV damage &bull",
-      "Brightens and evens out skin tone, Soothes inflammation and irritation &bull",
-      "Fights bacteria and calms breakouts, Refreshes and rejuvenates complexion"
-    ],
-    "ingredients": [
-      "Aqua, Propanediol 1,3, 3-O-Ethyl Ascorbic Acid, Glycerin, Glycolic Aqua, 1,3 Propanediol, Vitamin B3 (Niacinamide), Potassium Azeloyl Diglycinate, Zinc PCA, Camellia Sinensis (Green Tea) Leaf Extract, Mangifera Indica (Mango) Leaf Extract, Alpha Arbutin, Salix Alba (Willow) Bark Extract, Melia Azadirachta (Neem) Leaf Extract, Dipeptide Diaminobutyroyl Benzylamide Diacetate, S-Mu-Conotoxin CnIIIC (Arginine/Lysine Polypeptide), Acetyl Hexapeptide-8, Palmitoyl Tripeptide-5, Nonapeptide-1, Carnosine, Glycerin, Sodium Lactate, Betain, Panthenol (Pro-Vitamin B5), Vitamin E, Phenoxyethanol & Ethylhexylglycerin, Allantoin, Saccharide Isomerate, Aqua, Citric Acid, Sodium Citrate, Perfum, Xanthan Gum, Hyaluronic Acid, Sodium Gluconate"
-    ],
-    "directions": [
-      "Clean and dry your face &bull",
-      "Apply mask and relax for 15&ndash",
-      "20 minutes &bull",
-      "Apply a few drops to cleansed skin &bull",
-      "Gently massage into face and neck until absorbed &bull",
-      "Follow with moisturizer and sunscreen in the daytime"
-    ],
-    "packSize": "30.00 ML",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "30.00 ML"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/niacinamide-face-serum/",
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/under-eye-cream/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -2179,6 +2098,46 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/hyaluronic-acid-with-snail-mu/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-elite-vitamin-c-serum": {
+    "images": [
+      "/products/awpl-elite-vitamin-c-serum/image-01-1024.webp",
+      "/products/awpl-elite-vitamin-c-serum/image-02-1024.webp",
+      "/products/awpl-elite-vitamin-c-serum/image-03-1024.webp",
+      "/products/awpl-elite-vitamin-c-serum/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-elite-vitamin-c-serum/image-01-240.webp 240w, /products/awpl-elite-vitamin-c-serum/image-01-480.webp 480w, /products/awpl-elite-vitamin-c-serum/image-01-640.webp 640w, /products/awpl-elite-vitamin-c-serum/image-01-960.webp 960w, /products/awpl-elite-vitamin-c-serum/image-01-1024.webp 1024w",
+      "/products/awpl-elite-vitamin-c-serum/image-02-240.webp 240w, /products/awpl-elite-vitamin-c-serum/image-02-480.webp 480w, /products/awpl-elite-vitamin-c-serum/image-02-640.webp 640w, /products/awpl-elite-vitamin-c-serum/image-02-960.webp 960w, /products/awpl-elite-vitamin-c-serum/image-02-1024.webp 1024w",
+      "/products/awpl-elite-vitamin-c-serum/image-03-240.webp 240w, /products/awpl-elite-vitamin-c-serum/image-03-480.webp 480w, /products/awpl-elite-vitamin-c-serum/image-03-640.webp 640w, /products/awpl-elite-vitamin-c-serum/image-03-960.webp 960w, /products/awpl-elite-vitamin-c-serum/image-03-1024.webp 1024w",
+      "/products/awpl-elite-vitamin-c-serum/image-04-240.webp 240w, /products/awpl-elite-vitamin-c-serum/image-04-480.webp 480w, /products/awpl-elite-vitamin-c-serum/image-04-640.webp 640w, /products/awpl-elite-vitamin-c-serum/image-04-960.webp 960w, /products/awpl-elite-vitamin-c-serum/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "Brightens and evens skin tone (Vitamin C, Bearberry) &bull",
+      "Fades dark spots and hyperpigmentation &bull",
+      "Enhances collagen productio &bull",
+      "Provides antioxidant protection &bull",
+      "Deeply hydrates"
+    ],
+    "ingredients": [
+      "Aqua, Propanediol 1-3, Glycerin, Salicylic Acid, Salix Alba (Willow) Aqua, 3-O-Ethyl Ascorbic Acid, Propanediol 1,3, Glycerin, Arctostaphylos Uva Ursi (Bearberry) Leaf Extract, Citrus Limon (Lemon) Peel Extract, Citrus Sinensis (Orange) Peel Extract, Terminalia Ferdinandiana (Kakadu Plum) Fruit Extract, Sodium PCA, Ferulic Acid, Phenoxyethanol, Hyaluronic Acid, Hydroxyethyl Cellulose, Perfume, Sodium Benzotriazolyl Butylphenol Sulfonate & Buteth-3 & Tributyl Citrate, Triethanolamine, Sodium Gluconate, Retinol (Vitamin A), Tri-collagen, Betain"
+    ],
+    "directions": [
+      "Apply a few drops to clean, dry skin &bull",
+      "Massage gently until absorbed. &bull",
+      "Use sunscreen during the day after application"
+    ],
+    "packSize": "30.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "30.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/vitamin-c-face-serum/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -2226,6 +2185,47 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/24k-gold-face-serum/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-elite-niacinamide-serum": {
+    "images": [
+      "/products/awpl-elite-niacinamide-serum/image-01-1024.webp",
+      "/products/awpl-elite-niacinamide-serum/image-02-1024.webp",
+      "/products/awpl-elite-niacinamide-serum/image-03-1024.webp",
+      "/products/awpl-elite-niacinamide-serum/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-elite-niacinamide-serum/image-01-240.webp 240w, /products/awpl-elite-niacinamide-serum/image-01-480.webp 480w, /products/awpl-elite-niacinamide-serum/image-01-640.webp 640w, /products/awpl-elite-niacinamide-serum/image-01-960.webp 960w, /products/awpl-elite-niacinamide-serum/image-01-1024.webp 1024w",
+      "/products/awpl-elite-niacinamide-serum/image-02-240.webp 240w, /products/awpl-elite-niacinamide-serum/image-02-480.webp 480w, /products/awpl-elite-niacinamide-serum/image-02-640.webp 640w, /products/awpl-elite-niacinamide-serum/image-02-960.webp 960w, /products/awpl-elite-niacinamide-serum/image-02-1024.webp 1024w",
+      "/products/awpl-elite-niacinamide-serum/image-03-240.webp 240w, /products/awpl-elite-niacinamide-serum/image-03-480.webp 480w, /products/awpl-elite-niacinamide-serum/image-03-640.webp 640w, /products/awpl-elite-niacinamide-serum/image-03-960.webp 960w, /products/awpl-elite-niacinamide-serum/image-03-1024.webp 1024w",
+      "/products/awpl-elite-niacinamide-serum/image-04-240.webp 240w, /products/awpl-elite-niacinamide-serum/image-04-480.webp 480w, /products/awpl-elite-niacinamide-serum/image-04-640.webp 640w, /products/awpl-elite-niacinamide-serum/image-04-960.webp 960w, /products/awpl-elite-niacinamide-serum/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "Detoxifies skin from pollutants and UV damage &bull",
+      "Brightens and evens out skin tone, Soothes inflammation and irritation &bull",
+      "Fights bacteria and calms breakouts, Refreshes and rejuvenates complexion"
+    ],
+    "ingredients": [
+      "Aqua, Propanediol 1,3, 3-O-Ethyl Ascorbic Acid, Glycerin, Glycolic Aqua, 1,3 Propanediol, Vitamin B3 (Niacinamide), Potassium Azeloyl Diglycinate, Zinc PCA, Camellia Sinensis (Green Tea) Leaf Extract, Mangifera Indica (Mango) Leaf Extract, Alpha Arbutin, Salix Alba (Willow) Bark Extract, Melia Azadirachta (Neem) Leaf Extract, Dipeptide Diaminobutyroyl Benzylamide Diacetate, S-Mu-Conotoxin CnIIIC (Arginine/Lysine Polypeptide), Acetyl Hexapeptide-8, Palmitoyl Tripeptide-5, Nonapeptide-1, Carnosine, Glycerin, Sodium Lactate, Betain, Panthenol (Pro-Vitamin B5), Vitamin E, Phenoxyethanol & Ethylhexylglycerin, Allantoin, Saccharide Isomerate, Aqua, Citric Acid, Sodium Citrate, Perfum, Xanthan Gum, Hyaluronic Acid, Sodium Gluconate"
+    ],
+    "directions": [
+      "Clean and dry your face &bull",
+      "Apply mask and relax for 15&ndash",
+      "20 minutes &bull",
+      "Apply a few drops to cleansed skin &bull",
+      "Gently massage into face and neck until absorbed &bull",
+      "Follow with moisturizer and sunscreen in the daytime"
+    ],
+    "packSize": "30.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "30.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/niacinamide-face-serum/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -2443,38 +2443,72 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-elite-de-tan-sheet-mask": {
+  "awpl-elite-handwash": {
     "images": [
-      "/products/awpl-elite-de-tan-sheet-mask/image-01-1024.webp",
-      "/products/awpl-elite-de-tan-sheet-mask/image-02-1024.webp",
-      "/products/awpl-elite-de-tan-sheet-mask/image-03-1024.webp",
-      "/products/awpl-elite-de-tan-sheet-mask/image-04-1024.webp"
+      "/products/awpl-elite-handwash/image-01-1024.webp",
+      "/products/awpl-elite-handwash/image-02-1024.webp",
+      "/products/awpl-elite-handwash/image-03-1024.webp",
+      "/products/awpl-elite-handwash/image-04-1024.webp"
     ],
     "imageSrcSets": [
-      "/products/awpl-elite-de-tan-sheet-mask/image-01-240.webp 240w, /products/awpl-elite-de-tan-sheet-mask/image-01-480.webp 480w, /products/awpl-elite-de-tan-sheet-mask/image-01-640.webp 640w, /products/awpl-elite-de-tan-sheet-mask/image-01-960.webp 960w, /products/awpl-elite-de-tan-sheet-mask/image-01-1024.webp 1024w",
-      "/products/awpl-elite-de-tan-sheet-mask/image-02-240.webp 240w, /products/awpl-elite-de-tan-sheet-mask/image-02-480.webp 480w, /products/awpl-elite-de-tan-sheet-mask/image-02-640.webp 640w, /products/awpl-elite-de-tan-sheet-mask/image-02-960.webp 960w, /products/awpl-elite-de-tan-sheet-mask/image-02-1024.webp 1024w",
-      "/products/awpl-elite-de-tan-sheet-mask/image-03-240.webp 240w, /products/awpl-elite-de-tan-sheet-mask/image-03-480.webp 480w, /products/awpl-elite-de-tan-sheet-mask/image-03-640.webp 640w, /products/awpl-elite-de-tan-sheet-mask/image-03-960.webp 960w, /products/awpl-elite-de-tan-sheet-mask/image-03-1024.webp 1024w",
-      "/products/awpl-elite-de-tan-sheet-mask/image-04-240.webp 240w, /products/awpl-elite-de-tan-sheet-mask/image-04-480.webp 480w, /products/awpl-elite-de-tan-sheet-mask/image-04-640.webp 640w, /products/awpl-elite-de-tan-sheet-mask/image-04-960.webp 960w, /products/awpl-elite-de-tan-sheet-mask/image-04-1024.webp 1024w"
+      "/products/awpl-elite-handwash/image-01-240.webp 240w, /products/awpl-elite-handwash/image-01-480.webp 480w, /products/awpl-elite-handwash/image-01-640.webp 640w, /products/awpl-elite-handwash/image-01-960.webp 960w, /products/awpl-elite-handwash/image-01-1024.webp 1024w",
+      "/products/awpl-elite-handwash/image-02-240.webp 240w, /products/awpl-elite-handwash/image-02-480.webp 480w, /products/awpl-elite-handwash/image-02-640.webp 640w, /products/awpl-elite-handwash/image-02-960.webp 960w, /products/awpl-elite-handwash/image-02-1024.webp 1024w",
+      "/products/awpl-elite-handwash/image-03-240.webp 240w, /products/awpl-elite-handwash/image-03-480.webp 480w, /products/awpl-elite-handwash/image-03-640.webp 640w, /products/awpl-elite-handwash/image-03-960.webp 960w, /products/awpl-elite-handwash/image-03-1024.webp 1024w",
+      "/products/awpl-elite-handwash/image-04-240.webp 240w, /products/awpl-elite-handwash/image-04-480.webp 480w, /products/awpl-elite-handwash/image-04-640.webp 640w, /products/awpl-elite-handwash/image-04-960.webp 960w, /products/awpl-elite-handwash/image-04-1024.webp 1024w"
     ],
     "highlights": [
-      "Detoxifies skin from pollutants and UV damage Brightens and evens out skin tone, Soothes inflammation and irritation Fights bacteria and calms breakouts Refreshes and rejuvenates complexion"
+      "Gently cleanses away dirt, germs, and everyday impurities. Helps keep hands soft, smooth, and moisturized after every wash. Enriched with herbal extracts for soothing and antibacterial care. Leaves hands feeling fresh with a pleasant, long-lasting fragrance. Gentle enough for frequent use without stripping natural moisture."
     ],
     "ingredients": [
-      "Aqua, Propanediol 1,3, 3-O-Ethyl Ascorbic Acid, Glycerin, Glycolic Aqua, Propanediol 1-3, Coffea Arabica Seed Extract, Camellia Sinensis (Tea Tree) Leaf Extract, 3-O-Ethyl Ascorbic Acid, Curcuma Longa (Turmeric) Root Extract, Aloe Vera Leaf Extract, Witch Hazel Leaf Extract, Seaweed (Algae) Extract, Squalene, Cetearyl Ethylhexanoate & Isopropyl Myristate, Caprylic/Capric Triglyceride, Allantoin, Sodium PCA, Panthenol (Vitamin B5), Vitamin E Acetate, Phenoxyethanol, Xanthan Gum, Fragrance, Sodium Gluconate"
+      "Aqua, Sodium Lauryl Ether Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Sodium PCA, Glycerin, Polyquaternium-7, Aloe Barbadensis Leaf Extract, Glycol Distearate (and) Sodium Laureth Sulfate (and) Cocamide MEA (and) Sodium Chloride, PEG 7 Glyceryl Cocoate, Phenoxyethanol, Perfume, Citric Acid, Cetylpyridinium Chloride, Disodium EDTA."
     ],
     "directions": [
-      "Clean and dry your face Apply mask and relax for 15&ndash",
-      "20 minutes Remove and pat in remaining serum No rinse needed",
-      "follow with moisturizer"
+      "Wet your hands with clean water. Dispense 1&ndash",
+      "2 pumps of the hand wash onto your palm. Rub your hands together thoroughly for at least 20 seconds, creating a rich lather. Rinse well with clean water. Dry your hands with a clean towel or tissue."
     ],
-    "packSize": "20.00 ML",
+    "packSize": "250.00 ML",
     "specifications": [
       {
         "label": "Pack size",
-        "value": "20.00 ML"
+        "value": "250.00 ML"
       }
     ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/de-tan-facial-sheet-mask/",
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/handwash/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-elite-handwash-refill": {
+    "images": [
+      "/products/awpl-elite-handwash-refill/image-01-1024.webp",
+      "/products/awpl-elite-handwash-refill/image-02-1024.webp",
+      "/products/awpl-elite-handwash-refill/image-03-1024.webp",
+      "/products/awpl-elite-handwash-refill/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-elite-handwash-refill/image-01-240.webp 240w, /products/awpl-elite-handwash-refill/image-01-480.webp 480w, /products/awpl-elite-handwash-refill/image-01-640.webp 640w, /products/awpl-elite-handwash-refill/image-01-960.webp 960w, /products/awpl-elite-handwash-refill/image-01-1024.webp 1024w",
+      "/products/awpl-elite-handwash-refill/image-02-240.webp 240w, /products/awpl-elite-handwash-refill/image-02-480.webp 480w, /products/awpl-elite-handwash-refill/image-02-640.webp 640w, /products/awpl-elite-handwash-refill/image-02-960.webp 960w, /products/awpl-elite-handwash-refill/image-02-1024.webp 1024w",
+      "/products/awpl-elite-handwash-refill/image-03-240.webp 240w, /products/awpl-elite-handwash-refill/image-03-480.webp 480w, /products/awpl-elite-handwash-refill/image-03-640.webp 640w, /products/awpl-elite-handwash-refill/image-03-960.webp 960w, /products/awpl-elite-handwash-refill/image-03-1024.webp 1024w",
+      "/products/awpl-elite-handwash-refill/image-04-240.webp 240w, /products/awpl-elite-handwash-refill/image-04-480.webp 480w, /products/awpl-elite-handwash-refill/image-04-640.webp 640w, /products/awpl-elite-handwash-refill/image-04-960.webp 960w, /products/awpl-elite-handwash-refill/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "Gently cleanses away dirt, germs, and everyday impurities. Helps keep hands soft, smooth, and moisturized after every wash. Enriched with herbal extracts for soothing and antibacterial care. Leaves hands feeling fresh with a pleasant, long-lasting fragrance. Gentle enough for frequent"
+    ],
+    "ingredients": [
+      "Aqua, Sodium Lauryl Ether Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Sodium PCA, Glycerin, Polyquaternium-7, Aloe Barbadensis Leaf Extract, Glycol Distearate (and) Sodium Laureth Sulfate (and) Cocamide MEA (and) Sodium Chloride, PEG 7 Glyceryl Cocoate, Phenoxyethanol, Perfume, Citric Acid, Cetylpyridinium Chloride, Disodium EDTA."
+    ],
+    "directions": [
+      "Wet your hands with clean water. Dispense 1&ndash",
+      "2 pumps of the hand wash onto your palm. Rub your hands together thoroughly for at least 20 seconds, creating a rich lather. Rinse well with clean water. Dry your hands with a clean towel or tissue."
+    ],
+    "packSize": "1000.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "1000.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/handwash-refilling/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -2524,76 +2558,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-elite-handwash-refill": {
-    "images": [
-      "/products/awpl-elite-handwash-refill/image-01-1024.webp",
-      "/products/awpl-elite-handwash-refill/image-02-1024.webp",
-      "/products/awpl-elite-handwash-refill/image-03-1024.webp",
-      "/products/awpl-elite-handwash-refill/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-elite-handwash-refill/image-01-240.webp 240w, /products/awpl-elite-handwash-refill/image-01-480.webp 480w, /products/awpl-elite-handwash-refill/image-01-640.webp 640w, /products/awpl-elite-handwash-refill/image-01-960.webp 960w, /products/awpl-elite-handwash-refill/image-01-1024.webp 1024w",
-      "/products/awpl-elite-handwash-refill/image-02-240.webp 240w, /products/awpl-elite-handwash-refill/image-02-480.webp 480w, /products/awpl-elite-handwash-refill/image-02-640.webp 640w, /products/awpl-elite-handwash-refill/image-02-960.webp 960w, /products/awpl-elite-handwash-refill/image-02-1024.webp 1024w",
-      "/products/awpl-elite-handwash-refill/image-03-240.webp 240w, /products/awpl-elite-handwash-refill/image-03-480.webp 480w, /products/awpl-elite-handwash-refill/image-03-640.webp 640w, /products/awpl-elite-handwash-refill/image-03-960.webp 960w, /products/awpl-elite-handwash-refill/image-03-1024.webp 1024w",
-      "/products/awpl-elite-handwash-refill/image-04-240.webp 240w, /products/awpl-elite-handwash-refill/image-04-480.webp 480w, /products/awpl-elite-handwash-refill/image-04-640.webp 640w, /products/awpl-elite-handwash-refill/image-04-960.webp 960w, /products/awpl-elite-handwash-refill/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "Gently cleanses away dirt, germs, and everyday impurities. Helps keep hands soft, smooth, and moisturized after every wash. Enriched with herbal extracts for soothing and antibacterial care. Leaves hands feeling fresh with a pleasant, long-lasting fragrance. Gentle enough for frequent"
-    ],
-    "ingredients": [
-      "Aqua, Sodium Lauryl Ether Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Sodium PCA, Glycerin, Polyquaternium-7, Aloe Barbadensis Leaf Extract, Glycol Distearate (and) Sodium Laureth Sulfate (and) Cocamide MEA (and) Sodium Chloride, PEG 7 Glyceryl Cocoate, Phenoxyethanol, Perfume, Citric Acid, Cetylpyridinium Chloride, Disodium EDTA."
-    ],
-    "directions": [
-      "Wet your hands with clean water. Dispense 1&ndash",
-      "2 pumps of the hand wash onto your palm. Rub your hands together thoroughly for at least 20 seconds, creating a rich lather. Rinse well with clean water. Dry your hands with a clean towel or tissue."
-    ],
-    "packSize": "1000.00 ML",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "1000.00 ML"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/handwash-refilling/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-elite-handwash": {
-    "images": [
-      "/products/awpl-elite-handwash/image-01-1024.webp",
-      "/products/awpl-elite-handwash/image-02-1024.webp",
-      "/products/awpl-elite-handwash/image-03-1024.webp",
-      "/products/awpl-elite-handwash/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-elite-handwash/image-01-240.webp 240w, /products/awpl-elite-handwash/image-01-480.webp 480w, /products/awpl-elite-handwash/image-01-640.webp 640w, /products/awpl-elite-handwash/image-01-960.webp 960w, /products/awpl-elite-handwash/image-01-1024.webp 1024w",
-      "/products/awpl-elite-handwash/image-02-240.webp 240w, /products/awpl-elite-handwash/image-02-480.webp 480w, /products/awpl-elite-handwash/image-02-640.webp 640w, /products/awpl-elite-handwash/image-02-960.webp 960w, /products/awpl-elite-handwash/image-02-1024.webp 1024w",
-      "/products/awpl-elite-handwash/image-03-240.webp 240w, /products/awpl-elite-handwash/image-03-480.webp 480w, /products/awpl-elite-handwash/image-03-640.webp 640w, /products/awpl-elite-handwash/image-03-960.webp 960w, /products/awpl-elite-handwash/image-03-1024.webp 1024w",
-      "/products/awpl-elite-handwash/image-04-240.webp 240w, /products/awpl-elite-handwash/image-04-480.webp 480w, /products/awpl-elite-handwash/image-04-640.webp 640w, /products/awpl-elite-handwash/image-04-960.webp 960w, /products/awpl-elite-handwash/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "Gently cleanses away dirt, germs, and everyday impurities. Helps keep hands soft, smooth, and moisturized after every wash. Enriched with herbal extracts for soothing and antibacterial care. Leaves hands feeling fresh with a pleasant, long-lasting fragrance. Gentle enough for frequent use without stripping natural moisture."
-    ],
-    "ingredients": [
-      "Aqua, Sodium Lauryl Ether Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Sodium PCA, Glycerin, Polyquaternium-7, Aloe Barbadensis Leaf Extract, Glycol Distearate (and) Sodium Laureth Sulfate (and) Cocamide MEA (and) Sodium Chloride, PEG 7 Glyceryl Cocoate, Phenoxyethanol, Perfume, Citric Acid, Cetylpyridinium Chloride, Disodium EDTA."
-    ],
-    "directions": [
-      "Wet your hands with clean water. Dispense 1&ndash",
-      "2 pumps of the hand wash onto your palm. Rub your hands together thoroughly for at least 20 seconds, creating a rich lather. Rinse well with clean water. Dry your hands with a clean towel or tissue."
-    ],
-    "packSize": "250.00 ML",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "250.00 ML"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/handwash/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-elite-lavender-sunscreen-stick": {
     "images": [
       "/products/awpl-elite-lavender-sunscreen-stick/image-01-1024.webp",
@@ -2638,6 +2602,92 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "NR_UNVERIFIED"
+  },
+  "awpl-elite-de-tan-sheet-mask": {
+    "images": [
+      "/products/awpl-elite-de-tan-sheet-mask/image-01-1024.webp",
+      "/products/awpl-elite-de-tan-sheet-mask/image-02-1024.webp",
+      "/products/awpl-elite-de-tan-sheet-mask/image-03-1024.webp",
+      "/products/awpl-elite-de-tan-sheet-mask/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-elite-de-tan-sheet-mask/image-01-240.webp 240w, /products/awpl-elite-de-tan-sheet-mask/image-01-480.webp 480w, /products/awpl-elite-de-tan-sheet-mask/image-01-640.webp 640w, /products/awpl-elite-de-tan-sheet-mask/image-01-960.webp 960w, /products/awpl-elite-de-tan-sheet-mask/image-01-1024.webp 1024w",
+      "/products/awpl-elite-de-tan-sheet-mask/image-02-240.webp 240w, /products/awpl-elite-de-tan-sheet-mask/image-02-480.webp 480w, /products/awpl-elite-de-tan-sheet-mask/image-02-640.webp 640w, /products/awpl-elite-de-tan-sheet-mask/image-02-960.webp 960w, /products/awpl-elite-de-tan-sheet-mask/image-02-1024.webp 1024w",
+      "/products/awpl-elite-de-tan-sheet-mask/image-03-240.webp 240w, /products/awpl-elite-de-tan-sheet-mask/image-03-480.webp 480w, /products/awpl-elite-de-tan-sheet-mask/image-03-640.webp 640w, /products/awpl-elite-de-tan-sheet-mask/image-03-960.webp 960w, /products/awpl-elite-de-tan-sheet-mask/image-03-1024.webp 1024w",
+      "/products/awpl-elite-de-tan-sheet-mask/image-04-240.webp 240w, /products/awpl-elite-de-tan-sheet-mask/image-04-480.webp 480w, /products/awpl-elite-de-tan-sheet-mask/image-04-640.webp 640w, /products/awpl-elite-de-tan-sheet-mask/image-04-960.webp 960w, /products/awpl-elite-de-tan-sheet-mask/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "Detoxifies skin from pollutants and UV damage Brightens and evens out skin tone, Soothes inflammation and irritation Fights bacteria and calms breakouts Refreshes and rejuvenates complexion"
+    ],
+    "ingredients": [
+      "Aqua, Propanediol 1,3, 3-O-Ethyl Ascorbic Acid, Glycerin, Glycolic Aqua, Propanediol 1-3, Coffea Arabica Seed Extract, Camellia Sinensis (Tea Tree) Leaf Extract, 3-O-Ethyl Ascorbic Acid, Curcuma Longa (Turmeric) Root Extract, Aloe Vera Leaf Extract, Witch Hazel Leaf Extract, Seaweed (Algae) Extract, Squalene, Cetearyl Ethylhexanoate & Isopropyl Myristate, Caprylic/Capric Triglyceride, Allantoin, Sodium PCA, Panthenol (Vitamin B5), Vitamin E Acetate, Phenoxyethanol, Xanthan Gum, Fragrance, Sodium Gluconate"
+    ],
+    "directions": [
+      "Clean and dry your face Apply mask and relax for 15&ndash",
+      "20 minutes Remove and pat in remaining serum No rinse needed",
+      "follow with moisturizer"
+    ],
+    "packSize": "20.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "20.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-elite/de-tan-facial-sheet-mask/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-herbal-almond-olive-hair-oil": {
+    "images": [
+      "/products/awpl-herbal-almond-olive-hair-oil/image-01-1024.webp",
+      "/products/awpl-herbal-almond-olive-hair-oil/image-02-1024.webp",
+      "/products/awpl-herbal-almond-olive-hair-oil/image-03-1024.webp",
+      "/products/awpl-herbal-almond-olive-hair-oil/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-herbal-almond-olive-hair-oil/image-01-240.webp 240w, /products/awpl-herbal-almond-olive-hair-oil/image-01-480.webp 480w, /products/awpl-herbal-almond-olive-hair-oil/image-01-640.webp 640w, /products/awpl-herbal-almond-olive-hair-oil/image-01-960.webp 960w, /products/awpl-herbal-almond-olive-hair-oil/image-01-1024.webp 1024w",
+      "/products/awpl-herbal-almond-olive-hair-oil/image-02-240.webp 240w, /products/awpl-herbal-almond-olive-hair-oil/image-02-480.webp 480w, /products/awpl-herbal-almond-olive-hair-oil/image-02-640.webp 640w, /products/awpl-herbal-almond-olive-hair-oil/image-02-960.webp 960w, /products/awpl-herbal-almond-olive-hair-oil/image-02-1024.webp 1024w",
+      "/products/awpl-herbal-almond-olive-hair-oil/image-03-240.webp 240w, /products/awpl-herbal-almond-olive-hair-oil/image-03-480.webp 480w, /products/awpl-herbal-almond-olive-hair-oil/image-03-640.webp 640w, /products/awpl-herbal-almond-olive-hair-oil/image-03-960.webp 960w, /products/awpl-herbal-almond-olive-hair-oil/image-03-1024.webp 1024w",
+      "/products/awpl-herbal-almond-olive-hair-oil/image-04-240.webp 240w, /products/awpl-herbal-almond-olive-hair-oil/image-04-480.webp 480w, /products/awpl-herbal-almond-olive-hair-oil/image-04-600.webp 600w"
+    ],
+    "highlights": [
+      "&bull",
+      "Deeply nourishes and moisturizes scalp and hair &bull",
+      "Reduces dryness, frizz, and breakage &bull",
+      "Strengthens hair roots with Almond and Sesame oils &bull",
+      "Aloe Vera extract soothes scalp and improves hair texture &bull",
+      "Infused with Vitamin E for healthy shine and softness &bull",
+      "Promotes strong, smooth, and manageable hair."
+    ],
+    "ingredients": [
+      "Til (Sesamum indicum) Seed Oil &ndash",
+      "1.5ml, Badam (Prunus amygdalus) Seed Oil &ndash",
+      "0.5ml, Aloe Vera (Aloe barbadensis) Leaf Dry Extract &ndash",
+      "200mg"
+    ],
+    "directions": [
+      "&bull",
+      "For external use only &bull",
+      "Take a small amount of oil and gently massage into scalp and hair &bull",
+      "Leave for at least 1&ndash",
+      "2 hours or overnight for deeper nourishment &bull",
+      "Wash off with a mild shampoo &bull",
+      "Use 2&ndash",
+      "3 times a week for best results"
+    ],
+    "packSize": "100.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/almond-olive-hair-oil/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
   },
   "awpl-herbal-conditioner-hair-shine": {
     "images": [
@@ -2695,56 +2745,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-herbal-almond-olive-hair-oil": {
-    "images": [
-      "/products/awpl-herbal-almond-olive-hair-oil/image-01-1024.webp",
-      "/products/awpl-herbal-almond-olive-hair-oil/image-02-1024.webp",
-      "/products/awpl-herbal-almond-olive-hair-oil/image-03-1024.webp",
-      "/products/awpl-herbal-almond-olive-hair-oil/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-herbal-almond-olive-hair-oil/image-01-240.webp 240w, /products/awpl-herbal-almond-olive-hair-oil/image-01-480.webp 480w, /products/awpl-herbal-almond-olive-hair-oil/image-01-640.webp 640w, /products/awpl-herbal-almond-olive-hair-oil/image-01-960.webp 960w, /products/awpl-herbal-almond-olive-hair-oil/image-01-1024.webp 1024w",
-      "/products/awpl-herbal-almond-olive-hair-oil/image-02-240.webp 240w, /products/awpl-herbal-almond-olive-hair-oil/image-02-480.webp 480w, /products/awpl-herbal-almond-olive-hair-oil/image-02-640.webp 640w, /products/awpl-herbal-almond-olive-hair-oil/image-02-960.webp 960w, /products/awpl-herbal-almond-olive-hair-oil/image-02-1024.webp 1024w",
-      "/products/awpl-herbal-almond-olive-hair-oil/image-03-240.webp 240w, /products/awpl-herbal-almond-olive-hair-oil/image-03-480.webp 480w, /products/awpl-herbal-almond-olive-hair-oil/image-03-640.webp 640w, /products/awpl-herbal-almond-olive-hair-oil/image-03-960.webp 960w, /products/awpl-herbal-almond-olive-hair-oil/image-03-1024.webp 1024w",
-      "/products/awpl-herbal-almond-olive-hair-oil/image-04-240.webp 240w, /products/awpl-herbal-almond-olive-hair-oil/image-04-480.webp 480w, /products/awpl-herbal-almond-olive-hair-oil/image-04-600.webp 600w"
-    ],
-    "highlights": [
-      "&bull",
-      "Deeply nourishes and moisturizes scalp and hair &bull",
-      "Reduces dryness, frizz, and breakage &bull",
-      "Strengthens hair roots with Almond and Sesame oils &bull",
-      "Aloe Vera extract soothes scalp and improves hair texture &bull",
-      "Infused with Vitamin E for healthy shine and softness &bull",
-      "Promotes strong, smooth, and manageable hair."
-    ],
-    "ingredients": [
-      "Til (Sesamum indicum) Seed Oil &ndash",
-      "1.5ml, Badam (Prunus amygdalus) Seed Oil &ndash",
-      "0.5ml, Aloe Vera (Aloe barbadensis) Leaf Dry Extract &ndash",
-      "200mg"
-    ],
-    "directions": [
-      "&bull",
-      "For external use only &bull",
-      "Take a small amount of oil and gently massage into scalp and hair &bull",
-      "Leave for at least 1&ndash",
-      "2 hours or overnight for deeper nourishment &bull",
-      "Wash off with a mild shampoo &bull",
-      "Use 2&ndash",
-      "3 times a week for best results"
-    ],
-    "packSize": "100.00 ML",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 ML"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/almond-olive-hair-oil/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-herbal-amla-hair-oil": {
     "images": [
       "/products/awpl-herbal-amla-hair-oil/image-01-1024.webp",
@@ -2791,40 +2791,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/amla-hair-oil/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-herbal-aloevera-cucumber-cream": {
-    "images": [
-      "/products/awpl-herbal-aloevera-cucumber-cream/image-01-1024.webp",
-      "/products/awpl-herbal-aloevera-cucumber-cream/image-02-1024.webp",
-      "/products/awpl-herbal-aloevera-cucumber-cream/image-03-1024.webp",
-      "/products/awpl-herbal-aloevera-cucumber-cream/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-herbal-aloevera-cucumber-cream/image-01-240.webp 240w, /products/awpl-herbal-aloevera-cucumber-cream/image-01-480.webp 480w, /products/awpl-herbal-aloevera-cucumber-cream/image-01-640.webp 640w, /products/awpl-herbal-aloevera-cucumber-cream/image-01-960.webp 960w, /products/awpl-herbal-aloevera-cucumber-cream/image-01-1024.webp 1024w",
-      "/products/awpl-herbal-aloevera-cucumber-cream/image-02-240.webp 240w, /products/awpl-herbal-aloevera-cucumber-cream/image-02-480.webp 480w, /products/awpl-herbal-aloevera-cucumber-cream/image-02-640.webp 640w, /products/awpl-herbal-aloevera-cucumber-cream/image-02-960.webp 960w, /products/awpl-herbal-aloevera-cucumber-cream/image-02-1024.webp 1024w",
-      "/products/awpl-herbal-aloevera-cucumber-cream/image-03-240.webp 240w, /products/awpl-herbal-aloevera-cucumber-cream/image-03-480.webp 480w, /products/awpl-herbal-aloevera-cucumber-cream/image-03-640.webp 640w, /products/awpl-herbal-aloevera-cucumber-cream/image-03-960.webp 960w, /products/awpl-herbal-aloevera-cucumber-cream/image-03-1024.webp 1024w",
-      "/products/awpl-herbal-aloevera-cucumber-cream/image-04-240.webp 240w, /products/awpl-herbal-aloevera-cucumber-cream/image-04-480.webp 480w, /products/awpl-herbal-aloevera-cucumber-cream/image-04-640.webp 640w, /products/awpl-herbal-aloevera-cucumber-cream/image-04-960.webp 960w, /products/awpl-herbal-aloevera-cucumber-cream/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "Provides deep hydration and cooling refreshment Restores skin balance with aloe vera Rejuvenates and revitalizes tired skin Lightweight, non-greasy formula for daily use Suitable for all skin types Nourishes, softens, and maintains a radiant complexion"
-    ],
-    "ingredients": [
-      "Aloe Vera (Aloe barbadensis) Leaf Ras - 30ml (per 100g), Cucumber (Cucumis sativus) Fruit Soft Extract - 20ml (per 100g)"
-    ],
-    "directions": [
-      "For external use only Cleanse face and neck, then apply a sufficient amount of cream Massage gently in upward circular motions Best used at night or as advised by a dermatologist"
-    ],
-    "packSize": "50.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "50.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/aloevera-cucumber-cream/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -2883,43 +2849,27 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-herbal-face-scrub-cream": {
+  "awpl-herbal-aloevera-cucumber-cream": {
     "images": [
-      "/products/awpl-herbal-face-scrub-cream/image-01-1024.webp",
-      "/products/awpl-herbal-face-scrub-cream/image-02-1024.webp",
-      "/products/awpl-herbal-face-scrub-cream/image-03-1024.webp",
-      "/products/awpl-herbal-face-scrub-cream/image-04-1024.webp"
+      "/products/awpl-herbal-aloevera-cucumber-cream/image-01-1024.webp",
+      "/products/awpl-herbal-aloevera-cucumber-cream/image-02-1024.webp",
+      "/products/awpl-herbal-aloevera-cucumber-cream/image-03-1024.webp",
+      "/products/awpl-herbal-aloevera-cucumber-cream/image-04-1024.webp"
     ],
     "imageSrcSets": [
-      "/products/awpl-herbal-face-scrub-cream/image-01-240.webp 240w, /products/awpl-herbal-face-scrub-cream/image-01-480.webp 480w, /products/awpl-herbal-face-scrub-cream/image-01-640.webp 640w, /products/awpl-herbal-face-scrub-cream/image-01-960.webp 960w, /products/awpl-herbal-face-scrub-cream/image-01-1024.webp 1024w",
-      "/products/awpl-herbal-face-scrub-cream/image-02-240.webp 240w, /products/awpl-herbal-face-scrub-cream/image-02-480.webp 480w, /products/awpl-herbal-face-scrub-cream/image-02-640.webp 640w, /products/awpl-herbal-face-scrub-cream/image-02-960.webp 960w, /products/awpl-herbal-face-scrub-cream/image-02-1024.webp 1024w",
-      "/products/awpl-herbal-face-scrub-cream/image-03-240.webp 240w, /products/awpl-herbal-face-scrub-cream/image-03-480.webp 480w, /products/awpl-herbal-face-scrub-cream/image-03-640.webp 640w, /products/awpl-herbal-face-scrub-cream/image-03-960.webp 960w, /products/awpl-herbal-face-scrub-cream/image-03-1024.webp 1024w",
-      "/products/awpl-herbal-face-scrub-cream/image-04-240.webp 240w, /products/awpl-herbal-face-scrub-cream/image-04-480.webp 480w, /products/awpl-herbal-face-scrub-cream/image-04-640.webp 640w, /products/awpl-herbal-face-scrub-cream/image-04-960.webp 960w, /products/awpl-herbal-face-scrub-cream/image-04-1024.webp 1024w"
+      "/products/awpl-herbal-aloevera-cucumber-cream/image-01-240.webp 240w, /products/awpl-herbal-aloevera-cucumber-cream/image-01-480.webp 480w, /products/awpl-herbal-aloevera-cucumber-cream/image-01-640.webp 640w, /products/awpl-herbal-aloevera-cucumber-cream/image-01-960.webp 960w, /products/awpl-herbal-aloevera-cucumber-cream/image-01-1024.webp 1024w",
+      "/products/awpl-herbal-aloevera-cucumber-cream/image-02-240.webp 240w, /products/awpl-herbal-aloevera-cucumber-cream/image-02-480.webp 480w, /products/awpl-herbal-aloevera-cucumber-cream/image-02-640.webp 640w, /products/awpl-herbal-aloevera-cucumber-cream/image-02-960.webp 960w, /products/awpl-herbal-aloevera-cucumber-cream/image-02-1024.webp 1024w",
+      "/products/awpl-herbal-aloevera-cucumber-cream/image-03-240.webp 240w, /products/awpl-herbal-aloevera-cucumber-cream/image-03-480.webp 480w, /products/awpl-herbal-aloevera-cucumber-cream/image-03-640.webp 640w, /products/awpl-herbal-aloevera-cucumber-cream/image-03-960.webp 960w, /products/awpl-herbal-aloevera-cucumber-cream/image-03-1024.webp 1024w",
+      "/products/awpl-herbal-aloevera-cucumber-cream/image-04-240.webp 240w, /products/awpl-herbal-aloevera-cucumber-cream/image-04-480.webp 480w, /products/awpl-herbal-aloevera-cucumber-cream/image-04-640.webp 640w, /products/awpl-herbal-aloevera-cucumber-cream/image-04-960.webp 960w, /products/awpl-herbal-aloevera-cucumber-cream/image-04-1024.webp 1024w"
     ],
     "highlights": [
-      "&bull",
-      "Gently exfoliates dead skin cells to reveal fresh and smooth skin &bull",
-      "Enriched with natural extracts like neem, tulsi, haldi, and rose petals for nourishment. &bull",
-      "Helps improve skin texture and tone, leaving it soft and refreshed &bull",
-      "Deep cleansing action unclogs pores and removes dirt, oil, and impurities. &bull",
-      "Promotes healthy, even-toned skin with regular use. &bull",
-      "Suitable for dry to normal, sensitive skin."
+      "Provides deep hydration and cooling refreshment Restores skin balance with aloe vera Rejuvenates and revitalizes tired skin Lightweight, non-greasy formula for daily use Suitable for all skin types Nourishes, softens, and maintains a radiant complexion"
     ],
     "ingredients": [
-      "Each 100g contains: Aloe Vera (Aloe barbadensis) Leaf Ras &ndash",
-      "30ml, Rose Petals (Rosa centifolia) Flower &ndash",
-      "20g, Haldi (Curcuma longa) Rhizome Powder &ndash",
-      "2g, Neem Leaf Powder &ndash",
-      "2g, Khumani (Prunus armeniaca) Fruit Powder &ndash",
-      "2g, Tulsi (Ocimum sanctum) Panchang &ndash",
-      "1g"
+      "Aloe Vera (Aloe barbadensis) Leaf Ras - 30ml (per 100g), Cucumber (Cucumis sativus) Fruit Soft Extract - 20ml (per 100g)"
     ],
     "directions": [
-      "&bull",
-      "For external use only &bull",
-      "Apply on wet face &bull",
-      "Gently massage in circular motion for about one minute &bull",
-      "Rinse off with water"
+      "For external use only Cleanse face and neck, then apply a sufficient amount of cream Massage gently in upward circular motions Best used at night or as advised by a dermatologist"
     ],
     "packSize": "50.00 GM",
     "specifications": [
@@ -2928,51 +2878,7 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
         "value": "50.00 GM"
       }
     ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/face-scrub-cream/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-herbal-daily-care-shampoo": {
-    "images": [
-      "/products/awpl-herbal-daily-care-shampoo/image-01-1024.webp",
-      "/products/awpl-herbal-daily-care-shampoo/image-02-1024.webp",
-      "/products/awpl-herbal-daily-care-shampoo/image-03-1024.webp",
-      "/products/awpl-herbal-daily-care-shampoo/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-herbal-daily-care-shampoo/image-01-240.webp 240w, /products/awpl-herbal-daily-care-shampoo/image-01-480.webp 480w, /products/awpl-herbal-daily-care-shampoo/image-01-640.webp 640w, /products/awpl-herbal-daily-care-shampoo/image-01-960.webp 960w, /products/awpl-herbal-daily-care-shampoo/image-01-1024.webp 1024w",
-      "/products/awpl-herbal-daily-care-shampoo/image-02-240.webp 240w, /products/awpl-herbal-daily-care-shampoo/image-02-480.webp 480w, /products/awpl-herbal-daily-care-shampoo/image-02-640.webp 640w, /products/awpl-herbal-daily-care-shampoo/image-02-960.webp 960w, /products/awpl-herbal-daily-care-shampoo/image-02-1024.webp 1024w",
-      "/products/awpl-herbal-daily-care-shampoo/image-03-240.webp 240w, /products/awpl-herbal-daily-care-shampoo/image-03-480.webp 480w, /products/awpl-herbal-daily-care-shampoo/image-03-640.webp 640w, /products/awpl-herbal-daily-care-shampoo/image-03-960.webp 960w, /products/awpl-herbal-daily-care-shampoo/image-03-1024.webp 1024w",
-      "/products/awpl-herbal-daily-care-shampoo/image-04-240.webp 240w, /products/awpl-herbal-daily-care-shampoo/image-04-480.webp 480w, /products/awpl-herbal-daily-care-shampoo/image-04-600.webp 600w"
-    ],
-    "highlights": [
-      "&bull",
-      "Gentle yet effective cleansing shampoo &bull",
-      "Enriched with Aloe Vera and Hibiscus to: Strengthen hair roots, Soothe scalp, Improve manageability, Reduce dryness, Leave hair soft, shiny, and healthy"
-    ],
-    "ingredients": [
-      "Elva (Aloe barbadensis) Leaf Dry Extract &ndash",
-      "100mg, Gudhal (Hibiscus rosa-sinensis) Flower Dry Extract &ndash",
-      "100mg"
-    ],
-    "directions": [
-      "&bull",
-      "Wet hair thoroughly &bull",
-      "Take a small amount of shampoo and gently massage into the scalp to create a rich lather &bull",
-      "Rinse thoroughly with water &bull",
-      "Repeat if necessary &bull",
-      "For best results, use 2&ndash",
-      "3 times a week."
-    ],
-    "packSize": "100.00 ML",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 ML"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/daily-care-shampoo/",
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/aloevera-cucumber-cream/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -3020,6 +2926,56 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/ayucoco-hair-oil/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-herbal-face-scrub-cream": {
+    "images": [
+      "/products/awpl-herbal-face-scrub-cream/image-01-1024.webp",
+      "/products/awpl-herbal-face-scrub-cream/image-02-1024.webp",
+      "/products/awpl-herbal-face-scrub-cream/image-03-1024.webp",
+      "/products/awpl-herbal-face-scrub-cream/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-herbal-face-scrub-cream/image-01-240.webp 240w, /products/awpl-herbal-face-scrub-cream/image-01-480.webp 480w, /products/awpl-herbal-face-scrub-cream/image-01-640.webp 640w, /products/awpl-herbal-face-scrub-cream/image-01-960.webp 960w, /products/awpl-herbal-face-scrub-cream/image-01-1024.webp 1024w",
+      "/products/awpl-herbal-face-scrub-cream/image-02-240.webp 240w, /products/awpl-herbal-face-scrub-cream/image-02-480.webp 480w, /products/awpl-herbal-face-scrub-cream/image-02-640.webp 640w, /products/awpl-herbal-face-scrub-cream/image-02-960.webp 960w, /products/awpl-herbal-face-scrub-cream/image-02-1024.webp 1024w",
+      "/products/awpl-herbal-face-scrub-cream/image-03-240.webp 240w, /products/awpl-herbal-face-scrub-cream/image-03-480.webp 480w, /products/awpl-herbal-face-scrub-cream/image-03-640.webp 640w, /products/awpl-herbal-face-scrub-cream/image-03-960.webp 960w, /products/awpl-herbal-face-scrub-cream/image-03-1024.webp 1024w",
+      "/products/awpl-herbal-face-scrub-cream/image-04-240.webp 240w, /products/awpl-herbal-face-scrub-cream/image-04-480.webp 480w, /products/awpl-herbal-face-scrub-cream/image-04-640.webp 640w, /products/awpl-herbal-face-scrub-cream/image-04-960.webp 960w, /products/awpl-herbal-face-scrub-cream/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "&bull",
+      "Gently exfoliates dead skin cells to reveal fresh and smooth skin &bull",
+      "Enriched with natural extracts like neem, tulsi, haldi, and rose petals for nourishment. &bull",
+      "Helps improve skin texture and tone, leaving it soft and refreshed &bull",
+      "Deep cleansing action unclogs pores and removes dirt, oil, and impurities. &bull",
+      "Promotes healthy, even-toned skin with regular use. &bull",
+      "Suitable for dry to normal, sensitive skin."
+    ],
+    "ingredients": [
+      "Each 100g contains: Aloe Vera (Aloe barbadensis) Leaf Ras &ndash",
+      "30ml, Rose Petals (Rosa centifolia) Flower &ndash",
+      "20g, Haldi (Curcuma longa) Rhizome Powder &ndash",
+      "2g, Neem Leaf Powder &ndash",
+      "2g, Khumani (Prunus armeniaca) Fruit Powder &ndash",
+      "2g, Tulsi (Ocimum sanctum) Panchang &ndash",
+      "1g"
+    ],
+    "directions": [
+      "&bull",
+      "For external use only &bull",
+      "Apply on wet face &bull",
+      "Gently massage in circular motion for about one minute &bull",
+      "Rinse off with water"
+    ],
+    "packSize": "50.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "50.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/face-scrub-cream/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -3080,6 +3036,50 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
+  "awpl-herbal-daily-care-shampoo": {
+    "images": [
+      "/products/awpl-herbal-daily-care-shampoo/image-01-1024.webp",
+      "/products/awpl-herbal-daily-care-shampoo/image-02-1024.webp",
+      "/products/awpl-herbal-daily-care-shampoo/image-03-1024.webp",
+      "/products/awpl-herbal-daily-care-shampoo/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-herbal-daily-care-shampoo/image-01-240.webp 240w, /products/awpl-herbal-daily-care-shampoo/image-01-480.webp 480w, /products/awpl-herbal-daily-care-shampoo/image-01-640.webp 640w, /products/awpl-herbal-daily-care-shampoo/image-01-960.webp 960w, /products/awpl-herbal-daily-care-shampoo/image-01-1024.webp 1024w",
+      "/products/awpl-herbal-daily-care-shampoo/image-02-240.webp 240w, /products/awpl-herbal-daily-care-shampoo/image-02-480.webp 480w, /products/awpl-herbal-daily-care-shampoo/image-02-640.webp 640w, /products/awpl-herbal-daily-care-shampoo/image-02-960.webp 960w, /products/awpl-herbal-daily-care-shampoo/image-02-1024.webp 1024w",
+      "/products/awpl-herbal-daily-care-shampoo/image-03-240.webp 240w, /products/awpl-herbal-daily-care-shampoo/image-03-480.webp 480w, /products/awpl-herbal-daily-care-shampoo/image-03-640.webp 640w, /products/awpl-herbal-daily-care-shampoo/image-03-960.webp 960w, /products/awpl-herbal-daily-care-shampoo/image-03-1024.webp 1024w",
+      "/products/awpl-herbal-daily-care-shampoo/image-04-240.webp 240w, /products/awpl-herbal-daily-care-shampoo/image-04-480.webp 480w, /products/awpl-herbal-daily-care-shampoo/image-04-600.webp 600w"
+    ],
+    "highlights": [
+      "&bull",
+      "Gentle yet effective cleansing shampoo &bull",
+      "Enriched with Aloe Vera and Hibiscus to: Strengthen hair roots, Soothe scalp, Improve manageability, Reduce dryness, Leave hair soft, shiny, and healthy"
+    ],
+    "ingredients": [
+      "Elva (Aloe barbadensis) Leaf Dry Extract &ndash",
+      "100mg, Gudhal (Hibiscus rosa-sinensis) Flower Dry Extract &ndash",
+      "100mg"
+    ],
+    "directions": [
+      "&bull",
+      "Wet hair thoroughly &bull",
+      "Take a small amount of shampoo and gently massage into the scalp to create a rich lather &bull",
+      "Rinse thoroughly with water &bull",
+      "Repeat if necessary &bull",
+      "For best results, use 2&ndash",
+      "3 times a week."
+    ],
+    "packSize": "100.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/daily-care-shampoo/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
   "awpl-herbal-ultra-smoothing-shampoo": {
     "images": [
       "/products/awpl-herbal-ultra-smoothing-shampoo/image-01-1024.webp",
@@ -3116,41 +3116,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/ultra-smoothing-shampoo/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-herbal-night-cream-womens": {
-    "images": [
-      "/products/awpl-herbal-night-cream-womens/image-01-1024.webp",
-      "/products/awpl-herbal-night-cream-womens/image-02-1024.webp",
-      "/products/awpl-herbal-night-cream-womens/image-03-1024.webp",
-      "/products/awpl-herbal-night-cream-womens/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-herbal-night-cream-womens/image-01-240.webp 240w, /products/awpl-herbal-night-cream-womens/image-01-480.webp 480w, /products/awpl-herbal-night-cream-womens/image-01-640.webp 640w, /products/awpl-herbal-night-cream-womens/image-01-960.webp 960w, /products/awpl-herbal-night-cream-womens/image-01-1024.webp 1024w",
-      "/products/awpl-herbal-night-cream-womens/image-02-240.webp 240w, /products/awpl-herbal-night-cream-womens/image-02-480.webp 480w, /products/awpl-herbal-night-cream-womens/image-02-640.webp 640w, /products/awpl-herbal-night-cream-womens/image-02-960.webp 960w, /products/awpl-herbal-night-cream-womens/image-02-1024.webp 1024w",
-      "/products/awpl-herbal-night-cream-womens/image-03-240.webp 240w, /products/awpl-herbal-night-cream-womens/image-03-480.webp 480w, /products/awpl-herbal-night-cream-womens/image-03-640.webp 640w, /products/awpl-herbal-night-cream-womens/image-03-960.webp 960w, /products/awpl-herbal-night-cream-womens/image-03-1024.webp 1024w",
-      "/products/awpl-herbal-night-cream-womens/image-04-240.webp 240w, /products/awpl-herbal-night-cream-womens/image-04-480.webp 480w, /products/awpl-herbal-night-cream-womens/image-04-640.webp 640w, /products/awpl-herbal-night-cream-womens/image-04-960.webp 960w, /products/awpl-herbal-night-cream-womens/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "Deeply nourishes and rejuvenates skin overnight Helps reduce wrinkles, fine lines, and signs of aging Controls acne and blemishes with herbal extracts Hydrates and restores skin&#39",
-      "s natural balance Provides antioxidant protection with Olive oil, Wheat germ, and Blueberry Leaves skin soft, smooth, and refreshed by morning."
-    ],
-    "ingredients": [
-      "Olive Leaf Oil (Olea europaea) - 5g, Wheat Germ Seed Oil (Triticum vulgare) - 5g, Apple Fruit Soft Extract (Pyrus malus) - 3g, Cucumber Fruit Soft Extract (Cucumis sativus) - 2g, Lemon Fruit Soft Extract (Citrus limon) - 2g, Aloe Vera (Aloe barbadensis) - 2g, Manjistha Stem Herb (Rubia cordifolia) - 2g, Ghritkumari Leaf Ras (Aloe barbadensis) - 0.5g, Castor Oil (Ricinus communis) - 0.25g, Almond Oil (Prunus amygdalus) - 0.2g, Mulethi Extract Root Herb (Glycyrrhiza glabra) - 0.1g, Ashwagandha Root Herb (Withania somnifera) - 0.1g, Rose Flower Petals Soft Extract (Rosa centifolia) - 0.1g, Blueberry Fruit Extract - 0.1g"
-    ],
-    "directions": [
-      "For external use only. After cleansing, apply cream over face and neck Massage gently in upward circular strokes Best used at night or as directed by dermatologist"
-    ],
-    "packSize": "50.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "50.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/night-cream-womens/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -3198,6 +3163,41 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/damage-repair-shampoo/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-herbal-night-cream-womens": {
+    "images": [
+      "/products/awpl-herbal-night-cream-womens/image-01-1024.webp",
+      "/products/awpl-herbal-night-cream-womens/image-02-1024.webp",
+      "/products/awpl-herbal-night-cream-womens/image-03-1024.webp",
+      "/products/awpl-herbal-night-cream-womens/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-herbal-night-cream-womens/image-01-240.webp 240w, /products/awpl-herbal-night-cream-womens/image-01-480.webp 480w, /products/awpl-herbal-night-cream-womens/image-01-640.webp 640w, /products/awpl-herbal-night-cream-womens/image-01-960.webp 960w, /products/awpl-herbal-night-cream-womens/image-01-1024.webp 1024w",
+      "/products/awpl-herbal-night-cream-womens/image-02-240.webp 240w, /products/awpl-herbal-night-cream-womens/image-02-480.webp 480w, /products/awpl-herbal-night-cream-womens/image-02-640.webp 640w, /products/awpl-herbal-night-cream-womens/image-02-960.webp 960w, /products/awpl-herbal-night-cream-womens/image-02-1024.webp 1024w",
+      "/products/awpl-herbal-night-cream-womens/image-03-240.webp 240w, /products/awpl-herbal-night-cream-womens/image-03-480.webp 480w, /products/awpl-herbal-night-cream-womens/image-03-640.webp 640w, /products/awpl-herbal-night-cream-womens/image-03-960.webp 960w, /products/awpl-herbal-night-cream-womens/image-03-1024.webp 1024w",
+      "/products/awpl-herbal-night-cream-womens/image-04-240.webp 240w, /products/awpl-herbal-night-cream-womens/image-04-480.webp 480w, /products/awpl-herbal-night-cream-womens/image-04-640.webp 640w, /products/awpl-herbal-night-cream-womens/image-04-960.webp 960w, /products/awpl-herbal-night-cream-womens/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "Deeply nourishes and rejuvenates skin overnight Helps reduce wrinkles, fine lines, and signs of aging Controls acne and blemishes with herbal extracts Hydrates and restores skin&#39",
+      "s natural balance Provides antioxidant protection with Olive oil, Wheat germ, and Blueberry Leaves skin soft, smooth, and refreshed by morning."
+    ],
+    "ingredients": [
+      "Olive Leaf Oil (Olea europaea) - 5g, Wheat Germ Seed Oil (Triticum vulgare) - 5g, Apple Fruit Soft Extract (Pyrus malus) - 3g, Cucumber Fruit Soft Extract (Cucumis sativus) - 2g, Lemon Fruit Soft Extract (Citrus limon) - 2g, Aloe Vera (Aloe barbadensis) - 2g, Manjistha Stem Herb (Rubia cordifolia) - 2g, Ghritkumari Leaf Ras (Aloe barbadensis) - 0.5g, Castor Oil (Ricinus communis) - 0.25g, Almond Oil (Prunus amygdalus) - 0.2g, Mulethi Extract Root Herb (Glycyrrhiza glabra) - 0.1g, Ashwagandha Root Herb (Withania somnifera) - 0.1g, Rose Flower Petals Soft Extract (Rosa centifolia) - 0.1g, Blueberry Fruit Extract - 0.1g"
+    ],
+    "directions": [
+      "For external use only. After cleansing, apply cream over face and neck Massage gently in upward circular strokes Best used at night or as directed by dermatologist"
+    ],
+    "packSize": "50.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "50.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/night-cream-womens/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -3362,49 +3362,45 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-herbal-herbal-face-wash": {
+  "awpl-herbal-lip-balm": {
     "images": [
-      "/products/awpl-herbal-herbal-face-wash/image-01-1024.webp",
-      "/products/awpl-herbal-herbal-face-wash/image-02-1024.webp",
-      "/products/awpl-herbal-herbal-face-wash/image-03-1024.webp",
-      "/products/awpl-herbal-herbal-face-wash/image-04-600.webp"
+      "/products/awpl-herbal-lip-balm/image-01-1024.webp",
+      "/products/awpl-herbal-lip-balm/image-02-1024.webp",
+      "/products/awpl-herbal-lip-balm/image-03-600.webp"
     ],
     "imageSrcSets": [
-      "/products/awpl-herbal-herbal-face-wash/image-01-240.webp 240w, /products/awpl-herbal-herbal-face-wash/image-01-480.webp 480w, /products/awpl-herbal-herbal-face-wash/image-01-640.webp 640w, /products/awpl-herbal-herbal-face-wash/image-01-960.webp 960w, /products/awpl-herbal-herbal-face-wash/image-01-1024.webp 1024w",
-      "/products/awpl-herbal-herbal-face-wash/image-02-240.webp 240w, /products/awpl-herbal-herbal-face-wash/image-02-480.webp 480w, /products/awpl-herbal-herbal-face-wash/image-02-640.webp 640w, /products/awpl-herbal-herbal-face-wash/image-02-960.webp 960w, /products/awpl-herbal-herbal-face-wash/image-02-1024.webp 1024w",
-      "/products/awpl-herbal-herbal-face-wash/image-03-240.webp 240w, /products/awpl-herbal-herbal-face-wash/image-03-480.webp 480w, /products/awpl-herbal-herbal-face-wash/image-03-640.webp 640w, /products/awpl-herbal-herbal-face-wash/image-03-960.webp 960w, /products/awpl-herbal-herbal-face-wash/image-03-1024.webp 1024w",
-      "/products/awpl-herbal-herbal-face-wash/image-04-240.webp 240w, /products/awpl-herbal-herbal-face-wash/image-04-480.webp 480w, /products/awpl-herbal-herbal-face-wash/image-04-600.webp 600w"
+      "/products/awpl-herbal-lip-balm/image-01-240.webp 240w, /products/awpl-herbal-lip-balm/image-01-480.webp 480w, /products/awpl-herbal-lip-balm/image-01-640.webp 640w, /products/awpl-herbal-lip-balm/image-01-960.webp 960w, /products/awpl-herbal-lip-balm/image-01-1024.webp 1024w",
+      "/products/awpl-herbal-lip-balm/image-02-240.webp 240w, /products/awpl-herbal-lip-balm/image-02-480.webp 480w, /products/awpl-herbal-lip-balm/image-02-640.webp 640w, /products/awpl-herbal-lip-balm/image-02-960.webp 960w, /products/awpl-herbal-lip-balm/image-02-1024.webp 1024w",
+      "/products/awpl-herbal-lip-balm/image-03-240.webp 240w, /products/awpl-herbal-lip-balm/image-03-480.webp 480w, /products/awpl-herbal-lip-balm/image-03-600.webp 600w"
     ],
     "highlights": [
       "&bull",
-      "Gently cleanses the skin and removes dirt, oil, and impurities &bull",
-      "Neem and turmeric help purify skin and prevent breakouts &bull",
-      "Aloe Vera and cucumber hydrate, soothe, and refresh the skin &bull",
-      "Honey and Vitamin E provide nourishment and improve softness &bull",
-      "Leaves skin radiant, smooth, and refined &bull",
-      "Herbal formulation is free from harsh chemicals, safe for daily use."
+      "Provides deep nourishment for lips &bull",
+      "Keeps lips soft, smooth, and moisturized &bull",
+      "Infused with natural oils and butters for long-lasting hydration &bull",
+      "Safe Ayurvedic proprietary medicine."
     ],
     "ingredients": [
-      "Neem Leaf Extract (Azadirachta indica) &ndash",
-      "10g, Aloe Vera (Aloe barbadensis) Leaf Ras &ndash",
-      "20g, Honey (Apidae) &ndash",
-      "2g, Cucumber (Cucumis sativus) Fruit Ras &ndash",
-      "2g, Haldi (Curcuma longa) Rhizome Powder &ndash",
+      "Castor Seed Oil (Ricinus communis) &ndash",
+      "1.5g, Almond Seed Oil (Prunus amygdalus) &ndash",
+      "1.0g, Olive Oil (Olea europaea) &ndash",
+      "1.0g, Kokum Butter Fruit Soft Ext. (Garcinia indica) &ndash",
+      "0.5g, Cow Ghee &ndash",
+      "0.5g, Coconut Oil (Cocos nucifera) &ndash",
+      "0.4g, Rose Flower Oil (Rosa centifolia) &ndash",
       "0.2g"
     ],
     "directions": [
-      "&bull",
-      "For external use only &bull",
-      "Moisten face and neck, apply a small amount of face wash"
+      "Apply directly on lips as often as needed or as directed by a physician."
     ],
-    "packSize": "100.00 GM",
+    "packSize": "10.00 GM",
     "specifications": [
       {
         "label": "Pack size",
-        "value": "100.00 GM"
+        "value": "10.00 GM"
       }
     ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/herbal-face-wash/",
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/lip-balm/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -3459,45 +3455,85 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-herbal-lip-balm": {
+  "awpl-herbal-body-lotion": {
     "images": [
-      "/products/awpl-herbal-lip-balm/image-01-1024.webp",
-      "/products/awpl-herbal-lip-balm/image-02-1024.webp",
-      "/products/awpl-herbal-lip-balm/image-03-600.webp"
+      "/products/awpl-herbal-body-lotion/image-01-1024.webp",
+      "/products/awpl-herbal-body-lotion/image-02-1024.webp",
+      "/products/awpl-herbal-body-lotion/image-03-1024.webp",
+      "/products/awpl-herbal-body-lotion/image-04-600.webp"
     ],
     "imageSrcSets": [
-      "/products/awpl-herbal-lip-balm/image-01-240.webp 240w, /products/awpl-herbal-lip-balm/image-01-480.webp 480w, /products/awpl-herbal-lip-balm/image-01-640.webp 640w, /products/awpl-herbal-lip-balm/image-01-960.webp 960w, /products/awpl-herbal-lip-balm/image-01-1024.webp 1024w",
-      "/products/awpl-herbal-lip-balm/image-02-240.webp 240w, /products/awpl-herbal-lip-balm/image-02-480.webp 480w, /products/awpl-herbal-lip-balm/image-02-640.webp 640w, /products/awpl-herbal-lip-balm/image-02-960.webp 960w, /products/awpl-herbal-lip-balm/image-02-1024.webp 1024w",
-      "/products/awpl-herbal-lip-balm/image-03-240.webp 240w, /products/awpl-herbal-lip-balm/image-03-480.webp 480w, /products/awpl-herbal-lip-balm/image-03-600.webp 600w"
+      "/products/awpl-herbal-body-lotion/image-01-240.webp 240w, /products/awpl-herbal-body-lotion/image-01-480.webp 480w, /products/awpl-herbal-body-lotion/image-01-640.webp 640w, /products/awpl-herbal-body-lotion/image-01-960.webp 960w, /products/awpl-herbal-body-lotion/image-01-1024.webp 1024w",
+      "/products/awpl-herbal-body-lotion/image-02-240.webp 240w, /products/awpl-herbal-body-lotion/image-02-480.webp 480w, /products/awpl-herbal-body-lotion/image-02-640.webp 640w, /products/awpl-herbal-body-lotion/image-02-960.webp 960w, /products/awpl-herbal-body-lotion/image-02-1024.webp 1024w",
+      "/products/awpl-herbal-body-lotion/image-03-240.webp 240w, /products/awpl-herbal-body-lotion/image-03-480.webp 480w, /products/awpl-herbal-body-lotion/image-03-640.webp 640w, /products/awpl-herbal-body-lotion/image-03-960.webp 960w, /products/awpl-herbal-body-lotion/image-03-1024.webp 1024w",
+      "/products/awpl-herbal-body-lotion/image-04-240.webp 240w, /products/awpl-herbal-body-lotion/image-04-480.webp 480w, /products/awpl-herbal-body-lotion/image-04-600.webp 600w"
     ],
     "highlights": [
-      "&bull",
-      "Provides deep nourishment for lips &bull",
-      "Keeps lips soft, smooth, and moisturized &bull",
-      "Infused with natural oils and butters for long-lasting hydration &bull",
-      "Safe Ayurvedic proprietary medicine."
+      "Provides deep nourishment and hydration, especially for dry and rough skin. Improves skin elasticity and softness with natural oils and butters. Helps lock in moisture and prevents dryness throughout the day. Promotes smooth, radiant, and healthy-looking skin. Protects the skin barrier and supports overall skin repair. Leaves skin refreshed with natural fruit and herbal extracts."
     ],
     "ingredients": [
-      "Castor Seed Oil (Ricinus communis) &ndash",
-      "1.5g, Almond Seed Oil (Prunus amygdalus) &ndash",
-      "1.0g, Olive Oil (Olea europaea) &ndash",
-      "1.0g, Kokum Butter Fruit Soft Ext. (Garcinia indica) &ndash",
-      "0.5g, Cow Ghee &ndash",
-      "0.5g, Coconut Oil (Cocos nucifera) &ndash",
-      "0.4g, Rose Flower Oil (Rosa centifolia) &ndash",
-      "0.2g"
+      "Almond Seed Oil, Til Seed Oil, Sugar Cane Stem Extract, Orange Fruit Extract, Castor Oil, along with excipients like Glycerol Stearate, Niacinamide, D-Panthenol, Vitamin E Acetate, Olive Oil, Shea Butter, Jojoba Oil, and more."
     ],
     "directions": [
-      "Apply directly on lips as often as needed or as directed by a physician."
+      "Apply the lotion gently all over the body, focusing especially on severely dry areas. Massage it in until fully absorbed. For best results, apply after bathing when the skin is most receptive to hydration."
     ],
-    "packSize": "10.00 GM",
+    "packSize": "200.00 ML",
     "specifications": [
       {
         "label": "Pack size",
-        "value": "10.00 GM"
+        "value": "200.00 ML"
       }
     ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/lip-balm/",
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/body-lotion/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-herbal-peel-off-mask": {
+    "images": [
+      "/products/awpl-herbal-peel-off-mask/image-01-1024.webp",
+      "/products/awpl-herbal-peel-off-mask/image-02-1024.webp",
+      "/products/awpl-herbal-peel-off-mask/image-03-1024.webp",
+      "/products/awpl-herbal-peel-off-mask/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-herbal-peel-off-mask/image-01-240.webp 240w, /products/awpl-herbal-peel-off-mask/image-01-480.webp 480w, /products/awpl-herbal-peel-off-mask/image-01-640.webp 640w, /products/awpl-herbal-peel-off-mask/image-01-960.webp 960w, /products/awpl-herbal-peel-off-mask/image-01-1024.webp 1024w",
+      "/products/awpl-herbal-peel-off-mask/image-02-240.webp 240w, /products/awpl-herbal-peel-off-mask/image-02-480.webp 480w, /products/awpl-herbal-peel-off-mask/image-02-640.webp 640w, /products/awpl-herbal-peel-off-mask/image-02-960.webp 960w, /products/awpl-herbal-peel-off-mask/image-02-1024.webp 1024w",
+      "/products/awpl-herbal-peel-off-mask/image-03-240.webp 240w, /products/awpl-herbal-peel-off-mask/image-03-480.webp 480w, /products/awpl-herbal-peel-off-mask/image-03-640.webp 640w, /products/awpl-herbal-peel-off-mask/image-03-960.webp 960w, /products/awpl-herbal-peel-off-mask/image-03-1024.webp 1024w",
+      "/products/awpl-herbal-peel-off-mask/image-04-240.webp 240w, /products/awpl-herbal-peel-off-mask/image-04-480.webp 480w, /products/awpl-herbal-peel-off-mask/image-04-600.webp 600w"
+    ],
+    "highlights": [
+      "&bull",
+      "Exfoliating & glow-enhancing formula &bull",
+      "Enriched with Orange Peel Extract & Honey &bull",
+      "Helps remove dead skin cells, unclog pores & brighten dull skin &bull",
+      "Leaves face refreshed, clean & radiant &bull",
+      "Helps in achieving a lighter skin tone."
+    ],
+    "ingredients": [
+      "Orange (Citrus reticulata) Fruit Peel Dry Ext. &ndash",
+      "250mg, Honey &ndash",
+      "0.05ml"
+    ],
+    "directions": [
+      "&bull",
+      "For external use only &bull",
+      "Cleanse face thoroughly and pat dry &bull",
+      "Apply an even layer, avoiding eyes, eyebrows & lips &bull",
+      "Leave for 15&ndash",
+      "20 minutes or until completely dry &bull",
+      "Gently peel off from bottom to top, rinse if needed &bull",
+      "Use 1&ndash",
+      "2 times a week for best results."
+    ],
+    "packSize": "100.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/peel-off-face-mask/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -3536,36 +3572,49 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-herbal-body-lotion": {
+  "awpl-herbal-herbal-face-wash": {
     "images": [
-      "/products/awpl-herbal-body-lotion/image-01-1024.webp",
-      "/products/awpl-herbal-body-lotion/image-02-1024.webp",
-      "/products/awpl-herbal-body-lotion/image-03-1024.webp",
-      "/products/awpl-herbal-body-lotion/image-04-600.webp"
+      "/products/awpl-herbal-herbal-face-wash/image-01-1024.webp",
+      "/products/awpl-herbal-herbal-face-wash/image-02-1024.webp",
+      "/products/awpl-herbal-herbal-face-wash/image-03-1024.webp",
+      "/products/awpl-herbal-herbal-face-wash/image-04-600.webp"
     ],
     "imageSrcSets": [
-      "/products/awpl-herbal-body-lotion/image-01-240.webp 240w, /products/awpl-herbal-body-lotion/image-01-480.webp 480w, /products/awpl-herbal-body-lotion/image-01-640.webp 640w, /products/awpl-herbal-body-lotion/image-01-960.webp 960w, /products/awpl-herbal-body-lotion/image-01-1024.webp 1024w",
-      "/products/awpl-herbal-body-lotion/image-02-240.webp 240w, /products/awpl-herbal-body-lotion/image-02-480.webp 480w, /products/awpl-herbal-body-lotion/image-02-640.webp 640w, /products/awpl-herbal-body-lotion/image-02-960.webp 960w, /products/awpl-herbal-body-lotion/image-02-1024.webp 1024w",
-      "/products/awpl-herbal-body-lotion/image-03-240.webp 240w, /products/awpl-herbal-body-lotion/image-03-480.webp 480w, /products/awpl-herbal-body-lotion/image-03-640.webp 640w, /products/awpl-herbal-body-lotion/image-03-960.webp 960w, /products/awpl-herbal-body-lotion/image-03-1024.webp 1024w",
-      "/products/awpl-herbal-body-lotion/image-04-240.webp 240w, /products/awpl-herbal-body-lotion/image-04-480.webp 480w, /products/awpl-herbal-body-lotion/image-04-600.webp 600w"
+      "/products/awpl-herbal-herbal-face-wash/image-01-240.webp 240w, /products/awpl-herbal-herbal-face-wash/image-01-480.webp 480w, /products/awpl-herbal-herbal-face-wash/image-01-640.webp 640w, /products/awpl-herbal-herbal-face-wash/image-01-960.webp 960w, /products/awpl-herbal-herbal-face-wash/image-01-1024.webp 1024w",
+      "/products/awpl-herbal-herbal-face-wash/image-02-240.webp 240w, /products/awpl-herbal-herbal-face-wash/image-02-480.webp 480w, /products/awpl-herbal-herbal-face-wash/image-02-640.webp 640w, /products/awpl-herbal-herbal-face-wash/image-02-960.webp 960w, /products/awpl-herbal-herbal-face-wash/image-02-1024.webp 1024w",
+      "/products/awpl-herbal-herbal-face-wash/image-03-240.webp 240w, /products/awpl-herbal-herbal-face-wash/image-03-480.webp 480w, /products/awpl-herbal-herbal-face-wash/image-03-640.webp 640w, /products/awpl-herbal-herbal-face-wash/image-03-960.webp 960w, /products/awpl-herbal-herbal-face-wash/image-03-1024.webp 1024w",
+      "/products/awpl-herbal-herbal-face-wash/image-04-240.webp 240w, /products/awpl-herbal-herbal-face-wash/image-04-480.webp 480w, /products/awpl-herbal-herbal-face-wash/image-04-600.webp 600w"
     ],
     "highlights": [
-      "Provides deep nourishment and hydration, especially for dry and rough skin. Improves skin elasticity and softness with natural oils and butters. Helps lock in moisture and prevents dryness throughout the day. Promotes smooth, radiant, and healthy-looking skin. Protects the skin barrier and supports overall skin repair. Leaves skin refreshed with natural fruit and herbal extracts."
+      "&bull",
+      "Gently cleanses the skin and removes dirt, oil, and impurities &bull",
+      "Neem and turmeric help purify skin and prevent breakouts &bull",
+      "Aloe Vera and cucumber hydrate, soothe, and refresh the skin &bull",
+      "Honey and Vitamin E provide nourishment and improve softness &bull",
+      "Leaves skin radiant, smooth, and refined &bull",
+      "Herbal formulation is free from harsh chemicals, safe for daily use."
     ],
     "ingredients": [
-      "Almond Seed Oil, Til Seed Oil, Sugar Cane Stem Extract, Orange Fruit Extract, Castor Oil, along with excipients like Glycerol Stearate, Niacinamide, D-Panthenol, Vitamin E Acetate, Olive Oil, Shea Butter, Jojoba Oil, and more."
+      "Neem Leaf Extract (Azadirachta indica) &ndash",
+      "10g, Aloe Vera (Aloe barbadensis) Leaf Ras &ndash",
+      "20g, Honey (Apidae) &ndash",
+      "2g, Cucumber (Cucumis sativus) Fruit Ras &ndash",
+      "2g, Haldi (Curcuma longa) Rhizome Powder &ndash",
+      "0.2g"
     ],
     "directions": [
-      "Apply the lotion gently all over the body, focusing especially on severely dry areas. Massage it in until fully absorbed. For best results, apply after bathing when the skin is most receptive to hydration."
+      "&bull",
+      "For external use only &bull",
+      "Moisten face and neck, apply a small amount of face wash"
     ],
-    "packSize": "200.00 ML",
+    "packSize": "100.00 GM",
     "specifications": [
       {
         "label": "Pack size",
-        "value": "200.00 ML"
+        "value": "100.00 GM"
       }
     ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/body-lotion/",
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/herbal-face-wash/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -3617,55 +3666,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/face-pack-cream/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-herbal-peel-off-mask": {
-    "images": [
-      "/products/awpl-herbal-peel-off-mask/image-01-1024.webp",
-      "/products/awpl-herbal-peel-off-mask/image-02-1024.webp",
-      "/products/awpl-herbal-peel-off-mask/image-03-1024.webp",
-      "/products/awpl-herbal-peel-off-mask/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-herbal-peel-off-mask/image-01-240.webp 240w, /products/awpl-herbal-peel-off-mask/image-01-480.webp 480w, /products/awpl-herbal-peel-off-mask/image-01-640.webp 640w, /products/awpl-herbal-peel-off-mask/image-01-960.webp 960w, /products/awpl-herbal-peel-off-mask/image-01-1024.webp 1024w",
-      "/products/awpl-herbal-peel-off-mask/image-02-240.webp 240w, /products/awpl-herbal-peel-off-mask/image-02-480.webp 480w, /products/awpl-herbal-peel-off-mask/image-02-640.webp 640w, /products/awpl-herbal-peel-off-mask/image-02-960.webp 960w, /products/awpl-herbal-peel-off-mask/image-02-1024.webp 1024w",
-      "/products/awpl-herbal-peel-off-mask/image-03-240.webp 240w, /products/awpl-herbal-peel-off-mask/image-03-480.webp 480w, /products/awpl-herbal-peel-off-mask/image-03-640.webp 640w, /products/awpl-herbal-peel-off-mask/image-03-960.webp 960w, /products/awpl-herbal-peel-off-mask/image-03-1024.webp 1024w",
-      "/products/awpl-herbal-peel-off-mask/image-04-240.webp 240w, /products/awpl-herbal-peel-off-mask/image-04-480.webp 480w, /products/awpl-herbal-peel-off-mask/image-04-600.webp 600w"
-    ],
-    "highlights": [
-      "&bull",
-      "Exfoliating & glow-enhancing formula &bull",
-      "Enriched with Orange Peel Extract & Honey &bull",
-      "Helps remove dead skin cells, unclog pores & brighten dull skin &bull",
-      "Leaves face refreshed, clean & radiant &bull",
-      "Helps in achieving a lighter skin tone."
-    ],
-    "ingredients": [
-      "Orange (Citrus reticulata) Fruit Peel Dry Ext. &ndash",
-      "250mg, Honey &ndash",
-      "0.05ml"
-    ],
-    "directions": [
-      "&bull",
-      "For external use only &bull",
-      "Cleanse face thoroughly and pat dry &bull",
-      "Apply an even layer, avoiding eyes, eyebrows & lips &bull",
-      "Leave for 15&ndash",
-      "20 minutes or until completely dry &bull",
-      "Gently peel off from bottom to top, rinse if needed &bull",
-      "Use 1&ndash",
-      "2 times a week for best results."
-    ],
-    "packSize": "100.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/peel-off-face-mask/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -3764,49 +3764,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-herbal-talcum-powder": {
-    "images": [
-      "/products/awpl-herbal-talcum-powder/image-01-1024.webp",
-      "/products/awpl-herbal-talcum-powder/image-02-1024.webp",
-      "/products/awpl-herbal-talcum-powder/image-03-1024.webp",
-      "/products/awpl-herbal-talcum-powder/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-herbal-talcum-powder/image-01-240.webp 240w, /products/awpl-herbal-talcum-powder/image-01-480.webp 480w, /products/awpl-herbal-talcum-powder/image-01-640.webp 640w, /products/awpl-herbal-talcum-powder/image-01-960.webp 960w, /products/awpl-herbal-talcum-powder/image-01-1024.webp 1024w",
-      "/products/awpl-herbal-talcum-powder/image-02-240.webp 240w, /products/awpl-herbal-talcum-powder/image-02-480.webp 480w, /products/awpl-herbal-talcum-powder/image-02-640.webp 640w, /products/awpl-herbal-talcum-powder/image-02-960.webp 960w, /products/awpl-herbal-talcum-powder/image-02-1024.webp 1024w",
-      "/products/awpl-herbal-talcum-powder/image-03-240.webp 240w, /products/awpl-herbal-talcum-powder/image-03-480.webp 480w, /products/awpl-herbal-talcum-powder/image-03-640.webp 640w, /products/awpl-herbal-talcum-powder/image-03-960.webp 960w, /products/awpl-herbal-talcum-powder/image-03-1024.webp 1024w",
-      "/products/awpl-herbal-talcum-powder/image-04-240.webp 240w, /products/awpl-herbal-talcum-powder/image-04-480.webp 480w, /products/awpl-herbal-talcum-powder/image-04-600.webp 600w"
-    ],
-    "highlights": [
-      "&bull",
-      "Refreshing, skin-soothing talcum powder enriched with Aloe Vera and Orange &bull",
-      "Helps absorb moisture, reduce body odor, and keep skin cool, smooth, and fragrant all day long &bull",
-      "Ideal for daily use, especially after bathing"
-    ],
-    "ingredients": [
-      "Kokum (Garcinia indica) Fruit Dry Extract &ndash",
-      "1.0g, Orange (Citrus sinensis) Fruit Peel Dry Extract &ndash",
-      "1.0g"
-    ],
-    "directions": [
-      "&bull",
-      "For external use only &bull",
-      "Apply a light amount of powder to clean, dry skin &bull",
-      "Gently spread over areas prone to sweating or irritation (neck, underarms, back, feet, etc.) &bull",
-      "Use daily after bathing or as needed for freshness."
-    ],
-    "packSize": "100.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/talcum-powder/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-herbal-shaving-cream": {
     "images": [
       "/products/awpl-herbal-shaving-cream/image-01-1024.webp",
@@ -3858,6 +3815,141 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/shaving-cream-for-men/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-herbal-hairdoc-oil-200ml": {
+    "images": [
+      "/products/awpl-herbal-hairdoc-oil-200ml/image-01-1024.webp",
+      "/products/awpl-herbal-hairdoc-oil-200ml/image-02-1024.webp",
+      "/products/awpl-herbal-hairdoc-oil-200ml/image-03-1024.webp",
+      "/products/awpl-herbal-hairdoc-oil-200ml/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-herbal-hairdoc-oil-200ml/image-01-240.webp 240w, /products/awpl-herbal-hairdoc-oil-200ml/image-01-480.webp 480w, /products/awpl-herbal-hairdoc-oil-200ml/image-01-640.webp 640w, /products/awpl-herbal-hairdoc-oil-200ml/image-01-960.webp 960w, /products/awpl-herbal-hairdoc-oil-200ml/image-01-1024.webp 1024w",
+      "/products/awpl-herbal-hairdoc-oil-200ml/image-02-240.webp 240w, /products/awpl-herbal-hairdoc-oil-200ml/image-02-480.webp 480w, /products/awpl-herbal-hairdoc-oil-200ml/image-02-640.webp 640w, /products/awpl-herbal-hairdoc-oil-200ml/image-02-960.webp 960w, /products/awpl-herbal-hairdoc-oil-200ml/image-02-1024.webp 1024w",
+      "/products/awpl-herbal-hairdoc-oil-200ml/image-03-240.webp 240w, /products/awpl-herbal-hairdoc-oil-200ml/image-03-480.webp 480w, /products/awpl-herbal-hairdoc-oil-200ml/image-03-640.webp 640w, /products/awpl-herbal-hairdoc-oil-200ml/image-03-960.webp 960w, /products/awpl-herbal-hairdoc-oil-200ml/image-03-1024.webp 1024w",
+      "/products/awpl-herbal-hairdoc-oil-200ml/image-04-240.webp 240w, /products/awpl-herbal-hairdoc-oil-200ml/image-04-480.webp 480w, /products/awpl-herbal-hairdoc-oil-200ml/image-04-640.webp 640w, /products/awpl-herbal-hairdoc-oil-200ml/image-04-960.webp 960w, /products/awpl-herbal-hairdoc-oil-200ml/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "&bull",
+      "Reduces hair fall and strengthens roots with Amla &bull",
+      "Prevents premature greying of hair with Bhringraj &bull",
+      "Promotes hair growth and scalp nourishment with Jatamansi &bull",
+      "Neem, Shikakai, and Manjistha help improve scalp health and reduce dandruff &bull",
+      "Genda Phool and Nagkesar enhance circulation and add natural shine &bull",
+      "Mehandi conditions hair, leaving it soft and manageable."
+    ],
+    "ingredients": [
+      "Amla (Emblica officinalis) Fruit C. Powder &ndash",
+      "100mg, Brahmi (Bacopa monnieri) Whole Plant C. Powder &ndash",
+      "100mg, Bhringraj (Eclipta alba) Whole Plant C. Powder &ndash",
+      "100mg, Genda Phool (Tagetes erecta) Flower C. Powder &ndash",
+      "100mg, Jatamansi (Nardostachys jatamansi) Rhizome C. Powder &ndash",
+      "100mg, Neem (Azadirachta indica) Leaf C. Powder &ndash",
+      "100mg, Shikakai (Acacia concinna) Pod C. Powder &ndash",
+      "100mg, Manjistha (Rubia cordifolia) Stem C. Powder &ndash",
+      "100mg, Nagkesar (Mesua ferrea) Flower C. Powder &ndash",
+      "100mg, Mehandi (Lawsonia inermis) Leaf C. Powder &ndash",
+      "100mg"
+    ],
+    "directions": [
+      "&bull",
+      "For external use only &bull",
+      "Apply HairDoc Oil over scalp and roots of hair daily or as directed by physician"
+    ],
+    "packSize": "100.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/hairdoc-oil/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "NR_UNVERIFIED"
+  },
+  "awpl-baby-little-pie-shampoo": {
+    "images": [
+      "/products/awpl-baby-little-pie-shampoo/image-01-1024.webp",
+      "/products/awpl-baby-little-pie-shampoo/image-02-1024.webp",
+      "/products/awpl-baby-little-pie-shampoo/image-03-1024.webp",
+      "/products/awpl-baby-little-pie-shampoo/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-baby-little-pie-shampoo/image-01-240.webp 240w, /products/awpl-baby-little-pie-shampoo/image-01-480.webp 480w, /products/awpl-baby-little-pie-shampoo/image-01-640.webp 640w, /products/awpl-baby-little-pie-shampoo/image-01-960.webp 960w, /products/awpl-baby-little-pie-shampoo/image-01-1024.webp 1024w",
+      "/products/awpl-baby-little-pie-shampoo/image-02-240.webp 240w, /products/awpl-baby-little-pie-shampoo/image-02-480.webp 480w, /products/awpl-baby-little-pie-shampoo/image-02-640.webp 640w, /products/awpl-baby-little-pie-shampoo/image-02-960.webp 960w, /products/awpl-baby-little-pie-shampoo/image-02-1024.webp 1024w",
+      "/products/awpl-baby-little-pie-shampoo/image-03-240.webp 240w, /products/awpl-baby-little-pie-shampoo/image-03-480.webp 480w, /products/awpl-baby-little-pie-shampoo/image-03-640.webp 640w, /products/awpl-baby-little-pie-shampoo/image-03-960.webp 960w, /products/awpl-baby-little-pie-shampoo/image-03-1024.webp 1024w",
+      "/products/awpl-baby-little-pie-shampoo/image-04-240.webp 240w, /products/awpl-baby-little-pie-shampoo/image-04-480.webp 480w, /products/awpl-baby-little-pie-shampoo/image-04-640.webp 640w, /products/awpl-baby-little-pie-shampoo/image-04-960.webp 960w, /products/awpl-baby-little-pie-shampoo/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "1.Mild, tear-free formula crafted for delicate baby hair and scalp 2.Enriched with Aloe Vera and Almond oil for nourishment and softness 3.D-Panthenol and Niacinamide help in moisturizing and protecting each strand 4.Makes hair smooth, soft, and tangle-free 5.Dermatologically tested and safe for daily use on babies and toddlers 6.Free from parabens, alcohol, and harsh chemicals."
+    ],
+    "ingredients": [
+      "Aloe Vera (Aloe barbadensis) Leaf Soft Extract &ndash",
+      "1.0g, Bhringraj (Eclipta alba) Whole Plant Soft Extract &ndash",
+      "0.1g, Shankhpushpi (Convolvulus pluricaulis) Whole Plant Soft Extract &ndash",
+      "0.1g, Shikakai (Acacia concinna) Seed Soft Extract &ndash",
+      "0.1g, Almond (Prunus amygdalus) Seed Oil &ndash",
+      "0.1ml"
+    ],
+    "directions": [
+      "1.For external use only 2.Wet baby&rsquo",
+      "s hair and scalp with lukewarm water 3.Take a small amount of shampoo and gently massage into scalp 4.Rinse thoroughly with water 5.Use regularly for soft, clean, and healthy hair"
+    ],
+    "packSize": "100.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/baby-care/little-pie-baby-shampoo/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-herbal-talcum-powder": {
+    "images": [
+      "/products/awpl-herbal-talcum-powder/image-01-1024.webp",
+      "/products/awpl-herbal-talcum-powder/image-02-1024.webp",
+      "/products/awpl-herbal-talcum-powder/image-03-1024.webp",
+      "/products/awpl-herbal-talcum-powder/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-herbal-talcum-powder/image-01-240.webp 240w, /products/awpl-herbal-talcum-powder/image-01-480.webp 480w, /products/awpl-herbal-talcum-powder/image-01-640.webp 640w, /products/awpl-herbal-talcum-powder/image-01-960.webp 960w, /products/awpl-herbal-talcum-powder/image-01-1024.webp 1024w",
+      "/products/awpl-herbal-talcum-powder/image-02-240.webp 240w, /products/awpl-herbal-talcum-powder/image-02-480.webp 480w, /products/awpl-herbal-talcum-powder/image-02-640.webp 640w, /products/awpl-herbal-talcum-powder/image-02-960.webp 960w, /products/awpl-herbal-talcum-powder/image-02-1024.webp 1024w",
+      "/products/awpl-herbal-talcum-powder/image-03-240.webp 240w, /products/awpl-herbal-talcum-powder/image-03-480.webp 480w, /products/awpl-herbal-talcum-powder/image-03-640.webp 640w, /products/awpl-herbal-talcum-powder/image-03-960.webp 960w, /products/awpl-herbal-talcum-powder/image-03-1024.webp 1024w",
+      "/products/awpl-herbal-talcum-powder/image-04-240.webp 240w, /products/awpl-herbal-talcum-powder/image-04-480.webp 480w, /products/awpl-herbal-talcum-powder/image-04-600.webp 600w"
+    ],
+    "highlights": [
+      "&bull",
+      "Refreshing, skin-soothing talcum powder enriched with Aloe Vera and Orange &bull",
+      "Helps absorb moisture, reduce body odor, and keep skin cool, smooth, and fragrant all day long &bull",
+      "Ideal for daily use, especially after bathing"
+    ],
+    "ingredients": [
+      "Kokum (Garcinia indica) Fruit Dry Extract &ndash",
+      "1.0g, Orange (Citrus sinensis) Fruit Peel Dry Extract &ndash",
+      "1.0g"
+    ],
+    "directions": [
+      "&bull",
+      "For external use only &bull",
+      "Apply a light amount of powder to clean, dry skin &bull",
+      "Gently spread over areas prone to sweating or irritation (neck, underarms, back, feet, etc.) &bull",
+      "Use daily after bathing or as needed for freshness."
+    ],
+    "packSize": "100.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "100.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/talcum-powder/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -3937,98 +4029,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "PARTIAL",
     "sourceStatus": "PARTIAL"
   },
-  "awpl-baby-little-pie-shampoo": {
-    "images": [
-      "/products/awpl-baby-little-pie-shampoo/image-01-1024.webp",
-      "/products/awpl-baby-little-pie-shampoo/image-02-1024.webp",
-      "/products/awpl-baby-little-pie-shampoo/image-03-1024.webp",
-      "/products/awpl-baby-little-pie-shampoo/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-baby-little-pie-shampoo/image-01-240.webp 240w, /products/awpl-baby-little-pie-shampoo/image-01-480.webp 480w, /products/awpl-baby-little-pie-shampoo/image-01-640.webp 640w, /products/awpl-baby-little-pie-shampoo/image-01-960.webp 960w, /products/awpl-baby-little-pie-shampoo/image-01-1024.webp 1024w",
-      "/products/awpl-baby-little-pie-shampoo/image-02-240.webp 240w, /products/awpl-baby-little-pie-shampoo/image-02-480.webp 480w, /products/awpl-baby-little-pie-shampoo/image-02-640.webp 640w, /products/awpl-baby-little-pie-shampoo/image-02-960.webp 960w, /products/awpl-baby-little-pie-shampoo/image-02-1024.webp 1024w",
-      "/products/awpl-baby-little-pie-shampoo/image-03-240.webp 240w, /products/awpl-baby-little-pie-shampoo/image-03-480.webp 480w, /products/awpl-baby-little-pie-shampoo/image-03-640.webp 640w, /products/awpl-baby-little-pie-shampoo/image-03-960.webp 960w, /products/awpl-baby-little-pie-shampoo/image-03-1024.webp 1024w",
-      "/products/awpl-baby-little-pie-shampoo/image-04-240.webp 240w, /products/awpl-baby-little-pie-shampoo/image-04-480.webp 480w, /products/awpl-baby-little-pie-shampoo/image-04-640.webp 640w, /products/awpl-baby-little-pie-shampoo/image-04-960.webp 960w, /products/awpl-baby-little-pie-shampoo/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "1.Mild, tear-free formula crafted for delicate baby hair and scalp 2.Enriched with Aloe Vera and Almond oil for nourishment and softness 3.D-Panthenol and Niacinamide help in moisturizing and protecting each strand 4.Makes hair smooth, soft, and tangle-free 5.Dermatologically tested and safe for daily use on babies and toddlers 6.Free from parabens, alcohol, and harsh chemicals."
-    ],
-    "ingredients": [
-      "Aloe Vera (Aloe barbadensis) Leaf Soft Extract &ndash",
-      "1.0g, Bhringraj (Eclipta alba) Whole Plant Soft Extract &ndash",
-      "0.1g, Shankhpushpi (Convolvulus pluricaulis) Whole Plant Soft Extract &ndash",
-      "0.1g, Shikakai (Acacia concinna) Seed Soft Extract &ndash",
-      "0.1g, Almond (Prunus amygdalus) Seed Oil &ndash",
-      "0.1ml"
-    ],
-    "directions": [
-      "1.For external use only 2.Wet baby&rsquo",
-      "s hair and scalp with lukewarm water 3.Take a small amount of shampoo and gently massage into scalp 4.Rinse thoroughly with water 5.Use regularly for soft, clean, and healthy hair"
-    ],
-    "packSize": "100.00 ML",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 ML"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/baby-care/little-pie-baby-shampoo/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-herbal-hairdoc-oil-200ml": {
-    "images": [
-      "/products/awpl-herbal-hairdoc-oil-200ml/image-01-1024.webp",
-      "/products/awpl-herbal-hairdoc-oil-200ml/image-02-1024.webp",
-      "/products/awpl-herbal-hairdoc-oil-200ml/image-03-1024.webp",
-      "/products/awpl-herbal-hairdoc-oil-200ml/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-herbal-hairdoc-oil-200ml/image-01-240.webp 240w, /products/awpl-herbal-hairdoc-oil-200ml/image-01-480.webp 480w, /products/awpl-herbal-hairdoc-oil-200ml/image-01-640.webp 640w, /products/awpl-herbal-hairdoc-oil-200ml/image-01-960.webp 960w, /products/awpl-herbal-hairdoc-oil-200ml/image-01-1024.webp 1024w",
-      "/products/awpl-herbal-hairdoc-oil-200ml/image-02-240.webp 240w, /products/awpl-herbal-hairdoc-oil-200ml/image-02-480.webp 480w, /products/awpl-herbal-hairdoc-oil-200ml/image-02-640.webp 640w, /products/awpl-herbal-hairdoc-oil-200ml/image-02-960.webp 960w, /products/awpl-herbal-hairdoc-oil-200ml/image-02-1024.webp 1024w",
-      "/products/awpl-herbal-hairdoc-oil-200ml/image-03-240.webp 240w, /products/awpl-herbal-hairdoc-oil-200ml/image-03-480.webp 480w, /products/awpl-herbal-hairdoc-oil-200ml/image-03-640.webp 640w, /products/awpl-herbal-hairdoc-oil-200ml/image-03-960.webp 960w, /products/awpl-herbal-hairdoc-oil-200ml/image-03-1024.webp 1024w",
-      "/products/awpl-herbal-hairdoc-oil-200ml/image-04-240.webp 240w, /products/awpl-herbal-hairdoc-oil-200ml/image-04-480.webp 480w, /products/awpl-herbal-hairdoc-oil-200ml/image-04-640.webp 640w, /products/awpl-herbal-hairdoc-oil-200ml/image-04-960.webp 960w, /products/awpl-herbal-hairdoc-oil-200ml/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "&bull",
-      "Reduces hair fall and strengthens roots with Amla &bull",
-      "Prevents premature greying of hair with Bhringraj &bull",
-      "Promotes hair growth and scalp nourishment with Jatamansi &bull",
-      "Neem, Shikakai, and Manjistha help improve scalp health and reduce dandruff &bull",
-      "Genda Phool and Nagkesar enhance circulation and add natural shine &bull",
-      "Mehandi conditions hair, leaving it soft and manageable."
-    ],
-    "ingredients": [
-      "Amla (Emblica officinalis) Fruit C. Powder &ndash",
-      "100mg, Brahmi (Bacopa monnieri) Whole Plant C. Powder &ndash",
-      "100mg, Bhringraj (Eclipta alba) Whole Plant C. Powder &ndash",
-      "100mg, Genda Phool (Tagetes erecta) Flower C. Powder &ndash",
-      "100mg, Jatamansi (Nardostachys jatamansi) Rhizome C. Powder &ndash",
-      "100mg, Neem (Azadirachta indica) Leaf C. Powder &ndash",
-      "100mg, Shikakai (Acacia concinna) Pod C. Powder &ndash",
-      "100mg, Manjistha (Rubia cordifolia) Stem C. Powder &ndash",
-      "100mg, Nagkesar (Mesua ferrea) Flower C. Powder &ndash",
-      "100mg, Mehandi (Lawsonia inermis) Leaf C. Powder &ndash",
-      "100mg"
-    ],
-    "directions": [
-      "&bull",
-      "For external use only &bull",
-      "Apply HairDoc Oil over scalp and roots of hair daily or as directed by physician"
-    ],
-    "packSize": "100.00 ML",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "100.00 ML"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-herbal/hairdoc-oil/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "NR_UNVERIFIED"
-  },
   "awpl-baby-little-pie-gentle-soap": {
     "images": [
       "/products/awpl-baby-little-pie-gentle-soap/image-01-1024.webp",
@@ -4101,38 +4101,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-home-bathveda-neem-tulsi-bar": {
-    "images": [
-      "/products/awpl-home-bathveda-neem-tulsi-bar/image-01-1024.webp",
-      "/products/awpl-home-bathveda-neem-tulsi-bar/image-02-1024.webp",
-      "/products/awpl-home-bathveda-neem-tulsi-bar/image-03-1024.webp",
-      "/products/awpl-home-bathveda-neem-tulsi-bar/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-home-bathveda-neem-tulsi-bar/image-01-240.webp 240w, /products/awpl-home-bathveda-neem-tulsi-bar/image-01-480.webp 480w, /products/awpl-home-bathveda-neem-tulsi-bar/image-01-640.webp 640w, /products/awpl-home-bathveda-neem-tulsi-bar/image-01-960.webp 960w, /products/awpl-home-bathveda-neem-tulsi-bar/image-01-1024.webp 1024w",
-      "/products/awpl-home-bathveda-neem-tulsi-bar/image-02-240.webp 240w, /products/awpl-home-bathveda-neem-tulsi-bar/image-02-480.webp 480w, /products/awpl-home-bathveda-neem-tulsi-bar/image-02-640.webp 640w, /products/awpl-home-bathveda-neem-tulsi-bar/image-02-960.webp 960w, /products/awpl-home-bathveda-neem-tulsi-bar/image-02-1024.webp 1024w",
-      "/products/awpl-home-bathveda-neem-tulsi-bar/image-03-240.webp 240w, /products/awpl-home-bathveda-neem-tulsi-bar/image-03-480.webp 480w, /products/awpl-home-bathveda-neem-tulsi-bar/image-03-640.webp 640w, /products/awpl-home-bathveda-neem-tulsi-bar/image-03-960.webp 960w, /products/awpl-home-bathveda-neem-tulsi-bar/image-03-1024.webp 1024w",
-      "/products/awpl-home-bathveda-neem-tulsi-bar/image-04-240.webp 240w, /products/awpl-home-bathveda-neem-tulsi-bar/image-04-480.webp 480w, /products/awpl-home-bathveda-neem-tulsi-bar/image-04-640.webp 640w, /products/awpl-home-bathveda-neem-tulsi-bar/image-04-960.webp 960w, /products/awpl-home-bathveda-neem-tulsi-bar/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "1.Helps to remove irritation and pimples on the skin. 2. Helps to maintain skin moisture."
-    ],
-    "ingredients": [],
-    "directions": [
-      "1. Use as per requirement."
-    ],
-    "packSize": "375.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "375.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/home-care/bathveda-neem-tulsi-bar/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-food-multiflora-honey": {
     "images": [
       "/products/awpl-food-multiflora-honey/image-01-1024.webp",
@@ -4157,70 +4125,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/food/eco-arogyam-multiflora-honey-new/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-home-bathveda-beauty-cream-bar": {
-    "images": [
-      "/products/awpl-home-bathveda-beauty-cream-bar/image-01-1024.webp",
-      "/products/awpl-home-bathveda-beauty-cream-bar/image-02-1024.webp",
-      "/products/awpl-home-bathveda-beauty-cream-bar/image-03-1024.webp",
-      "/products/awpl-home-bathveda-beauty-cream-bar/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-home-bathveda-beauty-cream-bar/image-01-240.webp 240w, /products/awpl-home-bathveda-beauty-cream-bar/image-01-480.webp 480w, /products/awpl-home-bathveda-beauty-cream-bar/image-01-640.webp 640w, /products/awpl-home-bathveda-beauty-cream-bar/image-01-960.webp 960w, /products/awpl-home-bathveda-beauty-cream-bar/image-01-1024.webp 1024w",
-      "/products/awpl-home-bathveda-beauty-cream-bar/image-02-240.webp 240w, /products/awpl-home-bathveda-beauty-cream-bar/image-02-480.webp 480w, /products/awpl-home-bathveda-beauty-cream-bar/image-02-640.webp 640w, /products/awpl-home-bathveda-beauty-cream-bar/image-02-960.webp 960w, /products/awpl-home-bathveda-beauty-cream-bar/image-02-1024.webp 1024w",
-      "/products/awpl-home-bathveda-beauty-cream-bar/image-03-240.webp 240w, /products/awpl-home-bathveda-beauty-cream-bar/image-03-480.webp 480w, /products/awpl-home-bathveda-beauty-cream-bar/image-03-640.webp 640w, /products/awpl-home-bathveda-beauty-cream-bar/image-03-960.webp 960w, /products/awpl-home-bathveda-beauty-cream-bar/image-03-1024.webp 1024w",
-      "/products/awpl-home-bathveda-beauty-cream-bar/image-04-240.webp 240w, /products/awpl-home-bathveda-beauty-cream-bar/image-04-480.webp 480w, /products/awpl-home-bathveda-beauty-cream-bar/image-04-640.webp 640w, /products/awpl-home-bathveda-beauty-cream-bar/image-04-960.webp 960w, /products/awpl-home-bathveda-beauty-cream-bar/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "1. It is an antiseptic and natural deodorant. 2. It has wheat germ oil enriched with Vitamin E."
-    ],
-    "ingredients": [],
-    "directions": [
-      "1. Use as per requirement."
-    ],
-    "packSize": "375.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "375.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/home-care/bathveda-beauty-cream-bar/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
-  "awpl-home-bathveda-goat-milk-bar": {
-    "images": [
-      "/products/awpl-home-bathveda-goat-milk-bar/image-01-1024.webp",
-      "/products/awpl-home-bathveda-goat-milk-bar/image-02-1024.webp",
-      "/products/awpl-home-bathveda-goat-milk-bar/image-03-1024.webp",
-      "/products/awpl-home-bathveda-goat-milk-bar/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-home-bathveda-goat-milk-bar/image-01-240.webp 240w, /products/awpl-home-bathveda-goat-milk-bar/image-01-480.webp 480w, /products/awpl-home-bathveda-goat-milk-bar/image-01-640.webp 640w, /products/awpl-home-bathveda-goat-milk-bar/image-01-960.webp 960w, /products/awpl-home-bathveda-goat-milk-bar/image-01-1024.webp 1024w",
-      "/products/awpl-home-bathveda-goat-milk-bar/image-02-240.webp 240w, /products/awpl-home-bathveda-goat-milk-bar/image-02-480.webp 480w, /products/awpl-home-bathveda-goat-milk-bar/image-02-640.webp 640w, /products/awpl-home-bathveda-goat-milk-bar/image-02-960.webp 960w, /products/awpl-home-bathveda-goat-milk-bar/image-02-1024.webp 1024w",
-      "/products/awpl-home-bathveda-goat-milk-bar/image-03-240.webp 240w, /products/awpl-home-bathveda-goat-milk-bar/image-03-480.webp 480w, /products/awpl-home-bathveda-goat-milk-bar/image-03-640.webp 640w, /products/awpl-home-bathveda-goat-milk-bar/image-03-960.webp 960w, /products/awpl-home-bathveda-goat-milk-bar/image-03-1024.webp 1024w",
-      "/products/awpl-home-bathveda-goat-milk-bar/image-04-240.webp 240w, /products/awpl-home-bathveda-goat-milk-bar/image-04-480.webp 480w, /products/awpl-home-bathveda-goat-milk-bar/image-04-640.webp 640w, /products/awpl-home-bathveda-goat-milk-bar/image-04-960.webp 960w, /products/awpl-home-bathveda-goat-milk-bar/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "1. It is softer than most commercially made harsh soaps and provides moisture to the skin. 2. It removes the natural moisture and oiliness from your skin."
-    ],
-    "ingredients": [],
-    "directions": [
-      "1. Use as per requirement."
-    ],
-    "packSize": "375.00 GM",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "375.00 GM"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/home-care/bathveda-goat-milk-bar/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -4289,18 +4193,18 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-home-bathveda-glycerin-bar": {
+  "awpl-home-bathveda-beauty-cream-bar": {
     "images": [
-      "/products/awpl-home-bathveda-glycerin-bar/image-01-1024.webp",
-      "/products/awpl-home-bathveda-glycerin-bar/image-02-1024.webp",
-      "/products/awpl-home-bathveda-glycerin-bar/image-03-1024.webp",
-      "/products/awpl-home-bathveda-glycerin-bar/image-04-1024.webp"
+      "/products/awpl-home-bathveda-beauty-cream-bar/image-01-1024.webp",
+      "/products/awpl-home-bathveda-beauty-cream-bar/image-02-1024.webp",
+      "/products/awpl-home-bathveda-beauty-cream-bar/image-03-1024.webp",
+      "/products/awpl-home-bathveda-beauty-cream-bar/image-04-1024.webp"
     ],
     "imageSrcSets": [
-      "/products/awpl-home-bathveda-glycerin-bar/image-01-240.webp 240w, /products/awpl-home-bathveda-glycerin-bar/image-01-480.webp 480w, /products/awpl-home-bathveda-glycerin-bar/image-01-640.webp 640w, /products/awpl-home-bathveda-glycerin-bar/image-01-960.webp 960w, /products/awpl-home-bathveda-glycerin-bar/image-01-1024.webp 1024w",
-      "/products/awpl-home-bathveda-glycerin-bar/image-02-240.webp 240w, /products/awpl-home-bathveda-glycerin-bar/image-02-480.webp 480w, /products/awpl-home-bathveda-glycerin-bar/image-02-640.webp 640w, /products/awpl-home-bathveda-glycerin-bar/image-02-960.webp 960w, /products/awpl-home-bathveda-glycerin-bar/image-02-1024.webp 1024w",
-      "/products/awpl-home-bathveda-glycerin-bar/image-03-240.webp 240w, /products/awpl-home-bathveda-glycerin-bar/image-03-480.webp 480w, /products/awpl-home-bathveda-glycerin-bar/image-03-640.webp 640w, /products/awpl-home-bathveda-glycerin-bar/image-03-960.webp 960w, /products/awpl-home-bathveda-glycerin-bar/image-03-1024.webp 1024w",
-      "/products/awpl-home-bathveda-glycerin-bar/image-04-240.webp 240w, /products/awpl-home-bathveda-glycerin-bar/image-04-480.webp 480w, /products/awpl-home-bathveda-glycerin-bar/image-04-640.webp 640w, /products/awpl-home-bathveda-glycerin-bar/image-04-960.webp 960w, /products/awpl-home-bathveda-glycerin-bar/image-04-1024.webp 1024w"
+      "/products/awpl-home-bathveda-beauty-cream-bar/image-01-240.webp 240w, /products/awpl-home-bathveda-beauty-cream-bar/image-01-480.webp 480w, /products/awpl-home-bathveda-beauty-cream-bar/image-01-640.webp 640w, /products/awpl-home-bathveda-beauty-cream-bar/image-01-960.webp 960w, /products/awpl-home-bathveda-beauty-cream-bar/image-01-1024.webp 1024w",
+      "/products/awpl-home-bathveda-beauty-cream-bar/image-02-240.webp 240w, /products/awpl-home-bathveda-beauty-cream-bar/image-02-480.webp 480w, /products/awpl-home-bathveda-beauty-cream-bar/image-02-640.webp 640w, /products/awpl-home-bathveda-beauty-cream-bar/image-02-960.webp 960w, /products/awpl-home-bathveda-beauty-cream-bar/image-02-1024.webp 1024w",
+      "/products/awpl-home-bathveda-beauty-cream-bar/image-03-240.webp 240w, /products/awpl-home-bathveda-beauty-cream-bar/image-03-480.webp 480w, /products/awpl-home-bathveda-beauty-cream-bar/image-03-640.webp 640w, /products/awpl-home-bathveda-beauty-cream-bar/image-03-960.webp 960w, /products/awpl-home-bathveda-beauty-cream-bar/image-03-1024.webp 1024w",
+      "/products/awpl-home-bathveda-beauty-cream-bar/image-04-240.webp 240w, /products/awpl-home-bathveda-beauty-cream-bar/image-04-480.webp 480w, /products/awpl-home-bathveda-beauty-cream-bar/image-04-640.webp 640w, /products/awpl-home-bathveda-beauty-cream-bar/image-04-960.webp 960w, /products/awpl-home-bathveda-beauty-cream-bar/image-04-1024.webp 1024w"
     ],
     "highlights": [
       "1. It is an antiseptic and natural deodorant. 2. It has wheat germ oil enriched with Vitamin E."
@@ -4316,7 +4220,71 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
         "value": "375.00 GM"
       }
     ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/home-care/bathveda-glycerin-natural-oil-bar/",
+    "sourceUrl": "https://www.asclepiuswellness.com/product/home-care/bathveda-beauty-cream-bar/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-home-bathveda-neem-tulsi-bar": {
+    "images": [
+      "/products/awpl-home-bathveda-neem-tulsi-bar/image-01-1024.webp",
+      "/products/awpl-home-bathveda-neem-tulsi-bar/image-02-1024.webp",
+      "/products/awpl-home-bathveda-neem-tulsi-bar/image-03-1024.webp",
+      "/products/awpl-home-bathveda-neem-tulsi-bar/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-home-bathveda-neem-tulsi-bar/image-01-240.webp 240w, /products/awpl-home-bathveda-neem-tulsi-bar/image-01-480.webp 480w, /products/awpl-home-bathveda-neem-tulsi-bar/image-01-640.webp 640w, /products/awpl-home-bathveda-neem-tulsi-bar/image-01-960.webp 960w, /products/awpl-home-bathveda-neem-tulsi-bar/image-01-1024.webp 1024w",
+      "/products/awpl-home-bathveda-neem-tulsi-bar/image-02-240.webp 240w, /products/awpl-home-bathveda-neem-tulsi-bar/image-02-480.webp 480w, /products/awpl-home-bathveda-neem-tulsi-bar/image-02-640.webp 640w, /products/awpl-home-bathveda-neem-tulsi-bar/image-02-960.webp 960w, /products/awpl-home-bathveda-neem-tulsi-bar/image-02-1024.webp 1024w",
+      "/products/awpl-home-bathveda-neem-tulsi-bar/image-03-240.webp 240w, /products/awpl-home-bathveda-neem-tulsi-bar/image-03-480.webp 480w, /products/awpl-home-bathveda-neem-tulsi-bar/image-03-640.webp 640w, /products/awpl-home-bathveda-neem-tulsi-bar/image-03-960.webp 960w, /products/awpl-home-bathveda-neem-tulsi-bar/image-03-1024.webp 1024w",
+      "/products/awpl-home-bathveda-neem-tulsi-bar/image-04-240.webp 240w, /products/awpl-home-bathveda-neem-tulsi-bar/image-04-480.webp 480w, /products/awpl-home-bathveda-neem-tulsi-bar/image-04-640.webp 640w, /products/awpl-home-bathveda-neem-tulsi-bar/image-04-960.webp 960w, /products/awpl-home-bathveda-neem-tulsi-bar/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "1.Helps to remove irritation and pimples on the skin. 2. Helps to maintain skin moisture."
+    ],
+    "ingredients": [],
+    "directions": [
+      "1. Use as per requirement."
+    ],
+    "packSize": "375.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "375.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/home-care/bathveda-neem-tulsi-bar/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-home-bathveda-goat-milk-bar": {
+    "images": [
+      "/products/awpl-home-bathveda-goat-milk-bar/image-01-1024.webp",
+      "/products/awpl-home-bathveda-goat-milk-bar/image-02-1024.webp",
+      "/products/awpl-home-bathveda-goat-milk-bar/image-03-1024.webp",
+      "/products/awpl-home-bathveda-goat-milk-bar/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-home-bathveda-goat-milk-bar/image-01-240.webp 240w, /products/awpl-home-bathveda-goat-milk-bar/image-01-480.webp 480w, /products/awpl-home-bathveda-goat-milk-bar/image-01-640.webp 640w, /products/awpl-home-bathveda-goat-milk-bar/image-01-960.webp 960w, /products/awpl-home-bathveda-goat-milk-bar/image-01-1024.webp 1024w",
+      "/products/awpl-home-bathveda-goat-milk-bar/image-02-240.webp 240w, /products/awpl-home-bathveda-goat-milk-bar/image-02-480.webp 480w, /products/awpl-home-bathveda-goat-milk-bar/image-02-640.webp 640w, /products/awpl-home-bathveda-goat-milk-bar/image-02-960.webp 960w, /products/awpl-home-bathveda-goat-milk-bar/image-02-1024.webp 1024w",
+      "/products/awpl-home-bathveda-goat-milk-bar/image-03-240.webp 240w, /products/awpl-home-bathveda-goat-milk-bar/image-03-480.webp 480w, /products/awpl-home-bathveda-goat-milk-bar/image-03-640.webp 640w, /products/awpl-home-bathveda-goat-milk-bar/image-03-960.webp 960w, /products/awpl-home-bathveda-goat-milk-bar/image-03-1024.webp 1024w",
+      "/products/awpl-home-bathveda-goat-milk-bar/image-04-240.webp 240w, /products/awpl-home-bathveda-goat-milk-bar/image-04-480.webp 480w, /products/awpl-home-bathveda-goat-milk-bar/image-04-640.webp 640w, /products/awpl-home-bathveda-goat-milk-bar/image-04-960.webp 960w, /products/awpl-home-bathveda-goat-milk-bar/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "1. It is softer than most commercially made harsh soaps and provides moisture to the skin. 2. It removes the natural moisture and oiliness from your skin."
+    ],
+    "ingredients": [],
+    "directions": [
+      "1. Use as per requirement."
+    ],
+    "packSize": "375.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "375.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/home-care/bathveda-goat-milk-bar/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -4353,6 +4321,38 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
+  "awpl-home-bathveda-glycerin-bar": {
+    "images": [
+      "/products/awpl-home-bathveda-glycerin-bar/image-01-1024.webp",
+      "/products/awpl-home-bathveda-glycerin-bar/image-02-1024.webp",
+      "/products/awpl-home-bathveda-glycerin-bar/image-03-1024.webp",
+      "/products/awpl-home-bathveda-glycerin-bar/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-home-bathveda-glycerin-bar/image-01-240.webp 240w, /products/awpl-home-bathveda-glycerin-bar/image-01-480.webp 480w, /products/awpl-home-bathveda-glycerin-bar/image-01-640.webp 640w, /products/awpl-home-bathveda-glycerin-bar/image-01-960.webp 960w, /products/awpl-home-bathveda-glycerin-bar/image-01-1024.webp 1024w",
+      "/products/awpl-home-bathveda-glycerin-bar/image-02-240.webp 240w, /products/awpl-home-bathveda-glycerin-bar/image-02-480.webp 480w, /products/awpl-home-bathveda-glycerin-bar/image-02-640.webp 640w, /products/awpl-home-bathveda-glycerin-bar/image-02-960.webp 960w, /products/awpl-home-bathveda-glycerin-bar/image-02-1024.webp 1024w",
+      "/products/awpl-home-bathveda-glycerin-bar/image-03-240.webp 240w, /products/awpl-home-bathveda-glycerin-bar/image-03-480.webp 480w, /products/awpl-home-bathveda-glycerin-bar/image-03-640.webp 640w, /products/awpl-home-bathveda-glycerin-bar/image-03-960.webp 960w, /products/awpl-home-bathveda-glycerin-bar/image-03-1024.webp 1024w",
+      "/products/awpl-home-bathveda-glycerin-bar/image-04-240.webp 240w, /products/awpl-home-bathveda-glycerin-bar/image-04-480.webp 480w, /products/awpl-home-bathveda-glycerin-bar/image-04-640.webp 640w, /products/awpl-home-bathveda-glycerin-bar/image-04-960.webp 960w, /products/awpl-home-bathveda-glycerin-bar/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "1. It is an antiseptic and natural deodorant. 2. It has wheat germ oil enriched with Vitamin E."
+    ],
+    "ingredients": [],
+    "directions": [
+      "1. Use as per requirement."
+    ],
+    "packSize": "375.00 GM",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "375.00 GM"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/home-care/bathveda-glycerin-natural-oil-bar/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
   "awpl-home-toshine-liquid-wash": {
     "images": [
       "/products/awpl-home-toshine-liquid-wash/image-01-1024.webp",
@@ -4381,6 +4381,38 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/home-care/toshine-liquid-wash/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-home-powerflush-toilet-cleaner": {
+    "images": [
+      "/products/awpl-home-powerflush-toilet-cleaner/image-01-1024.webp",
+      "/products/awpl-home-powerflush-toilet-cleaner/image-02-1024.webp",
+      "/products/awpl-home-powerflush-toilet-cleaner/image-03-1024.webp",
+      "/products/awpl-home-powerflush-toilet-cleaner/image-04-1024.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-home-powerflush-toilet-cleaner/image-01-240.webp 240w, /products/awpl-home-powerflush-toilet-cleaner/image-01-480.webp 480w, /products/awpl-home-powerflush-toilet-cleaner/image-01-640.webp 640w, /products/awpl-home-powerflush-toilet-cleaner/image-01-960.webp 960w, /products/awpl-home-powerflush-toilet-cleaner/image-01-1024.webp 1024w",
+      "/products/awpl-home-powerflush-toilet-cleaner/image-02-240.webp 240w, /products/awpl-home-powerflush-toilet-cleaner/image-02-480.webp 480w, /products/awpl-home-powerflush-toilet-cleaner/image-02-640.webp 640w, /products/awpl-home-powerflush-toilet-cleaner/image-02-960.webp 960w, /products/awpl-home-powerflush-toilet-cleaner/image-02-1024.webp 1024w",
+      "/products/awpl-home-powerflush-toilet-cleaner/image-03-240.webp 240w, /products/awpl-home-powerflush-toilet-cleaner/image-03-480.webp 480w, /products/awpl-home-powerflush-toilet-cleaner/image-03-640.webp 640w, /products/awpl-home-powerflush-toilet-cleaner/image-03-960.webp 960w, /products/awpl-home-powerflush-toilet-cleaner/image-03-1024.webp 1024w",
+      "/products/awpl-home-powerflush-toilet-cleaner/image-04-240.webp 240w, /products/awpl-home-powerflush-toilet-cleaner/image-04-480.webp 480w, /products/awpl-home-powerflush-toilet-cleaner/image-04-640.webp 640w, /products/awpl-home-powerflush-toilet-cleaner/image-04-960.webp 960w, /products/awpl-home-powerflush-toilet-cleaner/image-04-1024.webp 1024w"
+    ],
+    "highlights": [
+      "1. It kills 99.99% of germs. 2. It is 10 times more effective than others."
+    ],
+    "ingredients": [],
+    "directions": [
+      "1. Use as per requirement."
+    ],
+    "packSize": "500.00 ML",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "500.00 ML"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/home-care/power-flush-toilet-cleaner/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -4503,38 +4535,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-home-powerflush-toilet-cleaner": {
-    "images": [
-      "/products/awpl-home-powerflush-toilet-cleaner/image-01-1024.webp",
-      "/products/awpl-home-powerflush-toilet-cleaner/image-02-1024.webp",
-      "/products/awpl-home-powerflush-toilet-cleaner/image-03-1024.webp",
-      "/products/awpl-home-powerflush-toilet-cleaner/image-04-1024.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-home-powerflush-toilet-cleaner/image-01-240.webp 240w, /products/awpl-home-powerflush-toilet-cleaner/image-01-480.webp 480w, /products/awpl-home-powerflush-toilet-cleaner/image-01-640.webp 640w, /products/awpl-home-powerflush-toilet-cleaner/image-01-960.webp 960w, /products/awpl-home-powerflush-toilet-cleaner/image-01-1024.webp 1024w",
-      "/products/awpl-home-powerflush-toilet-cleaner/image-02-240.webp 240w, /products/awpl-home-powerflush-toilet-cleaner/image-02-480.webp 480w, /products/awpl-home-powerflush-toilet-cleaner/image-02-640.webp 640w, /products/awpl-home-powerflush-toilet-cleaner/image-02-960.webp 960w, /products/awpl-home-powerflush-toilet-cleaner/image-02-1024.webp 1024w",
-      "/products/awpl-home-powerflush-toilet-cleaner/image-03-240.webp 240w, /products/awpl-home-powerflush-toilet-cleaner/image-03-480.webp 480w, /products/awpl-home-powerflush-toilet-cleaner/image-03-640.webp 640w, /products/awpl-home-powerflush-toilet-cleaner/image-03-960.webp 960w, /products/awpl-home-powerflush-toilet-cleaner/image-03-1024.webp 1024w",
-      "/products/awpl-home-powerflush-toilet-cleaner/image-04-240.webp 240w, /products/awpl-home-powerflush-toilet-cleaner/image-04-480.webp 480w, /products/awpl-home-powerflush-toilet-cleaner/image-04-640.webp 640w, /products/awpl-home-powerflush-toilet-cleaner/image-04-960.webp 960w, /products/awpl-home-powerflush-toilet-cleaner/image-04-1024.webp 1024w"
-    ],
-    "highlights": [
-      "1. It kills 99.99% of germs. 2. It is 10 times more effective than others."
-    ],
-    "ingredients": [],
-    "directions": [
-      "1. Use as per requirement."
-    ],
-    "packSize": "500.00 ML",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "500.00 ML"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/home-care/power-flush-toilet-cleaner/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-home-toshine-detergent-bar": {
     "images": [
       "/products/awpl-home-toshine-detergent-bar/image-01-1024.webp",
@@ -4599,32 +4599,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-apparels-asclepius-women-saree-crape": {
-    "images": [
-      "/products/awpl-apparels-asclepius-women-saree-crape/image-01-1024.webp",
-      "/products/awpl-apparels-asclepius-women-saree-crape/image-02-1024.webp",
-      "/products/awpl-apparels-asclepius-women-saree-crape/image-03-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-apparels-asclepius-women-saree-crape/image-01-240.webp 240w, /products/awpl-apparels-asclepius-women-saree-crape/image-01-480.webp 480w, /products/awpl-apparels-asclepius-women-saree-crape/image-01-640.webp 640w, /products/awpl-apparels-asclepius-women-saree-crape/image-01-960.webp 960w, /products/awpl-apparels-asclepius-women-saree-crape/image-01-1024.webp 1024w",
-      "/products/awpl-apparels-asclepius-women-saree-crape/image-02-240.webp 240w, /products/awpl-apparels-asclepius-women-saree-crape/image-02-480.webp 480w, /products/awpl-apparels-asclepius-women-saree-crape/image-02-640.webp 640w, /products/awpl-apparels-asclepius-women-saree-crape/image-02-960.webp 960w, /products/awpl-apparels-asclepius-women-saree-crape/image-02-1024.webp 1024w",
-      "/products/awpl-apparels-asclepius-women-saree-crape/image-03-240.webp 240w, /products/awpl-apparels-asclepius-women-saree-crape/image-03-480.webp 480w, /products/awpl-apparels-asclepius-women-saree-crape/image-03-600.webp 600w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "1.00 NUMBER",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "1.00 NUMBER"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/apparels/asclepius-women-saree-crape/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-fragrance-orella-perfume": {
     "images": [
       "/products/awpl-fragrance-orella-perfume/image-01-1024.webp",
@@ -4681,6 +4655,32 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/sniss-fragrances/nebel-perfume/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-apparels-asclepius-women-saree-crape": {
+    "images": [
+      "/products/awpl-apparels-asclepius-women-saree-crape/image-01-1024.webp",
+      "/products/awpl-apparels-asclepius-women-saree-crape/image-02-1024.webp",
+      "/products/awpl-apparels-asclepius-women-saree-crape/image-03-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-apparels-asclepius-women-saree-crape/image-01-240.webp 240w, /products/awpl-apparels-asclepius-women-saree-crape/image-01-480.webp 480w, /products/awpl-apparels-asclepius-women-saree-crape/image-01-640.webp 640w, /products/awpl-apparels-asclepius-women-saree-crape/image-01-960.webp 960w, /products/awpl-apparels-asclepius-women-saree-crape/image-01-1024.webp 1024w",
+      "/products/awpl-apparels-asclepius-women-saree-crape/image-02-240.webp 240w, /products/awpl-apparels-asclepius-women-saree-crape/image-02-480.webp 480w, /products/awpl-apparels-asclepius-women-saree-crape/image-02-640.webp 640w, /products/awpl-apparels-asclepius-women-saree-crape/image-02-960.webp 960w, /products/awpl-apparels-asclepius-women-saree-crape/image-02-1024.webp 1024w",
+      "/products/awpl-apparels-asclepius-women-saree-crape/image-03-240.webp 240w, /products/awpl-apparels-asclepius-women-saree-crape/image-03-480.webp 480w, /products/awpl-apparels-asclepius-women-saree-crape/image-03-600.webp 600w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "1.00 NUMBER",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "1.00 NUMBER"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/apparels/asclepius-women-saree-crape/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -4799,34 +4799,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-apparels-tshirt-olive-s": {
-    "images": [
-      "/products/awpl-apparels-tshirt-olive-s/image-01-1024.webp",
-      "/products/awpl-apparels-tshirt-olive-s/image-02-1024.webp",
-      "/products/awpl-apparels-tshirt-olive-s/image-03-1024.webp",
-      "/products/awpl-apparels-tshirt-olive-s/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-apparels-tshirt-olive-s/image-01-240.webp 240w, /products/awpl-apparels-tshirt-olive-s/image-01-480.webp 480w, /products/awpl-apparels-tshirt-olive-s/image-01-640.webp 640w, /products/awpl-apparels-tshirt-olive-s/image-01-960.webp 960w, /products/awpl-apparels-tshirt-olive-s/image-01-1024.webp 1024w",
-      "/products/awpl-apparels-tshirt-olive-s/image-02-240.webp 240w, /products/awpl-apparels-tshirt-olive-s/image-02-480.webp 480w, /products/awpl-apparels-tshirt-olive-s/image-02-640.webp 640w, /products/awpl-apparels-tshirt-olive-s/image-02-960.webp 960w, /products/awpl-apparels-tshirt-olive-s/image-02-1024.webp 1024w",
-      "/products/awpl-apparels-tshirt-olive-s/image-03-240.webp 240w, /products/awpl-apparels-tshirt-olive-s/image-03-480.webp 480w, /products/awpl-apparels-tshirt-olive-s/image-03-640.webp 640w, /products/awpl-apparels-tshirt-olive-s/image-03-960.webp 960w, /products/awpl-apparels-tshirt-olive-s/image-03-1024.webp 1024w",
-      "/products/awpl-apparels-tshirt-olive-s/image-04-240.webp 240w, /products/awpl-apparels-tshirt-olive-s/image-04-480.webp 480w, /products/awpl-apparels-tshirt-olive-s/image-04-600.webp 600w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "1.00 NUMBER",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "1.00 NUMBER"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/apparels/asclepius-t-shirt--olive--s/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-apparels-tshirt-light-blue-s": {
     "images": [
       "/products/awpl-apparels-tshirt-light-blue-s/image-01-1024.webp",
@@ -4855,18 +4827,18 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-apparels-tshirt-black-s": {
+  "awpl-apparels-tshirt-olive-s": {
     "images": [
-      "/products/awpl-apparels-tshirt-black-s/image-01-1024.webp",
-      "/products/awpl-apparels-tshirt-black-s/image-02-1024.webp",
-      "/products/awpl-apparels-tshirt-black-s/image-03-1024.webp",
-      "/products/awpl-apparels-tshirt-black-s/image-04-600.webp"
+      "/products/awpl-apparels-tshirt-olive-s/image-01-1024.webp",
+      "/products/awpl-apparels-tshirt-olive-s/image-02-1024.webp",
+      "/products/awpl-apparels-tshirt-olive-s/image-03-1024.webp",
+      "/products/awpl-apparels-tshirt-olive-s/image-04-600.webp"
     ],
     "imageSrcSets": [
-      "/products/awpl-apparels-tshirt-black-s/image-01-240.webp 240w, /products/awpl-apparels-tshirt-black-s/image-01-480.webp 480w, /products/awpl-apparels-tshirt-black-s/image-01-640.webp 640w, /products/awpl-apparels-tshirt-black-s/image-01-960.webp 960w, /products/awpl-apparels-tshirt-black-s/image-01-1024.webp 1024w",
-      "/products/awpl-apparels-tshirt-black-s/image-02-240.webp 240w, /products/awpl-apparels-tshirt-black-s/image-02-480.webp 480w, /products/awpl-apparels-tshirt-black-s/image-02-640.webp 640w, /products/awpl-apparels-tshirt-black-s/image-02-960.webp 960w, /products/awpl-apparels-tshirt-black-s/image-02-1024.webp 1024w",
-      "/products/awpl-apparels-tshirt-black-s/image-03-240.webp 240w, /products/awpl-apparels-tshirt-black-s/image-03-480.webp 480w, /products/awpl-apparels-tshirt-black-s/image-03-640.webp 640w, /products/awpl-apparels-tshirt-black-s/image-03-960.webp 960w, /products/awpl-apparels-tshirt-black-s/image-03-1024.webp 1024w",
-      "/products/awpl-apparels-tshirt-black-s/image-04-240.webp 240w, /products/awpl-apparels-tshirt-black-s/image-04-480.webp 480w, /products/awpl-apparels-tshirt-black-s/image-04-600.webp 600w"
+      "/products/awpl-apparels-tshirt-olive-s/image-01-240.webp 240w, /products/awpl-apparels-tshirt-olive-s/image-01-480.webp 480w, /products/awpl-apparels-tshirt-olive-s/image-01-640.webp 640w, /products/awpl-apparels-tshirt-olive-s/image-01-960.webp 960w, /products/awpl-apparels-tshirt-olive-s/image-01-1024.webp 1024w",
+      "/products/awpl-apparels-tshirt-olive-s/image-02-240.webp 240w, /products/awpl-apparels-tshirt-olive-s/image-02-480.webp 480w, /products/awpl-apparels-tshirt-olive-s/image-02-640.webp 640w, /products/awpl-apparels-tshirt-olive-s/image-02-960.webp 960w, /products/awpl-apparels-tshirt-olive-s/image-02-1024.webp 1024w",
+      "/products/awpl-apparels-tshirt-olive-s/image-03-240.webp 240w, /products/awpl-apparels-tshirt-olive-s/image-03-480.webp 480w, /products/awpl-apparels-tshirt-olive-s/image-03-640.webp 640w, /products/awpl-apparels-tshirt-olive-s/image-03-960.webp 960w, /products/awpl-apparels-tshirt-olive-s/image-03-1024.webp 1024w",
+      "/products/awpl-apparels-tshirt-olive-s/image-04-240.webp 240w, /products/awpl-apparels-tshirt-olive-s/image-04-480.webp 480w, /products/awpl-apparels-tshirt-olive-s/image-04-600.webp 600w"
     ],
     "highlights": [],
     "ingredients": [],
@@ -4878,7 +4850,7 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
         "value": "1.00 NUMBER"
       }
     ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/apparels/asclepius-t-shirt--black-s/",
+    "sourceUrl": "https://www.asclepiuswellness.com/product/apparels/asclepius-t-shirt--olive--s/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
@@ -4911,6 +4883,34 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
+  "awpl-apparels-tshirt-black-s": {
+    "images": [
+      "/products/awpl-apparels-tshirt-black-s/image-01-1024.webp",
+      "/products/awpl-apparels-tshirt-black-s/image-02-1024.webp",
+      "/products/awpl-apparels-tshirt-black-s/image-03-1024.webp",
+      "/products/awpl-apparels-tshirt-black-s/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-apparels-tshirt-black-s/image-01-240.webp 240w, /products/awpl-apparels-tshirt-black-s/image-01-480.webp 480w, /products/awpl-apparels-tshirt-black-s/image-01-640.webp 640w, /products/awpl-apparels-tshirt-black-s/image-01-960.webp 960w, /products/awpl-apparels-tshirt-black-s/image-01-1024.webp 1024w",
+      "/products/awpl-apparels-tshirt-black-s/image-02-240.webp 240w, /products/awpl-apparels-tshirt-black-s/image-02-480.webp 480w, /products/awpl-apparels-tshirt-black-s/image-02-640.webp 640w, /products/awpl-apparels-tshirt-black-s/image-02-960.webp 960w, /products/awpl-apparels-tshirt-black-s/image-02-1024.webp 1024w",
+      "/products/awpl-apparels-tshirt-black-s/image-03-240.webp 240w, /products/awpl-apparels-tshirt-black-s/image-03-480.webp 480w, /products/awpl-apparels-tshirt-black-s/image-03-640.webp 640w, /products/awpl-apparels-tshirt-black-s/image-03-960.webp 960w, /products/awpl-apparels-tshirt-black-s/image-03-1024.webp 1024w",
+      "/products/awpl-apparels-tshirt-black-s/image-04-240.webp 240w, /products/awpl-apparels-tshirt-black-s/image-04-480.webp 480w, /products/awpl-apparels-tshirt-black-s/image-04-600.webp 600w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "1.00 NUMBER",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "1.00 NUMBER"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/apparels/asclepius-t-shirt--black-s/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
   "awpl-apparels-tshirt-ivory-s": {
     "images": [
       "/products/awpl-apparels-tshirt-ivory-s/image-01-1024.webp",
@@ -4939,34 +4939,6 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
   },
-  "awpl-apparels-women-tshirt-ivory-xs": {
-    "images": [
-      "/products/awpl-apparels-women-tshirt-ivory-xs/image-01-1024.webp",
-      "/products/awpl-apparels-women-tshirt-ivory-xs/image-02-1024.webp",
-      "/products/awpl-apparels-women-tshirt-ivory-xs/image-03-1024.webp",
-      "/products/awpl-apparels-women-tshirt-ivory-xs/image-04-600.webp"
-    ],
-    "imageSrcSets": [
-      "/products/awpl-apparels-women-tshirt-ivory-xs/image-01-240.webp 240w, /products/awpl-apparels-women-tshirt-ivory-xs/image-01-480.webp 480w, /products/awpl-apparels-women-tshirt-ivory-xs/image-01-640.webp 640w, /products/awpl-apparels-women-tshirt-ivory-xs/image-01-960.webp 960w, /products/awpl-apparels-women-tshirt-ivory-xs/image-01-1024.webp 1024w",
-      "/products/awpl-apparels-women-tshirt-ivory-xs/image-02-240.webp 240w, /products/awpl-apparels-women-tshirt-ivory-xs/image-02-480.webp 480w, /products/awpl-apparels-women-tshirt-ivory-xs/image-02-640.webp 640w, /products/awpl-apparels-women-tshirt-ivory-xs/image-02-960.webp 960w, /products/awpl-apparels-women-tshirt-ivory-xs/image-02-1024.webp 1024w",
-      "/products/awpl-apparels-women-tshirt-ivory-xs/image-03-240.webp 240w, /products/awpl-apparels-women-tshirt-ivory-xs/image-03-480.webp 480w, /products/awpl-apparels-women-tshirt-ivory-xs/image-03-640.webp 640w, /products/awpl-apparels-women-tshirt-ivory-xs/image-03-960.webp 960w, /products/awpl-apparels-women-tshirt-ivory-xs/image-03-1024.webp 1024w",
-      "/products/awpl-apparels-women-tshirt-ivory-xs/image-04-240.webp 240w, /products/awpl-apparels-women-tshirt-ivory-xs/image-04-480.webp 480w, /products/awpl-apparels-women-tshirt-ivory-xs/image-04-600.webp 600w"
-    ],
-    "highlights": [],
-    "ingredients": [],
-    "directions": [],
-    "packSize": "1.00 NUMBER",
-    "specifications": [
-      {
-        "label": "Pack size",
-        "value": "1.00 NUMBER"
-      }
-    ],
-    "sourceUrl": "https://www.asclepiuswellness.com/product/apparels/asclepius-women-t-shirt--ivory-xs/",
-    "verifiedAt": "2026-12-28",
-    "status": "VERIFIED",
-    "sourceStatus": "VERIFIED"
-  },
   "awpl-apparels-women-tshirt-light-blue-xs": {
     "images": [
       "/products/awpl-apparels-women-tshirt-light-blue-xs/image-01-1024.webp",
@@ -4991,6 +4963,34 @@ export const productEnrichmentGenerated: Record<string, ProductEnrichment> = {
       }
     ],
     "sourceUrl": "https://www.asclepiuswellness.com/product/apparels/asclepius-women-t-shirt--light-blue-xs/",
+    "verifiedAt": "2026-12-28",
+    "status": "VERIFIED",
+    "sourceStatus": "VERIFIED"
+  },
+  "awpl-apparels-women-tshirt-ivory-xs": {
+    "images": [
+      "/products/awpl-apparels-women-tshirt-ivory-xs/image-01-1024.webp",
+      "/products/awpl-apparels-women-tshirt-ivory-xs/image-02-1024.webp",
+      "/products/awpl-apparels-women-tshirt-ivory-xs/image-03-1024.webp",
+      "/products/awpl-apparels-women-tshirt-ivory-xs/image-04-600.webp"
+    ],
+    "imageSrcSets": [
+      "/products/awpl-apparels-women-tshirt-ivory-xs/image-01-240.webp 240w, /products/awpl-apparels-women-tshirt-ivory-xs/image-01-480.webp 480w, /products/awpl-apparels-women-tshirt-ivory-xs/image-01-640.webp 640w, /products/awpl-apparels-women-tshirt-ivory-xs/image-01-960.webp 960w, /products/awpl-apparels-women-tshirt-ivory-xs/image-01-1024.webp 1024w",
+      "/products/awpl-apparels-women-tshirt-ivory-xs/image-02-240.webp 240w, /products/awpl-apparels-women-tshirt-ivory-xs/image-02-480.webp 480w, /products/awpl-apparels-women-tshirt-ivory-xs/image-02-640.webp 640w, /products/awpl-apparels-women-tshirt-ivory-xs/image-02-960.webp 960w, /products/awpl-apparels-women-tshirt-ivory-xs/image-02-1024.webp 1024w",
+      "/products/awpl-apparels-women-tshirt-ivory-xs/image-03-240.webp 240w, /products/awpl-apparels-women-tshirt-ivory-xs/image-03-480.webp 480w, /products/awpl-apparels-women-tshirt-ivory-xs/image-03-640.webp 640w, /products/awpl-apparels-women-tshirt-ivory-xs/image-03-960.webp 960w, /products/awpl-apparels-women-tshirt-ivory-xs/image-03-1024.webp 1024w",
+      "/products/awpl-apparels-women-tshirt-ivory-xs/image-04-240.webp 240w, /products/awpl-apparels-women-tshirt-ivory-xs/image-04-480.webp 480w, /products/awpl-apparels-women-tshirt-ivory-xs/image-04-600.webp 600w"
+    ],
+    "highlights": [],
+    "ingredients": [],
+    "directions": [],
+    "packSize": "1.00 NUMBER",
+    "specifications": [
+      {
+        "label": "Pack size",
+        "value": "1.00 NUMBER"
+      }
+    ],
+    "sourceUrl": "https://www.asclepiuswellness.com/product/apparels/asclepius-women-t-shirt--ivory-xs/",
     "verifiedAt": "2026-12-28",
     "status": "VERIFIED",
     "sourceStatus": "VERIFIED"
