@@ -108,6 +108,21 @@ jobs:
               return;
             }
 
+            const { data: workflowRuns } = await github.rest.actions.listWorkflowRuns({
+              owner,
+              repo,
+              workflow_id: "build-apk.yml",
+              branch: "main",
+              per_page: 20,
+            });
+            const matchingBuild = workflowRuns.workflow_runs.find((run) =>
+              run.head_sha === mainSha && (run.status === "queued" || run.status === "in_progress")
+            );
+            if (matchingBuild) {
+              core.info("APK build " + matchingBuild.id + " is already running for current main head.");
+              return;
+            }
+
             core.info("Permanent APK is missing, stale, or lacks a SHA-256 digest. Dispatching a build for current main.");
             await github.rest.actions.createWorkflowDispatch({
               owner,
