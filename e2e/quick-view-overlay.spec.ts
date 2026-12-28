@@ -59,9 +59,9 @@ test("nested gallery lightbox consumes Escape without closing the parent quick-v
     position: getComputedStyle(element).position,
     top: element.getBoundingClientRect().top,
   }));
-  expect(closeStyle.zIndex).toBeGreaterThan(200);
+  expect(closeStyle.zIndex).toBeGreaterThan(1_000_000);
   expect(closeStyle.position).toBe("fixed");
-  expect(closeStyle.top).toBeGreaterThanOrEqual(0);
+  expect(closeStyle.top).toBeGreaterThanOrEqual(14);
   await closeButton.click();
   await expect(page.getByTestId("pdp-gallery-lightbox")).toHaveCount(0);
   await expect(overlay).toBeVisible();

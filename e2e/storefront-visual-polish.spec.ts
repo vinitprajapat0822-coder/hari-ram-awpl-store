@@ -52,7 +52,9 @@ test("account drawer uses distinct non-accordion sections", async ({ page }) => 
   await expect(drawer.getByTestId("drawer-help-section")).toBeVisible();
   await expect(drawer.getByTestId("drawer-legal-section")).toBeVisible();
   await expect(drawer.getByTestId("drawer-app-info-section")).toBeVisible();
-  await expect(drawer.locator("details, [role=tablist]")).toHaveCount(0);
+  await expect(drawer.locator("details, [role=tablist], [aria-expanded]")).toHaveCount(0);
+  await expect(drawer.getByTestId("drawer-help-faq-cards").locator("article")).toHaveCount(2);
+  await expect(drawer.getByTestId("drawer-help-faq-assistant")).toHaveCount(0);
   await expect(drawer.getByTestId("drawer-settings-link")).toBeVisible();
   await expect(drawer.getByTestId("drawer-terms-link")).toBeVisible();
   await expect(drawer.getByTestId("drawer-licenses-link")).toBeVisible();
@@ -69,4 +71,17 @@ test("product cards and full product details have no stock-synchronization UI or
   await expect(page.getByTestId("pdp-gallery")).toBeVisible();
   await expect(page.getByText(/Stock is not synced|Stock status|Units remaining/i)).toHaveCount(0);
   await expect(page.getByText(/offline stock reservation|stock is not reserved offline/i)).toHaveCount(0);
+});
+
+test("manual reduced-motion preference disables category scroll animation and empty-cart movement", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("hr-reduced-motion", "true"));
+  await page.goto("./");
+  await expect(page.locator("html")).toHaveAttribute("data-reduced-motion", "true");
+  const firstCategory = page.getByTestId("catalogue-category-rail").getByRole("button", { name: "Home Care", exact: true });
+  await firstCategory.click();
+  await expect(firstCategory).toHaveAttribute("aria-pressed", "true");
+  await seedCustomerSession(page);
+  await page.goto("cart/");
+  await expect(page.getByTestId("empty-cart-visual-preview")).toBeVisible();
+  await expect(page.getByTestId("empty-cart-visual-preview")).toHaveAttribute("data-reduced-motion", "true");
 });

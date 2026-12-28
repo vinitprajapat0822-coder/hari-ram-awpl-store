@@ -65,6 +65,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html: `try {
+              const reduceMotion = window.localStorage.getItem("hr-reduced-motion") === "true";
+              document.documentElement.dataset.reducedMotion = String(reduceMotion);
               const key = "hari-ram-startup-glow-seen-v3";
               const show = window.sessionStorage.getItem(key) !== "1";
               window.__hariramShowStartupSplash = show;

@@ -5,6 +5,7 @@ import { BookOpen, ChevronRight, CircleHelp, ExternalLink, FileText, Languages, 
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { startGoogleOAuth } from "@/lib/google-oauth";
 import { useLanguage } from "@/i18n/useLanguage";
+import { notifyReducedMotionPreferenceChanged } from "@/hooks/useManualReducedMotion";
 import { BUILD_COMMIT, WEB_BUNDLE_VERSION } from "@/lib/app-version";
 
 const BASE_PATH = "/hari-ram-awpl-store";
@@ -118,6 +119,7 @@ export default function SettingsHub() {
     setReducedMotion(enabled);
     document.documentElement.dataset.reducedMotion = String(enabled);
     try { window.localStorage.setItem("hr-reduced-motion", String(enabled)); } catch { /* Keep the current-session preference. */ }
+    notifyReducedMotionPreferenceChanged();
   };
 
   const refreshNow = async () => {

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useManualReducedMotion } from "@/hooks/useManualReducedMotion";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useStore } from "@/store/useStore";
@@ -17,9 +18,11 @@ import { isSikarServiceable } from "@/config/pilot";
 import AddressLandmarkComposer, { useAddressLandmarkDraft } from "@/components/cart/AddressLandmarkComposer";
 
 function EmptyCartVisualPreview() {
-  const reduceMotion = useReducedMotion();
+  const systemReducedMotion = useReducedMotion();
+  const manualReducedMotion = useManualReducedMotion();
+  const reduceMotion = Boolean(systemReducedMotion || manualReducedMotion);
   return (
-    <div className="empty-cart-preview" data-testid="empty-cart-visual-preview" aria-hidden="true">
+    <div className="empty-cart-preview" data-testid="empty-cart-visual-preview" data-reduced-motion={reduceMotion ? "true" : "false"} aria-hidden="true">
       <div className="empty-cart-preview__track">
         <motion.div
           className="empty-cart-preview__parcel"

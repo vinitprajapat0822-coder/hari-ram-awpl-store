@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- Responsive local WebP galleries are intentionally rendered without runtime image optimization. */
 
 import { useEffect, useRef, useState } from "react";
+import { useManualReducedMotion } from "@/hooks/useManualReducedMotion";
 import type { ReactNode, PointerEvent as ReactPointerEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
@@ -65,7 +66,9 @@ function galleryImageSrcSet(product: Product): string | undefined {
 }
 
 export default function ProductQuickViewOverlay({ product, onClose, onSelectProduct }: Props) {
-  const reducedMotion = useReducedMotion();
+  const systemReducedMotion = useReducedMotion();
+  const manualReducedMotion = useManualReducedMotion();
+  const reducedMotion = Boolean(systemReducedMotion || manualReducedMotion);
   const dialogRef = useRef<HTMLDivElement>(null);
   const gestureStart = useRef<{ x: number; y: number; edge: "left" | "right" | "top" | "bottom" | null } | null>(null);
   const [quantity, setQuantity] = useState(1);

@@ -241,7 +241,7 @@ jobs:
           fs.writeFileSync(".artifacts/lighthouse-mobile-summary.json", JSON.stringify(metrics, null, 2));
           console.log("LIGHTHOUSE_MOBILE_METRICS=" + JSON.stringify(metrics));
           const thresholds = { performance: 95, accessibility: 95, "best-practices": 95, seo: 95 };
-          if (metrics.cls > 0.001) throw new Error("Mobile CLS must be 0; received " + metrics.cls);
+          if (metrics.cls !== 0) throw new Error("Mobile CLS must be exactly 0; received " + metrics.cls);
           const failed = Object.entries(thresholds).filter(([name, minimum]) => best.scores[name] < minimum);
           if (failed.length) {
             console.error("Best mobile Lighthouse attempt did not meet thresholds: " + JSON.stringify(failed));
@@ -285,7 +285,7 @@ jobs:
           fs.writeFileSync(".artifacts/lighthouse-desktop-summary.json", JSON.stringify(metrics, null, 2));
           console.log("LIGHTHOUSE_DESKTOP_METRICS=" + JSON.stringify(metrics));
           const thresholds = { performance: 90, accessibility: 95, "best-practices": 95, seo: 95 };
-          if (cls > 0.001) throw new Error("Desktop CLS must be 0; received " + cls);
+          if (cls !== 0) throw new Error("Desktop CLS must be exactly 0; received " + cls);
           const failed = Object.entries(thresholds).filter(([name, minimum]) => scores[name] < minimum);
           if (failed.length) {
             console.error("Lighthouse desktop category thresholds not met: " + JSON.stringify(failed));
