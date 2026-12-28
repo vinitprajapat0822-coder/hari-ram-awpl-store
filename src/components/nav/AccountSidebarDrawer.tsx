@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   BookOpen, ChevronRight, CircleHelp, CircleUserRound, Download, FileText,
   Heart, LogOut, MessageSquareText, Package, Settings, ShieldCheck, UserRound, X,
 } from "lucide-react";
 import { WEB_BUNDLE_VERSION } from "@/lib/app-version";
+
+const SupportHelperBot = dynamic(() => import("@/components/support/SupportHelperBot"), { ssr: false });
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { useLanguage } from "@/i18n/useLanguage";
 import { closeAccountSidebar, getAccountSidebarServerSnapshot, getAccountSidebarSnapshot, subscribeAccountSidebar } from "@/components/nav/accountSidebarStore";
@@ -68,11 +71,15 @@ export default function AccountSidebarDrawer() {
           <h3 className={sectionTitle}>{text("Help & FAQ", "सहायता और सामान्य प्रश्न")}</h3>
           <p className="px-2 pb-2 text-[11px] leading-5 text-[#FAF8F5]/60">{text("Find account, catalogue, order and offline-use guidance. Support reports are prepared locally.", "खाता, कैटलॉग, ऑर्डर और ऑफ़लाइन उपयोग की जानकारी देखें। सहायता रिपोर्ट डिवाइस पर तैयार होती है।")}</p>
           <Link href="/help/#faq" data-testid="drawer-help-link" onClick={close} className={navLink}><CircleHelp size={15} className="text-[#C69B3C]" /><span className="flex-1">{text("Help Center & Report Issue", "सहायता केंद्र और समस्या रिपोर्ट")}</span><ChevronRight size={14} /></Link>
+          <div className="mt-3" data-testid="drawer-help-faq-assistant">
+            <SupportHelperBot />
+          </div>
         </section>
 
         <section className={section} data-testid="drawer-legal-section">
           <h3 className={sectionTitle}>{text("Legal & Privacy", "कानूनी जानकारी और गोपनीयता")}</h3>
-          <nav className="space-y-2" aria-label={text("Legal and privacy", "कानूनी जानकारी और गोपनीयता")}>
+          <nav data-testid="drawer-about-version" className="space-y-2" aria-label={text("Legal and privacy", "कानूनी जानकारी और गोपनीयता")}>
+            <Link href="/about/" data-testid="drawer-about-link" onClick={close} className={navLink}><BookOpen size={15} /><span className="flex-1">{t("footerAbout")}</span><ChevronRight size={14} /></Link>
             <Link href="/privacy/" data-testid="drawer-privacy-link" onClick={close} className={navLink}><ShieldCheck size={15} /><span className="flex-1">{t("footerPrivacy")}</span><ChevronRight size={14} /></Link>
             <Link href="/terms/" data-testid="drawer-terms-link" onClick={close} className={navLink}><FileText size={15} /><span className="flex-1">{text("Terms of Use", "उपयोग की शर्तें")}</span><ChevronRight size={14} /></Link>
             <Link href="/licenses/" data-testid="drawer-licenses-link" onClick={close} className={navLink}><BookOpen size={15} /><span className="flex-1">{text("Third-Party Licenses", "तृतीय-पक्ष लाइसेंस")}</span><ChevronRight size={14} /></Link>

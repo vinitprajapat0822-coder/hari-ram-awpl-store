@@ -77,7 +77,7 @@ function CartContent() {
           </div>
           <span className="grid h-12 w-12 place-items-center rounded-2xl border border-teal-100/15 bg-teal-100/[0.07] text-teal-100"><ShoppingCart size={21} aria-hidden="true" /></span>
         </div>
-        {cart.length > 0 && <StoreAvailabilityCard />}
+        <StoreAvailabilityCard />
         {cart.length > 0 && <div data-testid="cart-pilot-notices" className="mb-4 space-y-2">
           <div data-testid="cart-cod-only-notice" className="rounded-xl border border-teal-100/20 bg-teal-100/[0.06] p-3">
             <span className="inline-flex rounded-full border border-teal-100/25 bg-teal-100/10 px-2.5 py-1 text-[10px] font-extrabold text-teal-50">{t("paymentCodOnlyLabel")}</span>

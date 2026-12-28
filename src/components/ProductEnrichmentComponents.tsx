@@ -2,7 +2,6 @@
 /* eslint-disable @next/next/no-img-element -- Native WebP srcSet avoids runtime image APIs in the static export. */
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -24,7 +23,6 @@ function imageSrcSet(product:Product,index:number):string|undefined{
 export function ProductGallery({ product }: { product: Product }) {
   const { lang } = useLanguage();
   const hi = lang === "hi";
-  const reducedMotion = useReducedMotion();
   const images = product.images.length ? product.images : product.image ? [product.image] : [];
   const viewport = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -61,7 +59,7 @@ export function ProductGallery({ product }: { product: Product }) {
     setActive(next);
     viewport.current?.scrollTo({
       left: next * (viewport.current.clientWidth || 1),
-      behavior: reducedMotion ? "auto" : "smooth",
+      behavior: "auto",
     });
   };
 
@@ -88,7 +86,7 @@ export function ProductGallery({ product }: { product: Product }) {
         type="button"
         data-testid="pdp-gallery-lightbox-close"
         className="pdp-gallery__lightbox-close"
-        aria-label={hi ? "तस्वीर बंद करें" : "Close image viewer"}
+        aria-label={hi ? "तस्वीर बंद करें" : "Close image zoom"}
         onClick={() => setZoom(false)}
       >
         <X size={20} aria-hidden="true" />
