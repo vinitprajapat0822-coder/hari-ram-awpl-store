@@ -235,16 +235,11 @@ export function generateWhatsAppMessage(
 
   return lines.join("\n");
 }
-function normalizeSellerWhatsAppNumber(value: string | undefined): string | null {
-  let digits = (value ?? "").replace(/[^0-9]/g, "");
-  if (digits.startsWith("00")) digits = digits.slice(2);
-  if (digits.startsWith("91")) digits = digits.slice(2);
-  digits = digits.replace(/^0+/, "");
-  return /^[6-9][0-9]{9}$/.test(digits) ? "91" + digits : null;
-}
-
+/**
+ * A message-only click-to-chat URL avoids embedding the private seller
+ * destination in a static client bundle. WhatsApp lets the customer select
+ * the intended contact before sending the prepared enquiry.
+ */
 export function getWhatsAppUrl(message: string): string | null {
-  const phone = normalizeSellerWhatsAppNumber(process.env.NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER);
-  if (!phone) return null;
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }

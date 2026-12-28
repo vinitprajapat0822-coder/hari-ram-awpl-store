@@ -439,7 +439,7 @@ export const hi: { [K in keyof typeof en]: string } = {
   productImageAlt: "उत्पाद छवि",
   translationPending: "अनुवाद लंबित",
   whatsappLanguage: "WhatsApp संदेश की भाषा",
-  whatsappLanguageHint: "पूछताछ संदेश की भाषा चुनें। इससे पृष्ठ की भाषा नहीं बदलेगी।",
+  whatsappLanguageHint: "पूछताछ संदेश की भाषा चुनें। WhatsApp में भेजने से पहले अपने संपर्कों में से Hari Ram AWPL Store चुनें।",
   enquiryOnlyDisclaimer: "नोट: यह केवल एक पूछताछ है, ऑर्डर की स्वीकृति नहीं।",
   sortProducts: "उत्पाद क्रमबद्ध करें",
   sortRecommended: "अनुशंसित",
