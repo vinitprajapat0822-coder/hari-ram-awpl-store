@@ -116,6 +116,11 @@ export default function SettingsHub() {
   const refreshNow = async () => {
     setBusy(true);
     setRefreshMessage("");
+    if (!navigator.onLine) {
+      setRefreshMessage(copy(lang, "Reconnect to the internet before refreshing. Your current offline catalogue has been left intact.", "रीफ़्रेश करने से पहले इंटरनेट से जुड़ें। आपका मौजूदा ऑफ़लाइन कैटलॉग सुरक्षित रखा गया है।"));
+      setBusy(false);
+      return;
+    }
     try {
       if ("serviceWorker" in navigator) {
         const registrations = await navigator.serviceWorker.getRegistrations();
