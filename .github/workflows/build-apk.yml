@@ -170,9 +170,17 @@ jobs:
           unzip -p "$apk" assets/public/offline.html > /tmp/hariram-offline.html
           test -s /tmp/hariram-offline.html
           grep -Fq 'Browse bundled offline catalogue' /tmp/hariram-offline.html
-          grep -Fq 'https://localhost/hari-ram-awpl-store/' /tmp/hariram-offline.html
+          grep -Fq 'https://localhost/hari-ram-awpl-store/android-offline/offline.html' /tmp/hariram-offline.html
           unzip -p "$apk" assets/public/hari-ram-awpl-store/index.html > /tmp/hariram-offline-index.html
           test -s /tmp/hariram-offline-index.html
+          unzip -p "$apk" assets/public/hari-ram-awpl-store/android-offline/offline.html > /tmp/hariram-offline-catalog.html
+          unzip -p "$apk" assets/public/hari-ram-awpl-store/android-offline/offline.js > /tmp/hariram-offline-catalog.js
+          unzip -p "$apk" assets/public/hari-ram-awpl-store/android-offline/offline.css > /tmp/hariram-offline-catalog.css
+          unzip -p "$apk" assets/public/hari-ram-awpl-store/android-offline/offline-catalog.json > /tmp/hariram-offline-catalog.json
+          test -s /tmp/hariram-offline-catalog.html
+          test -s /tmp/hariram-offline-catalog.js
+          test -s /tmp/hariram-offline-catalog.css
+          node -e 'const s=require("/tmp/hariram-offline-catalog.json");if(s.schemaVersion!==1||s.products?.length!==147||s.heldCategories?.length!==4)process.exit(1);const nr=s.products.filter(p=>p.sourceStatus==="NR_UNVERIFIED");if(nr.length!==3)process.exit(1);const review=s.products.filter(p=>p.priceReviewRequired);if(review.length!==2)process.exit(1);console.log("Bundled 147-SKU offline catalogue invariants verified.")'
           unzip -l "$apk" | grep -Fq 'assets/public/hari-ram-awpl-store/_next/'
 
       - name: Publish permanent latest GitHub Release APK
