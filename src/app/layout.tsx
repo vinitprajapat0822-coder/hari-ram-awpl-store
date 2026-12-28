@@ -4,6 +4,7 @@ import "./globals.css";
 import "@zakisheriff/liquid-glass/styles.css";
 import "./liquid-glass-theme.css";
 import "./responsive-experience.css";
+import "./settings-accessibility.css";
 import StoreHydration from "@/components/StoreHydration";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import AuthGateProvider from "@/components/auth/AuthGateProvider";
