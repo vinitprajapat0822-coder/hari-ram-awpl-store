@@ -49,16 +49,20 @@ const terms: Record<"en" | "hi", readonly Section[]> = {
   ],
 };
 const dependencies = [
-  ["Next.js", "MIT", "https://github.com/vercel/next.js/blob/canary/license.md", "https://www.npmjs.com/package/next"],
-  ["React and React DOM", "MIT", "https://github.com/facebook/react/blob/main/LICENSE", "https://www.npmjs.com/package/react"],
-  ["Supabase JavaScript", "MIT", "https://github.com/supabase/supabase-js/blob/master/LICENSE", "https://www.npmjs.com/package/@supabase/supabase-js"],
-  ["Capacitor runtime and plugins", "MIT", "https://github.com/ionic-team/capacitor/blob/main/LICENSE", "https://www.npmjs.com/package/@capacitor/core"],
-  ["Framer Motion", "MIT", "https://github.com/motiondivision/motion/blob/main/LICENSE.md", "https://www.npmjs.com/package/framer-motion"],
-  ["Zustand", "MIT", "https://github.com/pmndrs/zustand/blob/main/LICENSE", "https://www.npmjs.com/package/zustand"],
-  ["Lucide React", "ISC", "https://github.com/lucide-icons/lucide/blob/main/LICENSE", "https://www.npmjs.com/package/lucide-react"],
-  ["Tailwind CSS", "MIT", "https://github.com/tailwindlabs/tailwindcss/blob/master/LICENSE", "https://www.npmjs.com/package/tailwindcss"],
-  ["clsx and tailwind-merge", "MIT", "https://github.com/lukeed/clsx/blob/master/license", "https://www.npmjs.com/package/clsx"],
-  ["Liquid Glass UI package", "See publisher metadata", "https://www.npmjs.com/package/@zakisheriff/liquid-glass", "https://www.npmjs.com/package/@zakisheriff/liquid-glass"],
+  ["Next.js", "16.4.6", "MIT", "https://github.com/vercel/next.js/blob/canary/license.md", "https://www.npmjs.com/package/next"],
+  ["React", "19.3.1", "MIT", "https://github.com/facebook/react/blob/main/LICENSE", "https://www.npmjs.com/package/react"],
+  ["React DOM", "19.3.1", "MIT", "https://github.com/facebook/react/blob/main/LICENSE", "https://www.npmjs.com/package/react-dom"],
+  ["Supabase JavaScript", "2.109.0", "MIT", "https://github.com/supabase/supabase-js/blob/master/LICENSE", "https://www.npmjs.com/package/@supabase/supabase-js"],
+  ["Capacitor Core", "6.2.1", "MIT", "https://github.com/ionic-team/capacitor/blob/main/LICENSE", "https://www.npmjs.com/package/@capacitor/core"],
+  ["Capacitor App", "6.0.3", "MIT", "https://github.com/ionic-team/capacitor/blob/main/LICENSE", "https://www.npmjs.com/package/@capacitor/app"],
+  ["Capacitor Browser", "6.0.6", "MIT", "https://github.com/ionic-team/capacitor/blob/main/LICENSE", "https://www.npmjs.com/package/@capacitor/browser"],
+  ["Capacitor Geolocation", "6.1.1", "MIT", "https://github.com/ionic-team/capacitor-plugins/blob/main/geolocation/LICENSE", "https://www.npmjs.com/package/@capacitor/geolocation"],
+  ["Liquid Glass UI", "0.3.20", "MIT", "https://www.npmjs.com/package/@zakisheriff/liquid-glass", "https://www.npmjs.com/package/@zakisheriff/liquid-glass"],
+  ["Framer Motion", "11.18.2", "MIT", "https://github.com/motiondivision/motion/blob/main/LICENSE.md", "https://www.npmjs.com/package/framer-motion"],
+  ["Zustand", "4.5.7", "MIT", "https://github.com/pmndrs/zustand/blob/main/LICENSE", "https://www.npmjs.com/package/zustand"],
+  ["Lucide React", "0.424.0", "ISC", "https://github.com/lucide-icons/lucide/blob/main/LICENSE", "https://www.npmjs.com/package/lucide-react"],
+  ["clsx", "2.1.1", "MIT", "https://github.com/lukeed/clsx/blob/master/license", "https://www.npmjs.com/package/clsx"],
+  ["tailwind-merge", "2.6.1", "MIT", "https://github.com/dcastil/tailwind-merge/blob/main/LICENSE.md", "https://www.npmjs.com/package/tailwind-merge"],
 ] as const;
 
 export default function LegalPage({ kind }: { kind: LegalKind }) {
@@ -76,8 +80,8 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
       <h1 className="mt-2 text-2xl font-black text-[#FAF8F5] sm:text-3xl">{title}</h1>
       {kind === "licenses" ? <>
         <p className="mt-3 text-sm leading-6 text-[#FAF8F5]/60">{isHindi ? "यह मुख्य रनटाइम निर्भरताओं की सूची है। सटीक संस्करण और ट्रांज़िटिव निर्भरताएँ package-lock.json में दर्ज हैं। जहाँ लाइसेंस निश्चित रूप से सूचीबद्ध नहीं है, वहाँ प्रकाशक का लाइसेंस देखें।" : "This is a list of primary runtime dependencies. Exact versions and transitive dependencies are recorded in package-lock.json. Where a licence is not stated here, consult the publisher's current package metadata."}</p>
-        <div className="mt-6 space-y-2">{dependencies.map(([name, license, source, packageUrl]) => <article key={name} className="flex flex-col gap-2 rounded-xl border border-white/10 bg-black/10 p-3 sm:flex-row sm:items-center">
-          <div className="min-w-0 flex-1"><h2 className="text-xs font-black text-[#FAF8F5]">{name}</h2><p className="mt-1 text-[10px] text-[#FAF8F5]/55">{isHindi ? "लाइसेंस" : "Licence"}: {license}</p></div>
+        <div className="mt-6 space-y-2">{dependencies.map(([name, version, license, source, packageUrl]) => <article key={name} className="flex flex-col gap-2 rounded-xl border border-white/10 bg-black/10 p-3 sm:flex-row sm:items-center">
+          <div className="min-w-0 flex-1"><h2 className="text-xs font-black text-[#FAF8F5]">{name}</h2><p className="mt-1 text-[10px] text-[#FAF8F5]/55">{version} · {isHindi ? "लाइसेंस" : "Licence"}: {license}</p></div>
           <div className="flex gap-3 text-[10px] font-bold text-[#C69B3C]"><a href={source} target="_blank" rel="noopener noreferrer">{isHindi ? "लाइसेंस" : "Licence"}</a><a href={packageUrl} target="_blank" rel="noopener noreferrer">{isHindi ? "पैकेज" : "Package"}</a></div>
         </article>)}</div>
         <p className="mt-6 text-xs leading-6 text-[#FAF8F5]/50">{isHindi ? "सभी तृतीय-पक्ष नाम और ट्रेडमार्क उनके संबंधित स्वामियों के हैं। निर्भरताओं के संस्करण बदलने पर लाइसेंस विवरण भी बदल सकते हैं।" : "All third-party names and trademarks belong to their respective owners. Licence details may change as dependency versions are updated."}</p>
