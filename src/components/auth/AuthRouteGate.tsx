@@ -7,7 +7,7 @@ import { useLanguage } from "@/i18n/useLanguage";
 
 function isPublicReadOnlyRoute(pathname: string) {
   const route = pathname.replace(/\/+$/, "") || "/";
-  return route === "/" || route === "/products" || route.startsWith("/category/") || route.startsWith("/product/") || route === "/login" || route === "/reset-password";
+  return route === "/" || route === "/products" || route.startsWith("/category/") || route.startsWith("/product/") || route === "/login" || route === "/reset-password" || route === "/settings" || route === "/help" || route === "/terms" || route === "/licenses" || route === "/privacy" || route === "/about" || route === "/product-disclaimer";
 }
 
 export default function AuthRouteGate({ children }: { children: ReactNode }) {

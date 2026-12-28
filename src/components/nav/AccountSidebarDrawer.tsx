@@ -3,7 +3,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { BookOpen, ChevronRight, CircleUserRound, Download, Heart, Info, LogOut, Package, ShieldCheck, MessageSquareText, X } from "lucide-react";
+import { BookOpen, ChevronRight, CircleHelp, CircleUserRound, Download, Heart, Info, LogOut, Package, Settings, ShieldCheck, MessageSquareText, X } from "lucide-react";
 import { WEB_BUNDLE_VERSION } from "@/lib/app-version";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { useLanguage } from "@/i18n/useLanguage";
@@ -69,6 +69,12 @@ export default function AccountSidebarDrawer() {
             <nav aria-label={t("accountMenu")} className="mt-4 space-y-2">
               <Link href="/wishlist/" data-testid="drawer-wishlist-link" onClick={() => gated()} className="flex min-h-12 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm font-semibold text-white/90">
                 <Heart size={17} className="text-fuchsia-100" /> <span className="flex-1">{t("wishlist")}</span><ChevronRight size={15} />
+              </Link>
+              <Link href="/settings/" data-testid="drawer-settings-link" onClick={() => closeAccountSidebar()} className="flex min-h-12 items-center gap-3 rounded-xl border border-[#C69B3C]/20 bg-[#C69B3C]/[0.055] px-3 text-sm font-semibold text-white/90">
+                <Settings size={17} className="text-[#C69B3C]" /> <span className="flex-1">Settings & App Info</span><ChevronRight size={15} />
+              </Link>
+              <Link href="/help/" data-testid="drawer-help-link" onClick={() => closeAccountSidebar()} className="flex min-h-12 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm font-semibold text-white/90">
+                <CircleHelp size={17} className="text-cyan-100" /> <span className="flex-1">Help & Report Issue</span><ChevronRight size={15} />
               </Link>
               <Link href="/orders/" data-testid="drawer-orders-link" onClick={() => gated()} className="flex min-h-12 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm font-semibold text-white/90">
                 <Package size={17} className="text-cyan-100" /> <span className="flex-1">{t("myOrdersLabel")}</span><ChevronRight size={15} />

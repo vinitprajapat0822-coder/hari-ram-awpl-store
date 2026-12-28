@@ -70,6 +70,7 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_BUILD_COMMIT: ${{ github.sha }}
         run: npm run build
 
       - name: Verify exported static privacy and catalogue invariants
@@ -86,6 +87,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          test -s ./out/settings/index.html
+          test -s ./out/help/index.html
+          test -s ./out/terms/index.html
+          test -s ./out/privacy/index.html
+          test -s ./out/licenses/index.html
           test -s ./out/index.html
           test -s ./out/offline.html
           rm -rf www

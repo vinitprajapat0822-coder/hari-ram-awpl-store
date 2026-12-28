@@ -61,8 +61,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let savedLanguage: Language | null = null;
     try {
-      const saved = window.localStorage.getItem("lang");
-      if (saved === "hi" || saved === "en") savedLanguage = saved;
+      const mode = window.localStorage.getItem("hr-language-mode");
+      if (mode === "device") {
+        savedLanguage = window.navigator.language.toLowerCase().startsWith("hi") ? "hi" : "en";
+      } else {
+        const saved = window.localStorage.getItem("lang");
+        if (saved === "hi" || saved === "en") savedLanguage = saved;
+      }
     } catch {
       // The default language remains available when storage is disabled.
     }
@@ -80,6 +85,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang, ready]);
 
   const setLang = useCallback((next: Language) => {
+    try { window.localStorage.setItem("hr-language-mode", "manual"); } catch { /* In-memory language still works. */ }
     if (next === lang) return;
     const scrollY = window.scrollY;
     if (!pendingOverflowAnchor.current) {

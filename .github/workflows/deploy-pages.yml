@@ -276,6 +276,13 @@ jobs:
           echo "Published /store-dashboard/: HTTP $dashboard_status"
           test "$dashboard_status" = "200"
 
+          for route in settings help terms privacy licenses; do
+            route_status="$(curl --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 --output /dev/null --write-out '%{http_code}' "$base_url/$route/")"
+            echo "Published /$route/: HTTP $route_status"
+            test "$route_status" = "200"
+          done
+
+
           css_path="$(printf '%s' "$home_html" | grep -oE 'href="[^"]+\.css"' | head -n 1 | cut -d '"' -f 2)"
           test -n "$css_path"
           origin_url="https://vinitprajapat0822-coder.github.io"

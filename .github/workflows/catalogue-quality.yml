@@ -81,6 +81,7 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: "https://arugzsebrhmkbswbrwtj.supabase.co"
           NEXT_PUBLIC_SUPABASE_ANON_KEY: "phase9-playwright-anon-placeholder"
+          NEXT_PUBLIC_BUILD_COMMIT: ${{ github.sha }}
         run: npm run build
 
       - name: Verify static export privacy and catalogue invariants
@@ -106,6 +107,11 @@ jobs:
           test -s ./out/home-products/dentodoc-cream.webp
           test -s ./out/home-products/jeeveda-rice-bran-oil-2l.webp
           test -s ./out/home-products/jeeveda-rice-bran-oil-5l.webp
+          test -s ./out/settings/index.html
+          test -s ./out/help/index.html
+          test -s ./out/terms/index.html
+          test -s ./out/privacy/index.html
+          test -s ./out/licenses/index.html
           test -f ./out/products/index.html
           test -f ./out/category/home-care/index.html
           test -f ./out/category/agriculture/index.html
@@ -235,6 +241,7 @@ jobs:
           fs.writeFileSync(".artifacts/lighthouse-mobile-summary.json", JSON.stringify(metrics, null, 2));
           console.log("LIGHTHOUSE_MOBILE_METRICS=" + JSON.stringify(metrics));
           const thresholds = { performance: 95, accessibility: 95, "best-practices": 95, seo: 95 };
+          if (metrics.cls > 0.001) throw new Error("Mobile CLS must be 0; received " + metrics.cls);
           const failed = Object.entries(thresholds).filter(([name, minimum]) => best.scores[name] < minimum);
           if (failed.length) {
             console.error("Best mobile Lighthouse attempt did not meet thresholds: " + JSON.stringify(failed));
@@ -278,6 +285,7 @@ jobs:
           fs.writeFileSync(".artifacts/lighthouse-desktop-summary.json", JSON.stringify(metrics, null, 2));
           console.log("LIGHTHOUSE_DESKTOP_METRICS=" + JSON.stringify(metrics));
           const thresholds = { performance: 90, accessibility: 95, "best-practices": 95, seo: 95 };
+          if (cls > 0.001) throw new Error("Desktop CLS must be 0; received " + cls);
           const failed = Object.entries(thresholds).filter(([name, minimum]) => scores[name] < minimum);
           if (failed.length) {
             console.error("Lighthouse desktop category thresholds not met: " + JSON.stringify(failed));
