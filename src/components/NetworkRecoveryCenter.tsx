@@ -60,6 +60,18 @@ export default function NetworkRecoveryCenter() {
     const onOnline = () => setReason(null);
     const onOAuthError = () => setAuthRecoveryOpen(true);
     const markNetworkFailure = () => setReason((current) => current === "offline" ? current : "network");
+    const onResourceError = (event: Event) => {
+      const target = event.target;
+      const resourceUrl = target instanceof HTMLImageElement ? target.currentSrc || target.src
+        : target instanceof HTMLScriptElement ? target.src
+        : target instanceof HTMLLinkElement ? target.href : "";
+      if (!resourceUrl) return;
+      try {
+        if (new URL(resourceUrl, window.location.href).origin === window.location.origin) markNetworkFailure();
+      } catch {
+        // Ignore non-URL resources without exposing request details.
+      }
+    };
     const originalFetch = window.fetch;
 
     const wrappedFetch: typeof window.fetch = async (input, init) => {
@@ -89,11 +101,13 @@ export default function NetworkRecoveryCenter() {
     window.addEventListener("offline", onOffline);
     window.addEventListener("online", onOnline);
     window.addEventListener("hariram-google-oauth-error", onOAuthError);
+    window.addEventListener("error", onResourceError, true);
     return () => {
       if (window.fetch === wrappedFetch) window.fetch = originalFetch;
       window.removeEventListener("offline", onOffline);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("hariram-google-oauth-error", onOAuthError);
+      window.removeEventListener("error", onResourceError, true);
     };
   }, []);
 
