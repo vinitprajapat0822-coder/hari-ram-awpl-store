@@ -113,7 +113,7 @@ function createLabel(api: ThreeRuntime, name: string, pack: string): Texture {
   if (api.SRGBColorSpace !== undefined) (texture as Texture & { colorSpace?: unknown }).colorSpace = api.SRGBColorSpace;
   return texture;
 }
-function createHdr(api: ThreeRuntime): Texture {
+function HdriEnvPreset(api: ThreeRuntime): Texture {
   const width = 256; const height = 128; const pixels = new Float32Array(width * height * 4);
   for (let y = 0; y < height; y += 1) for (let x = 0; x < width; x += 1) {
     const u = x / width; const v = y / height;
@@ -127,7 +127,89 @@ function createHdr(api: ThreeRuntime): Texture {
   const texture = make<Texture>(api, "DataTexture", pixels, width, height, api.RGBAFormat, api.FloatType);
   texture.mapping = api.EquirectangularReflectionMapping; texture.needsUpdate = true; return texture;
 }
-function mountScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLElement, name: string, pack: string, model: Node3D | null): () => void {
+function PbrBottleMaterial(api: ThreeRuntime): Disposable {
+  return make<Disposable>(api, "MeshPhysicalMaterial", {
+    color: "#0D4C3C", roughness: .34, metalness: .08,
+    clearcoat: .46, clearcoatRoughness: .2, envMapIntensity: 1.25,
+  });
+}
+
+function ContactShadowRig(api: ThreeRuntime, scene: Scene) {
+  scene.add(make<Node3D>(api, "HemisphereLight", "#FAF8F5", "#0D4C3C", 1.7));
+  const key = make<Light>(api, "DirectionalLight", "#FAF8F5", 3);
+  key.position.set(-3.4, 5.1, 4.4); key.castShadow = true;
+  key.shadow.mapSize.width = 1024; key.shadow.mapSize.height = 1024;
+  key.shadow.camera.near = .1; key.shadow.camera.far = 16;
+  key.shadow.camera.left = -3; key.shadow.camera.right = 3;
+  key.shadow.camera.top = 3; key.shadow.camera.bottom = -3;
+  key.shadow.bias = -.00015; scene.add(key);
+  const fill = make<Node3D>(api, "PointLight", "#C69B3C", 24, 8, 2);
+  fill.position.set(2.8, 2.6, 2.1); scene.add(fill);
+}
+
+function StudioPedestal(api: ThreeRuntime, scene: Scene, resources: Disposable[]) {
+  const floorGeo = make<Geometry>(api, "PlaneGeometry", 9, 9);
+  const floorMat = make<Disposable>(api, "MeshPhysicalMaterial", {
+    color: "#1A2E22", roughness: .2, metalness: .62, clearcoat: .5, envMapIntensity: 1.4,
+  });
+  resources.push(floorGeo, floorMat);
+  const floor = make<Mesh>(api, "Mesh", floorGeo, floorMat);
+  floor.rotation.x = -Math.PI / 2; floor.position.y = .08; floor.receiveShadow = true;
+  scene.add(floor);
+}
+
+function PlanarReflectionFloor(api: ThreeRuntime, scene: Scene, resources: Disposable[]) {
+  const reflectGeo = make<Geometry>(api, "PlaneGeometry", 9, 9);
+  try {
+    const reflection = make<Mesh & Disposable>(api, "Reflector", reflectGeo, {
+      clipBias: .003, textureWidth: 512, textureHeight: 512, color: 0x778878,
+    });
+    reflection.rotation.x = -Math.PI / 2;
+    reflection.position.y = .082;
+    reflection.receiveShadow = true;
+    resources.push(reflectGeo, reflection);
+    scene.add(reflection);
+  } catch {
+    const reflectMat = make<Disposable>(api, "MeshPhysicalMaterial", {
+      color: "#0D4C3C", roughness: .2, metalness: .54, transparent: true, opacity: .34, side: api.DoubleSide,
+    });
+    resources.push(reflectGeo, reflectMat);
+    const reflection = make<Mesh>(api, "Mesh", reflectGeo, reflectMat);
+    reflection.rotation.x = -Math.PI / 2;
+    reflection.position.y = .082;
+    scene.add(reflection);
+  }
+}
+
+function SubtleMistVolume(api: ThreeRuntime, scene: Scene, resources: Disposable[]) {
+  const fogGeo = make<Geometry>(api, "PlaneGeometry", 7, 2.5);
+  const fogMat = make<Disposable>(api, "ShaderMaterial", {
+    transparent: true, depthWrite: false, side: api.DoubleSide, uniforms: {},
+    vertexShader: "varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+    fragmentShader: "varying vec2 vUv;void main(){float band=1.0-smoothstep(.05,.95,abs(vUv.y-.42));float wisps=.5+.5*sin(vUv.x*18.0+sin(vUv.y*7.0));gl_FragColor=vec4(.82,.89,.79,band*wisps*.075);}",
+  });
+  resources.push(fogGeo, fogMat);
+  const fog = make<Mesh>(api, "Mesh", fogGeo, fogMat);
+  fog.position.set(0, .68, -1.6); scene.add(fog);
+}
+
+function MicroDustParticles(api: ThreeRuntime, scene: Scene, resources: Disposable[]) {
+  const positions: number[] = [];
+  for (let i = 0; i < 54; i += 1) {
+    const angle = i * 2.399963;
+    const radius = .65 + (i % 7) * .17;
+    positions.push(Math.cos(angle) * radius, .18 + (i % 11) * .17, Math.sin(angle) * radius * .5);
+  }
+  const particleGeo = make<Geometry>(api, "BufferGeometry");
+  particleGeo.setAttribute("position", make<unknown>(api, "Float32BufferAttribute", new Float32Array(positions), 3));
+  const particleMat = make<Disposable>(api, "PointsMaterial", {
+    color: "#C69B3C", size: .028, transparent: true, opacity: .72, sizeAttenuation: true,
+  });
+  resources.push(particleGeo, particleMat);
+  scene.add(make<Node3D>(api, "Points", particleGeo, particleMat));
+}
+
+function PackHeroScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLElement, name: string, pack: string, model: Node3D | null): () => void {
   const renderer = make<Renderer>(api, "WebGLRenderer", { canvas, alpha: true, antialias: true, powerPreference: "low-power" });
   const scene = make<Scene>(api, "Scene");
   scene.background = make<unknown>(api, "Color", "#1A2E22");
@@ -135,22 +217,15 @@ function mountScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLElem
   const camera = make<Camera>(api, "PerspectiveCamera", 34, 1, .1, 60);
   camera.position.set(0, 1.8, 5.4); camera.lookAt(0, .76, 0);
   const resources: Disposable[] = [];
-  try { const hdr = createHdr(api); scene.environment = hdr; resources.push(hdr); } catch { /* Lights remain a valid fallback if float HDR textures are unsupported. */ }
-  scene.add(make<Node3D>(api, "HemisphereLight", "#FAF8F5", "#0D4C3C", 1.7));
-  const key = make<Light>(api, "DirectionalLight", "#FAF8F5", 3);
-  key.position.set(-3.4, 5.1, 4.4); key.castShadow = true;
-  key.shadow.mapSize.width = 1024; key.shadow.mapSize.height = 1024;
-  key.shadow.camera.near = .1; key.shadow.camera.far = 16;
-  key.shadow.camera.left = -3; key.shadow.camera.right = 3; key.shadow.camera.top = 3; key.shadow.camera.bottom = -3;
-  key.shadow.bias = -.00015; scene.add(key);
-  const fill = make<Node3D>(api, "PointLight", "#C69B3C", 24, 8, 2); fill.position.set(2.8, 2.6, 2.1); scene.add(fill);
+  try { const hdr = HdriEnvPreset(api); scene.environment = hdr; resources.push(hdr); } catch { /* Lights remain a valid fallback if float HDR textures are unsupported. */ }
+  ContactShadowRig(api, scene);
   const root = make<Node3D>(api, "Group"); root.position.set(0, .96, 0); scene.add(root);
 
   if (model) {
     root.add(model);
   } else {
       const bodyGeo = make<Geometry>(api, "BoxGeometry", .98, 1.56, .5);
-      const bodyMat = make<Disposable>(api, "MeshPhysicalMaterial", { color: "#0D4C3C", roughness: .34, metalness: .08, clearcoat: .46, clearcoatRoughness: .2, envMapIntensity: 1.25 });
+      const bodyMat = PbrBottleMaterial(api);
       resources.push(bodyGeo, bodyMat);
       const body = make<Mesh>(api, "Mesh", bodyGeo, bodyMat); body.castShadow = true; body.receiveShadow = true; root.add(body);
       const labelGeo = make<Geometry>(api, "PlaneGeometry", .74, 1.18); const labelMap = createLabel(api, name, pack);
@@ -163,49 +238,10 @@ function mountScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLElem
       const lid = make<Mesh>(api, "Mesh", lidGeo, goldMat); lid.position.set(0, .82, 0); lid.castShadow = true; root.add(lid);
   }
 
-  const floorGeo = make<Geometry>(api, "PlaneGeometry", 9, 9);
-  const floorMat = make<Disposable>(api, "MeshPhysicalMaterial", { color: "#1A2E22", roughness: .2, metalness: .62, clearcoat: .5, envMapIntensity: 1.4 });
-  resources.push(floorGeo, floorMat);
-  const floor = make<Mesh>(api, "Mesh", floorGeo, floorMat); floor.rotation.x = -Math.PI / 2; floor.position.y = .08; floor.receiveShadow = true; scene.add(floor);
-
-  const reflectGeo = make<Geometry>(api, "PlaneGeometry", 9, 9);
-  try {
-    const reflection = make<Mesh & Disposable>(api, "Reflector", reflectGeo, {
-      clipBias: .003,
-      textureWidth: 512,
-      textureHeight: 512,
-      color: 0x778878,
-    });
-    reflection.rotation.x = -Math.PI / 2;
-    reflection.position.y = .082;
-    reflection.receiveShadow = true;
-    resources.push(reflectGeo, reflection);
-    scene.add(reflection);
-  } catch {
-    const reflectMat = make<Disposable>(api, "MeshPhysicalMaterial", { color: "#0D4C3C", roughness: .2, metalness: .54, transparent: true, opacity: .34, side: api.DoubleSide });
-    resources.push(reflectGeo, reflectMat);
-    const reflection = make<Mesh>(api, "Mesh", reflectGeo, reflectMat);
-    reflection.rotation.x = -Math.PI / 2;
-    reflection.position.y = .082;
-    scene.add(reflection);
-  }
-
-  const fogGeo = make<Geometry>(api, "PlaneGeometry", 7, 2.5);
-  const fogMat = make<Disposable>(api, "ShaderMaterial", {
-    transparent: true, depthWrite: false, side: api.DoubleSide, uniforms: {},
-    vertexShader: "varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
-    fragmentShader: "varying vec2 vUv;void main(){float band=1.0-smoothstep(.05,.95,abs(vUv.y-.42));float wisps=.5+.5*sin(vUv.x*18.0+sin(vUv.y*7.0));gl_FragColor=vec4(.82,.89,.79,band*wisps*.075);}",
-  });
-  resources.push(fogGeo, fogMat);
-  const fog = make<Mesh>(api, "Mesh", fogGeo, fogMat); fog.position.set(0, .68, -1.6); scene.add(fog);
-
-  const positions: number[] = [];
-  for (let i = 0; i < 54; i += 1) { const angle = i * 2.399963; const radius = .65 + (i % 7) * .17; positions.push(Math.cos(angle) * radius, .18 + (i % 11) * .17, Math.sin(angle) * radius * .5); }
-  const particleGeo = make<Geometry>(api, "BufferGeometry");
-  particleGeo.setAttribute("position", make<unknown>(api, "Float32BufferAttribute", new Float32Array(positions), 3));
-  const particleMat = make<Disposable>(api, "PointsMaterial", { color: "#C69B3C", size: .028, transparent: true, opacity: .72, sizeAttenuation: true });
-  resources.push(particleGeo, particleMat);
-  const particles = make<Node3D>(api, "Points", particleGeo, particleMat); scene.add(particles);
+  StudioPedestal(api, scene, resources);
+  PlanarReflectionFloor(api, scene, resources);
+  SubtleMistVolume(api, scene, resources);
+  MicroDustParticles(api, scene, resources);
 
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = api.PCFSoftShadowMap;
   renderer.toneMapping = api.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
@@ -269,7 +305,7 @@ export default function Product3DShowcase({ productName, packSize, imageSrc = ""
         const safeModelSrc = modelSrc ? (modelSrc.startsWith("/") ? BASE_PATH + modelSrc : modelSrc) : "";
         const model = safeModelSrc ? await loadGlbModel(safeModelSrc) : null;
         if (cancelled) return;
-        cleanupScene = mountScene(api, canvas, host, productName, packSize, model);
+        cleanupScene = PackHeroScene(api, canvas, host, productName, packSize, model);
         if (!cancelled) setStatus("ready");
       } catch {
         if (!cancelled) setStatus("fallback");
