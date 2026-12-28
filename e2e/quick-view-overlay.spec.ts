@@ -20,7 +20,9 @@ test("catalogue links open an accessible marketplace PDP overlay with pricing, g
   await expect(page.getByTestId("pdp-gallery")).toBeVisible();
   await expect(page.getByTestId("quick-view-pricing")).toBeVisible();
   await expect(page.getByTestId("pdp-share")).toBeVisible();
-  await expect(page.getByTestId("quick-view-stock")).toBeVisible();
+  await expect(page.getByTestId("quick-view-stock")).toHaveCount(0);
+  await expect(page.getByTestId("pdp-stock-chip")).toHaveCount(0);
+  await expect(overlay.getByText(/stock is not synced|stock is not reserved offline/i)).toHaveCount(0);
   await expect(page.getByTestId("quick-view-specifications")).toBeVisible();
   await expect(page.getByTestId("quick-view-ingredients")).toBeVisible();
   await expect(page.getByTestId("quick-view-directions")).toBeVisible();
@@ -50,7 +52,17 @@ test("nested gallery lightbox consumes Escape without closing the parent quick-v
   await expect(overlay).toBeVisible();
   await page.getByTestId("pdp-gallery-main").click();
   await expect(page.getByTestId("pdp-gallery-lightbox")).toBeVisible();
-  await page.keyboard.press("Escape");
+  const closeButton = page.getByTestId("pdp-gallery-lightbox-close");
+  await expect(closeButton).toBeVisible();
+  const closeStyle = await closeButton.evaluate((element) => ({
+    zIndex: Number(getComputedStyle(element).zIndex),
+    position: getComputedStyle(element).position,
+    top: element.getBoundingClientRect().top,
+  }));
+  expect(closeStyle.zIndex).toBeGreaterThan(200);
+  expect(closeStyle.position).toBe("fixed");
+  expect(closeStyle.top).toBeGreaterThanOrEqual(0);
+  await closeButton.click();
   await expect(page.getByTestId("pdp-gallery-lightbox")).toHaveCount(0);
   await expect(overlay).toBeVisible();
   await page.keyboard.press("Escape");

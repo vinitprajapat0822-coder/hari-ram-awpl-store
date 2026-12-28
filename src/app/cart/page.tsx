@@ -3,18 +3,50 @@
 import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useStore } from "@/store/useStore";
 import { formatPrice } from "@/lib/utils";
 import GlassCard from "@/components/GlassCard";
 import Card3D from "@/components/ui/Card3D";
-import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingCart, Trash2, Image as ImageIcon } from "lucide-react";
+import { ArrowDown, ArrowLeft, CheckCircle2, Minus, Package, Plus, ShoppingBag, ShoppingCart, Trash2, Image as ImageIcon } from "lucide-react";
 import { useLanguage } from "@/i18n/useLanguage";
 import StoreAvailabilityCard from "@/components/StoreAvailabilityCard";
 import CartOrderRequest from "@/components/CartOrderRequest";
 import { LocationProvider, useLocation } from "@/providers/LocationProvider";
 import { isSikarServiceable } from "@/config/pilot";
 import AddressLandmarkComposer, { useAddressLandmarkDraft } from "@/components/cart/AddressLandmarkComposer";
+
+function EmptyCartVisualPreview() {
+  const reduceMotion = useReducedMotion();
+  return (
+    <div className="empty-cart-preview" data-testid="empty-cart-visual-preview" aria-hidden="true">
+      <div className="empty-cart-preview__track">
+        <motion.div
+          className="empty-cart-preview__parcel"
+          animate={reduceMotion ? { opacity: 1, y: 0, rotate: 0 } : {
+            opacity: [0, 1, 1, 0.92],
+            y: [-24, -4, 12, 44],
+            rotate: [-4, 0, 2, 0],
+          }}
+          transition={reduceMotion ? { duration: 0 } : {
+            duration: 2.15, ease: [0.22, 0.68, 0.28, 1], repeat: Infinity, repeatDelay: 0.45,
+          }}
+        >
+          <Package size={27} strokeWidth={1.6} />
+          <span className="empty-cart-preview__parcel-lines"><i /><i /></span>
+        </motion.div>
+        <motion.div
+          className="empty-cart-preview__arrow"
+          animate={reduceMotion ? { opacity: 0.65, y: 0 } : { opacity: [0.25, 0.75, 0.25], y: [0, 9, 0] }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 1.35, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ArrowDown size={15} />
+        </motion.div>
+      </div>
+      <div className="empty-cart-preview__bag"><ShoppingBag size={34} strokeWidth={1.55} /></div>
+    </div>
+  );
+}
 
 function CartContent() {
   const { cart, user, updateQuantity, removeFromCart, getCartTotal } = useStore();
@@ -45,8 +77,8 @@ function CartContent() {
           </div>
           <span className="grid h-12 w-12 place-items-center rounded-2xl border border-teal-100/15 bg-teal-100/[0.07] text-teal-100"><ShoppingCart size={21} aria-hidden="true" /></span>
         </div>
-        <StoreAvailabilityCard />
-        <div data-testid="cart-pilot-notices" className="mb-4 space-y-2">
+        {cart.length > 0 && <StoreAvailabilityCard />}
+        {cart.length > 0 && <div data-testid="cart-pilot-notices" className="mb-4 space-y-2">
           <div data-testid="cart-cod-only-notice" className="rounded-xl border border-teal-100/20 bg-teal-100/[0.06] p-3">
             <span className="inline-flex rounded-full border border-teal-100/25 bg-teal-100/10 px-2.5 py-1 text-[10px] font-extrabold text-teal-50">{t("paymentCodOnlyLabel")}</span>
             <p className="mt-2 text-xs font-semibold leading-5 text-white">{t("paymentCodDirectSeller")}</p>
@@ -58,10 +90,10 @@ function CartContent() {
           )}
           <p className="text-[10px] leading-5 text-white/65">{t("sikarStockConfirmNotice")}</p>
           <p className="text-[10px] leading-5 text-white/55">{t("sikarStoreLocationPending")}</p>
-        </div>
+        </div>}
         {cart.length === 0 ? (
           <GlassCard className="rounded-[22px] px-6 py-12 text-center sm:py-16">
-            <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl border border-teal-100/15 bg-teal-100/[0.07] text-teal-100/85"><ShoppingCart size={28} strokeWidth={1.4} aria-hidden="true" /></span>
+            <EmptyCartVisualPreview />
             <h2 className="mt-5 text-lg font-bold text-white">{t("cartWaiting")}</h2>
             <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-white/85">{t("cartEmptyHelp")}</p>
             <Link href="/" prefetch={false} className="hero-cta focus-visible:amber mt-6 min-h-11">{t("browseProducts")} <ArrowLeft className="rotate-180" size={15} aria-hidden="true" /></Link>

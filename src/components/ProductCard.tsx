@@ -65,11 +65,6 @@ function ProductCard({ product }: Props) {
       <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="product-card__details block min-w-0 flex-1 rounded-xl focus-visible:amber">
         <div onPointerMove={handlePointerMove} className="relative">
           <ProductArtwork product={product} showAttribution={false} />
-          <div className="pointer-events-none absolute left-2 top-2 z-10 flex flex-wrap gap-1.5">
-            {product.images.length > 1 && <span data-testid="product-card-image-count" className="rounded-full border border-white/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-white">{product.images.length} {lang === "hi" ? "तस्वीरें" : "photos"}</span>}
-            {product.variantCount > 1 && <span data-testid="product-card-variant-badge" className="rounded-full border border-sky-200/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-sky-100">{product.variantCount} {lang === "hi" ? "विकल्प" : "variants"}</span>}
-            {product.variantCount <= 1 && <span className="rounded-full border border-white/15 bg-slate-950/80 px-2 py-1 text-[9px] font-bold text-white/85">{lang === "hi" ? "त्वरित देखें" : "Quick view"}</span>}
-          </div>
         </div>
         <div className="flex min-w-0 flex-col px-1 pb-2">
           <p className="mb-2 truncate text-[9px] font-bold uppercase tracking-[0.16em] text-teal-100/85">{categoryLabel(product.category)}</p>

@@ -91,11 +91,11 @@ export default function HelpCenterPage() {
   return <main className="mx-auto min-h-[70vh] max-w-4xl px-4 pb-28 pt-8 sm:px-6">
     <Link href="/settings/" className="inline-flex items-center gap-2 text-xs font-bold text-[#C69B3C]"><ArrowLeft size={14} />{copy(isHindi, "Settings", "सेटिंग्स")}</Link>
     <p className="mt-6 text-[10px] font-black uppercase tracking-[.22em] text-[#C69B3C]">{copy(isHindi, "SUPPORT", "सहायता")}</p>
-    <h1 className="mt-2 text-3xl font-black text-[#FAF8F5] sm:text-4xl">{copy(isHindi, "Help Center", "सहायता केंद्र")}</h1>
+    <h1 className="mt-2 text-3xl font-black text-[#FAF8F5] sm:text-4xl">{copy(isHindi, "Help & FAQ", "सहायता और सामान्य प्रश्न")}</h1>
     <p className="mt-2 max-w-2xl text-sm leading-6 text-[#FAF8F5]/65">{copy(isHindi, "Find guidance for your account, catalogue, orders and offline access. Reports are generated locally and are never submitted automatically.", "खाते, कैटलॉग, ऑर्डर और ऑफ़लाइन उपयोग के लिए सहायता देखें। रिपोर्ट स्थानीय रूप से बनती है और अपने आप कहीं नहीं भेजी जाती।")}</p>
 
-    <section className={panel + " mt-6"} aria-labelledby="help-topics-title">
-      <div className="flex items-center gap-3"><HelpCircle className="text-[#C69B3C]" size={19} /><h2 id="help-topics-title" className="text-sm font-black text-[#FAF8F5]">{copy(isHindi, "Help topics", "सहायता विषय")}</h2></div>
+    <section id="faq" data-testid="help-faq-section" className={panel + " mt-6"} aria-labelledby="help-topics-title">
+      <div className="flex items-center gap-3"><HelpCircle className="text-[#C69B3C]" size={19} /><h2 id="help-topics-title" className="text-sm font-black text-[#FAF8F5]">{copy(isHindi, "Help & FAQ", "सहायता और सामान्य प्रश्न")}</h2></div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {[
           [copy(isHindi, "Account & Google sign-in", "खाता और Google साइन-इन"), copy(isHindi, "Open Settings → Account to check your sign-in state. If sign-in does not complete, check your connection and try again.", "साइन-इन स्थिति देखने के लिए सेटिंग्स → खाता खोलें। साइन-इन पूरा न हो तो कनेक्शन जाँचकर फिर प्रयास करें।")],

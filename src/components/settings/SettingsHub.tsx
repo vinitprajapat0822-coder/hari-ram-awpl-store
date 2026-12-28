@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { BookOpen, ChevronRight, CircleHelp, ExternalLink, FileText, Languages, LoaderCircle, LogOut, Palette, RefreshCw, Search, ShieldCheck, SlidersHorizontal, Smartphone, UserRound, Wifi, WifiOff } from "lucide-react";
+import { BookOpen, ChevronRight, CircleHelp, ExternalLink, FileText, Languages, LoaderCircle, LogOut, Palette, RefreshCw, Search, ShoppingCart, ShieldCheck, SlidersHorizontal, Smartphone, UserRound, Wifi, WifiOff } from "lucide-react";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { startGoogleOAuth } from "@/lib/google-oauth";
 import { useLanguage } from "@/i18n/useLanguage";
@@ -149,11 +149,13 @@ export default function SettingsHub() {
 
   const q = search.trim().toLowerCase();
   const visible = {
-    account: !q || "account google oauth sign in sign out session".includes(q),
+    account: !q || "account google oauth sign in sign out session profile wishlist".includes(q),
+    orders: !q || "orders enquiries order requests enquiry history".includes(q),
+    help: !q || "help faq support questions feedback report issue".includes(q),
     language: !q || "app language language english hindi device locale".includes(q),
     appearance: !q || "appearance accessibility botanical reduced motion animations palette".includes(q),
     storage: !q || "storage offline catalog catalogue cache service worker refresh clear cache".includes(q),
-    legal: !q || "help legal terms privacy licenses feedback".includes(q),
+    legal: !q || "legal terms privacy licenses policy disclaimer".includes(q),
     app: !q || "app info version commit apk sha256 release build".includes(q),
   };
   const anyVisible = Object.values(visible).some(Boolean);
@@ -204,6 +206,24 @@ export default function SettingsHub() {
               .finally(() => setBusy(false));
           }}><LogOut size={15} />{copy(lang, "Sign out", "साइन आउट")}</button></div>}
         {authMessage && <p role="status" className="mt-3 text-xs text-[#C69B3C]">{authMessage}</p>}
+      </section>}
+
+      {visible.orders && <section className={card} data-testid="settings-orders">
+        <div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl border border-[#C69B3C]/25 bg-[#C69B3C]/10 text-[#C69B3C]"><ShoppingCart size={18} /></span><div><h2 className={heading}>{copy(lang, "Orders & Enquiries", "ऑर्डर और पूछताछ")}</h2><p className={helper}>{copy(lang, "Review orders, product enquiries and saved items.", "ऑर्डर, उत्पाद पूछताछ और सहेजे गए आइटम देखें।")}</p></div></div>
+        <nav className="mt-4 grid gap-2 sm:grid-cols-3" aria-label={copy(lang, "Orders and enquiries", "ऑर्डर और पूछताछ")}>
+          <Link href="/orders/" className={action}>{copy(lang, "My orders", "मेरे ऑर्डर")}<ChevronRight size={14} /></Link>
+          <Link href="/orders/?tab=enquiries" className={action}>{copy(lang, "Enquiries", "पूछताछ")}<ChevronRight size={14} /></Link>
+          <Link href="/wishlist/" className={action}>{copy(lang, "Wishlist", "इच्छा-सूची")}<ChevronRight size={14} /></Link>
+        </nav>
+      </section>}
+
+      {visible.help && <section className={card} data-testid="settings-help-faq">
+        <div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl border border-[#C69B3C]/25 bg-[#C69B3C]/10 text-[#C69B3C]"><CircleHelp size={18} /></span><div><h2 className={heading}>{copy(lang, "Help & FAQ", "सहायता और सामान्य प्रश्न")}</h2><p className={helper}>{copy(lang, "Browse common topics or prepare a private issue report on your device.", "सामान्य विषय देखें या डिवाइस पर निजी समस्या रिपोर्ट तैयार करें।")}</p></div></div>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-black/10 p-3"><p className={label}>{copy(lang, "Account access", "खाता पहुँच")}</p><p className={helper}>{copy(lang, "Google sign-in and account controls are grouped above.", "Google साइन-इन और खाता नियंत्रण ऊपर दिए गए हैं।")}</p></div>
+          <div className="rounded-xl border border-white/10 bg-black/10 p-3"><p className={label}>{copy(lang, "Catalogue & MRP", "कैटलॉग और एमआरपी")}</p><p className={helper}>{copy(lang, "Check the published pack label and confirm details before ordering.", "ऑर्डर से पहले प्रकाशित पैक लेबल और विवरण की पुष्टि करें।")}</p></div>
+        </div>
+        <Link href="/help/#faq" className="mt-3 inline-flex min-h-11 items-center gap-2 text-xs font-bold text-[#C69B3C]">{copy(lang, "Open Help Center & Report Issue", "सहायता केंद्र और समस्या रिपोर्ट खोलें")}<ChevronRight size={14} /></Link>
       </section>}
 
       {visible.language && <section className={card} data-testid="settings-language">
@@ -258,10 +278,9 @@ export default function SettingsHub() {
       </section>}
 
       {visible.legal && <section className={card} data-testid="settings-legal">
-        <div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl border border-[#C69B3C]/25 bg-[#C69B3C]/10 text-[#C69B3C]"><ShieldCheck size={18} /></span><div><h2 className={heading}>{copy(lang, "Help, Legal & Licenses", "सहायता, कानूनी जानकारी और लाइसेंस")}</h2><p className={helper}>{copy(lang, "Read the app policies or open the Help Center.", "ऐप नीतियाँ पढ़ें या सहायता केंद्र खोलें।")}</p></div></div>
+        <div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl border border-[#C69B3C]/25 bg-[#C69B3C]/10 text-[#C69B3C]"><ShieldCheck size={18} /></span><div><h2 className={heading}>{copy(lang, "Legal & Privacy", "कानूनी जानकारी और गोपनीयता")}</h2><p className={helper}>{copy(lang, "Terms, privacy notice and third-party licence information.", "उपयोग शर्तें, गोपनीयता सूचना और तृतीय-पक्ष लाइसेंस जानकारी।")}</p></div></div>
         <nav className="mt-4 grid gap-2 sm:grid-cols-2" aria-label={copy(lang, "Help and legal pages", "सहायता और कानूनी पृष्ठ")}>
           {[
-            { href: "/help/", label: copy(lang, "Help Center & Report Issue", "सहायता केंद्र और समस्या रिपोर्ट"), Icon: CircleHelp },
             { href: "/terms/", label: copy(lang, "Terms of Use", "उपयोग की शर्तें"), Icon: FileText },
             { href: "/privacy/", label: copy(lang, "Privacy Policy", "गोपनीयता नीति"), Icon: ShieldCheck },
             { href: "/licenses/", label: copy(lang, "Third-Party Licenses", "तृतीय-पक्ष लाइसेंस"), Icon: BookOpen },
