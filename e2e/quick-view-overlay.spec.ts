@@ -43,6 +43,20 @@ test("catalogue links open an accessible marketplace PDP overlay with pricing, g
   await expect(overlay).toHaveCount(0);
 });
 
+test("nested gallery lightbox consumes Escape without closing the parent quick-view", async ({ page }) => {
+  await page.goto("./");
+  await page.locator(".home-product-tile__link").first().click();
+  const overlay = page.getByTestId("pdp-quick-view-overlay");
+  await expect(overlay).toBeVisible();
+  await page.getByTestId("pdp-gallery-main").click();
+  await expect(page.getByTestId("pdp-gallery-lightbox")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("pdp-gallery-lightbox")).toHaveCount(0);
+  await expect(overlay).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(overlay).toHaveCount(0);
+});
+
 test("quick-view Add to Cart preserves the selected quantity and official prices", async ({ page }) => {
   await seedCustomerSession(page);
   await page.goto("./");
