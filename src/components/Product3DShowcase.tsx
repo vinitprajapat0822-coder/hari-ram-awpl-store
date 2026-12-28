@@ -50,11 +50,14 @@ function loadThree(): Promise<void> {
   if (!threePromise) {
     const moduleUrl = "https://esm.sh/three@0.152.2";
     const reflectorUrl = "https://esm.sh/three@0.152.2/examples/jsm/objects/Reflector.js";
-    threePromise = Promise.all([
-      import(/* webpackIgnore: true */ moduleUrl),
-      import(/* webpackIgnore: true */ reflectorUrl),
-    ]).then(([moduleValue, reflectorModule]) => {
-      window.THREE = Object.assign({}, moduleValue, { Reflector: reflectorModule.Reflector }) as ThreeRuntime;
+    threePromise = import(/* webpackIgnore: true */ moduleUrl).then(async (moduleValue) => {
+      window.THREE = moduleValue as ThreeRuntime;
+      try {
+        const reflectorModule = await import(/* webpackIgnore: true */ reflectorUrl);
+        window.THREE = Object.assign({}, moduleValue, { Reflector: reflectorModule.Reflector }) as ThreeRuntime;
+      } catch {
+        // The PBR floor remains available when the optional planar-reflector addon is offline.
+      }
       if (!window.THREE.WebGLRenderer) throw new Error("Three.js runtime unavailable.");
     }).catch((error: unknown) => {
       threePromise = null;
