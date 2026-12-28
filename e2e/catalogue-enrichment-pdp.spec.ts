@@ -82,6 +82,16 @@ test("held categories remain excluded from storefront catalogue",()=>{
  expect(products.some(item=>held.has(item.category))).toBe(false);
 });
 
+test("home product tiles select responsive local WebP variants",async({page})=>{
+ await page.goto(APP+"/");
+ const image=page.locator(".home-product-tile__image img[srcset]").first();
+ await expect(image).toBeAttached();
+ await expect(image).toHaveAttribute("srcset",/480w/);
+ await expect(image).toHaveAttribute("srcset",/960w/);
+ await expect(image).toHaveAttribute("sizes","(max-width: 640px) 42vw, 22vw");
+ await expect(image).toHaveAttribute("srcset",/\/hari-ram-awpl-store\/products\//);
+});
+
 test("multi-image PDP gallery switches thumbnails and opens/closes zoom lightbox",async({page})=>{
  await page.goto(APP+"/product/"+LAVENDER+"/");
  const gallery=page.getByTestId("pdp-gallery");
@@ -139,4 +149,15 @@ test("public product page retains official MRP and applies only the deterministi
   await expect(price.locator("del")).toContainText(data.mrp.toLocaleString("en-IN"));
   await expect(price.locator("strong")).toContainText(data.offer.toLocaleString("en-IN"));
  }
+});
+
+test("dedicated product detail page exposes a working share action", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "share", { configurable: true, value: async () => undefined });
+  });
+  await page.goto(APP + "/product/" + LAVENDER + "/");
+  const share = page.getByTestId("pdp-detail-share");
+  await expect(share).toBeVisible();
+  await share.click();
+  await expect(page.getByTestId("pdp-detail-share-status")).toHaveText("Share sheet opened");
 });

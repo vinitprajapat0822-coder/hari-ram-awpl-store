@@ -1,7 +1,7 @@
-:root{color-scheme:dark;--ink:#07111d;--panel:#101f2c;--line:rgba(196,232,232,.14);--text:#effcfb;--muted:#9cb4bd;--mint:#8cf0df;--amber:#f1d9a0}
+:root{color-scheme:dark;--brand-emerald:#0D4C3C;--brand-ivory:#FAF8F5;--brand-white:#FFFFFF;--brand-forest:#1A2E22;--brand-gold:#C69B3C;--ink:var(--brand-forest);--panel:var(--brand-emerald);--line:rgba(250,248,245,.17);--text:var(--brand-ivory);--muted:rgba(250,248,245,.68);--mint:var(--brand-gold);--amber:var(--brand-gold)}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--ink)}
-body{min-height:100vh;margin:0;color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,rgba(64,185,171,.18),transparent 38%),radial-gradient(ellipse at 100% 25%,rgba(67,116,160,.15),transparent 34%),linear-gradient(160deg,#07111d,#0a1724 60%,#07111d)}
+body{min-height:100vh;margin:0;color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,rgba(13,76,60,.42),transparent 38%),radial-gradient(ellipse at 100% 25%,rgba(198,155,60,.12),transparent 34%),linear-gradient(160deg,#1A2E22,#0D4C3C 60%,#1A2E22)}
 button,input{font:inherit}
 .offline-shell{width:min(100%,760px);min-height:100vh;margin:0 auto;padding:calc(26px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
 .offline-header{display:flex;align-items:center;gap:15px;margin:8px 0 22px}
@@ -17,7 +17,7 @@ h2{margin-bottom:0;font-size:20px;letter-spacing:-.03em}
 .connection-card p{margin:10px 0 14px;color:#c2d4d7;font-size:12px;line-height:1.65}
 .connection-status{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800}
 .status-dot{width:8px;height:8px;border-radius:50%;background:#f0c878;box-shadow:0 0 0 4px rgba(240,200,120,.12)}
-.retry-button{width:100%;min-height:46px;border:1px solid rgba(151,255,237,.42);border-radius:13px;color:#041b18;background:linear-gradient(135deg,#c5fff4,#74e4d5 70%,#50bfc6);font-size:13px;font-weight:900}
+.retry-button{width:100%;min-height:46px;border:1px solid rgba(151,255,237,.42);border-radius:13px;color:#1A2E22;background:linear-gradient(135deg,#FAF8F5,#e8dab8 70%,#C69B3C);font-size:13px;font-weight:900}
 .retry-button:disabled{opacity:.65}
 .catalogue-section{margin-top:17px;padding:17px}
 .catalogue-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}

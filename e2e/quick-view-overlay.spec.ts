@@ -179,3 +179,24 @@ test("offline HTML renders the cached 147-SKU catalogue, held flags and NR marke
   await page.getByRole("button", { name: "Retry connection" }).click();
   await expect(page.getByRole("heading", { name: "Live reconnected" })).toBeVisible();
 });
+
+test("3D preview is opt-in and falls back to untouched original product WebP", async ({ page }) => {
+  await page.route("https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js", (route) => route.abort());
+  await page.goto("./");
+  await page.locator(".home-product-tile__link").first().click();
+  await expect(page.getByTestId("pdp-quick-view-panel")).toBeVisible();
+  await expect(page.locator('script[src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"]')).toHaveCount(0);
+  await page.getByTestId("open-3d-preview").click();
+  const modal = page.getByTestId("product-3d-showcase");
+  await expect(modal).toBeVisible();
+  await expect(page.locator('script[src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"]')).toHaveCount(1);
+  await expect(page.getByTestId("product-3d-fallback-image")).toBeVisible();
+  const accessibility = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .include("[data-testid='product-3d-showcase']")
+    .analyze();
+  expect(accessibility.violations.map((violation) => violation.id)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(modal).toHaveCount(0);
+  await expect(page.getByTestId("pdp-quick-view-panel")).toBeVisible();
+});

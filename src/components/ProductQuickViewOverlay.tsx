@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { ProductGallery, ProductVariantPills } from "@/components/ProductEnrichmentComponents";
+import Product3DShowcase from "@/components/Product3DShowcase";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { useLanguage } from "@/i18n/useLanguage";
 import { products, type Product } from "@/data/products";
@@ -253,6 +254,12 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
                   <span className={product.availability === "AVAILABLE" ? "is-marked-available" : ""} />
                   {availabilityText(product, lang)}
                 </div>
+                <Product3DShowcase
+                  productName={name}
+                  packSize={product.qty || (hindi ? "पैक आकार दर्ज नहीं" : "Pack size not recorded")}
+                  imageSrc={product.images[0]?.startsWith("/products/") ? BASE_PATH + product.images[0] : product.image ?? ""}
+                  lang={lang}
+                />
               </section>
 
               <section className="quick-view-details-column">

@@ -4,11 +4,16 @@
 
 :root {
   color-scheme: dark;
-  --midnight: #050911;
-  --glass-border: rgba(195, 226, 245, 0.13);
-  --accent: #66ead7;
-  --accent-bright: #8ef8e8;
-  --muted: rgba(227, 239, 248, 0.58);
+  --brand-botanical-emerald: #0D4C3C;
+  --brand-warm-ivory: #FAF8F5;
+  --brand-white: #FFFFFF;
+  --brand-forest-ink: #1A2E22;
+  --brand-burnished-gold: #C69B3C;
+  --midnight: var(--brand-forest-ink);
+  --glass-border: rgba(250,248,245,.16);
+  --accent: var(--brand-burnished-gold);
+  --accent-bright: var(--brand-warm-ivory);
+  --muted: rgba(250,248,245,.66);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
