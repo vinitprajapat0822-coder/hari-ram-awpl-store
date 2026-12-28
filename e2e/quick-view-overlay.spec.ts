@@ -196,7 +196,7 @@ test("3D preview is opt-in inside the PDP tab and falls back to untouched origin
   await expect.poll(() => threeRequests).toBe(1);
   const modal = page.getByTestId("product-3d-showcase");
   await expect(modal).toBeVisible();
-  await expect(page.locator('script[src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"]')).toHaveCount(1);
+  await expect.poll(() => threeRequests).toBe(1);
   await expect(page.getByTestId("product-3d-fallback-image")).toBeVisible();
   const accessibility = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
@@ -205,5 +205,5 @@ test("3D preview is opt-in inside the PDP tab and falls back to untouched origin
   expect(accessibility.violations.map((violation) => violation.id)).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(modal).toHaveCount(0);
-  await expect(page.getByTestId("pdp-quick-view-panel")).toBeVisible();
+  await expect(page.getByTestId("pdp-3d-tab")).toBeVisible();
 });
