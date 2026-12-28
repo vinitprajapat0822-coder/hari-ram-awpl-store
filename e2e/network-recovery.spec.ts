@@ -25,14 +25,23 @@ test("offline and online browser events activate and clear the recovery banner",
   await expect(page.getByTestId("offline-catalog-banner")).toHaveCount(0);
 });
 
-test("Google OAuth callback failure opens an accessible recovery sheet", async ({ page }) => {
+test("Google OAuth callback failure opens an isolated recovery sheet and restores focus", async ({ page }) => {
   await page.goto("/hari-ram-awpl-store/");
+  const returnFocus = page.getByTestId("header-cart-link");
+  await returnFocus.focus();
   await page.evaluate(() => window.dispatchEvent(new Event("hariram-google-oauth-error")));
   const dialog = page.getByRole("dialog", { name: "Google sign-in did not finish" });
+  const retry = dialog.getByRole("button", { name: "Try sign-in again" });
+  const close = dialog.getByRole("button", { name: "Close" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("button", { name: "Try sign-in again" })).toBeVisible();
-  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(retry).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(retry).toBeFocused();
+  await close.click();
   await expect(dialog).toHaveCount(0);
+  await expect(returnFocus).toBeFocused();
 });
 
 test("aborted same-origin request is intercepted without exposing request details", async ({ page }) => {
