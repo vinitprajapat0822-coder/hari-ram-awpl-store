@@ -74,7 +74,7 @@ function galleryImageSrcSet(product: Product): string | undefined {
 export default function ProductQuickViewOverlay({ product, onClose, onSelectProduct }: Props) {
   const reducedMotion = useReducedMotion();
   const dialogRef = useRef<HTMLDivElement>(null);
-  const gestureStart = useRef<{ x: number; y: number; edge: "left" | "right" | null } | null>(null);
+  const gestureStart = useRef<{ x: number; y: number; edge: "left" | "right" | "top" | "bottom" | null } | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const [shareStatus, setShareStatus] = useState("");
@@ -174,7 +174,8 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
     if (event.pointerType !== "touch") return;
     const target = event.target as HTMLElement;
     if (target.closest("button,a,input,textarea,select,summary,[data-gesture-ignore]")) return;
-    const edge = event.clientX <= 26 ? "left" : event.clientX >= window.innerWidth - 26 ? "right" : null;
+    const edge = event.clientX <= 26 ? "left" : event.clientX >= window.innerWidth - 26 ? "right"
+      : event.clientY <= 26 ? "top" : event.clientY >= window.innerHeight - 26 ? "bottom" : null;
     if (edge) gestureStart.current = { x: event.clientX, y: event.clientY, edge };
   };
   const onGestureEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -182,11 +183,10 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
     gestureStart.current = null;
     if (!start || !start.edge) return;
     const dx = event.clientX - start.x;
-    const dy = Math.abs(event.clientY - start.y);
-    if (dy > 76) return;
-    if ((start.edge === "left" && dx > 112) || (start.edge === "right" && dx < -112)) {
-      onClose();
-    }
+    const dy = event.clientY - start.y;
+    const horizontalClose = Math.abs(dy) <= 76 && ((start.edge === "left" && dx > 112) || (start.edge === "right" && dx < -112));
+    const verticalClose = Math.abs(dx) <= 76 && ((start.edge === "top" && dy > 112) || (start.edge === "bottom" && dy < -112));
+    if (horizontalClose || verticalClose) onClose();
   };
 
   const motionDuration = reducedMotion ? 0 : 0.24;
