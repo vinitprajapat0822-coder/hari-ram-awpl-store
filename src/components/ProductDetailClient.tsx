@@ -55,13 +55,6 @@ export default function ProductDetailClient({ product }: Props) {
 
   const canOrder = product.status === "VERIFIED";
 
-  const stockLabel = product.availability === "AVAILABLE"
-    ? t("markedAvailable")
-    : product.availability === "UNAVAILABLE"
-      ? t("markedUnavailable")
-      : product.availability === "REVIEW_REQUIRED"
-        ? t("availabilityReview")
-        : t("stockNotSynced");
 
   const reviewMessage = [
     t("helloStore"),
@@ -292,7 +285,7 @@ export default function ProductDetailClient({ product }: Props) {
             <GlassCard className="rounded-[25px] p-5 sm:p-6">
               <div className="mb-3 flex items-center gap-2">
                 <Store size={17} className="text-teal-100/75" aria-hidden="true" />
-                <h2 className="text-sm font-extrabold text-white">{t("sellerStock")}</h2>
+                <h2 className="text-sm font-extrabold text-white">{lang === "hi" ? "विक्रेता से संपर्क" : "Seller contact"}</h2>
               </div>
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
                 <p className="text-sm font-bold text-white">Hari Ram AWPL {t("authStoreSuffix")}</p>
@@ -302,16 +295,7 @@ export default function ProductDetailClient({ product }: Props) {
                 </button>
               </div>
 
-              <dl className="mt-3 grid grid-cols-2 gap-3">
-                <div className="detail-fact">
-                  <dt>{t("stockStatus")}</dt>
-                  <dd>{stockLabel}</dd>
-                </div>
-                <div className="detail-fact">
-                  <dt>{t("unitsRemaining")}</dt>
-                  <dd>{t("notProvided")}</dd>
-                </div>
-              </dl>
+
             </GlassCard>
           </div>
         </div>

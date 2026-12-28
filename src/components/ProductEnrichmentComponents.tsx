@@ -1,6 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Native WebP srcSet avoids runtime image APIs in the static export. */
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { X } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,14 +20,152 @@ function imageSrcSet(product:Product,index:number):string|undefined{
   return src&&width?imageUrl(src)+" "+width:"";
  }).filter(Boolean).join(", ");
 }
-export function ProductGallery({product}:{product:Product}){
- const {lang}=useLanguage();const hi=lang==="hi";
- const images=product.images.length?product.images:product.image?[product.image]:[];
- const viewport=useRef<HTMLDivElement>(null);const [active,setActive]=useState(0);const [zoom,setZoom]=useState(false);
- useEffect(()=>{if(!zoom)return;const key=(event:KeyboardEvent)=>{if(event.key==="Escape")setZoom(false);if(event.key==="ArrowRight")setActive(x=>Math.min(x+1,images.length-1));if(event.key==="ArrowLeft")setActive(x=>Math.max(x-1,0));};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);},[zoom,images.length]);
- const select=(index:number)=>{const n=Math.max(0,Math.min(index,images.length-1));setActive(n);viewport.current?.scrollTo({left:n*(viewport.current.clientWidth||1),behavior:"smooth"});};
- if(!images.length)return <div data-testid="pdp-gallery-empty" className="grid aspect-square place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-sm text-white/45">{hi?"आधिकारिक उत्पाद गैलरी अभी उपलब्ध नहीं है।":"Official product gallery not available yet."}</div>;
- return <section data-testid="pdp-gallery" aria-label={hi?"उत्पाद तस्वीर गैलरी":"Product image gallery"} className="w-full"><div ref={viewport} data-testid="pdp-gallery-viewport" data-active-index={active} className="pdp-gallery__viewport" onScroll={e=>{const n=Math.round(e.currentTarget.scrollLeft/(e.currentTarget.clientWidth||1));setActive(x=>x===n?x:n);}}>{images.map((src,i)=><button key={src} type="button" data-testid={i===0?"pdp-gallery-main":undefined} aria-label={hi?`उत्पाद तस्वीर ${i+1} खोलें`:`Open product image ${i+1} of ${images.length}`} onClick={()=>{setActive(i);setZoom(true);}} className="pdp-gallery__slide"><img src={imageUrl(src)} srcSet={imageSrcSet(product,i)} sizes="(max-width:768px) 92vw,560px" alt={product.name+(hi?` की तस्वीर ${i+1}`:` product image ${i+1}`)} loading={i===0?"eager":"lazy"} decoding="async" className="pdp-gallery__image"/></button>)}</div>{images.length>1&&<div className="pdp-gallery__thumbs" role="group" aria-label={hi?"उत्पाद तस्वीर चुनें":"Select product photo"}>{images.map((src,i)=><button key={src} type="button" data-testid={`pdp-gallery-thumb-${i}`} aria-label={hi?`तस्वीर ${i+1} दिखाएँ`:`Show product image ${i+1}`} aria-pressed={active===i} onClick={()=>select(i)} className="pdp-gallery__thumb"><img src={imageUrl(src)} srcSet={imageSrcSet(product,i)} sizes="76px" alt="" loading="lazy" decoding="async" className="pdp-gallery__thumb-image"/></button>)}</div>}<p className="mt-2 text-center text-[10px] text-white/45">{hi?`${images.length} आधिकारिक उत्पाद तस्वीरें · स्वाइप करें या थंबनेल चुनें`:`${images.length} official product images · Swipe or select a thumbnail`}</p>{zoom&&<div data-testid="pdp-gallery-lightbox" role="dialog" aria-modal="true" aria-label={hi?"उत्पाद तस्वीर ज़ूम":"Product image zoom"} className="pdp-gallery__lightbox" data-gesture-ignore onClick={()=>setZoom(false)}><button type="button" className="pdp-gallery__lightbox-close" aria-label={hi?"ज़ूम बंद करें":"Close image zoom"} onClick={()=>setZoom(false)}>×</button><div className="pdp-gallery__lightbox-image" onClick={e=>e.stopPropagation()}><img src={imageUrl(images[active])} srcSet={imageSrcSet(product,active)} sizes="100vw" alt={product.name+(hi?" की बड़ी तस्वीर":" enlarged")} decoding="async" className="pdp-gallery__image pdp-gallery__image--lightbox"/></div><p className="text-xs text-white/80">{active+1} / {images.length}</p></div>}</section>;
+export function ProductGallery({ product }: { product: Product }) {
+  const { lang } = useLanguage();
+  const hi = lang === "hi";
+  const images = product.images.length ? product.images : product.image ? [product.image] : [];
+  const viewport = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const [active, setActive] = useState(0);
+  const [zoom, setZoom] = useState(false);
+
+  useEffect(() => {
+    if (!zoom) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.requestAnimationFrame(() => closeButton.current?.focus());
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setZoom(false);
+      } else if (event.key === "ArrowRight") {
+        setActive((current) => Math.min(current + 1, images.length - 1));
+      } else if (event.key === "ArrowLeft") {
+        setActive((current) => Math.max(current - 1, 0));
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, [zoom, images.length]);
+
+  const select = (index: number) => {
+    const next = Math.max(0, Math.min(index, images.length - 1));
+    setActive(next);
+    viewport.current?.scrollTo({
+      left: next * (viewport.current.clientWidth || 1),
+      behavior: "auto",
+    });
+  };
+
+  if (!images.length) {
+    return (
+      <div data-testid="pdp-gallery-empty" className="grid aspect-square place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-sm text-white/45">
+        {hi ? "आधिकारिक उत्पाद गैलरी अभी उपलब्ध नहीं है।" : "Official product gallery not available yet."}
+      </div>
+    );
+  }
+
+  const lightbox = zoom && typeof document !== "undefined" ? createPortal(
+    <div
+      data-testid="pdp-gallery-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label={hi ? "उत्पाद तस्वीर बड़ा दृश्य" : "Product image viewer"}
+      className="pdp-gallery__lightbox"
+      data-gesture-ignore
+      onClick={() => setZoom(false)}
+    >
+      <button
+        ref={closeButton}
+        type="button"
+        data-testid="pdp-gallery-lightbox-close"
+        className="pdp-gallery__lightbox-close"
+        aria-label={hi ? "तस्वीर बंद करें" : "Close image zoom"}
+        onClick={() => setZoom(false)}
+      >
+        <X size={20} aria-hidden="true" />
+      </button>
+      <div className="pdp-gallery__lightbox-image" onClick={(event) => event.stopPropagation()}>
+        <img
+          src={imageUrl(images[active])}
+          srcSet={imageSrcSet(product, active)}
+          sizes="100vw"
+          alt={product.name + (hi ? " की बड़ी तस्वीर" : " enlarged product image")}
+          decoding="async"
+          className="pdp-gallery__image pdp-gallery__image--lightbox"
+        />
+      </div>
+    </div>,
+    document.body,
+  ) : null;
+
+  return (
+    <section data-testid="pdp-gallery" aria-label={hi ? "उत्पाद तस्वीर गैलरी" : "Product image gallery"} className="w-full">
+      <div
+        ref={viewport}
+        data-testid="pdp-gallery-viewport"
+        data-active-index={active}
+        className="pdp-gallery__viewport"
+        onScroll={(event) => {
+          const next = Math.round(event.currentTarget.scrollLeft / (event.currentTarget.clientWidth || 1));
+          setActive((current) => current === next ? current : next);
+        }}
+      >
+        {images.map((src, index) => (
+          <button
+            key={src}
+            type="button"
+            data-testid={index === 0 ? "pdp-gallery-main" : undefined}
+            aria-label={hi ? `उत्पाद तस्वीर ${index + 1} खोलें` : `Open product image ${index + 1}`}
+            onClick={() => { setActive(index); setZoom(true); }}
+            className="pdp-gallery__slide"
+          >
+            <img
+              src={imageUrl(src)}
+              srcSet={imageSrcSet(product, index)}
+              sizes="(max-width:768px) 92vw,560px"
+              alt={product.name + (hi ? ` की तस्वीर ${index + 1}` : ` product image ${index + 1}`)}
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+              className="pdp-gallery__image"
+            />
+          </button>
+        ))}
+      </div>
+      {images.length > 1 && (
+        <div className="pdp-gallery__thumbs" role="group" aria-label={hi ? "उत्पाद तस्वीर चुनें" : "Select product photo"}>
+          {images.map((src, index) => (
+            <button
+              key={src}
+              type="button"
+              data-testid={`pdp-gallery-thumb-${index}`}
+              aria-label={hi ? `तस्वीर ${index + 1} दिखाएँ` : `Show product image ${index + 1}`}
+              aria-pressed={active === index}
+              onClick={() => select(index)}
+              className="pdp-gallery__thumb"
+            >
+              <img
+                src={imageUrl(src)}
+                srcSet={imageSrcSet(product, index)}
+                sizes="76px"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="pdp-gallery__thumb-image"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+      {lightbox}
+    </section>
+  );
 }
 function packLabel(value: string, fallback: string): string {
  const match=value.match(/(\d+(?:\.\d+)?)\s*(LTR|L|ML|GM|G|KG|NUMBER)/i);

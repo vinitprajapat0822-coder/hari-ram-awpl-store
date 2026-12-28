@@ -33,13 +33,6 @@ type Props = {
   onSelectProduct: (product: Product) => void;
 };
 
-function availabilityText(product: Product, lang: "en" | "hi"): string {
-  if (product.availability === "AVAILABLE") return lang === "hi" ? "सूची में उपलब्ध" : "Marked available";
-  if (product.availability === "UNAVAILABLE") return lang === "hi" ? "अनुपलब्ध" : "Marked unavailable";
-  if (product.availability === "REVIEW_REQUIRED") return lang === "hi" ? "पुष्टि आवश्यक" : "Review required";
-  return lang === "hi" ? "स्टॉक सिंक नहीं है" : "Stock is not synced";
-}
-
 function Disclosure({
   title,
   children,
@@ -250,10 +243,6 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
                 <p className="quick-view-media-caption">
                   {hindi ? "उत्पाद पैक और विवरण की पुष्टि ऑर्डर से पहले करें।" : "Confirm pack details before placing an order."}
                 </p>
-                <div className="quick-view-stock-chip" data-testid="pdp-stock-chip">
-                  <span className={product.availability === "AVAILABLE" ? "is-marked-available" : ""} />
-                  {availabilityText(product, lang)}
-                </div>
               </section>
 
               <section className="quick-view-details-column">
@@ -297,12 +286,12 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
                 <p className="quick-view-share-status" aria-live="polite">{shareStatus}</p>
 
                 <div className="quick-view-disclosures">
-                  <Disclosure title={hindi ? "स्टॉक और उपलब्धता" : "Stock & availability"} testId="quick-view-stock" defaultOpen>
-                    <p>{availabilityText(product, lang)}</p>
-                    <p>{hindi ? "सटीक स्टॉक और डिलीवरी की पुष्टि स्टोर से करें।" : "Confirm live stock and delivery with the store. Stock is not reserved offline."}</p>
-                    {product.sourceStatus === "NR_UNVERIFIED" && <p className="quick-view-warning">{hindi ? "उत्पाद स्रोत की पुष्टि लंबित है।" : "Product source is unverified; do not infer missing details."}</p>}
-                    {product.status === "PRICE_REVIEW_REQUIRED" && <p className="quick-view-warning">{hindi ? "कीमत की समीक्षा आवश्यक है।" : "Price review is required before ordering."}</p>}
-                  </Disclosure>
+                  {(product.sourceStatus === "NR_UNVERIFIED" || product.status === "PRICE_REVIEW_REQUIRED") && (
+                    <aside className="quick-view-review-notes" data-testid="quick-view-product-review-notes" aria-label={hindi ? "उत्पाद सूची समीक्षा नोट" : "Product listing review notes"}>
+                      {product.sourceStatus === "NR_UNVERIFIED" && <p>{hindi ? "उत्पाद स्रोत की पुष्टि लंबित है।" : "Product source is unverified; missing details are not inferred."}</p>}
+                      {product.status === "PRICE_REVIEW_REQUIRED" && <p>{hindi ? "कीमत की समीक्षा आवश्यक है।" : "Price review is required before ordering."}</p>}
+                    </aside>
+                  )}
 
                   <Disclosure title={hindi ? "मुख्य विशेषताएँ" : "Highlights"} testId="quick-view-highlights">
                     {product.highlights.length

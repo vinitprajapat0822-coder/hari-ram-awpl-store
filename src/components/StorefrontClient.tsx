@@ -108,10 +108,6 @@ function HomeProductTile({ product, onQuickView }: { product: Product; onQuickVi
           ) : (
             <span className="home-product-tile__image-placeholder px-2 text-center text-[10px] text-white/50" aria-hidden="true">{imageSource ? "" : t("imageUnavailable")}</span>
           )}
-          <div className="pointer-events-none absolute left-2 top-2 z-10 flex flex-wrap gap-1">
-            {product.images.length > 1 && <span data-testid="home-image-count" className="rounded-full border border-white/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-white">{product.images.length} {lang === "hi" ? "तस्वीरें" : "photos"}</span>}
-            {product.variantCount > 1 ? <span data-testid="home-variant-badge" className="rounded-full border border-sky-200/20 bg-slate-950/85 px-2 py-1 text-[9px] font-bold text-sky-100">{product.variantCount} {lang === "hi" ? "विकल्प" : "variants"}</span> : <span data-testid="home-quick-view-badge" className="rounded-full border border-white/15 bg-slate-950/80 px-2 py-1 text-[9px] font-bold text-white/85">{lang === "hi" ? "त्वरित देखें" : "Quick view"}</span>}
-          </div>
         </div>
         <h2 className="home-product-tile__name">{name}</h2>
       </Link>
@@ -322,10 +318,21 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
             </div>
           )}
         </section>
-        <CategorySurfer categories={categories} activeCategory={activeCategory} onSelect={handleCategorySelect} />
-        <section className="home-catalogue" id="catalogue" aria-label={t("homeGridHeading")}>
-          <div className="home-catalogue__meta">
-            <h2>{t("homeGridHeading")}</h2>
+        <div className="catalogue-split-layout" data-testid="catalogue-split-layout">
+          <aside className="catalogue-category-rail" data-testid="catalogue-category-rail" aria-label={t("categoryNavigation")}>
+            <div className="catalogue-category-rail__heading">
+              <p>{lang === "hi" ? "कैटलॉग ब्राउज़ करें" : "BROWSE COLLECTIONS"}</p>
+              <h2>{lang === "hi" ? "श्रेणियाँ" : "Categories"}</h2>
+              <span>{formatNumber(categories.length)} {lang === "hi" ? "सक्रिय श्रेणियाँ" : "catalogue categories"}</span>
+            </div>
+            <CategorySurfer categories={categories} activeCategory={activeCategory} onSelect={handleCategorySelect} />
+          </aside>
+          <section className="home-catalogue catalogue-collection" id="catalogue" aria-label={t("homeGridHeading")}>
+            <div className="home-catalogue__meta">
+              <div className="catalogue-collection__title">
+                <p>{lang === "hi" ? "संग्रह" : "COLLECTION"}</p>
+                <h2>{activeCategory === "All" ? t("homeGridHeading") : categoryLabel(activeCategory)}</h2>
+              </div>
             <span aria-live="polite">{formatNumber(resultCount)} {t("resultCount")}</span>
             <label htmlFor="catalogue-sort" className="sr-only">{t("sortProducts")}</label>
             <select
@@ -367,8 +374,9 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
               )}
             </>
           )}
-          <p className="home-catalogue__notice">{t("listedMrpNotice")}</p>
-        </section>
+            <p className="home-catalogue__notice">{t("listedMrpNotice")}</p>
+          </section>
+        </div>
       </div>
       </main>
       <AnimatePresence>

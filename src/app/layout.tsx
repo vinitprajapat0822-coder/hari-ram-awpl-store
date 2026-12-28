@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import "@zakisheriff/liquid-glass/styles.css";
 import "./liquid-glass-theme.css";
 import "./responsive-experience.css";
+import "./settings-accessibility.css";
 import StoreHydration from "@/components/StoreHydration";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import AuthGateProvider from "@/components/auth/AuthGateProvider";
@@ -22,6 +23,13 @@ export const metadataDescriptions = {
   en: "Explore the HariRam AWPL Hub product catalogue, review listed MRP and pack sizes, and send an order enquiry on WhatsApp.",
   hi: "HariRam AWPL Hub उत्पाद कैटलॉग देखें, सूचीबद्ध एमआरपी और पैक आकार जाँचें तथा WhatsApp पर ऑर्डर पूछताछ भेजें।",
 } as const;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0D4C3C",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store/"),
