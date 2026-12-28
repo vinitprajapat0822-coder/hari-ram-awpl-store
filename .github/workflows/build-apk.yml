@@ -99,11 +99,15 @@ jobs:
           test -s www/offline.html
           test -s www/hari-ram-awpl-store/index.html
           test -d www/hari-ram-awpl-store/_next
+          test -s www/hari-ram-awpl-store/android-offline/offline.html
+          test -s www/hari-ram-awpl-store/android-offline/offline.js
+          test -s www/hari-ram-awpl-store/android-offline/offline.css
+          node -e 'const s=require("./www/hari-ram-awpl-store/android-offline/offline-catalog.json");if(s.schemaVersion!==1||s.products?.length!==147||s.heldCategories?.length!==4||s.products.filter(p=>p.sourceStatus==="NR_UNVERIFIED").length!==3||s.products.filter(p=>p.priceReviewRequired).length!==2)process.exit(1);console.log("Bundled offline catalogue invariants verified.")'
           test -s www/hari-ram-awpl-store/product/awpl-elite-lavender-sunscreen-stick/index.html
           product_pages=$(find www/hari-ram-awpl-store/product -mindepth 2 -maxdepth 2 -name index.html | wc -l)
           echo "Bundled static product pages: ${product_pages}"
           test "${product_pages}" -ge 148
-          grep -Fq 'https://localhost/hari-ram-awpl-store/' www/offline.html
+          grep -Fq 'https://localhost/hari-ram-awpl-store/android-offline/offline.html' www/offline.html
 
       - name: Generate Capacitor Android platform
         run: npx cap add android
