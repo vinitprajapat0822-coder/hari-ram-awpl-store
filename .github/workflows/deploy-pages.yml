@@ -201,7 +201,12 @@ jobs:
           echo "Published /offline.html: HTTP $offline_status"
           test "$offline_status" = "200"
           grep -q 'Browse bundled offline catalogue' /tmp/live-offline.html
-          grep -q 'https://localhost/hari-ram-awpl-store/' /tmp/live-offline.html
+          grep -q 'https://localhost/hari-ram-awpl-store/android-offline/offline.html' /tmp/live-offline.html
+          for offline_asset in android-offline/offline.html android-offline/offline.js android-offline/offline.css android-offline/offline-catalog.json; do
+            asset_status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$base_url/$offline_asset" 2>/dev/null || true)"
+            echo "Published /$offline_asset: HTTP $asset_status"
+            test "$asset_status" = "200"
+          done
           apk_url="$(jq -er '.apkDownloadUrl' /tmp/live-app-version.json)"
           test "$apk_url" = "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk"
           release_json=""
