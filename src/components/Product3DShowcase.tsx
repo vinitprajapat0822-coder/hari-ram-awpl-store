@@ -7,7 +7,6 @@ import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Box, X } from "lucide-react";
 
 const BASE_PATH = "/hari-ram-awpl-store";
-const THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js";
 type Vec3 = { x: number; y: number; z: number; set(x: number, y: number, z: number): void };
 type Node3D = { position: Vec3; rotation: Vec3; add(...children: Node3D[]): void };
 type Disposable = { dispose(): void };
@@ -123,7 +122,7 @@ function createHdr(api: ThreeRuntime): Texture {
   const texture = make<Texture>(api, "DataTexture", pixels, width, height, api.RGBAFormat, api.FloatType);
   texture.mapping = api.EquirectangularReflectionMapping; texture.needsUpdate = true; return texture;
 }
-function mountScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLElement, name: string, pack: string, reduced: boolean, model: Node3D | null): () => void {
+function mountScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLElement, name: string, pack: string, model: Node3D | null): () => void {
   const renderer = make<Renderer>(api, "WebGLRenderer", { canvas, alpha: true, antialias: true, powerPreference: "low-power" });
   const scene = make<Scene>(api, "Scene");
   scene.background = make<unknown>(api, "Color", "#1A2E22");
@@ -245,11 +244,10 @@ export default function Product3DShowcase({ productName, packSize, imageSrc = ""
         const host = canvas?.parentElement;
         const api = window.THREE;
         if (cancelled || !canvas || !host || !api) return;
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const safeModelSrc = modelSrc ? (modelSrc.startsWith("/") ? BASE_PATH + modelSrc : modelSrc) : "";
         const model = safeModelSrc ? await loadGlbModel(safeModelSrc) : null;
         if (cancelled) return;
-        cleanupScene = mountScene(api, canvas, host, productName, packSize, reduced, model);
+        cleanupScene = mountScene(api, canvas, host, productName, packSize, model);
         if (!cancelled) setStatus("ready");
       } catch {
         if (!cancelled) setStatus("fallback");
