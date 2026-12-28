@@ -14,6 +14,36 @@ type AppVersionDocument = {
 
 const BASE_PATH = "/hari-ram-awpl-store";
 const LATEST_APK_RELEASE_URL = "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest";
+const VERSION_CACHE_KEY = "hariram-app-version-stale-v1";
+
+function readCachedVersion(): AppVersionDocument | null {
+  try {
+    const raw = window.localStorage.getItem(VERSION_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as AppVersionDocument;
+    if (typeof parsed.latestWebVersion !== "string") return null;
+    return {
+      latestWebVersion: parsed.latestWebVersion,
+      minNativeApkVersion: typeof parsed.minNativeApkVersion === "string" ? parsed.minNativeApkVersion : "",
+      apkDownloadUrl: typeof parsed.apkDownloadUrl === "string" ? parsed.apkDownloadUrl : "",
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedVersion(value: AppVersionDocument) {
+  try {
+    window.localStorage.setItem(VERSION_CACHE_KEY, JSON.stringify({
+      latestWebVersion: value.latestWebVersion,
+      minNativeApkVersion: value.minNativeApkVersion ?? "",
+      apkDownloadUrl: value.apkDownloadUrl ?? "",
+      cachedAt: Date.now(),
+    }));
+  } catch {
+    // Storage pressure or private browsing must not affect app startup.
+  }
+}
 
 function compareVersions(left: string, right: string) {
   const a = left.split(".").map((part) => Number.parseInt(part, 10) || 0);
@@ -36,39 +66,44 @@ export default function AppUpdateBanner() {
     let mounted = true;
     let appStateListener: PluginListenerHandle | undefined;
 
+    const applyVersionData = async (versionData: AppVersionDocument) => {
+      if (!mounted || typeof versionData.latestWebVersion !== "string") return;
+      setWebUpdate(compareVersions(versionData.latestWebVersion, WEB_BUNDLE_VERSION) > 0);
+
+      if (!Capacitor.isNativePlatform()) {
+        setApkUpdateUrl("");
+        return;
+      }
+
+      try {
+        const { App } = await import("@capacitor/app");
+        const appInfo = await App.getInfo();
+        if (!mounted) return;
+        const minimumApk = typeof versionData.minNativeApkVersion === "string" ? versionData.minNativeApkVersion : "";
+        const downloadUrl = typeof versionData.apkDownloadUrl === "string" ? versionData.apkDownloadUrl : "";
+        setApkUpdateUrl(minimumApk && downloadUrl && compareVersions(minimumApk, appInfo.version) > 0 ? downloadUrl : "");
+      } catch {
+        if (mounted) setApkUpdateUrl("");
+      }
+    };
+
+    // Cached metadata paints first; the network revalidation never blocks cold start.
+    const cachedVersion = readCachedVersion();
+    if (cachedVersion) void applyVersionData(cachedVersion);
+
     const checkForUpdates = async () => {
       try {
         const response = await fetch(
-          `${BASE_PATH}/app-version.json?t=${Date.now()}`,
+          BASE_PATH + "/app-version.json?t=" + Date.now(),
           { cache: "no-store", headers: { "Cache-Control": "no-cache", Pragma: "no-cache" } },
         );
         if (!response.ok) return;
         const versionData = await response.json() as AppVersionDocument;
-        if (!mounted) return;
-        const newestWebVersion = typeof versionData.latestWebVersion === "string" ? versionData.latestWebVersion : WEB_BUNDLE_VERSION;
-        setWebUpdate(compareVersions(newestWebVersion, WEB_BUNDLE_VERSION) > 0);
-
-        if (!Capacitor.isNativePlatform()) {
-          setApkUpdateUrl("");
-          return;
-        }
-
-        try {
-          const { App } = await import("@capacitor/app");
-          const appInfo = await App.getInfo();
-          if (!mounted) return;
-          const minimumApk = typeof versionData.minNativeApkVersion === "string" ? versionData.minNativeApkVersion : "";
-          const downloadUrl = typeof versionData.apkDownloadUrl === "string" ? versionData.apkDownloadUrl : "";
-          setApkUpdateUrl(
-            minimumApk && downloadUrl && compareVersions(minimumApk, appInfo.version) > 0
-              ? downloadUrl
-              : "",
-          );
-        } catch {
-          if (mounted) setApkUpdateUrl("");
-        }
+        if (!mounted || typeof versionData.latestWebVersion !== "string") return;
+        writeCachedVersion(versionData);
+        await applyVersionData(versionData);
       } catch {
-        // Update discovery is intentionally non-blocking; checkout remains usable offline.
+        // The cached manifest remains available; update discovery never blocks cold start.
       }
     };
 
