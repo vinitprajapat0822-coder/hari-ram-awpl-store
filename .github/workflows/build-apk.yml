@@ -56,20 +56,6 @@ jobs:
       - name: Install project dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Resolve and mask seller destination
-        uses: actions/github-script@v7
-        env:
-          SELLER_DESTINATION: ${{ vars[format('{0}_{1}_{2}_{3}_{4}', 'NEXT', 'PUBLIC', 'SELLER', 'WHATSAPP', 'NUMBER')] }}
-        with:
-          script: |
-            const destination = String(process.env.SELLER_DESTINATION || "").trim();
-            if (!/^[1-9][0-9]{9,14}$/.test(destination)) {
-              throw new Error("Seller destination configuration is missing or malformed.");
-            }
-            core.setSecret(destination);
-            const variableName = ["NEXT", "PUBLIC", "SELLER", "WHATSAPP", "NUMBER"].join("_");
-            core.exportVariable(variableName, destination);
-
       - name: Install pinned Capacitor 6 and image build packages without changing the web lockfile
         run: >
           npm install --no-save --package-lock=false --no-audit --no-fund
@@ -85,6 +71,16 @@ jobs:
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run build
+
+      - name: Verify exported static privacy and catalogue invariants
+        env:
+          SELLER_DESTINATION: ${{ vars[format('{0}_{1}_{2}_{3}_{4}', 'NEXT', 'PUBLIC', 'SELLER', 'WHATSAPP', 'NUMBER')] }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "::add-mask::${SELLER_DESTINATION}"
+          node scripts/verify-offline-catalogue.cjs ./out/android-offline/offline-catalog.json
+          node scripts/check-export-privacy.cjs ./out
 
       - name: Assemble bundled static snapshot and branded error fallback
         shell: bash

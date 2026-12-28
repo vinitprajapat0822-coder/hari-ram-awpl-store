@@ -93,6 +93,12 @@ test("English and Hindi selector changes the generated WhatsApp message payload"
 
   let messages = await getWhatsAppMessages(page);
   expect(messages.length).toBeGreaterThan(0);
+  const whatsappLinks = await page.evaluate(() =>
+    ((window as Window & { __openedWhatsApp?: string[] }).__openedWhatsApp ?? [])
+      .filter((url) => url.startsWith("https://wa.me/")),
+  );
+  expect(whatsappLinks.length).toBeGreaterThan(0);
+  expect(whatsappLinks.every((url) => new URL(url).pathname === "/")).toBeTruthy();
   expect(messages[messages.length - 1]).toContain("Payment: Cash on Delivery (Direct to Seller)");
   expect(messages[messages.length - 1]).toContain("Sikar, Rajasthan (PIN prefix 332)");
   expect(messages[messages.length - 1]).toContain("Address: Sikar, Rajasthan 332001");

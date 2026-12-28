@@ -81,12 +81,15 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: "https://arugzsebrhmkbswbrwtj.supabase.co"
           NEXT_PUBLIC_SUPABASE_ANON_KEY: "phase9-playwright-anon-placeholder"
+        run: npm run build
+
+      - name: Verify static export privacy and catalogue invariants
+        env:
+          SELLER_DESTINATION: "919000000000"
         run: |
-          whatsapp_key="$(printf 'NEXT_PUBLIC_%s_%s_%s' SELLER WHATSAPP NUMBER)"
-          whatsapp_value="$(printf '919%s' "$(printf '%09d' 0)")"
-          echo "::add-mask::${whatsapp_value}"
-          export "${whatsapp_key}=${whatsapp_value}"
-          npm run build
+          echo "::add-mask::${SELLER_DESTINATION}"
+          node scripts/verify-offline-catalogue.cjs ./out/android-offline/offline-catalog.json
+          node scripts/check-export-privacy.cjs ./out
 
       - name: Verify static export marker and basePath assets
         run: |
@@ -287,12 +290,7 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: "https://arugzsebrhmkbswbrwtj.supabase.co"
           NEXT_PUBLIC_SUPABASE_ANON_KEY: "phase9-playwright-anon-placeholder"
-        run: |
-          whatsapp_key="$(printf 'NEXT_PUBLIC_%s_%s_%s' SELLER WHATSAPP NUMBER)"
-          whatsapp_value="$(printf '919%s' "$(printf '%09d' 0)")"
-          echo "::add-mask::${whatsapp_value}"
-          export "${whatsapp_key}=${whatsapp_value}"
-          npm run test:e2e
+        run: npm run test:e2e
 
       - name: Confirm mobile and desktop Lighthouse thresholds
         if: always() && steps.build.conclusion == 'success'

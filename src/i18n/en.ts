@@ -437,7 +437,7 @@ export const en = {
   productImageAlt: "product image",
   translationPending: "Translation pending",
   whatsappLanguage: "WhatsApp message language",
-  whatsappLanguageHint: "Choose the language used in the enquiry message. This does not change the page language.",
+  whatsappLanguageHint: "Choose the enquiry language. In WhatsApp, select Hari Ram AWPL Store from your contacts before sending.",
   enquiryOnlyDisclaimer: "Note: This is an enquiry only, not order acceptance.",
   sortProducts: "Sort products",
   sortRecommended: "Recommended",
