@@ -10,6 +10,7 @@ import AuthGateProvider from "@/components/auth/AuthGateProvider";
 import AuthRouteGate from "@/components/auth/AuthRouteGate";
 import GlobalChrome from "@/components/nav/GlobalChrome";
 import AppUpdateBanner from "@/components/AppUpdateBanner";
+import NetworkRecoveryCenter from "@/components/NetworkRecoveryCenter";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: true });
 // Hindi glyphs load on demand; avoid preloading a second font for the default English view.
@@ -114,6 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <StoreHydration />
             <GlobalChrome />
             <AppUpdateBanner />
+            <NetworkRecoveryCenter />
             <AuthRouteGate>{children}</AuthRouteGate>
           </AuthGateProvider>
         </LanguageProvider>
