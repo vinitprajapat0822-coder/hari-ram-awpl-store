@@ -84,6 +84,53 @@ jobs:
             git push origin HEAD:main
           fi
 
+      - name: Ensure permanent APK release targets current main head
+        if: github.ref == 'refs/heads/main'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const { data: mainRef } = await github.rest.git.getRef({ owner, repo, ref: "heads/main" });
+            const mainSha = mainRef.object.sha;
+            let release = null;
+            try {
+              const response = await github.rest.repos.getLatestRelease({ owner, repo });
+              release = response.data;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+
+            const apk = release?.assets?.find((asset) => asset.name === "hari-ram-awpl-store.apk");
+            const currentDigest = typeof apk?.digest === "string" && /^sha256:[0-9a-f]{64}$/.test(apk.digest);
+            if (release?.target_commitish === mainSha && currentDigest) {
+              core.info("Permanent APK already targets current main and has a SHA-256 digest.");
+              return;
+            }
+
+            const { data: workflowRuns } = await github.rest.actions.listWorkflowRuns({
+              owner,
+              repo,
+              workflow_id: "build-apk.yml",
+              branch: "main",
+              per_page: 20,
+            });
+            const matchingBuild = workflowRuns.workflow_runs.find((run) =>
+              run.head_sha === mainSha && (run.status === "queued" || run.status === "in_progress")
+            );
+            if (matchingBuild) {
+              core.info("APK build " + matchingBuild.id + " is already running for current main head.");
+              return;
+            }
+
+            core.info("Permanent APK is missing, stale, or lacks a SHA-256 digest. Dispatching a build for current main.");
+            await github.rest.actions.createWorkflowDispatch({
+              owner,
+              repo,
+              workflow_id: "build-apk.yml",
+              ref: "main",
+            });
+            core.info("Android APK workflow dispatched for current main head " + mainSha + ".");
       - name: Verify and preserve GitHub Pages .nojekyll marker
         run: |
           test -f ./public/.nojekyll
@@ -201,7 +248,12 @@ jobs:
           echo "Published /offline.html: HTTP $offline_status"
           test "$offline_status" = "200"
           grep -q 'Browse bundled offline catalogue' /tmp/live-offline.html
-          grep -q 'https://localhost/hari-ram-awpl-store/' /tmp/live-offline.html
+          grep -q 'https://localhost/hari-ram-awpl-store/android-offline/offline.html' /tmp/live-offline.html
+          for offline_asset in android-offline/offline.html android-offline/offline.js android-offline/offline.css android-offline/offline-catalog.json; do
+            asset_status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$base_url/$offline_asset" 2>/dev/null || true)"
+            echo "Published /$offline_asset: HTTP $asset_status"
+            test "$asset_status" = "200"
+          done
           apk_url="$(jq -er '.apkDownloadUrl' /tmp/live-app-version.json)"
           test "$apk_url" = "https://github.com/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest/download/hari-ram-awpl-store.apk"
           release_json=""

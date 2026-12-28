@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 
 const BASE_PATH = "/hari-ram-awpl-store";
@@ -92,10 +92,21 @@ export default function NetworkRecoveryCenter() {
   const { openAuthGate } = useAuthGate();
 
   useEffect(() => {
-    const onOffline = () => setReason("offline");
-    const onOnline = () => setReason(null);
+    // Invalidate transport failures that were already in flight when connectivity changed.
+    let networkEpoch = 0;
+    const onOffline = () => {
+      networkEpoch += 1;
+      setReason("offline");
+    };
+    const onOnline = () => {
+      networkEpoch += 1;
+      setReason(null);
+    };
     const onOAuthError = () => setAuthRecoveryOpen(true);
-    const markNetworkFailure = () => setReason((current) => current === "offline" ? current : "network");
+    const markNetworkFailure = (requestEpoch: number) => {
+      if (requestEpoch !== networkEpoch) return;
+      setReason((current) => current === "offline" ? current : "network");
+    };
     const onResourceError = (event: Event) => {
       const target = event.target;
       const resourceUrl = target instanceof HTMLImageElement ? target.currentSrc || target.src
@@ -103,7 +114,7 @@ export default function NetworkRecoveryCenter() {
         : target instanceof HTMLLinkElement ? target.href : "";
       if (!resourceUrl) return;
       try {
-        if (new URL(resourceUrl, window.location.href).origin === window.location.origin) markNetworkFailure();
+        if (new URL(resourceUrl, window.location.href).origin === window.location.origin) markNetworkFailure(networkEpoch);
       } catch {
         // Ignore non-URL resources without exposing request details.
       }
@@ -111,6 +122,7 @@ export default function NetworkRecoveryCenter() {
     const originalFetch = window.fetch;
 
     const wrappedFetch: typeof window.fetch = async (input, init) => {
+      const requestEpoch = networkEpoch;
       let requestUrl = "";
       try {
         requestUrl = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
@@ -123,11 +135,15 @@ export default function NetworkRecoveryCenter() {
           try { return new URL(requestUrl, window.location.href).origin === window.location.origin; }
           catch { return false; }
         })();
-        if (sameOrigin && response.status >= 500) markNetworkFailure();
-        else if (sameOrigin && response.ok) setReason((current) => current === "network" ? null : current);
+        if (sameOrigin && response.status >= 500) markNetworkFailure(requestEpoch);
+        else if (sameOrigin && response.ok && requestEpoch === networkEpoch) {
+          setReason((current) => current === "network" ? null : current);
+        }
         return response;
       } catch (error) {
-        if (error instanceof TypeError && /fetch|network|load/i.test(error.message)) markNetworkFailure();
+        if (error instanceof TypeError && /fetch|network|load/i.test(error.message)) {
+          markNetworkFailure(requestEpoch);
+        }
         throw error;
       }
     };
@@ -149,16 +165,19 @@ export default function NetworkRecoveryCenter() {
     };
   }, []);
 
-  const retryLiveStore = () => window.location.replace(LIVE_URL + "?network_retry=" + Date.now());
-  const retrySignIn = () => {
+  const retryLiveStore = useCallback(() => {
+    window.location.replace(LIVE_URL + "?network_retry=" + Date.now());
+  }, []);
+  const closeAuthRecovery = useCallback(() => setAuthRecoveryOpen(false), []);
+  const retrySignIn = useCallback(() => {
     setAuthRecoveryOpen(false);
     openAuthGate("protected");
-  };
+  }, [openAuthGate]);
 
   return (
     <>
       {reason && <OfflineCatalogBanner reason={reason} onRetry={retryLiveStore} />}
-      {authRecoveryOpen && <AuthRecoverySheet onClose={() => setAuthRecoveryOpen(false)} onRetry={retrySignIn} />}
+      {authRecoveryOpen && <AuthRecoverySheet onClose={closeAuthRecovery} onRetry={retrySignIn} />}
     </>
   );
 }
