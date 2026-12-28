@@ -253,7 +253,7 @@ function PackHeroScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLE
   const resize = () => {
     const width = Math.max(280, host.clientWidth); const height = Math.max(280, host.clientHeight);
     camera.aspect = width / height; camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); renderer.setSize(width, height, false);
+    renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1), 1.5)); renderer.setSize(width, height, false);
     render();
   };
   const observer = new ResizeObserver(resize); observer.observe(host); resize();
@@ -275,6 +275,20 @@ function PackHeroScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLE
     canvas.removeEventListener("pointerup", end); canvas.removeEventListener("pointercancel", end);
     resources.forEach((resource) => resource.dispose()); renderer.dispose();
   };
+}
+
+function WebpFallbackBoundary({ imageSrc, productName, lang }: { imageSrc: string; productName: string; lang: "en" | "hi" }) {
+  const hindi = lang === "hi";
+  return (
+    <div className="product-3d-modal__fallback" role="status" data-testid="product-3d-webp-fallback">
+      {imageSrc
+        ? <img data-testid="product-3d-fallback-image" src={imageSrc} alt={productName + (hindi ? " की मूल उत्पाद तस्वीर" : " original product photo")} />
+        : <span>{hindi ? "मूल उत्पाद तस्वीर उपलब्ध नहीं है।" : "Original product photo is not available."}</span>}
+      <p>{hindi
+        ? "3D उपलब्ध नहीं है। मूल तस्वीर में कोई रंग परिवर्तन नहीं किया गया है।"
+        : "3D is unavailable. Original product photography is shown without color or lighting changes."}</p>
+    </div>
+  );
 }
 
 export default function Product3DShowcase({ productName, packSize, imageSrc = "", modelSrc, lang }: Props) {
@@ -358,12 +372,7 @@ export default function Product3DShowcase({ productName, packSize, imageSrc = ""
               {status === "loading" && <p className="product-3d-modal__status" role="status">
                 {hindi ? "वैकल्पिक 3D इंजन लोड हो रहा है…" : "Loading optional 3D engine…"}
               </p>}
-              {status === "fallback" && <div className="product-3d-modal__fallback" role="status">
-                {safeImage ? <img data-testid="product-3d-fallback-image" src={safeImage}
-                  alt={productName + (hindi ? " की मूल उत्पाद तस्वीर" : " original product photo")} />
-                  : <span>{hindi ? "मूल उत्पाद तस्वीर उपलब्ध नहीं है।" : "Original product photo is not available."}</span>}
-                <p>{hindi ? "3D उपलब्ध नहीं है। मूल तस्वीर में कोई रंग परिवर्तन नहीं किया गया है।" : "3D is unavailable. Original product photography is shown without color or lighting changes."}</p>
-              </div>}
+              {status === "fallback" && <WebpFallbackBoundary imageSrc={safeImage} productName={productName} lang={lang} />}
             </div>
             {status === "ready" && <p className="product-3d-modal__note">
               {hindi ? "यह सामान्यीकृत 3D अवधारणा है, आधिकारिक पैक की नई तस्वीर नहीं।" : "Illustrative 3D concept only; it is not an official pack image."}
