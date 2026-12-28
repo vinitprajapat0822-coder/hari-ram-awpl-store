@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 
 const BASE_PATH = "/hari-ram-awpl-store";
@@ -27,17 +27,53 @@ function OfflineCatalogBanner({ reason, onRetry }: { reason: Exclude<NetworkReas
 }
 
 function AuthRecoverySheet({ onClose, onRetry }: { onClose: () => void; onRetry: () => void }) {
+  const dialogRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
-    const keydown = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusable = () => Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])',
+    ) ?? []).filter((element) => element.getClientRects().length > 0);
+    focusable()[0]?.focus();
+
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = focusable();
+      if (!items.length) {
+        event.preventDefault();
+        dialogRef.current?.focus();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || document.activeElement === dialogRef.current)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener("keydown", keydown);
-    return () => window.removeEventListener("keydown", keydown);
+    return () => {
+      window.removeEventListener("keydown", keydown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
   }, [onClose]);
 
   return (
     <div className="fixed inset-0 z-[310] grid place-items-center bg-black/75 p-4 backdrop-blur-md"
       data-testid="auth-recovery-backdrop"
       onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <section role="dialog" aria-modal="true" aria-labelledby="auth-recovery-title" className="w-full max-w-md rounded-3xl border border-[#C69B3C]/35 bg-[#0D4C3C] p-5 text-[#FAF8F5] shadow-2xl">
+      <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="auth-recovery-title" tabIndex={-1} className="w-full max-w-md rounded-3xl border border-[#C69B3C]/35 bg-[#0D4C3C] p-5 text-[#FAF8F5] shadow-2xl">
         <p className="text-[10px] font-black tracking-[.18em] text-[#C69B3C]">SIGN-IN RECOVERY</p>
         <h2 id="auth-recovery-title" className="mt-2 text-lg font-black">Google sign-in did not finish</h2>
         <p className="mt-2 text-sm leading-6 text-[#FAF8F5]/75">The sign-in handoff was interrupted or the connection was lost. Your saved catalogue and cart remain on this device.</p>
