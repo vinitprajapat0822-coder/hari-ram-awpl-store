@@ -117,3 +117,18 @@ test("AppUpdateBanner can be dismissed without blocking the page", async ({ page
   await expect.poll(() => requests).toBeGreaterThanOrEqual(2);
   await expect(banner).toHaveCount(0);
 });
+
+test("cached app version is rendered immediately when the manifest cannot be fetched", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("hariram-app-version-stale-v1", JSON.stringify({
+      latestWebVersion: "999.0.0",
+      minNativeApkVersion: "",
+      apkDownloadUrl: "",
+      cachedAt: 1,
+    }));
+  });
+  await page.route("**/app-version.json**", (route) => route.abort("failed"));
+  await page.goto(APP);
+  await expect(page.getByTestId("app-update-banner")).toContainText("New update available");
+  await expect(page.getByTestId("header-cart-link")).toBeVisible();
+});

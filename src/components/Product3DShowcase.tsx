@@ -7,7 +7,6 @@ import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Box, X } from "lucide-react";
 
 const BASE_PATH = "/hari-ram-awpl-store";
-const THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js";
 type Vec3 = { x: number; y: number; z: number; set(x: number, y: number, z: number): void };
 type Node3D = { position: Vec3; rotation: Vec3; add(...children: Node3D[]): void };
 type Disposable = { dispose(): void };
@@ -35,24 +34,58 @@ type Light = Node3D & {
   };
 };
 type ThreeRuntime = Record<string, unknown>;
+type GLTFScene = { scene: Node3D };
+type GLTFLoaderApi = {
+  setDRACOLoader(loader: unknown): void;
+  setMeshoptDecoder(decoder: unknown): void;
+  loadAsync(url: string): Promise<GLTFScene>;
+};
+type DracoLoaderApi = { setDecoderPath(path: string): void };
 declare global { interface Window { THREE?: ThreeRuntime } }
-type Props = { productName: string; packSize: string; imageSrc?: string; lang: "en" | "hi" };
+type Props = { productName: string; packSize: string; imageSrc?: string; modelSrc?: string; lang: "en" | "hi" };
 
 let threePromise: Promise<void> | null = null;
 function loadThree(): Promise<void> {
   if (window.THREE?.WebGLRenderer) return Promise.resolve();
   if (!threePromise) {
-    threePromise = new Promise<void>((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = THREE_URL;
-      script.async = true;
-      script.crossOrigin = "anonymous";
-      script.onload = () => window.THREE?.WebGLRenderer ? resolve() : reject(new Error("Three.js runtime unavailable."));
-      script.onerror = () => { threePromise = null; reject(new Error("Three.js CDN unavailable.")); };
-      document.head.appendChild(script);
+    const moduleUrl = "https://esm.sh/three@0.152.2";
+    const reflectorUrl = "https://esm.sh/three@0.152.2/examples/jsm/objects/Reflector.js";
+    threePromise = import(/* webpackIgnore: true */ moduleUrl).then(async (moduleValue) => {
+      window.THREE = moduleValue as ThreeRuntime;
+      try {
+        const reflectorModule = await import(/* webpackIgnore: true */ reflectorUrl);
+        window.THREE = Object.assign({}, moduleValue, { Reflector: reflectorModule.Reflector }) as ThreeRuntime;
+      } catch {
+        // The PBR floor remains available when the optional planar-reflector addon is offline.
+      }
+      if (!window.THREE.WebGLRenderer) throw new Error("Three.js runtime unavailable.");
+    }).catch((error: unknown) => {
+      threePromise = null;
+      throw error;
     });
   }
   return threePromise;
+}
+
+async function loadGlbModel(modelSrc: string): Promise<Node3D> {
+  const loaderBase = "https://esm.sh/three@0.152.2/examples/jsm/loaders/";
+  const meshoptUrl = "https://cdn.jsdelivr.net/npm/meshoptimizer@0.18.1/meshopt_decoder.module.js";
+  const [gltfModule, dracoModule, meshoptModule] = await Promise.all([
+    import(/* webpackIgnore: true */ (loaderBase + "GLTFLoader.js")),
+    import(/* webpackIgnore: true */ (loaderBase + "DRACOLoader.js")),
+    import(/* webpackIgnore: true */ meshoptUrl),
+  ]);
+  const GLTFLoader = gltfModule.GLTFLoader as new () => GLTFLoaderApi;
+  const DRACOLoader = dracoModule.DRACOLoader as new () => DracoLoaderApi;
+  const loader = new GLTFLoader();
+  const draco = new DRACOLoader();
+  draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");
+  loader.setDRACOLoader(draco);
+  const meshoptDecoder = meshoptModule.MeshoptDecoder as { ready: Promise<void> };
+  await meshoptDecoder.ready;
+  loader.setMeshoptDecoder(meshoptDecoder);
+  const gltf = await loader.loadAsync(modelSrc);
+  return gltf.scene;
 }
 function make<T>(api: ThreeRuntime, key: string, ...args: unknown[]): T {
   const constructor = api[key];
@@ -83,7 +116,7 @@ function createLabel(api: ThreeRuntime, name: string, pack: string): Texture {
   if (api.SRGBColorSpace !== undefined) (texture as Texture & { colorSpace?: unknown }).colorSpace = api.SRGBColorSpace;
   return texture;
 }
-function createHdr(api: ThreeRuntime): Texture {
+function HdriEnvPreset(api: ThreeRuntime): Texture {
   const width = 256; const height = 128; const pixels = new Float32Array(width * height * 4);
   for (let y = 0; y < height; y += 1) for (let x = 0; x < width; x += 1) {
     const u = x / width; const v = y / height;
@@ -97,50 +130,61 @@ function createHdr(api: ThreeRuntime): Texture {
   const texture = make<Texture>(api, "DataTexture", pixels, width, height, api.RGBAFormat, api.FloatType);
   texture.mapping = api.EquirectangularReflectionMapping; texture.needsUpdate = true; return texture;
 }
-function mountScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLElement, name: string, pack: string, reduced: boolean): () => void {
-  const renderer = make<Renderer>(api, "WebGLRenderer", { canvas, alpha: true, antialias: true, powerPreference: "low-power" });
-  const scene = make<Scene>(api, "Scene");
-  scene.background = make<unknown>(api, "Color", "#1A2E22");
-  scene.fog = make<unknown>(api, "FogExp2", "#1A2E22", .045);
-  const camera = make<Camera>(api, "PerspectiveCamera", 34, 1, .1, 60);
-  camera.position.set(0, 1.8, 5.4); camera.lookAt(0, .76, 0);
-  const resources: Disposable[] = [];
-  try { const hdr = createHdr(api); scene.environment = hdr; resources.push(hdr); } catch { /* Lights remain a valid fallback if float HDR textures are unsupported. */ }
+function PbrBottleMaterial(api: ThreeRuntime): Disposable {
+  return make<Disposable>(api, "MeshPhysicalMaterial", {
+    color: "#0D4C3C", roughness: .34, metalness: .08,
+    clearcoat: .46, clearcoatRoughness: .2, envMapIntensity: 1.25,
+  });
+}
+
+function ContactShadowRig(api: ThreeRuntime, scene: Scene) {
   scene.add(make<Node3D>(api, "HemisphereLight", "#FAF8F5", "#0D4C3C", 1.7));
   const key = make<Light>(api, "DirectionalLight", "#FAF8F5", 3);
   key.position.set(-3.4, 5.1, 4.4); key.castShadow = true;
   key.shadow.mapSize.width = 1024; key.shadow.mapSize.height = 1024;
   key.shadow.camera.near = .1; key.shadow.camera.far = 16;
-  key.shadow.camera.left = -3; key.shadow.camera.right = 3; key.shadow.camera.top = 3; key.shadow.camera.bottom = -3;
+  key.shadow.camera.left = -3; key.shadow.camera.right = 3;
+  key.shadow.camera.top = 3; key.shadow.camera.bottom = -3;
   key.shadow.bias = -.00015; scene.add(key);
-  const fill = make<Node3D>(api, "PointLight", "#C69B3C", 24, 8, 2); fill.position.set(2.8, 2.6, 2.1); scene.add(fill);
-  const root = make<Node3D>(api, "Group"); root.position.set(0, .96, 0); scene.add(root);
+  const fill = make<Node3D>(api, "PointLight", "#C69B3C", 24, 8, 2);
+  fill.position.set(2.8, 2.6, 2.1); scene.add(fill);
+}
 
-  const bodyGeo = make<Geometry>(api, "BoxGeometry", .98, 1.56, .5);
-  const bodyMat = make<Disposable>(api, "MeshPhysicalMaterial", { color: "#0D4C3C", roughness: .34, metalness: .08, clearcoat: .46, clearcoatRoughness: .2, envMapIntensity: 1.25 });
-  resources.push(bodyGeo, bodyMat);
-  const body = make<Mesh>(api, "Mesh", bodyGeo, bodyMat); body.castShadow = true; body.receiveShadow = true; root.add(body);
-
-  const labelGeo = make<Geometry>(api, "PlaneGeometry", .74, 1.18); const labelMap = createLabel(api, name, pack);
-  const labelMat = make<Disposable>(api, "MeshPhysicalMaterial", { map: labelMap, roughness: .68, metalness: .02, clearcoat: .12, side: api.DoubleSide });
-  resources.push(labelGeo, labelMap, labelMat);
-  const label = make<Mesh>(api, "Mesh", labelGeo, labelMat); label.position.set(0, .02, .255); root.add(label);
-
-  const lidGeo = make<Geometry>(api, "BoxGeometry", 1, .075, .52);
-  const goldMat = make<Disposable>(api, "MeshPhysicalMaterial", { color: "#C69B3C", roughness: .24, metalness: .76, clearcoat: .7 });
-  resources.push(lidGeo, goldMat);
-  const lid = make<Mesh>(api, "Mesh", lidGeo, goldMat); lid.position.set(0, .82, 0); lid.castShadow = true; root.add(lid);
-
+function StudioPedestal(api: ThreeRuntime, scene: Scene, resources: Disposable[]) {
   const floorGeo = make<Geometry>(api, "PlaneGeometry", 9, 9);
-  const floorMat = make<Disposable>(api, "MeshPhysicalMaterial", { color: "#1A2E22", roughness: .2, metalness: .62, clearcoat: .5, envMapIntensity: 1.4 });
+  const floorMat = make<Disposable>(api, "MeshPhysicalMaterial", {
+    color: "#1A2E22", roughness: .2, metalness: .62, clearcoat: .5, envMapIntensity: 1.4,
+  });
   resources.push(floorGeo, floorMat);
-  const floor = make<Mesh>(api, "Mesh", floorGeo, floorMat); floor.rotation.x = -Math.PI / 2; floor.position.y = .08; floor.receiveShadow = true; scene.add(floor);
+  const floor = make<Mesh>(api, "Mesh", floorGeo, floorMat);
+  floor.rotation.x = -Math.PI / 2; floor.position.y = .08; floor.receiveShadow = true;
+  scene.add(floor);
+}
 
-  const reflectGeo = make<Geometry>(api, "PlaneGeometry", 1.4, 1.85);
-  const reflectMat = make<Disposable>(api, "MeshPhysicalMaterial", { color: "#0D4C3C", roughness: .16, metalness: .7, transparent: true, opacity: .22, side: api.DoubleSide });
-  resources.push(reflectGeo, reflectMat);
-  const reflection = make<Mesh>(api, "Mesh", reflectGeo, reflectMat); reflection.rotation.x = -Math.PI / 2; reflection.position.set(0, .085, -.96); scene.add(reflection);
+function PlanarReflectionFloor(api: ThreeRuntime, scene: Scene, resources: Disposable[]) {
+  const reflectGeo = make<Geometry>(api, "PlaneGeometry", 9, 9);
+  try {
+    const reflection = make<Mesh & Disposable>(api, "Reflector", reflectGeo, {
+      clipBias: .003, textureWidth: 512, textureHeight: 512, color: 0x778878,
+    });
+    reflection.rotation.x = -Math.PI / 2;
+    reflection.position.y = .082;
+    reflection.receiveShadow = true;
+    resources.push(reflectGeo, reflection);
+    scene.add(reflection);
+  } catch {
+    const reflectMat = make<Disposable>(api, "MeshPhysicalMaterial", {
+      color: "#0D4C3C", roughness: .2, metalness: .54, transparent: true, opacity: .34, side: api.DoubleSide,
+    });
+    resources.push(reflectGeo, reflectMat);
+    const reflection = make<Mesh>(api, "Mesh", reflectGeo, reflectMat);
+    reflection.rotation.x = -Math.PI / 2;
+    reflection.position.y = .082;
+    scene.add(reflection);
+  }
+}
 
+function SubtleMistVolume(api: ThreeRuntime, scene: Scene, resources: Disposable[]) {
   const fogGeo = make<Geometry>(api, "PlaneGeometry", 7, 2.5);
   const fogMat = make<Disposable>(api, "ShaderMaterial", {
     transparent: true, depthWrite: false, side: api.DoubleSide, uniforms: {},
@@ -148,33 +192,74 @@ function mountScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLElem
     fragmentShader: "varying vec2 vUv;void main(){float band=1.0-smoothstep(.05,.95,abs(vUv.y-.42));float wisps=.5+.5*sin(vUv.x*18.0+sin(vUv.y*7.0));gl_FragColor=vec4(.82,.89,.79,band*wisps*.075);}",
   });
   resources.push(fogGeo, fogMat);
-  const fog = make<Mesh>(api, "Mesh", fogGeo, fogMat); fog.position.set(0, .68, -1.6); scene.add(fog);
+  const fog = make<Mesh>(api, "Mesh", fogGeo, fogMat);
+  fog.position.set(0, .68, -1.6); scene.add(fog);
+}
 
+function MicroDustParticles(api: ThreeRuntime, scene: Scene, resources: Disposable[]) {
   const positions: number[] = [];
-  for (let i = 0; i < 54; i += 1) { const angle = i * 2.399963; const radius = .65 + (i % 7) * .17; positions.push(Math.cos(angle) * radius, .18 + (i % 11) * .17, Math.sin(angle) * radius * .5); }
+  for (let i = 0; i < 54; i += 1) {
+    const angle = i * 2.399963;
+    const radius = .65 + (i % 7) * .17;
+    positions.push(Math.cos(angle) * radius, .18 + (i % 11) * .17, Math.sin(angle) * radius * .5);
+  }
   const particleGeo = make<Geometry>(api, "BufferGeometry");
   particleGeo.setAttribute("position", make<unknown>(api, "Float32BufferAttribute", new Float32Array(positions), 3));
-  const particleMat = make<Disposable>(api, "PointsMaterial", { color: "#C69B3C", size: .028, transparent: true, opacity: .72, sizeAttenuation: true });
+  const particleMat = make<Disposable>(api, "PointsMaterial", {
+    color: "#C69B3C", size: .028, transparent: true, opacity: .72, sizeAttenuation: true,
+  });
   resources.push(particleGeo, particleMat);
-  const particles = make<Node3D>(api, "Points", particleGeo, particleMat); scene.add(particles);
+  scene.add(make<Node3D>(api, "Points", particleGeo, particleMat));
+}
+
+function PackHeroScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLElement, name: string, pack: string, model: Node3D | null): () => void {
+  const renderer = make<Renderer>(api, "WebGLRenderer", { canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+  const scene = make<Scene>(api, "Scene");
+  scene.background = make<unknown>(api, "Color", "#1A2E22");
+  scene.fog = make<unknown>(api, "FogExp2", "#1A2E22", .045);
+  const camera = make<Camera>(api, "PerspectiveCamera", 34, 1, .1, 60);
+  camera.position.set(0, 1.8, 5.4); camera.lookAt(0, .76, 0);
+  const resources: Disposable[] = [];
+  try { const hdr = HdriEnvPreset(api); scene.environment = hdr; resources.push(hdr); } catch { /* Lights remain a valid fallback if float HDR textures are unsupported. */ }
+  ContactShadowRig(api, scene);
+  const root = make<Node3D>(api, "Group"); root.position.set(0, .96, 0); scene.add(root);
+
+  if (model) {
+    root.add(model);
+  } else {
+      const bodyGeo = make<Geometry>(api, "BoxGeometry", .98, 1.56, .5);
+      const bodyMat = PbrBottleMaterial(api);
+      resources.push(bodyGeo, bodyMat);
+      const body = make<Mesh>(api, "Mesh", bodyGeo, bodyMat); body.castShadow = true; body.receiveShadow = true; root.add(body);
+      const labelGeo = make<Geometry>(api, "PlaneGeometry", .74, 1.18); const labelMap = createLabel(api, name, pack);
+      const labelMat = make<Disposable>(api, "MeshPhysicalMaterial", { map: labelMap, roughness: .68, metalness: .02, clearcoat: .12, side: api.DoubleSide });
+      resources.push(labelGeo, labelMap, labelMat);
+      const label = make<Mesh>(api, "Mesh", labelGeo, labelMat); label.position.set(0, .02, .255); root.add(label);
+      const lidGeo = make<Geometry>(api, "BoxGeometry", 1, .075, .52);
+      const goldMat = make<Disposable>(api, "MeshPhysicalMaterial", { color: "#C69B3C", roughness: .24, metalness: .76, clearcoat: .7 });
+      resources.push(lidGeo, goldMat);
+      const lid = make<Mesh>(api, "Mesh", lidGeo, goldMat); lid.position.set(0, .82, 0); lid.castShadow = true; root.add(lid);
+  }
+
+  StudioPedestal(api, scene, resources);
+  PlanarReflectionFloor(api, scene, resources);
+  SubtleMistVolume(api, scene, resources);
+  MicroDustParticles(api, scene, resources);
 
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = api.PCFSoftShadowMap;
   renderer.toneMapping = api.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   if (api.SRGBColorSpace !== undefined) renderer.outputColorSpace = api.SRGBColorSpace;
+  let disposed = false;
+  const render = () => {
+    if (!disposed) renderer.render(scene, camera);
+  };
   const resize = () => {
     const width = Math.max(280, host.clientWidth); const height = Math.max(280, host.clientHeight);
     camera.aspect = width / height; camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); renderer.setSize(width, height, false);
+    renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1), 1.5)); renderer.setSize(width, height, false);
+    render();
   };
   const observer = new ResizeObserver(resize); observer.observe(host); resize();
-  let frame = 0; let disposed = false;
-  const render = () => {
-    if (disposed) return;
-    if (!reduced) { root.rotation.y += .0012; particles.rotation.y -= .00045; }
-    renderer.render(scene, camera);
-    if (!reduced) frame = window.requestAnimationFrame(render);
-  };
-  frame = window.requestAnimationFrame(render);
   let dragging = false; let lastX = 0; let lastY = 0;
   const down = (event: PointerEvent) => { dragging = true; lastX = event.clientX; lastY = event.clientY; canvas.setPointerCapture?.(event.pointerId); };
   const move = (event: PointerEvent) => {
@@ -182,20 +267,34 @@ function mountScene(api: ThreeRuntime, canvas: HTMLCanvasElement, host: HTMLElem
     root.rotation.y += (event.clientX - lastX) * .008;
     root.rotation.x = Math.max(-.22, Math.min(.22, root.rotation.x + (event.clientY - lastY) * .004));
     lastX = event.clientX; lastY = event.clientY;
-    if (reduced) renderer.render(scene, camera);
+    render();
   };
   const end = () => { dragging = false; };
   canvas.addEventListener("pointerdown", down); canvas.addEventListener("pointermove", move);
   canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
   return () => {
-    disposed = true; window.cancelAnimationFrame(frame); observer.disconnect();
+    disposed = true; observer.disconnect();
     canvas.removeEventListener("pointerdown", down); canvas.removeEventListener("pointermove", move);
     canvas.removeEventListener("pointerup", end); canvas.removeEventListener("pointercancel", end);
     resources.forEach((resource) => resource.dispose()); renderer.dispose();
   };
 }
 
-export default function Product3DShowcase({ productName, packSize, imageSrc = "", lang }: Props) {
+function WebpFallbackBoundary({ imageSrc, productName, lang }: { imageSrc: string; productName: string; lang: "en" | "hi" }) {
+  const hindi = lang === "hi";
+  return (
+    <div className="product-3d-modal__fallback" role="status" data-testid="product-3d-webp-fallback">
+      {imageSrc
+        ? <img data-testid="product-3d-fallback-image" src={imageSrc} alt={productName + (hindi ? " की मूल उत्पाद तस्वीर" : " original product photo")} />
+        : <span>{hindi ? "मूल उत्पाद तस्वीर उपलब्ध नहीं है।" : "Original product photo is not available."}</span>}
+      <p>{hindi
+        ? "3D उपलब्ध नहीं है। मूल तस्वीर में कोई रंग परिवर्तन नहीं किया गया है।"
+        : "3D is unavailable. Original product photography is shown without color or lighting changes."}</p>
+    </div>
+  );
+}
+
+export default function Product3DShowcase({ productName, packSize, imageSrc = "", modelSrc, lang }: Props) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<"loading" | "ready" | "fallback">("loading");
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -220,8 +319,10 @@ export default function Product3DShowcase({ productName, packSize, imageSrc = ""
         const host = canvas?.parentElement;
         const api = window.THREE;
         if (cancelled || !canvas || !host || !api) return;
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        cleanupScene = mountScene(api, canvas, host, productName, packSize, reduced);
+        const safeModelSrc = modelSrc ? (modelSrc.startsWith("/") ? BASE_PATH + modelSrc : modelSrc) : "";
+        const model = safeModelSrc ? await loadGlbModel(safeModelSrc) : null;
+        if (cancelled) return;
+        cleanupScene = PackHeroScene(api, canvas, host, productName, packSize, model);
         if (!cancelled) setStatus("ready");
       } catch {
         if (!cancelled) setStatus("fallback");
@@ -231,7 +332,7 @@ export default function Product3DShowcase({ productName, packSize, imageSrc = ""
     return () => {
       cancelled = true; cleanupScene?.(); document.body.style.overflow = previousOverflow; previousFocus.current?.focus();
     };
-  }, [open, packSize, productName]);
+  }, [open, packSize, productName, modelSrc]);
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
     if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false); return; }
@@ -274,12 +375,7 @@ export default function Product3DShowcase({ productName, packSize, imageSrc = ""
               {status === "loading" && <p className="product-3d-modal__status" role="status">
                 {hindi ? "वैकल्पिक 3D इंजन लोड हो रहा है…" : "Loading optional 3D engine…"}
               </p>}
-              {status === "fallback" && <div className="product-3d-modal__fallback" role="status">
-                {safeImage ? <img data-testid="product-3d-fallback-image" src={safeImage}
-                  alt={productName + (hindi ? " की मूल उत्पाद तस्वीर" : " original product photo")} />
-                  : <span>{hindi ? "मूल उत्पाद तस्वीर उपलब्ध नहीं है।" : "Original product photo is not available."}</span>}
-                <p>{hindi ? "3D उपलब्ध नहीं है। मूल तस्वीर में कोई रंग परिवर्तन नहीं किया गया है।" : "3D is unavailable. Original product photography is shown without color or lighting changes."}</p>
-              </div>}
+              {status === "fallback" && <WebpFallbackBoundary imageSrc={safeImage} productName={productName} lang={lang} />}
             </div>
             {status === "ready" && <p className="product-3d-modal__note">
               {hindi ? "यह सामान्यीकृत 3D अवधारणा है, आधिकारिक पैक की नई तस्वीर नहीं।" : "Illustrative 3D concept only; it is not an official pack image."}
