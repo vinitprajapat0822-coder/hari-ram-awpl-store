@@ -114,7 +114,7 @@ export default function NetworkRecoveryCenter() {
         : target instanceof HTMLLinkElement ? target.href : "";
       if (!resourceUrl) return;
       try {
-        if (new URL(resourceUrl, window.location.href).origin === window.location.origin) markNetworkFailure();
+        if (new URL(resourceUrl, window.location.href).origin === window.location.origin) markNetworkFailure(networkEpoch);
       } catch {
         // Ignore non-URL resources without exposing request details.
       }
