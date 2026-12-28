@@ -173,6 +173,8 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Verify published storefront smoke and compression
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -205,12 +207,17 @@ jobs:
           release_json=""
           release_asset=""
           release_target_commit=""
-          expected_apk_build_commit="e002fc07a4b5396561bd26c820b21bfd85bbcd8a"
-          # This rollout's approved APK is pinned to PR #92's merge commit. Workflow-only
-          # follow-up commits must not cause the release asset to be rebuilt or replaced.
-          for attempt in {1..36}; do
-            release_json="$(curl --fail --silent --show-error --location --retry 3 --retry-delay 2 -H 'Accept: application/vnd.github+json' 'https://api.github.com/repos/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest' 2>/dev/null || true)"
-            if [[ -n "$release_json" ]]; then
+          expected_apk_build_commit=""
+          main_ref_url="https://api.github.com/repos/vinitprajapat0822-coder/hari-ram-awpl-store/git/ref/heads/main"
+          release_url="https://api.github.com/repos/vinitprajapat0822-coder/hari-ram-awpl-store/releases/latest"
+          # App-source changes rebuild the APK. Pages may also persist generated WebP
+          # metadata to main, which starts a newer APK build. Wait for the release to
+          # target the current main head instead of pinning an obsolete source commit.
+          for attempt in {1..120}; do
+            main_ref_json="$(curl --fail --silent --show-error --location -H "Authorization: Bearer ${GH_TOKEN}" -H 'Accept: application/vnd.github+json' "$main_ref_url" 2>/dev/null || true)"
+            expected_apk_build_commit="$(jq -r '.object.sha // empty' <<< "$main_ref_json" 2>/dev/null || true)"
+            release_json="$(curl --fail --silent --show-error --location --retry 2 --retry-delay 2 -H "Authorization: Bearer ${GH_TOKEN}" -H 'Accept: application/vnd.github+json' "$release_url" 2>/dev/null || true)"
+            if [[ -n "$release_json" && -n "$expected_apk_build_commit" ]]; then
               release_target_commit="$(jq -r '.target_commitish // empty' <<< "$release_json")"
               release_asset="$(jq -r '[.assets[]? | select(.name == "hari-ram-awpl-store.apk") | [.size, .digest] | @tsv][0] // empty' <<< "$release_json")"
               if [[ "$release_target_commit" == "$expected_apk_build_commit" && -n "$release_asset" ]]; then
@@ -219,8 +226,8 @@ jobs:
             fi
             sleep 5
           done
-          if [[ "$release_target_commit" != "$expected_apk_build_commit" || -z "$release_asset" ]]; then
-            echo "Latest APK release is not yet available for approved PR #92 APK source commit $expected_apk_build_commit."
+          if [[ -z "$expected_apk_build_commit" || "$release_target_commit" != "$expected_apk_build_commit" || -z "$release_asset" ]]; then
+            echo "Latest APK release does not target current main head ${expected_apk_build_commit:-UNKNOWN}."
             exit 1
           fi
           IFS="$(printf '\t')" read -r expected_apk_size release_digest <<< "$release_asset"
