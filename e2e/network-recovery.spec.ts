@@ -9,6 +9,7 @@ test("same-origin HTTP 5xx renders the offline catalogue recovery banner", async
     body: "temporarily unavailable",
   }));
   await page.goto("/hari-ram-awpl-store/");
+  await expect(page.locator("html")).toHaveAttribute("data-network-recovery-ready", "true");
   const response = await page.evaluate(async () => (await fetch("/hari-ram-awpl-store/recovery-probe")).status);
   expect(response).toBe(503);
   const banner = page.getByTestId("offline-catalog-banner");
@@ -27,6 +28,7 @@ test("offline and online browser events activate and clear the recovery banner",
 
 test("Google OAuth callback failure opens an isolated recovery sheet and restores focus", async ({ page }) => {
   await page.goto("/hari-ram-awpl-store/");
+  await expect(page.locator("html")).toHaveAttribute("data-network-recovery-ready", "true");
   const returnFocus = page.getByTestId("header-cart-link");
   await returnFocus.focus();
   await page.evaluate(() => window.dispatchEvent(new Event("hariram-google-oauth-error")));
@@ -47,6 +49,7 @@ test("Google OAuth callback failure opens an isolated recovery sheet and restore
 test("aborted same-origin request is intercepted without exposing request details", async ({ page }) => {
   await page.route("**/aborted-probe", (route) => route.abort("connectionaborted"));
   await page.goto("/hari-ram-awpl-store/");
+  await expect(page.locator("html")).toHaveAttribute("data-network-recovery-ready", "true");
   await page.evaluate(async () => {
     try { await fetch("/hari-ram-awpl-store/aborted-probe"); } catch { /* Expected transport failure. */ }
   });
