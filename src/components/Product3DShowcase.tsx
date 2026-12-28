@@ -62,10 +62,11 @@ function loadThree(): Promise<void> {
 
 async function loadGlbModel(modelSrc: string): Promise<Node3D> {
   const loaderBase = "https://esm.sh/three@0.152.2/examples/jsm/loaders/";
+  const meshoptUrl = "https://cdn.jsdelivr.net/npm/meshoptimizer@0.18.1/meshopt_decoder.module.js";
   const [gltfModule, dracoModule, meshoptModule] = await Promise.all([
     import(/* webpackIgnore: true */ (loaderBase + "GLTFLoader.js")),
     import(/* webpackIgnore: true */ (loaderBase + "DRACOLoader.js")),
-    import(/* webpackIgnore: true */ "https://cdn.jsdelivr.net/npm/meshoptimizer@0.18.1/meshopt_decoder.module.js"),
+    import(/* webpackIgnore: true */ meshoptUrl),
   ]);
   const GLTFLoader = gltfModule.GLTFLoader as new () => GLTFLoaderApi;
   const DRACOLoader = dracoModule.DRACOLoader as new () => DracoLoaderApi;
