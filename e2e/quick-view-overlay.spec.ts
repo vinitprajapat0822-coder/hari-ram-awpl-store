@@ -180,13 +180,20 @@ test("offline HTML renders the cached 147-SKU catalogue, held flags and NR marke
   await expect(page.getByRole("heading", { name: "Live reconnected" })).toBeVisible();
 });
 
-test("3D preview is opt-in and falls back to untouched original product WebP", async ({ page }) => {
-  await page.route("https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js", (route) => route.abort());
+test("3D preview is opt-in inside the PDP tab and falls back to untouched original product WebP", async ({ page }) => {
+  let threeRequests = 0;
+  await page.route("https://esm.sh/three@0.152.2", (route) => { threeRequests += 1; return route.abort(); });
   await page.goto("./");
-  await page.locator(".home-product-tile__link").first().click();
-  await expect(page.getByTestId("pdp-quick-view-panel")).toBeVisible();
-  await expect(page.locator('script[src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"]')).toHaveCount(0);
+  const firstProductHref = await page.locator(".home-product-tile__link").first().getAttribute("href");
+  expect(firstProductHref).toBeTruthy();
+  await page.goto(firstProductHref!);
+  const threeTab = page.getByRole("tab", { name: "3D View" });
+  await threeTab.scrollIntoViewIfNeeded();
+  await expect.poll(() => threeRequests).toBe(0);
+  await threeTab.click();
+  await expect(page.getByTestId("pdp-3d-tab")).toBeVisible();
   await page.getByTestId("open-3d-preview").click();
+  await expect.poll(() => threeRequests).toBe(1);
   const modal = page.getByTestId("product-3d-showcase");
   await expect(modal).toBeVisible();
   await expect(page.locator('script[src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"]')).toHaveCount(1);
