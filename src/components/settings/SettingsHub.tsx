@@ -30,13 +30,16 @@ export default function SettingsHub() {
     || user?.identities?.some((identity) => identity.provider === "google"));
 
   useEffect(() => {
-    try {
-      setLanguageChoice(window.localStorage.getItem("hr-language-mode") === "device" ? "device" : lang);
-      const saved = window.localStorage.getItem("hr-reduced-motion");
-      const enabled = saved === null ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : saved === "true";
-      setReducedMotion(enabled);
-      document.documentElement.dataset.reducedMotion = String(enabled);
-    } catch { setLanguageChoice(lang); }
+    const frame = window.requestAnimationFrame(() => {
+      try {
+        setLanguageChoice(window.localStorage.getItem("hr-language-mode") === "device" ? "device" : lang);
+        const saved = window.localStorage.getItem("hr-reduced-motion");
+        const enabled = saved === null ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : saved === "true";
+        setReducedMotion(enabled);
+        document.documentElement.dataset.reducedMotion = String(enabled);
+      } catch { setLanguageChoice(lang); }
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [lang]);
 
   useEffect(() => {
@@ -88,12 +91,16 @@ export default function SettingsHub() {
   }, []);
 
   useEffect(() => {
-    void inspectStorage();
-    const onOnline = () => setStorage((current) => current ? { ...current, online: true } : current);
-    const onOffline = () => setStorage((current) => current ? { ...current, online: false } : current);
+    const frame = window.requestAnimationFrame(() => { void inspectStorage(); });
+    const onOnline = () => window.requestAnimationFrame(() => setStorage((current) => current ? { ...current, online: true } : current));
+    const onOffline = () => window.requestAnimationFrame(() => setStorage((current) => current ? { ...current, online: false } : current));
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
-    return () => { window.removeEventListener("online", onOnline); window.removeEventListener("offline", onOffline); };
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+    };
   }, [inspectStorage]);
 
   const chooseLanguage = (choice: LanguageChoice) => {

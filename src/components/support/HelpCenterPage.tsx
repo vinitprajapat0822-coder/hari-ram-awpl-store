@@ -34,11 +34,16 @@ export default function HelpCenterPage() {
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
-    setOnline(navigator.onLine);
-    const onOnline = () => setOnline(true);
-    const onOffline = () => setOnline(false);
-    window.addEventListener("online", onOnline); window.addEventListener("offline", onOffline);
-    return () => { window.removeEventListener("online", onOnline); window.removeEventListener("offline", onOffline); };
+    const frame = window.requestAnimationFrame(() => setOnline(navigator.onLine));
+    const onOnline = () => window.requestAnimationFrame(() => setOnline(true));
+    const onOffline = () => window.requestAnimationFrame(() => setOnline(false));
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+    };
   }, []);
   useEffect(() => {
     if (!reportOpen) return;
