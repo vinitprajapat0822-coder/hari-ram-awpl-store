@@ -58,6 +58,15 @@ test("Google OAuth redirects use the Pages base path and dedicated Android callb
     error: null,
   });
   expect(parseNativeOAuthCallback("com.hariram.awplstore://other/callback?code=test-code")).toBeNull();
+
+  expect(parseNativeOAuthCallback(
+    "com.hariram.awplstore://auth/callback#access_token=test-access&refresh_token=test-refresh&token_type=bearer",
+  )).toEqual({
+    code: null,
+    accessToken: "test-access",
+    refreshToken: "test-refresh",
+    error: null,
+  });
 });
 
 test("Google OAuth requests the account picker and the exact GitHub Pages login redirect", async ({ page }) => {
