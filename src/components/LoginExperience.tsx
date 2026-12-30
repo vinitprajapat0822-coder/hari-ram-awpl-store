@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { getSupabaseBrowserClient, setAuthRememberPreference } from "@/lib/supabase";
 import { getWebAppRedirectUrl } from "@/lib/auth-redirect";
-import { startGoogleOAuth } from "@/lib/google-oauth";
+import { getGoogleOAuthErrorTranslationKey, startGoogleOAuth } from "@/lib/google-oauth";
 import { useLanguage } from "@/i18n/useLanguage";
 
 type Mode = "login" | "register" | "forgot";
@@ -128,11 +128,14 @@ export default function LoginExperience() {
   const [notice, setNotice] = useState("");
   const [authenticatedEmail, setAuthenticatedEmail] = useState<string | null>(null);
   const [configWarning, setConfigWarning] = useState("");
+  const googleAttemptInFlight = useRef(false);
 
   useEffect(() => {
-    const onOAuthError = () => {
+    const onOAuthError = (event: Event) => {
+      const detail = event instanceof CustomEvent ? event.detail as { kind?: string } | undefined : undefined;
       setBusy(false);
-      setError(t("googleCouldNotStart"));
+      setError(t(getGoogleOAuthErrorTranslationKey(detail?.kind ?? "unknown")));
+      googleAttemptInFlight.current = false;
     };
     window.addEventListener("hariram-google-oauth-error", onOAuthError);
     return () => window.removeEventListener("hariram-google-oauth-error", onOAuthError);
@@ -241,15 +244,18 @@ export default function LoginExperience() {
   }
 
   async function signInWithGoogle() {
+    if (googleAttemptInFlight.current || busy) return;
+    googleAttemptInFlight.current = true;
     setBusy(true);
     setError("");
     setNotice("");
     try {
       setAuthRememberPreference(rememberMe);
       await startGoogleOAuth();
-    } catch {
-      setError(t("googleCouldNotStart"));
+    } catch (cause) {
+      setError(t(getGoogleOAuthErrorTranslationKey(cause)));
     } finally {
+      googleAttemptInFlight.current = false;
       setBusy(false);
     }
   }
@@ -322,8 +328,8 @@ export default function LoginExperience() {
                 </div>
 
                 {mode !== "forgot" && (
-                  <button type="button" onClick={signInWithGoogle} disabled={busy} className="auth-google-button">
-                    <GoogleMark /> <span>{t("continueGoogle")}</span>
+                  <button type="button" onClick={signInWithGoogle} disabled={busy} aria-busy={busy} className="auth-google-button">
+                    <GoogleMark /> <span>{busy ? t("googleWaiting") : t("continueGoogle")}</span>
                   </button>
                 )}
 
