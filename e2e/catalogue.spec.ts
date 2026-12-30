@@ -265,4 +265,11 @@ test("homepage assembly showcase uses local catalogue WebP cutouts and stays sta
   await expect(layers.first().locator("img")).toHaveAttribute("loading", "lazy");
   const transforms = await layers.evaluateAll((items) => items.map((item) => getComputedStyle(item).transform));
   expect(transforms.every((transform) => transform === "none")).toBe(true);
+
+  const images = showcase.locator("img");
+  for (let index = 0; index < await images.count(); index += 1) {
+    const image = images.nth(index);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
 });
