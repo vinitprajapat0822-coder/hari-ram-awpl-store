@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import type { PluginListenerHandle } from "@capacitor/core";
 import type { User } from "@supabase/supabase-js";
 import { parseNativeOAuthCallback } from "@/lib/auth-redirect";
-import { rejectNativeGoogleOAuth, resolveNativeGoogleOAuth } from "@/lib/google-oauth";
+import { beginNativeGoogleOAuthCallback, rejectNativeGoogleOAuth, resolveNativeGoogleOAuth } from "@/lib/google-oauth";
 
 const AuthGateModal = dynamic(() => import("@/components/auth/AuthGateModal"), { ssr: false });
 
@@ -81,6 +81,7 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
             if (!callback) return;
             if (callback.code && handledOAuthCodes.has(callback.code)) return;
             if (callback.code) handledOAuthCodes.add(callback.code);
+            beginNativeGoogleOAuthCallback();
 
             try {
               if (callback.error || !callback.code) {
