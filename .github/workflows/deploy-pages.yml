@@ -175,11 +175,17 @@ jobs:
           node scripts/verify-offline-catalogue.cjs ./out/android-offline/offline-catalog.json
           node scripts/check-export-privacy.cjs ./out
 
-      - name: Recheck root Pages export immediately before artifact upload
+      - name: Recheck root Pages export and showcase cutouts immediately before artifact upload
         run: |
           node scripts/check-pages-export.cjs ./out
           test -s ./out/index.html
           test -d ./out/_next/static
+          for asset in \
+            products/awpl-herbal-hairdoc/image-01-1024.webp \
+            products/awpl-oral-dentodoc/image-01-1024.webp \
+            products/awpl-jeeveda-rice-bran-oil-2l/image-01-1024.webp; do
+            test -s "./out/$asset"
+          done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
