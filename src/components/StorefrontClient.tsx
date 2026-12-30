@@ -19,12 +19,14 @@ import { useStore } from "@/store/useStore";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { getHomeProductImage } from "@/lib/home-product-images";
 const ProductQuickViewOverlay = dynamic(() => import("@/components/ProductQuickViewOverlay"), { ssr: false });
+const AwplScrollAssembly = dynamic(() => import("@/components/AwplScrollAssembly"));
 
 type Props = {
   initialProducts: Product[];
   heroProducts?: Product[];
   productCount: number;
   categories: string[];
+  showAssembly?: boolean;
   // Retained for the dedicated /products route, which shares this catalogue surface.
   featuredProduct?: Product | null;
   categoryCount?: number;
@@ -132,7 +134,7 @@ function ProductGridSkeleton() {
   );
 }
 
-export default function StorefrontClient({ initialProducts, heroProducts = [], productCount, categories }: Props) {
+export default function StorefrontClient({ initialProducts, heroProducts = [], productCount, categories, showAssembly = false }: Props) {
   const [catalogue, setCatalogue] = useState<Product[]>(initialProducts);
   const [catalogueReady, setCatalogueReady] = useState(false);
   const [catalogueLoading, setCatalogueLoading] = useState(false);
@@ -318,6 +320,7 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
       <main className="min-h-screen pb-28 md:pb-16">
       <div className="mx-auto max-w-6xl px-4 pb-6 pt-3 sm:px-6 sm:pt-5">
         <ProductHeroCarousel products={heroProducts} />
+        {showAssembly ? <AwplScrollAssembly /> : null}
         <section className="home-search-section" aria-label={t("homeSearchHint")}>
           <div className="home-search-shell">
             <Search size={18} className="shrink-0 text-teal-100/75" aria-hidden="true" />
