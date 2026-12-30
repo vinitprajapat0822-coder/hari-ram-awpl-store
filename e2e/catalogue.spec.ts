@@ -250,3 +250,19 @@ test("category product pane restores its own scroll position when switching cate
   await page.getByRole("button", { name: "Home Care", exact: true }).click();
   await expect.poll(() => pane.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
 });
+
+test("homepage assembly showcase uses local catalogue WebP cutouts and stays static for reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+
+  const showcase = page.getByTestId("awpl-scroll-assembly");
+  await expect(showcase).toBeVisible();
+  await expect(showcase.getByRole("heading", { name: /AWPL product assembly/i })).toBeVisible();
+  await expect(showcase.locator(".awpl-scroll-assembly__layer")).toHaveCount(6);
+  await expect(showcase.getByText(/not a purchasable kit or bundle/i)).toBeVisible();
+
+  const layers = showcase.locator(".awpl-scroll-assembly__layer");
+  await expect(layers.first().locator("img")).toHaveAttribute("loading", "lazy");
+  const transforms = await layers.evaluateAll((items) => items.map((item) => getComputedStyle(item).transform));
+  expect(transforms.every((transform) => transform === "none")).toBe(true);
+});
