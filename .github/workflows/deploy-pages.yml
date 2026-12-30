@@ -59,6 +59,36 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run build
 
+      - name: Guard static export entry point against README fallback
+        shell: bash
+        run: |
+          set -euo pipefail
+          html="./out/index.html"
+
+          if [[ ! -s "$html" ]]; then
+            echo "::error::Static export is missing out/index.html; refusing to publish a README or empty-root fallback."
+            exit 1
+          fi
+
+          if grep -Eiq 'Jekyll|markdown-body|README[.]md' "$html"; then
+            echo "::error::Static export homepage contains README/Jekyll fallback markers; refusing to publish."
+            exit 1
+          fi
+
+          if ! grep -q 'home-hero-carousel' "$html"; then
+            echo "::error::Static export homepage is missing the Hari Ram storefront hero marker."
+            exit 1
+          fi
+
+          test -d "./out/_next"
+          css_asset="$(find ./out/_next -type f -name '*.css' -size +0c -print -quit)"
+          js_asset="$(find ./out/_next -type f -name '*.js' -size +0c -print -quit)"
+          if [[ -z "$css_asset" || -z "$js_asset" ]]; then
+            echo "::error::Static export is missing non-empty Next.js CSS or JavaScript bundles."
+            exit 1
+          fi
+
+          echo "Static export guard passed: Next.js homepage, storefront marker, CSS and JS bundles are present."
       - name: Persist generated catalogue WebP galleries
         if: github.event_name == 'push'
         run: |
