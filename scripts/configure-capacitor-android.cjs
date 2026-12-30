@@ -117,16 +117,15 @@ if (launchModeStart >= 0) {
 }
 let activityBody = manifest.slice(activityOpenEnd + 1, activityCloseStart);
 const nativeOAuthScheme = 'android:scheme="com.hariram.awplstore"';
-const hasNativeOAuthCallbackFilter = /<intent-filter\\b[^>]*>[\\s\\S]*?<action android:name="android.intent.action.VIEW"\\s*\\/>[\\s\\S]*?<category android:name="android.intent.category.DEFAULT"\\s*\\/>[\\s\\S]*?<category android:name="android.intent.category.BROWSABLE"\\s*\\/>[\\s\\S]*?<data android:scheme="com\\.hariram\\.awplstore" android:host="auth" android:path="\\/callback"\\s*\\/>[\\s\\S]*?<\\/intent-filter>/.test(activityBody);
-if (!hasNativeOAuthCallbackFilter) {
-  const oauthIntentFilter = [
-    '    <intent-filter android:autoVerify="false">',
-    '      <action android:name="android.intent.action.VIEW" />',
-    '      <category android:name="android.intent.category.DEFAULT" />',
-    '      <category android:name="android.intent.category.BROWSABLE" />',
-    '      <data android:scheme="com.hariram.awplstore" android:host="auth" android:path="/callback" />',
-    '    </intent-filter>',
-  ].join("\n");
+const oauthIntentFilter = [
+  '    <intent-filter android:autoVerify="false">',
+  '      <action android:name="android.intent.action.VIEW" />',
+  '      <category android:name="android.intent.category.DEFAULT" />',
+  '      <category android:name="android.intent.category.BROWSABLE" />',
+  '      <data android:scheme="com.hariram.awplstore" android:host="auth" android:path="/callback" />',
+  '    </intent-filter>',
+].join("\n");
+if (!activityBody.includes(oauthIntentFilter)) {
   activityBody += "\n" + oauthIntentFilter + "\n  ";
 }
 const activityEnd = manifest.indexOf("</activity>", activityCloseStart) + "</activity>".length;
@@ -142,8 +141,7 @@ for (const required of [
     throw new Error("AndroidManifest.xml is missing Google OAuth deep-link declaration: " + required);
   }
 }
-const completeNativeOAuthFilter = /<intent-filter\\b[^>]*>[\\s\\S]*?<action android:name="android.intent.action.VIEW"\\s*\\/>[\\s\\S]*?<category android:name="android.intent.category.DEFAULT"\\s*\\/>[\\s\\S]*?<category android:name="android.intent.category.BROWSABLE"\\s*\\/>[\\s\\S]*?<data android:scheme="com\\.hariram\\.awplstore" android:host="auth" android:path="\\/callback"\\s*\\/>[\\s\\S]*?<\\/intent-filter>/;
-if (!completeNativeOAuthFilter.test(manifest)) {
+if (!manifest.includes(oauthIntentFilter)) {
   throw new Error("AndroidManifest.xml is missing the complete com.hariram.awplstore://auth/callback VIEW/DEFAULT/BROWSABLE intent filter.");
 }
 
