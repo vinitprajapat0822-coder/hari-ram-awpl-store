@@ -12,8 +12,8 @@ export default function ProductCard3D({ children }: { children: ReactNode }) {
     const device = navigator as Navigator & { deviceMemory?: number };
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const memoryAvailable = device.deviceMemory === undefined || device.deviceMemory >= 4;
-    const cpuAvailable = navigator.hardwareConcurrency === undefined || navigator.hardwareConcurrency >= 4;
+    const memoryAvailable = typeof device.deviceMemory === "number" && device.deviceMemory >= 4;
+    const cpuAvailable = typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency >= 4;
     if (!reducedMotion && finePointer && memoryAvailable && cpuAvailable) {
       container.classList.add("product-card-3d--enabled");
     }
