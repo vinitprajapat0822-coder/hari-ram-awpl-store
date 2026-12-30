@@ -1,12 +1,12 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Native srcSet selects exact local WebP widths in the static Pages export. */
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, UIEvent } from "react";
 import { Search, X, ArrowRight, Heart } from "lucide-react";
 import type { Product } from "@/data/products";
 import CategorySurfer from "@/components/CategorySurfer";
@@ -49,30 +49,14 @@ function homeImageSrcSet(src: string): string {
 }
 type SortMode = "recommended" | "name-asc" | "price-asc" | "price-desc";
 
-function HomeProductTile({ product, onQuickView }: { product: Product; onQuickView: (product: Product) => void }) {
+const HomeProductTile = memo(function HomeProductTile({ product, onQuickView }: { product: Product; onQuickView: (product: Product) => void }) {
   const { lang, t } = useLanguage();
   const isSaved = useStore((state) => state.wishlistIds.includes(product.id));
-  const imageContainerRef = useRef<HTMLDivElement>(null);
-  const [imageInView, setImageInView] = useState(false);
   const { user, authReady, openAuthGate } = useAuthGate();
   const name = lang === "hi" && product.nameHi ? product.nameHi : product.name;
   const canShowMrp = product.status === "VERIFIED" && Number.isFinite(product.mrp) && product.mrp > 0;
   const firstEnrichedImage = product.images[0];
   const imageSource = firstEnrichedImage?.startsWith("/products/") ? BASE_PATH + firstEnrichedImage : getHomeProductImage(product.image);
-
-  useEffect(() => {
-    if (imageInView || !product.image || product.imageStatus !== "VERIFIED") return;
-    const target = imageContainerRef.current;
-    if (!target) return;
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        setImageInView(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: "160px 0px" });
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [imageInView, product.image, product.imageStatus]);
 
   const toggleWishlist = () => {
     if (!authReady) return;
@@ -93,12 +77,14 @@ function HomeProductTile({ product, onQuickView }: { product: Product; onQuickVi
           onQuickView(product);
         }}
       >
-        <div ref={imageContainerRef} className="home-product-tile__image">
-          {imageSource && product.imageStatus === "VERIFIED" && imageInView ? (
+        <div className="home-product-tile__image">
+          {imageSource && product.imageStatus === "VERIFIED" ? (
             <img
               src={imageSource}
               srcSet={productImageSrcSet(product) ?? (imageSource.includes("/home-products/") ? homeImageSrcSet(imageSource) : undefined)}
               alt={name}
+              width={420}
+              height={420}
               loading="lazy"
               decoding="async"
               fetchPriority="low"
@@ -130,7 +116,7 @@ function HomeProductTile({ product, onQuickView }: { product: Product; onQuickVi
       </div>
     </article>
   );
-}
+});
 
 function ProductGridSkeleton() {
   return (
@@ -159,6 +145,9 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
   const [page, setPage] = useState(1);
   const [sortMode, setSortMode] = useState<SortMode>("recommended");
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const cataloguePaneRef = useRef<HTMLElement | null>(null);
+  const categoryScrollPositions = useRef<Map<string, number>>(new Map());
+  const pageByCategory = useRef<Map<string, number>>(new Map([["All", 1]]));
   const router = useRouter();
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
 
@@ -185,16 +174,27 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
     return fullCatalogue;
   }
 
-  const filtered = useMemo(() => {
-    const list = activeCategory === "All" ? catalogue : catalogue.filter((product) => product.category === activeCategory);
-    return rankProducts(list, debouncedSearch);
-  }, [catalogue, activeCategory, debouncedSearch]);
+  const productsByCategory = useMemo(() => {
+    const map = new Map<string, Product[]>();
+    for (const product of catalogue) {
+      const current = map.get(product.category);
+      if (current) current.push(product);
+      else map.set(product.category, [product]);
+    }
+    return map;
+  }, [catalogue]);
+
+  const categoryProducts = activeCategory === "All" ? catalogue : (productsByCategory.get(activeCategory) ?? []);
+
+  const filtered = useMemo(
+    () => rankProducts(categoryProducts, debouncedSearch),
+    [categoryProducts, debouncedSearch],
+  );
 
   const suggestionResults = useMemo(() => {
-    if (search.trim().length < 2) return [];
-    const list = activeCategory === "All" ? catalogue : catalogue.filter((product) => product.category === activeCategory);
-    return rankProducts(list, search).slice(0, 5);
-  }, [catalogue, activeCategory, search]);
+    if (debouncedSearch.trim().length < 2) return [];
+    return rankProducts(categoryProducts, debouncedSearch).slice(0, 5);
+  }, [categoryProducts, debouncedSearch]);
 
   const sortedProducts = useMemo(() => {
     if (sortMode === "recommended") return filtered;
@@ -210,7 +210,30 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
   }, [filtered, lang, sortMode]);
 
   const visibleProducts = sortedProducts.slice(0, page * PAGE_SIZE);
-  const categoryPending = !search.trim() && ["Wellness", "Wellroot", "Agriculture", "Veterinary"].includes(activeCategory);
+  const visibleProductGroups = useMemo(() => {
+    const groups: Array<{ key: string; label: string; products: Product[] }> = [];
+    const groupMap = new Map<string, { key: string; label: string; products: Product[] }>();
+    for (const product of visibleProducts) {
+      const label = product.subcategory?.trim() || categoryLabel(product.category);
+      const key = product.category + "::" + (product.subcategory?.trim() || product.category);
+      let group = groupMap.get(key);
+      if (!group) {
+        group = { key, label, products: [] };
+        groupMap.set(key, group);
+        groups.push(group);
+      }
+      group.products.push(product);
+    }
+    return groups;
+  }, [visibleProducts, categoryLabel]);
+
+  useLayoutEffect(() => {
+    const pane = cataloguePaneRef.current;
+    if (!pane) return;
+    pane.scrollTop = categoryScrollPositions.current.get(activeCategory) ?? 0;
+  }, [activeCategory]);
+
+  const categoryPending = !debouncedSearch.trim() && ["Wellness", "Wellroot", "Agriculture", "Veterinary"].includes(activeCategory);
   const resultCount = catalogueReady || search.trim() || activeCategory !== "All" ? filtered.length : productCount;
   const hasMore = visibleProducts.length < sortedProducts.length || (!catalogueReady && !search.trim() && activeCategory === "All");
 
@@ -219,13 +242,19 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
     setDebouncedSearch("");
     setSuggestionsOpen(false);
     setActiveSuggestion(0);
+    pageByCategory.current.set("All", 1);
+    categoryScrollPositions.current.set("All", 0);
     setActiveCategory("All");
     setPage(1);
+    if (cataloguePaneRef.current) cataloguePaneRef.current.scrollTop = 0;
   };
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
+    pageByCategory.current.set(activeCategory, 1);
+    categoryScrollPositions.current.set(activeCategory, 0);
     setPage(1);
+    if (cataloguePaneRef.current) cataloguePaneRef.current.scrollTop = 0;
     setActiveSuggestion(0);
     setSuggestionsOpen(value.trim().length >= 2);
     if (value.trim().length >= 2) void ensureCatalogue().catch(() => undefined);
@@ -258,17 +287,30 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
   };
 
   const handleCategorySelect = (category: string) => {
+    const pane = cataloguePaneRef.current;
+    if (pane) categoryScrollPositions.current.set(activeCategory, pane.scrollTop);
     setActiveCategory(category);
-    setPage(1);
+    setPage(pageByCategory.current.get(category) ?? 1);
     if (category !== "All") void ensureCatalogue().catch(() => undefined);
+  };
+
+  const handleCataloguePaneScroll = (event: UIEvent<HTMLElement>) => {
+    categoryScrollPositions.current.set(activeCategory, event.currentTarget.scrollTop);
   };
 
   const handleLoadMore = () => {
     if (!catalogueReady) {
-      void ensureCatalogue().then(() => setPage(2)).catch(() => undefined);
+      void ensureCatalogue().then(() => {
+        pageByCategory.current.set(activeCategory, 2);
+        setPage(2);
+      }).catch(() => undefined);
       return;
     }
-    setPage((current) => current + 1);
+    setPage((current) => {
+      const nextPage = current + 1;
+      pageByCategory.current.set(activeCategory, nextPage);
+      return nextPage;
+    });
   };
 
   return (
@@ -327,7 +369,17 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
             </div>
             <CategorySurfer categories={categories} activeCategory={activeCategory} onSelect={handleCategorySelect} />
           </aside>
-          <section className="home-catalogue catalogue-collection" id="catalogue" aria-label={t("homeGridHeading")}>
+          <section
+            ref={cataloguePaneRef}
+            className="home-catalogue catalogue-collection"
+            id="catalogue-category-panel"
+            data-testid="catalogue-product-pane"
+            role="region"
+            aria-label={t("homeGridHeading")}
+            aria-labelledby={"category-tab-" + activeCategory.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}
+            tabIndex={0}
+            onScroll={handleCataloguePaneScroll}
+          >
             <div className="home-catalogue__meta">
               <div className="catalogue-collection__title">
                 <p>{lang === "hi" ? "संग्रह" : "COLLECTION"}</p>
@@ -341,7 +393,10 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
               value={sortMode}
               onChange={(event) => {
                 setSortMode(event.target.value as SortMode);
+                pageByCategory.current.set(activeCategory, 1);
                 setPage(1);
+                categoryScrollPositions.current.set(activeCategory, 0);
+                if (cataloguePaneRef.current) cataloguePaneRef.current.scrollTop = 0;
                 if (!catalogueReady) void ensureCatalogue().catch(() => undefined);
               }}
             >
@@ -361,7 +416,12 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
           ) : (
             <>
               <div className="home-product-grid" data-testid="product-grid" aria-busy={catalogueLoading}>
-                {visibleProducts.map((product) => <HomeProductTile key={product.id} product={product} onQuickView={setQuickViewProduct} />)}
+                {visibleProductGroups.map((group) => (
+                  <Fragment key={group.key}>
+                    <h3 className="home-product-grid__group-title">{group.label}</h3>
+                    {group.products.map((product) => <HomeProductTile key={product.id} product={product} onQuickView={setQuickViewProduct} />)}
+                  </Fragment>
+                ))}
               </div>
               {catalogueLoading && <ProductGridSkeleton />}
               {hasMore && (
