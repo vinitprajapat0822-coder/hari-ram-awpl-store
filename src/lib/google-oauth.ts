@@ -22,6 +22,7 @@ type PendingNativeAttempt = {
   browserListener: PluginListenerHandle | null;
   cancelTimer: number | null;
   timeoutTimer: number | null;
+  callbackInProgress: boolean;
 };
 
 let pendingNativeAttempt: PendingNativeAttempt | null = null;
@@ -90,9 +91,11 @@ function settleNativeAttempt(error?: GoogleOAuthError) {
 
 /** Prevent a browserFinished cancellation event racing an active deep-link exchange. */
 export function beginNativeGoogleOAuthCallback() {
-  if (!pendingNativeAttempt || pendingNativeAttempt.cancelTimer === null) return;
-  window.clearTimeout(pendingNativeAttempt.cancelTimer);
-  pendingNativeAttempt.cancelTimer = null;
+  const attempt = pendingNativeAttempt;
+  if (!attempt) return;
+  attempt.callbackInProgress = true;
+  if (attempt.cancelTimer !== null) window.clearTimeout(attempt.cancelTimer);
+  attempt.cancelTimer = null;
 }
 
 /** Called only after appUrlOpen has exchanged the native PKCE code successfully. */
@@ -142,6 +145,7 @@ export async function startGoogleOAuth(): Promise<void> {
         reject,
         browserListener: null,
         cancelTimer: null,
+        callbackInProgress: false,
         timeoutTimer: window.setTimeout(() => {
           settleNativeAttempt(new GoogleOAuthError("network", "Google sign-in timed out before the app callback."));
         }, 5 * 60 * 1000),
@@ -154,7 +158,7 @@ export async function startGoogleOAuth(): Promise<void> {
       attempt.browserListener = await Browser.addListener("browserFinished", () => {
         // Android may close Custom Tabs just before dispatching appUrlOpen.
         // Allow the deep-link callback to win that short hand-off race.
-        if (pendingNativeAttempt !== attempt) return;
+        if (pendingNativeAttempt !== attempt || attempt.callbackInProgress) return;
         attempt.cancelTimer = window.setTimeout(() => {
           settleNativeAttempt(new GoogleOAuthError("cancelled", "The external sign-in window was closed."));
         }, 1200);
