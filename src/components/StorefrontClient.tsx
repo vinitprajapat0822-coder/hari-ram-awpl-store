@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Native srcSet selects exact local WebP widths in the static Pages export. */
 
-import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -36,6 +36,12 @@ type Props = {
 
 const PAGE_SIZE = 24;
 const BASE_PATH = "/hari-ram-awpl-store";
+
+// Server rendering and the first hydration pass use false; after hydration,
+// useSyncExternalStore observes the browser snapshot without effect setState.
+const subscribeToHydration = () => () => undefined;
+const getClientReadySnapshot = () => true;
+const getServerReadySnapshot = () => false;
 function productImageSrcSet(product: Product): string | undefined {
   const value = product.imageSrcSets?.[0];
   if (!value) return undefined;
@@ -136,7 +142,11 @@ function ProductGridSkeleton() {
 
 export default function StorefrontClient({ initialProducts, heroProducts = [], productCount, categories, showAssembly = false }: Props) {
   const [catalogue, setCatalogue] = useState<Product[]>(initialProducts);
-  const [clientReady, setClientReady] = useState(false);
+  const clientReady = useSyncExternalStore(
+    subscribeToHydration,
+    getClientReadySnapshot,
+    getServerReadySnapshot,
+  );
   const [catalogueReady, setCatalogueReady] = useState(false);
   const [catalogueLoading, setCatalogueLoading] = useState(false);
   const cataloguePromise = useRef<Promise<Product[]> | null>(null);
@@ -153,9 +163,6 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
   const router = useRouter();
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
 
-  useEffect(() => {
-    setClientReady(true);
-  }, []);
 
   async function ensureCatalogue(): Promise<Product[]> {
     if (catalogueReady) return catalogue;
