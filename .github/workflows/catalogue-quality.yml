@@ -309,6 +309,17 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: "phase9-playwright-anon-placeholder"
         run: npm run test:e2e
 
+      - name: Upload Playwright failure traces and reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-failure-traces
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Confirm mobile and desktop Lighthouse thresholds
         if: always() && steps.build.conclusion == 'success'
         run: |

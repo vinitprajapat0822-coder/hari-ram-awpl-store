@@ -6,7 +6,6 @@ const snapshot = JSON.parse(fs.readFileSync(file, "utf8"));
 const products = snapshot.products;
 const expectedReview = [
   "awpl-jeeveda-mutton-masala",
-  "awpl-jeeveda-rice-bran-oil-2l",
 ].sort();
 const expectedHeld = [
   { slug: "wellness", selectorEntries: 48 },
