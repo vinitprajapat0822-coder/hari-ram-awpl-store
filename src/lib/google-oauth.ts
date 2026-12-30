@@ -4,17 +4,8 @@ import { Capacitor, type PluginListenerHandle } from "@capacitor/core";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { getGoogleOAuthRedirectUrl } from "@/lib/auth-redirect";
 
-export type GoogleOAuthErrorKind = "network" | "cancelled" | "configuration" | "redirect" | "unknown";
-
-export class GoogleOAuthError extends Error {
-  readonly kind: GoogleOAuthErrorKind;
-
-  constructor(kind: GoogleOAuthErrorKind, message: string) {
-    super(message);
-    this.name = "GoogleOAuthError";
-    this.kind = kind;
-  }
-}
+import { GoogleOAuthError, getGoogleOAuthErrorKind } from "@/lib/google-oauth-errors";
+export { GoogleOAuthError, getGoogleOAuthErrorKind, getGoogleOAuthErrorTranslationKey } from "@/lib/google-oauth-errors";
 
 type PendingNativeAttempt = {
   resolve: () => void;
