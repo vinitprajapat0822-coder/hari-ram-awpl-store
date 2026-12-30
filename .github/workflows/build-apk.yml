@@ -125,9 +125,10 @@ jobs:
           grep -Fq 'android:name="android.permission.ACCESS_FINE_LOCATION"' "$manifest"
           grep -Fq 'android:name="android.hardware.location.gps" android:required="false"' "$manifest"
           grep -Fq 'android:launchMode="singleTask"' "$manifest"
-          grep -Fq 'android:scheme="com.hariram.awplstore"' "$manifest"
-          grep -Fq 'android:host="auth"' "$manifest"
-          grep -Fq 'android:path="/callback"' "$manifest"
+          grep -Fq '<action android:name="android.intent.action.VIEW" />' "$manifest"
+          grep -Fq '<category android:name="android.intent.category.DEFAULT" />' "$manifest"
+          grep -Fq '<category android:name="android.intent.category.BROWSABLE" />' "$manifest"
+          grep -Fq '<data android:scheme="com.hariram.awplstore" android:host="auth" android:path="/callback" />' "$manifest"
 
       - name: Verify HariRam AWPL Hub Android launcher and adaptive icon layers
         run: |
