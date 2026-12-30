@@ -10,7 +10,8 @@ if (!fs.existsSync(indexPath) || !fs.statSync(indexPath).isFile()) {
 }
 
 const html = fs.readFileSync(indexPath, "utf8");
-if (!html.trim() || !/^\\s*(?:<!doctype html\\b|<html\\b)/i.test(html)) {
+const normalized = html.trimStart().toLowerCase();
+if (!normalized.startsWith("<!doctype html") && !normalized.startsWith("<html")) {
   throw new Error("GitHub Pages root index.html is not a Next.js HTML document; a README/Markdown fallback may be deployed.");
 }
 if (!html.includes("home-hero-carousel")) {
@@ -19,7 +20,7 @@ if (!html.includes("home-hero-carousel")) {
 if (!html.includes("/hari-ram-awpl-store/_next/static/")) {
   throw new Error("GitHub Pages root index.html is missing the expected Next.js basePath asset references.");
 }
-if (/^\\s*#{1,6}\\s/m.test(html)) {
+if (/^\s*#{1,6}\s/m.test(html)) {
   throw new Error("GitHub Pages root index.html contains a Markdown heading; refusing a README.md fallback.");
 }
 
