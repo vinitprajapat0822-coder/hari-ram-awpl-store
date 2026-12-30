@@ -21,6 +21,9 @@ const write = flags.has("--write");
 const strict = flags.has("--strict");
 const stale = flags.has("--if-stale");
 const categories = ["wellness","wellroot","agriculture","jeeveda","sniss-cosmetic","sniss-herbal","baby-care","sniss-fragrances","others","food","home-care","apparels","veterinary-","sniss-elite","oral-care"];
+const labelHighlights: Record<string,string[]> = {
+ "awpl-jeeveda-rice-bran-oil-2l":["Vegetarian (green mark)","Trans Fat Free"]
+};
 const nrUnverifiedIds = new Set([
  "awpl-cosmetic-diamond-bomb-highlighter-champagne",
  "awpl-elite-lavender-sunscreen-stick",
@@ -30,6 +33,7 @@ const nrGalleryFallbacks: Record<string,string[]> = {
  "awpl-elite-lavender-sunscreen-stick": ["_T30011_959155.jpg","_T30022_568625.jpg","_T30033_568625.jpg","_T30044_959155.jpg"].map(name=>"https://awpl-kycdocs.s3.ap-south-1.amazonaws.com/upload1/product/"+name)
 };
 const overrides: Record<string,string> = {
+ "awpl-jeeveda-rice-bran-oil-2l":"/product/supervo/jeeveda-rice-bran-oil-2-ltr/",
  "awpl-cosmetic-diamond-bomb-highlighter-champagne":"/product/sniss-cosmetic/diamond-bomb-highlighter-sparkling-champagne/",
  "awpl-elite-lavender-sunscreen-stick":"/product/sniss-elite/lavender-sunsreen-stickbroad-specturm-spf50-pa/",
  "awpl-herbal-hairdoc-oil-200ml":"/product/sniss-herbal/hairdoc-oil/"
@@ -148,7 +152,7 @@ async function main(){
   }
   const pack=data&&typeof data.Productqty==="string"?[data.Productqty,typeof data.unit==="string"?data.unit:""].filter(Boolean).join(" ").trim():record.packSize;
   const approvedPack=pack&&slug(pack.replace(/\./g,""))&&similarity(record.packSize??"",pack)>0.45?pack:record.packSize;
-  const highlights=data?facts(data.benefits):[],ingredients=data?facts(data.Ingrediants):[],directions=data?facts(data.howtouse):[];
+  const highlights=Array.from(new Set([...(data?facts(data.benefits):[]),...(labelHighlights[record.id]??[])])),ingredients=data?facts(data.Ingrediants):[],directions=data?facts(data.howtouse):[];
   const apiImages=data?galleryUrls(data).length:0;
   const status:Output["status"]=data&&apiImages>1&&images.length>1?"VERIFIED":images.length?"PARTIAL":"UNVERIFIED";
   output[record.id]={images,imageSrcSets,highlights,ingredients,directions,packSize:approvedPack||null,specifications:approvedPack?[{label:"Pack size",value:approvedPack}]:[],sourceUrl:pdp,verifiedAt:data?today:null,status,sourceStatus:nrUnverifiedIds.has(record.id)?"NR_UNVERIFIED":status};

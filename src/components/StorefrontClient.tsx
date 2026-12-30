@@ -141,7 +141,6 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
   const cataloguePromise = useRef<Promise<Product[]> | null>(null);
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(0);
   const [page, setPage] = useState(1);
@@ -152,11 +151,6 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
   const pageByCategory = useRef<Map<string, number>>(new Map([["All", 1]]));
   const router = useRouter();
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setDebouncedSearch(search), 180);
-    return () => window.clearTimeout(timer);
-  }, [search]);
 
   async function ensureCatalogue(): Promise<Product[]> {
     if (catalogueReady) return catalogue;
@@ -189,14 +183,14 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
   const categoryProducts = activeCategory === "All" ? catalogue : (productsByCategory.get(activeCategory) ?? []);
 
   const filtered = useMemo(
-    () => rankProducts(categoryProducts, debouncedSearch),
-    [categoryProducts, debouncedSearch],
+    () => rankProducts(categoryProducts, search),
+    [categoryProducts, search],
   );
 
   const suggestionResults = useMemo(() => {
-    if (debouncedSearch.trim().length < 2) return [];
-    return rankProducts(categoryProducts, debouncedSearch).slice(0, 5);
-  }, [categoryProducts, debouncedSearch]);
+    if (search.trim().length < 2) return [];
+    return rankProducts(categoryProducts, search).slice(0, 5);
+  }, [categoryProducts, search]);
 
   const sortedProducts = useMemo(() => {
     if (sortMode === "recommended") return filtered;
@@ -235,13 +229,12 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
     pane.scrollTop = categoryScrollPositions.current.get(activeCategory) ?? 0;
   }, [activeCategory]);
 
-  const categoryPending = !debouncedSearch.trim() && ["Wellness", "Wellroot", "Agriculture", "Veterinary"].includes(activeCategory);
+  const categoryPending = !search.trim() && ["Wellness", "Wellroot", "Agriculture", "Veterinary"].includes(activeCategory);
   const resultCount = catalogueReady || search.trim() || activeCategory !== "All" ? filtered.length : productCount;
   const hasMore = visibleProducts.length < sortedProducts.length || (!catalogueReady && !search.trim() && activeCategory === "All");
 
   const clearFilters = () => {
     setSearch("");
-    setDebouncedSearch("");
     setSuggestionsOpen(false);
     setActiveSuggestion(0);
     pageByCategory.current.set("All", 1);
@@ -339,7 +332,7 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
               aria-label={t("searchProducts")}
             />
             {search && (
-              <button type="button" onClick={() => { setSearch(""); setDebouncedSearch(""); setSuggestionsOpen(false); }} aria-label={t("clearSearch")}>
+              <button type="button" onClick={() => { setSearch(""); setSuggestionsOpen(false); }} aria-label={t("clearSearch")}>
                 <X size={16} aria-hidden="true" />
               </button>
             )}
