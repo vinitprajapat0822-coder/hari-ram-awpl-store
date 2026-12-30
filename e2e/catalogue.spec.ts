@@ -242,7 +242,7 @@ test("category product pane restores its own scroll position when switching cate
 
   const pane = page.getByTestId("catalogue-product-pane");
   await page.getByRole("button", { name: "Home Care", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Home Care", exact: true })).toBeVisible();
+  await expect(page.getByTestId("product-grid").getByRole("heading", { name: "Home Care", exact: true })).toBeVisible();
   await pane.evaluate((element) => { element.scrollTop = 240; });
   await expect.poll(() => pane.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
 
