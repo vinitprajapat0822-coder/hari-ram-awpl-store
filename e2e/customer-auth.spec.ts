@@ -55,6 +55,8 @@ test("Google OAuth redirects use the Pages base path and dedicated Android callb
   );
   expect(parseNativeOAuthCallback("com.hariram.awplstore://auth/callback?code=test-code")).toEqual({
     code: "test-code",
+    accessToken: null,
+    refreshToken: null,
     error: null,
   });
   expect(parseNativeOAuthCallback("com.hariram.awplstore://other/callback?code=test-code")).toBeNull();
