@@ -75,23 +75,31 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
         // hydration. A fast tap on the login screen must not race the callback.
         if (isNativePlatform) {
           const { App } = await import("@capacitor/app");
-          const handledOAuthCodes = new Set<string>();
+          const handledOAuthCallbacks = new Set<string>();
           const completeOAuthReturn = async (rawUrl: string) => {
             const callback = parseNativeOAuthCallback(rawUrl);
             if (!callback) return;
-            if (callback.code && handledOAuthCodes.has(callback.code)) return;
-            if (callback.code) handledOAuthCodes.add(callback.code);
+            const callbackIdentity = callback.code ?? callback.accessToken ?? callback.error;
+            if (callbackIdentity && handledOAuthCallbacks.has(callbackIdentity)) return;
+            if (callbackIdentity) handledOAuthCallbacks.add(callbackIdentity);
             beginNativeGoogleOAuthCallback();
 
             try {
-              if (callback.error || !callback.code) {
-                rejectNativeGoogleOAuth(callback.error || "Google sign-in returned without an authorization code.");
-                const { Browser } = await import("@capacitor/browser");
-                await Browser.close().catch(() => undefined);
-                return;
+              if (callback.error) throw new Error(callback.error);
+
+              if (callback.code) {
+                const { error: exchangeError } = await client.auth.exchangeCodeForSession(callback.code);
+                if (exchangeError) throw exchangeError;
+              } else if (callback.accessToken && callback.refreshToken) {
+                const { error: sessionError } = await client.auth.setSession({
+                  access_token: callback.accessToken,
+                  refresh_token: callback.refreshToken,
+                });
+                if (sessionError) throw sessionError;
+              } else {
+                throw new Error("Google sign-in callback is missing a PKCE code or access/refresh token pair.");
               }
-              const { error: exchangeError } = await client.auth.exchangeCodeForSession(callback.code);
-              if (exchangeError) throw exchangeError;
+
               resolveNativeGoogleOAuth();
               const { Browser } = await import("@capacitor/browser");
               await Browser.close().catch(() => undefined);
