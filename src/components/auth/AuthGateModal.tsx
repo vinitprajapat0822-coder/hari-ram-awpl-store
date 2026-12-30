@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { LockKeyhole, X } from "lucide-react";
 import { getSupabaseBrowserClient, setAuthRememberPreference } from "@/lib/supabase";
-import { startGoogleOAuth } from "@/lib/google-oauth";
+import { getGoogleOAuthErrorTranslationKey, startGoogleOAuth } from "@/lib/google-oauth";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { useLanguage } from "@/i18n/useLanguage";
 
@@ -30,11 +30,14 @@ export default function AuthGateModal() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const googleAttemptInFlight = useRef(false);
 
   useEffect(() => {
-    const onOAuthError = () => {
+    const onOAuthError = (event: Event) => {
+      const detail = event instanceof CustomEvent ? event.detail as { kind?: string } | undefined : undefined;
       setBusy(false);
-      setError(t("googleCouldNotStart"));
+      setError(t(getGoogleOAuthErrorTranslationKey(detail?.kind ?? "unknown")));
+      googleAttemptInFlight.current = false;
     };
     window.addEventListener("hariram-google-oauth-error", onOAuthError);
     return () => window.removeEventListener("hariram-google-oauth-error", onOAuthError);
@@ -45,15 +48,18 @@ export default function AuthGateModal() {
       : reason === "tracking" ? t("authGateTracking") : t("authGateBody");
 
   const signInWithGoogle = async () => {
+    if (googleAttemptInFlight.current || busy) return;
+    googleAttemptInFlight.current = true;
     setError("");
     setNotice("");
     setBusy(true);
     try {
       setAuthRememberPreference(true);
       await startGoogleOAuth();
-    } catch {
-      setError(t("googleCouldNotStart"));
+    } catch (cause) {
+      setError(t(getGoogleOAuthErrorTranslationKey(cause)));
     } finally {
+      googleAttemptInFlight.current = false;
       setBusy(false);
     }
   };
@@ -104,7 +110,7 @@ export default function AuthGateModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onMouseDown={(event) => { if (event.target === event.currentTarget) closeAuthGate(); }}
+          onMouseDown={(event) => { if (!busy && event.target === event.currentTarget) closeAuthGate(); }}
         >
           <motion.section
             role="dialog"
@@ -117,7 +123,7 @@ export default function AuthGateModal() {
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 260, damping: 24 }}
           >
-            <button type="button" onClick={closeAuthGate} aria-label={t("close")} className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.05] text-white/75">
+            <button type="button" onClick={closeAuthGate} disabled={busy} aria-label={t("close")} className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.05] text-white/75 disabled:cursor-not-allowed disabled:opacity-50">
               <X size={17} aria-hidden="true" />
             </button>
             <div className="grid h-12 w-12 place-items-center rounded-2xl border border-cyan-100/25 bg-cyan-200/10 text-cyan-100">
@@ -136,10 +142,11 @@ export default function AuthGateModal() {
               data-testid="auth-gate-google"
               onClick={() => void signInWithGoogle()}
               disabled={busy}
+              aria-busy={busy}
               className="mt-5 flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-white/15 bg-white px-4 text-sm font-extrabold text-slate-900 transition hover:bg-slate-100 disabled:opacity-60"
             >
               <GoogleMark />
-              <span>{t("continueGoogle")}</span>
+              <span>{busy ? t("googleWaiting") : t("continueGoogle")}</span>
             </button>
             <div className="my-4 flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-white/40">
               <span className="h-px flex-1 bg-white/10" />
