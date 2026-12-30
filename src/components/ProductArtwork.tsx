@@ -33,6 +33,8 @@ export default function ProductArtwork({ product }: Props) {
             alt={productName + (lang === "hi" ? " उत्पाद छवि" : " product image")}
             width={600}
             height={600}
+            loading="lazy"
+            decoding="async"
             unoptimized
             sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 240px"
             className={"product-artwork__image" + (imageLoaded ? " is-loaded" : "")}
