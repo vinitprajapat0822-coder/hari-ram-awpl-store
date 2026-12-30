@@ -70,7 +70,7 @@ jobs:
             exit 1
           fi
 
-          if grep -Eiq 'Jekyll|markdown-body|README\\.md' "$html"; then
+          if grep -Eiq 'Jekyll|markdown-body|README[.]md' "$html"; then
             echo "::error::Static export homepage contains README/Jekyll fallback markers; refusing to publish."
             exit 1
           fi
