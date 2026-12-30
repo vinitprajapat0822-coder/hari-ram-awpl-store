@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Native srcSet selects exact local WebP widths in the static Pages export. */
 
-import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -18,6 +18,7 @@ import { formatPrice } from "@/lib/utils";
 import { useStore } from "@/store/useStore";
 import { useAuthGate } from "@/components/auth/AuthGateProvider";
 import { getHomeProductImage } from "@/lib/home-product-images";
+import { useHydrated } from "@/hooks/useHydrated";
 const ProductQuickViewOverlay = dynamic(() => import("@/components/ProductQuickViewOverlay"), { ssr: false });
 const AwplScrollAssembly = dynamic(() => import("@/components/AwplScrollAssembly"));
 
@@ -37,11 +38,6 @@ type Props = {
 const PAGE_SIZE = 24;
 const BASE_PATH = "/hari-ram-awpl-store";
 
-// Server rendering and the first hydration pass use false; after hydration,
-// useSyncExternalStore observes the browser snapshot without effect setState.
-const subscribeToHydration = () => () => undefined;
-const getClientReadySnapshot = () => true;
-const getServerReadySnapshot = () => false;
 function productImageSrcSet(product: Product): string | undefined {
   const value = product.imageSrcSets?.[0];
   if (!value) return undefined;
@@ -58,6 +54,7 @@ function homeImageSrcSet(src: string): string {
 type SortMode = "recommended" | "name-asc" | "price-asc" | "price-desc";
 
 const HomeProductTile = memo(function HomeProductTile({ product, onQuickView }: { product: Product; onQuickView: (product: Product) => void }) {
+  const hydrated = useHydrated();
   const { lang, t } = useLanguage();
   const isSaved = useStore((state) => state.wishlistIds.includes(product.id));
   const { user, authReady, openAuthGate } = useAuthGate();
@@ -77,7 +74,9 @@ const HomeProductTile = memo(function HomeProductTile({ product, onQuickView }: 
       <Link
         href={"/product/" + encodeURIComponent(product.id) + "/"}
         prefetch={false}
-        className="home-product-tile__link product-card__details"
+        className={"home-product-tile__link product-card__details" + (hydrated ? "" : " pointer-events-none")}
+        aria-disabled={!hydrated}
+        tabIndex={hydrated ? 0 : -1}
         aria-haspopup="dialog"
         onClick={(event) => {
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -142,11 +141,7 @@ function ProductGridSkeleton() {
 
 export default function StorefrontClient({ initialProducts, heroProducts = [], productCount, categories, showAssembly = false }: Props) {
   const [catalogue, setCatalogue] = useState<Product[]>(initialProducts);
-  const clientReady = useSyncExternalStore(
-    subscribeToHydration,
-    getClientReadySnapshot,
-    getServerReadySnapshot,
-  );
+  const clientReady = useHydrated();
   const [catalogueReady, setCatalogueReady] = useState(false);
   const [catalogueLoading, setCatalogueLoading] = useState(false);
   const cataloguePromise = useRef<Promise<Product[]> | null>(null);
@@ -400,6 +395,8 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
             <select
               id="catalogue-sort"
               aria-label={t("sortProducts")}
+              disabled={!clientReady}
+              aria-busy={!clientReady}
               value={sortMode}
               onChange={(event) => {
                 setSortMode(event.target.value as SortMode);

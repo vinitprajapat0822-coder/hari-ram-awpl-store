@@ -6,10 +6,12 @@ import { useStore } from "@/store/useStore";
 import { useLanguage } from "@/i18n/useLanguage";
 import { openAccountSidebar } from "@/components/nav/accountSidebarStore";
 import HariramBrandMark from "@/components/HariramBrandMark";
+import { useHydrated } from "@/hooks/useHydrated";
 
 export default function Navbar() {
   const cartCount = useStore((state) => state.getCartCount());
   const { lang, setLang, t } = useLanguage();
+  const hydrated = useHydrated();
 
   const openAccountDrawer = () => openAccountSidebar();
 
@@ -20,6 +22,8 @@ export default function Navbar() {
           <button
             type="button"
             data-testid="open-account-sidebar"
+            disabled={!hydrated}
+            aria-busy={!hydrated}
             onClick={openAccountDrawer}
             aria-label={t("accountMenu")}
             className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/12 bg-white/[0.055] text-white/85 transition-colors hover:border-cyan-100/30 hover:bg-white/10"
@@ -35,8 +39,8 @@ export default function Navbar() {
 
         <div className="flex items-center justify-end gap-2">
           <div role="group" aria-label={t("language")} className="language-switcher minimal-glass-language">
-            <button type="button" onClick={() => setLang("en")} aria-pressed={lang === "en"} aria-label={"EN, " + t("switchToEnglish")}>EN</button>
-            <button type="button" onClick={() => setLang("hi")} aria-pressed={lang === "hi"} aria-label={"हिंदी, " + t("switchToHindi")}>हिंदी</button>
+            <button type="button" disabled={!hydrated} onClick={() => setLang("en")} aria-pressed={lang === "en"} aria-label={"EN, " + t("switchToEnglish")}>EN</button>
+            <button type="button" disabled={!hydrated} onClick={() => setLang("hi")} aria-pressed={lang === "hi"} aria-label={"हिंदी, " + t("switchToHindi")}>हिंदी</button>
           </div>
           <Link
             href="/cart/"
