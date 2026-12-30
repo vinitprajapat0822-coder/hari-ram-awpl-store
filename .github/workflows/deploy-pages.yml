@@ -59,6 +59,9 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run build
 
+      - name: Verify root Pages export is Next.js HTML, never a README fallback
+        run: node scripts/check-pages-export.cjs ./out
+
       - name: Persist generated catalogue WebP galleries
         if: github.event_name == 'push'
         run: |
@@ -198,7 +201,7 @@ jobs:
 
           version_status="000"
           for attempt in {1..12}; do
-            version_status="$(curl --silent --show-error --output /tmp/live-app-version.json --write-out '%{http_code}' "$base_url/app-version.json" 2>/dev/null || true)"
+            version_status="$(curl --silent --show-error --header 'Cache-Control: no-cache, no-store, max-age=0' --header 'Pragma: no-cache' --output /tmp/live-app-version.json --write-out '%{http_code}' "$base_url/app-version.json?cache_bust=${GITHUB_SHA}" 2>/dev/null || true)"
             if [[ "$version_status" == "200" ]]; then
               break
             fi
@@ -258,7 +261,7 @@ jobs:
           fi
           expected_apk_sha256="${release_digest#sha256:}"
           apk_file="/tmp/hari-ram-awpl-store-latest.apk"
-          apk_status="$(curl --silent --show-error --location --retry 5 --retry-delay 2 --output "$apk_file" --write-out '%{http_code}' "$apk_url")"
+          apk_status="$(curl --silent --show-error --location --retry 5 --retry-delay 2 --header 'Cache-Control: no-cache, no-store, max-age=0' --header 'Pragma: no-cache' --output "$apk_file" --write-out '%{http_code}' "$apk_url?cache_bust=${GITHUB_SHA}")"
           echo "Published APK: HTTP $apk_status"
           test "$apk_status" = "200"
           apk_size="$(stat -c '%s' "$apk_file")"
@@ -269,8 +272,18 @@ jobs:
           echo "Permanent APK verified: HTTP $apk_status; size $apk_size; SHA-256 $apk_sha256"
           # GitHub Pages/CDN propagation can lag the deployment action by several seconds.
           # Retry transient 404/5xx responses rather than treating a just-published route as absent.
-          home_html="$(curl --fail --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 "$base_url/")"
-          grep -q 'home-hero-carousel' <<< "$home_html"
+          home_status="000"
+          for attempt in {1..12}; do
+            home_status="$(curl --silent --show-error --location --retry 2 --retry-delay 2 --output /tmp/live-home.html --write-out '%{http_code}' "$base_url/?cache_bust=${GITHUB_SHA}" 2>/dev/null || true)"
+            if [[ "$home_status" == "200" ]]; then
+              break
+            fi
+            sleep 5
+          done
+          echo "Published root storefront: HTTP $home_status"
+          test "$home_status" = "200"
+          node scripts/check-pages-export.cjs /tmp/live-home.html
+          home_html="$(cat /tmp/live-home.html)"
 
           dashboard_status="$(curl --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 --output /dev/null --write-out '%{http_code}' "$base_url/store-dashboard/")"
           echo "Published /store-dashboard/: HTTP $dashboard_status"
@@ -301,7 +314,7 @@ jobs:
 
           echo "Published app-version.json: HTTP $version_status"
           echo "Published /store-dashboard/: HTTP $dashboard_status"
-          echo "Published carousel and CSS compression: $encoding"
+          echo "Published carousel, root HTML, cache-busted app-version/APK, and CSS compression: $encoding"
 
       - name: Remove historical Pages build logs with unmasked contact environment
         env:
