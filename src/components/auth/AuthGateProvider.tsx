@@ -71,42 +71,48 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
         });
         unsubscribe = () => listener.subscription.unsubscribe();
 
+        // Install the native URL listener before waiting on initial session
+        // hydration. A fast tap on the login screen must not race the callback.
+        if (isNativePlatform) {
+          const { App } = await import("@capacitor/app");
+          const handledOAuthCodes = new Set<string>();
+          const completeOAuthReturn = async (rawUrl: string) => {
+            const callback = parseNativeOAuthCallback(rawUrl);
+            if (!callback) return;
+            if (callback.code && handledOAuthCodes.has(callback.code)) return;
+            if (callback.code) handledOAuthCodes.add(callback.code);
+
+            try {
+              if (callback.error || !callback.code) {
+                rejectNativeGoogleOAuth(callback.error || "Google sign-in returned without an authorization code.");
+                const { Browser } = await import("@capacitor/browser");
+                await Browser.close().catch(() => undefined);
+                return;
+              }
+              const { error: exchangeError } = await client.auth.exchangeCodeForSession(callback.code);
+              if (exchangeError) throw exchangeError;
+              resolveNativeGoogleOAuth();
+              const { Browser } = await import("@capacitor/browser");
+              await Browser.close().catch(() => undefined);
+            } catch (cause) {
+              rejectNativeGoogleOAuth(cause);
+              const { Browser } = await import("@capacitor/browser");
+              await Browser.close().catch(() => undefined);
+            }
+          };
+
+          appUrlListener = await App.addListener("appUrlOpen", ({ url }) => {
+            void completeOAuthReturn(url);
+          });
+          const launch = await App.getLaunchUrl();
+          if (launch?.url) void completeOAuthReturn(launch.url);
+        }
+
         const { data, error } = await client.auth.getSession();
         if (active) {
           if (!error) setUser(data.session?.user ?? null);
           setAuthReady(true);
         }
-        if (!active || !isNativePlatform) return;
-
-        const { App } = await import("@capacitor/app");
-        const completeOAuthReturn = async (rawUrl: string) => {
-          const callback = parseNativeOAuthCallback(rawUrl);
-          if (!callback) return;
-
-          try {
-            if (callback.error || !callback.code) {
-              rejectNativeGoogleOAuth(callback.error || "Google sign-in returned without an authorization code.");
-              const { Browser } = await import("@capacitor/browser");
-              await Browser.close().catch(() => undefined);
-              return;
-            }
-            const { error: exchangeError } = await client.auth.exchangeCodeForSession(callback.code);
-            if (exchangeError) throw exchangeError;
-            resolveNativeGoogleOAuth();
-            const { Browser } = await import("@capacitor/browser");
-            await Browser.close().catch(() => undefined);
-          } catch (cause) {
-            rejectNativeGoogleOAuth(cause);
-            const { Browser } = await import("@capacitor/browser");
-            await Browser.close().catch(() => undefined);
-          }
-        };
-
-        appUrlListener = await App.addListener("appUrlOpen", ({ url }) => {
-          void completeOAuthReturn(url);
-        });
-        const launch = await App.getLaunchUrl();
-        if (launch?.url) void completeOAuthReturn(launch.url);
       } catch {
         if (active) setAuthReady(true);
       }
