@@ -186,7 +186,11 @@ test("offline HTML renders the cached 147-SKU catalogue, held flags and NR marke
   await expect(page.getByText("Source unverified")).toBeVisible();
 
   await search.fill("JEEVEDA RICE BRAN OIL (2 LTR)");
-  await expect(page.getByText("Price review required")).toBeVisible();
+  const oilCard = page.getByTestId("offline-product-list").locator(".product-card").filter({ hasText: "JEEVEDA RICE BRAN OIL (2 LTR)" });
+  await expect(oilCard).toBeVisible();
+  await expect(oilCard.getByText("Price review required")).toHaveCount(0);
+  await expect(oilCard.locator(".product-price")).toContainText("MRP ₹699");
+  await expect(oilCard.locator(".product-price")).toContainText("₹671");
 
   const heldPanel = page.getByTestId("offline-held-categories");
   await expect(heldPanel.getByText("Wellness")).toBeVisible();

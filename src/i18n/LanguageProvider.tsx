@@ -191,8 +191,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           document.documentElement.style.scrollBehavior = previousAnchor.scrollBehavior;
           pendingOverflowAnchor.current = null;
         }
-        restoreVisualAnchor();
-        if (pendingScrollRestore.current === snapshot) pendingScrollRestore.current = null;
+        // Chromium may apply its native scroll-anchor compensation at the
+        // paint following overflow-anchor restoration. Reapply the visual
+        // anchor after that paint, then release the pending snapshot.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (pendingScrollRestore.current !== snapshot) return;
+          restoreVisualAnchor();
+          pendingScrollRestore.current = null;
+        }));
       };
 
       // Correct once immediately from the committed translated layout, so the

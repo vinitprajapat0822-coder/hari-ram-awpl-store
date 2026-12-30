@@ -33,7 +33,7 @@ test("all 147 master MRP records and review flags remain intact with valid offer
   }
  }
  const reviews=awplProducts.filter(item=>item.status==="PRICE_REVIEW_REQUIRED").map(item=>item.id).sort();
- expect(reviews).toEqual(["awpl-jeeveda-mutton-masala","awpl-jeeveda-rice-bran-oil-2l"].sort());
+ expect(reviews).toEqual(["awpl-jeeveda-mutton-masala"]);
 });
 
 test("typed enrichment pipeline emits verified local WebP data for all 147 master SKUs",()=>{

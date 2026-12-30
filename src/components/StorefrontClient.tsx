@@ -136,6 +136,7 @@ function ProductGridSkeleton() {
 
 export default function StorefrontClient({ initialProducts, heroProducts = [], productCount, categories, showAssembly = false }: Props) {
   const [catalogue, setCatalogue] = useState<Product[]>(initialProducts);
+  const [clientReady, setClientReady] = useState(false);
   const [catalogueReady, setCatalogueReady] = useState(false);
   const [catalogueLoading, setCatalogueLoading] = useState(false);
   const cataloguePromise = useRef<Promise<Product[]> | null>(null);
@@ -151,6 +152,10 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
   const pageByCategory = useRef<Map<string, number>>(new Map([["All", 1]]));
   const router = useRouter();
   const { lang, t, categoryLabel, formatNumber } = useLanguage();
+
+  useEffect(() => {
+    setClientReady(true);
+  }, []);
 
   async function ensureCatalogue(): Promise<Product[]> {
     if (catalogueReady) return catalogue;
@@ -320,6 +325,8 @@ export default function StorefrontClient({ initialProducts, heroProducts = [], p
             <input
               type="search"
               value={search}
+              disabled={!clientReady}
+              aria-busy={!clientReady}
               onChange={(event) => handleSearchChange(event.target.value)}
               onFocus={() => setSuggestionsOpen(search.trim().length >= 2)}
               onKeyDown={handleSearchKeyDown}
