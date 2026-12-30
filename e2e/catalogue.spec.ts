@@ -198,3 +198,55 @@ test("home, cart, profile, login, reset-password and product pages pass WCAG 2.1
     ).toEqual([]);
   }
 });
+
+
+test("mobile storefront keeps a vertical category rail beside an independent product pane", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+
+  const layout = page.getByTestId("catalogue-split-layout");
+  const rail = page.getByTestId("catalogue-category-rail");
+  const pane = page.getByTestId("catalogue-product-pane");
+  await expect(layout).toBeVisible();
+  await expect(rail).toBeVisible();
+  await expect(pane).toBeVisible();
+
+  const geometry = await page.evaluate(() => {
+    const railElement = document.querySelector('[data-testid="catalogue-category-rail"]');
+    const paneElement = document.querySelector('[data-testid="catalogue-product-pane"]');
+    if (!railElement || !paneElement) throw new Error("Split catalogue panes are missing.");
+    const railRect = railElement.getBoundingClientRect();
+    const paneRect = paneElement.getBoundingClientRect();
+    return {
+      sideBySide: paneRect.left >= railRect.right - 1,
+      railWidth: railRect.width,
+      paneHeight: paneRect.height,
+      tabHeights: Array.from(railElement.querySelectorAll("button")).map((button) => button.getBoundingClientRect().height),
+    };
+  });
+  expect(geometry.sideBySide).toBe(true);
+  expect(geometry.railWidth).toBeGreaterThanOrEqual(76);
+  expect(geometry.paneHeight).toBeGreaterThan(300);
+  expect(geometry.tabHeights.length).toBeGreaterThan(1);
+  expect(geometry.tabHeights.every((height) => height >= 44)).toBe(true);
+
+  const selected = rail.locator("button[aria-pressed='true']");
+  await selected.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(rail.locator("button:focus")).toHaveAttribute("aria-pressed", "true");
+});
+
+test("category product pane restores its own scroll position when switching categories", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+
+  const pane = page.getByTestId("catalogue-product-pane");
+  await page.getByRole("button", { name: "Home Care", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Home Care", exact: true })).toBeVisible();
+  await pane.evaluate((element) => { element.scrollTop = 240; });
+  await expect.poll(() => pane.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+
+  await page.getByTestId("category-tab-all").click();
+  await page.getByRole("button", { name: "Home Care", exact: true }).click();
+  await expect.poll(() => pane.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+});
