@@ -42,6 +42,7 @@ export default function AwplScrollAssembly() {
 
     const setStaticFrame = () => {
       section.style.setProperty("--assembly-progress", "1");
+      section.style.setProperty("--assembly-opacity", "1");
       section.style.setProperty("--assembly-rise", "0px");
     };
 
@@ -53,6 +54,7 @@ export default function AwplScrollAssembly() {
       const travel = Math.max(1, viewportHeight + rect.height);
       const progress = Math.min(1, Math.max(0, (viewportHeight - rect.top) / travel));
       section.style.setProperty("--assembly-progress", progress.toFixed(3));
+      section.style.setProperty("--assembly-opacity", (0.72 + progress * 0.28).toFixed(3));
       section.style.setProperty("--assembly-rise", Math.round((1 - progress) * 22) + "px");
     };
 
