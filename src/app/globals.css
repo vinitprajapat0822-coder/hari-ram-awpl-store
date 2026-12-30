@@ -2094,7 +2094,9 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
     gap: 8px;
   }
   .catalogue-category-rail {
+    position: sticky;
     top: 76px;
+    align-self: start;
     max-height: min(76dvh, 760px);
     padding: 8px 5px;
     border-radius: 16px;
