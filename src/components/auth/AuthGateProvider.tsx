@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import type { PluginListenerHandle } from "@capacitor/core";
 import type { User } from "@supabase/supabase-js";
 import { parseNativeOAuthCallback } from "@/lib/auth-redirect";
+import { rejectNativeGoogleOAuth, resolveNativeGoogleOAuth } from "@/lib/google-oauth";
 
 const AuthGateModal = dynamic(() => import("@/components/auth/AuthGateModal"), { ssr: false });
 
@@ -84,16 +85,20 @@ export default function AuthGateProvider({ children }: { children: ReactNode }) 
 
           try {
             if (callback.error || !callback.code) {
-              throw new Error("Google sign-in did not return an authorization code.");
+              rejectNativeGoogleOAuth(callback.error || "Google sign-in returned without an authorization code.");
+              const { Browser } = await import("@capacitor/browser");
+              await Browser.close().catch(() => undefined);
+              return;
             }
             const { error: exchangeError } = await client.auth.exchangeCodeForSession(callback.code);
             if (exchangeError) throw exchangeError;
+            resolveNativeGoogleOAuth();
             const { Browser } = await import("@capacitor/browser");
             await Browser.close().catch(() => undefined);
-          } catch {
+          } catch (cause) {
+            rejectNativeGoogleOAuth(cause);
             const { Browser } = await import("@capacitor/browser");
             await Browser.close().catch(() => undefined);
-            window.dispatchEvent(new Event("hariram-google-oauth-error"));
           }
         };
 
