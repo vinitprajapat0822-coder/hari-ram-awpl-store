@@ -2264,7 +2264,7 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
   border-radius: 12px;
   background: linear-gradient(155deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
   box-shadow: 0 12px 22px -17px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.16);
-  opacity: calc(.72 + var(--assembly-progress, 0) * .28);
+  opacity: var(--assembly-opacity, .72);
   transform: translate3d(0, var(--assembly-rise, 22px), 0) rotate(-5deg);
 }
 .awpl-scroll-assembly__layer--2 { z-index: 2; transform: translate3d(0, 0, 0) rotate(5deg) scale(.94); }
