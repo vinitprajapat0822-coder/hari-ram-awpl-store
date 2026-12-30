@@ -88,6 +88,13 @@ function settleNativeAttempt(error?: GoogleOAuthError) {
   }
 }
 
+/** Prevent a browserFinished cancellation event racing an active deep-link exchange. */
+export function beginNativeGoogleOAuthCallback() {
+  if (!pendingNativeAttempt || pendingNativeAttempt.cancelTimer === null) return;
+  window.clearTimeout(pendingNativeAttempt.cancelTimer);
+  pendingNativeAttempt.cancelTimer = null;
+}
+
 /** Called only after appUrlOpen has exchanged the native PKCE code successfully. */
 export function resolveNativeGoogleOAuth() {
   settleNativeAttempt();
