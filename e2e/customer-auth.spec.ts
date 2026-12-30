@@ -91,3 +91,16 @@ test("Account Sidebar sign-in modal includes Google OAuth without requiring a pa
   await expect(modal.getByTestId("auth-gate-google")).toBeVisible();
   await expect(modal.getByTestId("auth-gate-google")).toContainText("Continue with Google");
 });
+
+
+test("Google OAuth errors map to actionable network, cancellation, configuration and redirect states", async () => {
+  const { getGoogleOAuthErrorKind, getGoogleOAuthErrorTranslationKey } = await import("../src/lib/google-oauth");
+  expect(getGoogleOAuthErrorKind(new TypeError("Failed to fetch"))).toBe("network");
+  expect(getGoogleOAuthErrorKind("access_denied: user cancelled")).toBe("cancelled");
+  expect(getGoogleOAuthErrorKind("Unsupported provider: google")).toBe("configuration");
+  expect(getGoogleOAuthErrorKind("redirect_to URL is not allowed")).toBe("redirect");
+  expect(getGoogleOAuthErrorTranslationKey("network")).toBe("googleNetworkError");
+  expect(getGoogleOAuthErrorTranslationKey("cancelled")).toBe("googleCancelled");
+  expect(getGoogleOAuthErrorTranslationKey("configuration")).toBe("googleConfigurationError");
+  expect(getGoogleOAuthErrorTranslationKey("redirect")).toBe("googleRedirectError");
+});
