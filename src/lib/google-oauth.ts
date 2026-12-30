@@ -6,6 +6,7 @@ import { getGoogleOAuthRedirectUrl } from "@/lib/auth-redirect";
 
 import { GoogleOAuthError, getGoogleOAuthErrorKind } from "@/lib/google-oauth-errors";
 export { GoogleOAuthError, getGoogleOAuthErrorKind, getGoogleOAuthErrorTranslationKey } from "@/lib/google-oauth-errors";
+export type { GoogleOAuthErrorKind } from "@/lib/google-oauth-errors";
 
 type PendingNativeAttempt = {
   resolve: () => void;
