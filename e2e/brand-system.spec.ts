@@ -57,7 +57,14 @@ test("navigation loader keeps reduced-motion behavior without a morph halo", asy
   await page.addInitScript(() => window.sessionStorage.setItem("hari-ram-startup-glow-seen-v3", "1"));
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
-  await page.locator('a[href*="/product/"]').first().click();
+  const productLink = page.locator('a[href*="/product/"]').first();
+  // Let the document-level navigation loader capture the anchor click, then
+  // cancel the browser navigation at the target so reduced-motion styles can
+  // be asserted without racing the route transition.
+  await productLink.evaluate((element) => {
+    element.addEventListener("click", (event) => event.preventDefault(), { once: true, capture: true });
+  });
+  await productLink.click();
 
   const loader = page.getByTestId("pubg-brand-loader");
   await expect(loader).toBeVisible();
