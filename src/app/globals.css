@@ -2075,7 +2075,7 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
   contain-intrinsic-size: auto 390px;
   contain: layout style paint;
 }
-.product-card-3d--enabled .catalogue-card {
+.product-card-3d--enabled:hover > .catalogue-card {
   will-change: transform;
 }
 .product-card-3d:not(.product-card-3d--enabled)::before {
