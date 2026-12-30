@@ -45,7 +45,7 @@ export default function CategorySurfer({ categories, activeCategory, onSelect }:
 
   return (
     <nav id="catalogue-categories" aria-label={t("categoryNavigation")} className="category-surfer no-scrollbar">
-      <div className="category-surfer__list" role="group" aria-label={t("categoryNavigation")} aria-orientation="vertical">
+      <div className="category-surfer__list" role="group" aria-label={t("categoryNavigation")}>
         {railCategories.map((category, index) => {
           const active = activeCategory === category;
           return (
