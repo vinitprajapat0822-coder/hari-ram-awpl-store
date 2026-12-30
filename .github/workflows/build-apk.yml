@@ -65,6 +65,10 @@ jobs:
           @capacitor/cli@6.2.1
           @capacitor/android@6.2.1
           sharp
+          tsx
+
+      - name: Generate verified catalogue WebP cutouts for APK and homepage showcase
+        run: npx tsx scripts/enrich-catalogue.ts --write --strict
 
       - name: Build full static export for bundled offline browsing
         env:
@@ -95,6 +99,9 @@ jobs:
           test -s ./out/licenses/index.html
           test -s ./out/index.html
           test -s ./out/offline.html
+          test -s ./out/products/awpl-herbal-hairdoc/image-01-1024.webp
+          test -s ./out/products/awpl-oral-dentodoc/image-01-1024.webp
+          test -s ./out/products/awpl-jeeveda-rice-bran-oil-2l/image-01-1024.webp
           rm -rf www
           mkdir -p www/hari-ram-awpl-store
           cp -a ./out/. www/hari-ram-awpl-store/
