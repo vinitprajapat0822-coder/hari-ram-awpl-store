@@ -52,7 +52,7 @@ for (const file of files) {
     contents.toLowerCase().includes(marker.toLowerCase())
       || normalizedContents.includes(normalizedMarkers[index]),
   );
-  const indianPhonePattern = /(?<![0-9])(?:\\+?91[\\s().-]*)?[6-9](?:[\\s().-]*[0-9]){9}(?![0-9])/g;
+  const indianPhonePattern = /(?<![0-9])(?:\+?91[\s().-]*)?[6-9](?:[\s().-]*[0-9]){9}(?![0-9])/g;
   const phoneMatch = indianPhonePattern.test(contents);
   indianPhonePattern.lastIndex = 0;
   if (matchIndex !== -1 || phoneMatch) {
