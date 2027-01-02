@@ -158,11 +158,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           : 0;
         const scrollingElement = document.scrollingElement ?? document.documentElement;
         const targetY = Math.max(0, scrollingElement.scrollTop + delta);
-        // Write only to the browser's actual document scroll root. Writing to
-        // body as well can create a second scroll offset when body overflow is
-        // auto, which compounds the correction after horizontal clipping.
+        // Assigning scrollTop applies the correction synchronously. Do not
+        // call window.scrollTo here: the site's global smooth-scroll rule may
+        // already be restored during the final post-paint correction, which
+        // would animate this write and expose an intermediate displaced anchor.
         scrollingElement.scrollTop = targetY;
-        window.scrollTo(0, targetY);
       };
 
       const keepAnchorStable = () => {
