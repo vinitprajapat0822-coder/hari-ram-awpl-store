@@ -186,36 +186,18 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         }
 
         restoreVisualAnchor();
+        // Keep native scroll anchoring disabled for this route after a
+        // language change. Chromium otherwise compensates for the translated
+        // layout after our manual anchor restore and shifts the viewport again.
+        // The pathname effect restores the user's original overflow-anchor
+        // styles on the next route navigation.
         const previousAnchor = pendingOverflowAnchor.current;
         if (previousAnchor) {
-          document.documentElement.style.overflowAnchor = previousAnchor.root;
-          document.body.style.overflowAnchor = previousAnchor.body;
           document.documentElement.style.scrollBehavior = previousAnchor.scrollBehavior;
-          pendingOverflowAnchor.current = null;
         }
-        // Re-enabling native scroll anchoring can itself trigger one more
-        // compensation after the next paint. Keep the snapshot active and
-        // verify the anchor across additional frames after restoring the
-        // browser defaults; correct any native adjustment before releasing it.
-        let settleFrames = 0;
-        let settleStableFrames = 0;
-        const settleAfterAnchorRestore = () => {
-          if (pendingScrollRestore.current !== snapshot) return;
-          restoreVisualAnchor();
-          const remainingDelta = snapshot.anchor
-            ? Math.abs(snapshot.anchor.getBoundingClientRect().top - snapshot.anchorTop)
-            : 0;
-          settleStableFrames = remainingDelta <= 1 ? settleStableFrames + 1 : 0;
-          settleFrames += 1;
-          if (settleFrames < 120 && (settleFrames < 12 || settleStableFrames < 8)) {
-            requestAnimationFrame(settleAfterAnchorRestore);
-            return;
-          }
-          restoreVisualAnchor();
-          pendingScrollRestore.current = null;
-          delete document.documentElement.dataset.languageScrollRestoring;
-        };
-        requestAnimationFrame(() => requestAnimationFrame(settleAfterAnchorRestore));
+        restoreVisualAnchor();
+        pendingScrollRestore.current = null;
+        delete document.documentElement.dataset.languageScrollRestoring;
       };
 
       // Correct once immediately from the committed translated layout, so the
