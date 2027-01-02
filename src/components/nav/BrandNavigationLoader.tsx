@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/i18n/useLanguage";
 import { PubgBrandLoader } from "@/components/PubgBrandLoader";
@@ -9,7 +9,7 @@ export default function BrandNavigationLoader() {
   const [active,setActive]=useState(false);
   const previousPath=useRef(pathname);
   const fallbackTimer=useRef<number|null>(null);
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     const clearFallback=()=>{if(fallbackTimer.current!==null){window.clearTimeout(fallbackTimer.current);fallbackTimer.current=null;}};
     const onClick=(event:MouseEvent)=>{
       if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;

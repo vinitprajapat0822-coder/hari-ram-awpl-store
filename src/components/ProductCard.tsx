@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { memo, useState } from "react";
-import type { PointerEvent } from "react";
 import type { Product } from "@/data/products";
 import { useStore } from "@/store/useStore";
 import { formatPrice } from "@/lib/utils";
@@ -41,15 +40,6 @@ function ProductCard({ product }: Props) {
     window.setTimeout(() => setAdded(false), 1100);
   };
 
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse") return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - bounds.left) / Math.max(bounds.width, 1)) * 100;
-    const y = ((event.clientY - bounds.top) / Math.max(bounds.height, 1)) * 100;
-    event.currentTarget.style.setProperty("--ripple-x", x + "%");
-    event.currentTarget.style.setProperty("--ripple-y", y + "%");
-  };
-
   const handleWishlistToggle = () => {
     if (!authReady) return;
     if (!authUser) { openAuthGate("protected"); return; }
@@ -63,7 +53,7 @@ function ProductCard({ product }: Props) {
         <Heart size={17} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
       </button>
       <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="product-card__details block min-w-0 flex-1 rounded-xl focus-visible:amber">
-        <div onPointerMove={handlePointerMove} className="relative">
+        <div className="relative">
           <ProductArtwork product={product} showAttribution={false} />
         </div>
         <div className="flex min-w-0 flex-col px-1 pb-2">

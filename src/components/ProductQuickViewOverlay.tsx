@@ -286,10 +286,9 @@ export default function ProductQuickViewOverlay({ product, onClose, onSelectProd
                 <p className="quick-view-share-status" aria-live="polite">{shareStatus}</p>
 
                 <div className="quick-view-disclosures">
-                  {(product.sourceStatus === "NR_UNVERIFIED" || product.status === "PRICE_REVIEW_REQUIRED") && (
-                    <aside className="quick-view-review-notes" data-testid="quick-view-product-review-notes" aria-label={hindi ? "उत्पाद सूची समीक्षा नोट" : "Product listing review notes"}>
-                      {product.sourceStatus === "NR_UNVERIFIED" && <p>{hindi ? "उत्पाद स्रोत की पुष्टि लंबित है।" : "Product source is unverified; missing details are not inferred."}</p>}
-                      {product.status === "PRICE_REVIEW_REQUIRED" && <p>{hindi ? "कीमत की समीक्षा आवश्यक है।" : "Price review is required before ordering."}</p>}
+                  {product.sourceStatus === "NR_UNVERIFIED" && (
+                    <aside className="quick-view-review-notes" data-testid="quick-view-product-review-notes" aria-label={hindi ? "उत्पाद स्रोत समीक्षा नोट" : "Product source review note"}>
+                      <p>{hindi ? "उत्पाद स्रोत की पुष्टि लंबित है।" : "Product source is unverified; missing details are not inferred."}</p>
                     </aside>
                   )}
 

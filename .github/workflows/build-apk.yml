@@ -28,6 +28,7 @@ concurrency:
 
 jobs:
   build-apk:
+    if: github.ref == 'refs/heads/main'
     name: Build Capacitor debug APK
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -64,6 +65,10 @@ jobs:
           @capacitor/cli@6.2.1
           @capacitor/android@6.2.1
           sharp
+          tsx
+
+      - name: Generate verified catalogue WebP cutouts for APK and homepage showcase
+        run: npx tsx scripts/enrich-catalogue.ts --write --strict
 
       - name: Build full static export for bundled offline browsing
         env:
@@ -74,12 +79,9 @@ jobs:
         run: npm run build
 
       - name: Verify exported static privacy and catalogue invariants
-        env:
-          SELLER_DESTINATION: ${{ vars[format('{0}_{1}_{2}_{3}_{4}', 'NEXT', 'PUBLIC', 'SELLER', 'WHATSAPP', 'NUMBER')] }}
         shell: bash
         run: |
           set -euo pipefail
-          echo "::add-mask::${SELLER_DESTINATION}"
           node scripts/verify-offline-catalogue.cjs ./out/android-offline/offline-catalog.json
           node scripts/check-export-privacy.cjs ./out
 
@@ -94,6 +96,9 @@ jobs:
           test -s ./out/licenses/index.html
           test -s ./out/index.html
           test -s ./out/offline.html
+          test -s ./out/products/awpl-herbal-hairdoc/image-01-1024.webp
+          test -s ./out/products/awpl-oral-dentodoc/image-01-1024.webp
+          test -s ./out/products/awpl-jeeveda-rice-bran-oil-2l/image-01-1024.webp
           rm -rf www
           mkdir -p www/hari-ram-awpl-store
           cp -a ./out/. www/hari-ram-awpl-store/
@@ -125,9 +130,10 @@ jobs:
           grep -Fq 'android:name="android.permission.ACCESS_FINE_LOCATION"' "$manifest"
           grep -Fq 'android:name="android.hardware.location.gps" android:required="false"' "$manifest"
           grep -Fq 'android:launchMode="singleTask"' "$manifest"
-          grep -Fq 'android:scheme="com.hariram.awplstore"' "$manifest"
-          grep -Fq 'android:host="auth"' "$manifest"
-          grep -Fq 'android:path="/callback"' "$manifest"
+          grep -Fq '<action android:name="android.intent.action.VIEW" />' "$manifest"
+          grep -Fq '<category android:name="android.intent.category.DEFAULT" />' "$manifest"
+          grep -Fq '<category android:name="android.intent.category.BROWSABLE" />' "$manifest"
+          grep -Fq '<data android:scheme="com.hariram.awplstore" android:host="auth" android:path="/callback" />' "$manifest"
 
       - name: Verify HariRam AWPL Hub Android launcher and adaptive icon layers
         run: |

@@ -5,8 +5,8 @@ const root = path.resolve(process.argv[2] ?? "out");
 const nextRoot = path.join(root, "_next");
 const destination = String(process.env.SELLER_DESTINATION ?? "").replace(/[^0-9]/g, "");
 
-if (!/^[1-9][0-9]{9,14}$/.test(destination)) {
-  throw new Error("SELLER_DESTINATION must be a valid CI-only privacy-scan input.");
+if (destination && !/^[1-9][0-9]{9,14}$/.test(destination)) {
+  throw new Error("Optional SELLER_DESTINATION scan input is invalid.");
 }
 if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
   throw new Error("Static export directory does not exist.");
@@ -30,9 +30,12 @@ if (nextFiles.length === 0) {
   throw new Error("No compiled files were found under out/_next.");
 }
 
+// Match protected values and identifiers, not arbitrary phone-shaped data.
+// Public catalogue content can legitimately contain unrelated numeric sequences;
+// only the configured seller destination is sensitive to this storefront.
 const protectedName = ["Kamla", "Wellness", "Center", "Sikar"].join(" ");
 const privateMarkers = [
-  destination,
+  ...(destination ? [destination] : []),
   protectedName,
   ["NEXT", "PUBLIC", "SELLER", "WHATSAPP", "NUMBER"].join("_"),
   ["source", "Store"].join(""),

@@ -198,3 +198,78 @@ test("home, cart, profile, login, reset-password and product pages pass WCAG 2.1
     ).toEqual([]);
   }
 });
+
+
+test("mobile storefront keeps a vertical category rail beside an independent product pane", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+
+  const layout = page.getByTestId("catalogue-split-layout");
+  const rail = page.getByTestId("catalogue-category-rail");
+  const pane = page.getByTestId("catalogue-product-pane");
+  await expect(layout).toBeVisible();
+  await expect(rail).toBeVisible();
+  await expect(pane).toBeVisible();
+
+  const geometry = await page.evaluate(() => {
+    const railElement = document.querySelector('[data-testid="catalogue-category-rail"]');
+    const paneElement = document.querySelector('[data-testid="catalogue-product-pane"]');
+    if (!railElement || !paneElement) throw new Error("Split catalogue panes are missing.");
+    const railRect = railElement.getBoundingClientRect();
+    const paneRect = paneElement.getBoundingClientRect();
+    return {
+      sideBySide: paneRect.left >= railRect.right - 1,
+      railWidth: railRect.width,
+      paneHeight: paneRect.height,
+      tabHeights: Array.from(railElement.querySelectorAll("button")).map((button) => button.getBoundingClientRect().height),
+    };
+  });
+  expect(geometry.sideBySide).toBe(true);
+  expect(geometry.railWidth).toBeGreaterThanOrEqual(76);
+  expect(geometry.paneHeight).toBeGreaterThan(300);
+  expect(geometry.tabHeights.length).toBeGreaterThan(1);
+  expect(geometry.tabHeights.every((height) => height >= 44)).toBe(true);
+
+  const selected = rail.locator("button[aria-pressed='true']");
+  await selected.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(rail.locator("button:focus")).toHaveAttribute("aria-pressed", "true");
+});
+
+test("category product pane restores its own scroll position when switching categories", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+
+  const pane = page.getByTestId("catalogue-product-pane");
+  await page.getByRole("button", { name: "Home Care", exact: true }).click();
+  await expect(page.getByTestId("product-grid").getByRole("heading", { name: "Home Care", exact: true })).toBeVisible();
+  await pane.evaluate((element) => { element.scrollTop = 240; });
+  await expect.poll(() => pane.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+
+  await page.getByTestId("category-tab-all").click();
+  await page.getByRole("button", { name: "Home Care", exact: true }).click();
+  await expect.poll(() => pane.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+});
+
+test("homepage assembly showcase uses local catalogue WebP cutouts and stays static for reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+
+  const showcase = page.getByTestId("awpl-scroll-assembly");
+  await expect(showcase).toBeVisible();
+  await expect(showcase.getByRole("heading", { name: /AWPL product assembly/i })).toBeVisible();
+  await expect(showcase.locator(".awpl-scroll-assembly__layer")).toHaveCount(6);
+  await expect(showcase.getByText(/not a purchasable kit or bundle/i)).toBeVisible();
+
+  const layers = showcase.locator(".awpl-scroll-assembly__layer");
+  await expect(layers.first().locator("img")).toHaveAttribute("loading", "lazy");
+  const transforms = await layers.evaluateAll((items) => items.map((item) => getComputedStyle(item).transform));
+  expect(transforms.every((transform) => transform === "none")).toBe(true);
+
+  const images = showcase.locator("img");
+  for (let index = 0; index < await images.count(); index += 1) {
+    const image = images.nth(index);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+});

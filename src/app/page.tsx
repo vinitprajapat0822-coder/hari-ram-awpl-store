@@ -21,6 +21,7 @@ export default function HomePage() {
       heroProducts={heroProducts}
       productCount={products.length}
       categories={categories}
+      showAssembly
     />
   );
 }

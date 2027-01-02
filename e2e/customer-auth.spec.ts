@@ -55,9 +55,20 @@ test("Google OAuth redirects use the Pages base path and dedicated Android callb
   );
   expect(parseNativeOAuthCallback("com.hariram.awplstore://auth/callback?code=test-code")).toEqual({
     code: "test-code",
+    accessToken: null,
+    refreshToken: null,
     error: null,
   });
   expect(parseNativeOAuthCallback("com.hariram.awplstore://other/callback?code=test-code")).toBeNull();
+
+  expect(parseNativeOAuthCallback(
+    "com.hariram.awplstore://auth/callback#access_token=test-access&refresh_token=test-refresh&token_type=bearer",
+  )).toEqual({
+    code: null,
+    accessToken: "test-access",
+    refreshToken: "test-refresh",
+    error: null,
+  });
 });
 
 test("Google OAuth requests the account picker and the exact GitHub Pages login redirect", async ({ page }) => {
@@ -90,4 +101,17 @@ test("Account Sidebar sign-in modal includes Google OAuth without requiring a pa
   await expect(modal).toBeVisible();
   await expect(modal.getByTestId("auth-gate-google")).toBeVisible();
   await expect(modal.getByTestId("auth-gate-google")).toContainText("Continue with Google");
+});
+
+
+test("Google OAuth errors map to actionable network, cancellation, configuration and redirect states", async () => {
+  const { getGoogleOAuthErrorKind, getGoogleOAuthErrorTranslationKey } = await import("../src/lib/google-oauth-errors");
+  expect(getGoogleOAuthErrorKind(new TypeError("Failed to fetch"))).toBe("network");
+  expect(getGoogleOAuthErrorKind("access_denied: user cancelled")).toBe("cancelled");
+  expect(getGoogleOAuthErrorKind("Unsupported provider: google")).toBe("configuration");
+  expect(getGoogleOAuthErrorKind("redirect_to URL is not allowed")).toBe("redirect");
+  expect(getGoogleOAuthErrorTranslationKey("network")).toBe("googleNetworkError");
+  expect(getGoogleOAuthErrorTranslationKey("cancelled")).toBe("googleCancelled");
+  expect(getGoogleOAuthErrorTranslationKey("configuration")).toBe("googleConfigurationError");
+  expect(getGoogleOAuthErrorTranslationKey("redirect")).toBe("googleRedirectError");
 });

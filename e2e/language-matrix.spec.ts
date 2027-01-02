@@ -195,11 +195,12 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
     // navbar control into view before the language-switch behavior is measured.
     await hiButton.evaluate((button) => (button as HTMLButtonElement).click());
     await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+    await expect(page.locator("html")).toHaveAttribute("data-language-scroll-restoring", "true");
     await page.evaluate(async () => {
       await document.fonts.ready;
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     });
-    await page.waitForTimeout(80);
+    await expect(page.locator("html")).not.toHaveAttribute("data-language-scroll-restoring", "true", { timeout: 10000 });
     const leaks = visibleEnglishLeaks(await page.locator("body").innerText());
     if (leaks.includes("Apparels")) {
       const leakNodes = await page.locator("body").evaluate((body) => {
@@ -224,7 +225,6 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
       console.log("APPARELS_VISIBLE_TEXT_NODES=" + JSON.stringify(leakNodes));
     }
     if (startPosition.scrollable) await waitForLanguageAnchor("hi");
-    await page.waitForTimeout(80);
     const hiBody = await page.locator("body").innerText();
     const afterHindiAnchorTop = startPosition.scrollable ? await readAnchorTop() : 0;
     const afterHindiScrollY = await readScrollY();
@@ -234,12 +234,13 @@ test("route × language matrix: Hindi copy, html lang, SPA toggle, scroll, cart 
 
     await enButton.evaluate((button) => (button as HTMLButtonElement).click());
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("html")).toHaveAttribute("data-language-scroll-restoring", "true");
     await page.evaluate(async () => {
       await document.fonts.ready;
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     });
+    await expect(page.locator("html")).not.toHaveAttribute("data-language-scroll-restoring", "true", { timeout: 10000 });
     if (startPosition.scrollable) await waitForLanguageAnchor("en");
-    await page.waitForTimeout(80);
     const afterEnglishAnchorTop = startPosition.scrollable ? await readAnchorTop() : 0;
     const afterEnglishScrollY = await readScrollY();
     const englishCartCount = await storedCartCount(page);

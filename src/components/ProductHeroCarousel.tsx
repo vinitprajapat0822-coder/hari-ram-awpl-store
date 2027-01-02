@@ -8,6 +8,7 @@ import { formatPrice } from "@/lib/utils";
 import type { Product } from "@/data/products";
 import HomeAddButton from "@/components/HomeAddButton";
 import HariramBrandMark from "@/components/HariramBrandMark";
+import { useHydrated } from "@/hooks/useHydrated";
 import { getHomeProductImage } from "@/lib/home-product-images";
 
 type Props = { products: Product[] };
@@ -29,6 +30,7 @@ export default function ProductHeroCarousel({ products }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const { lang, t } = useLanguage();
+  const hydrated = useHydrated();
 
   useEffect(() => () => {
     if (resumeTimer.current) clearTimeout(resumeTimer.current);
@@ -138,7 +140,13 @@ export default function ProductHeroCarousel({ products }: Props) {
                 </p>
                 <div className="home-hero-carousel__actions">
                   <HomeAddButton product={product} compact />
-                  <Link href={"/product/" + encodeURIComponent(product.id) + "/"} prefetch={false} className="home-hero-carousel__view">
+                  <Link
+                    href={"/product/" + encodeURIComponent(product.id) + "/"}
+                    prefetch={false}
+                    aria-disabled={!hydrated}
+                    tabIndex={hydrated ? 0 : -1}
+                    className={"home-hero-carousel__view" + (hydrated ? "" : " pointer-events-none")}
+                  >
                     {t("homeView")}
                   </Link>
                 </div>

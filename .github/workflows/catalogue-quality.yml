@@ -84,6 +84,9 @@ jobs:
           NEXT_PUBLIC_BUILD_COMMIT: ${{ github.sha }}
         run: npm run build
 
+      - name: Verify root Pages export is Next.js HTML, never a README fallback
+        run: node scripts/check-pages-export.cjs ./out
+
       - name: Verify static export privacy and catalogue invariants
         env:
           SELLER_DESTINATION: "919000000000"
@@ -145,6 +148,12 @@ jobs:
           test -d www/hari-ram-awpl-store/_next
           npx cap add android
           node scripts/configure-capacitor-android.cjs
+          manifest=android/app/src/main/AndroidManifest.xml
+          test -s "$manifest"
+          grep -Fq '<action android:name="android.intent.action.VIEW" />' "$manifest"
+          grep -Fq '<category android:name="android.intent.category.DEFAULT" />' "$manifest"
+          grep -Fq '<category android:name="android.intent.category.BROWSABLE" />' "$manifest"
+          grep -Fq '<data android:scheme="com.hariram.awplstore" android:host="auth" android:path="/callback" />' "$manifest"
           config=android/app/src/main/assets/capacitor.config.json
           test -s "$config"
           node -e 'const c=require("./"+process.argv[1]); if(c.server?.errorPath!=="offline.html" || c.server?.hostname!=="localhost" || c.server?.androidScheme!=="https") process.exit(1)' "$config"
@@ -300,6 +309,17 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: "phase9-playwright-anon-placeholder"
         run: npm run test:e2e
 
+      - name: Upload Playwright failure traces and reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-failure-traces
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Confirm mobile and desktop Lighthouse thresholds
         if: always() && steps.build.conclusion == 'success'
         run: |
@@ -353,3 +373,47 @@ jobs:
           path: artifacts/missing-awpl-image-candidates.*
           if-no-files-found: warn
           retention-days: 14
+
+
+  cleanup_legacy_privacy_logs:
+    name: Purge only affected historical seller-config logs
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 102
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Delete logs for the 11 verified affected workflow runs
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const affectedRuns = [
+              52680099316,
+              52365518670,
+              52242360684,
+              52366160613,
+              52365518488,
+              52242892193,
+              52242360709,
+              52229153005,
+              52228680034,
+              52224389966,
+              52206347748
+            ];
+            for (const run_id of affectedRuns) {
+              try {
+                const response = await github.request(
+                  "DELETE /repos/{owner}/{repo}/actions/runs/{run_id}/logs",
+                  { owner: context.repo.owner, repo: context.repo.repo, run_id }
+                );
+                if (response.status !== 204) {
+                  throw new Error("Unexpected log-cleanup status for run " + run_id + ": " + response.status);
+                }
+                core.info("Removed historical workflow logs for run " + run_id + ".");
+              } catch (error) {
+                if (error.status === 404) {
+                  core.info("No workflow logs remain for run " + run_id + ".");
+                  continue;
+                }
+                throw error;
+              }
+            }

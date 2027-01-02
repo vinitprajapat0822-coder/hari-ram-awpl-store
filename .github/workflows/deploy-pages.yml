@@ -18,6 +18,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -58,6 +59,9 @@ jobs:
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run build
+
+      - name: Verify root Pages export is Next.js HTML, never a README fallback
+        run: node scripts/check-pages-export.cjs ./out
 
       - name: Persist generated catalogue WebP galleries
         if: github.event_name == 'push'
@@ -156,8 +160,6 @@ jobs:
           test "${count}" -ge 148
 
       - name: Verify exported feature bundles and privacy
-        env:
-          SELLER_DESTINATION: ${{ vars[format('{0}_{1}_{2}_{3}_{4}', 'NEXT', 'PUBLIC', 'SELLER', 'WHATSAPP', 'NUMBER')] }}
         shell: bash
         run: |
           set -euo pipefail
@@ -167,9 +169,20 @@ jobs:
           grep -q 'home-hero-carousel' ./out/index.html
           grep -R -q 'app-update-banner' ./out/_next/static/chunks
           grep -R -q 'order-open-map' ./out/_next/static/chunks
-          echo "::add-mask::${SELLER_DESTINATION}"
           node scripts/verify-offline-catalogue.cjs ./out/android-offline/offline-catalog.json
           node scripts/check-export-privacy.cjs ./out
+
+      - name: Recheck root Pages export and showcase cutouts immediately before artifact upload
+        run: |
+          node scripts/check-pages-export.cjs ./out
+          test -s ./out/index.html
+          test -d ./out/_next/static
+          for asset in \
+            products/awpl-herbal-hairdoc/image-01-1024.webp \
+            products/awpl-oral-dentodoc/image-01-1024.webp \
+            products/awpl-jeeveda-rice-bran-oil-2l/image-01-1024.webp; do
+            test -s "./out/$asset"
+          done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -178,6 +191,7 @@ jobs:
           include-hidden-files: true
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -195,10 +209,11 @@ jobs:
         run: |
           set -euo pipefail
           base_url="https://vinitprajapat0822-coder.github.io/hari-ram-awpl-store"
+          cache_headers=(--header 'Cache-Control: no-cache, no-store, max-age=0' --header 'Pragma: no-cache')
 
           version_status="000"
           for attempt in {1..12}; do
-            version_status="$(curl --silent --show-error --output /tmp/live-app-version.json --write-out '%{http_code}' "$base_url/app-version.json" 2>/dev/null || true)"
+            version_status="$(curl --silent --show-error --header 'Cache-Control: no-cache, no-store, max-age=0' --header 'Pragma: no-cache' --output /tmp/live-app-version.json --write-out '%{http_code}' "$base_url/app-version.json?cache_bust=${GITHUB_SHA}" 2>/dev/null || true)"
             if [[ "$version_status" == "200" ]]; then
               break
             fi
@@ -208,7 +223,7 @@ jobs:
           test "$version_status" = "200"
           offline_status="000"
           for attempt in {1..12}; do
-            offline_status="$(curl --silent --show-error --output /tmp/live-offline.html --write-out '%{http_code}' "$base_url/offline.html" 2>/dev/null || true)"
+            offline_status="$(curl --silent --show-error "${cache_headers[@]}" --output /tmp/live-offline.html --write-out '%{http_code}' "$base_url/offline.html?cache_bust=${GITHUB_SHA}" 2>/dev/null || true)"
             if [[ "$offline_status" == "200" ]]; then
               break
             fi
@@ -219,7 +234,7 @@ jobs:
           grep -q 'Browse bundled offline catalogue' /tmp/live-offline.html
           grep -q 'https://localhost/hari-ram-awpl-store/android-offline/offline.html' /tmp/live-offline.html
           for offline_asset in android-offline/offline.html android-offline/offline.js android-offline/offline.css android-offline/offline-catalog.json; do
-            asset_status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$base_url/$offline_asset" 2>/dev/null || true)"
+            asset_status="$(curl --silent --show-error "${cache_headers[@]}" --output /dev/null --write-out '%{http_code}' "$base_url/$offline_asset?cache_bust=${GITHUB_SHA}" 2>/dev/null || true)"
             echo "Published /$offline_asset: HTTP $asset_status"
             test "$asset_status" = "200"
           done
@@ -258,7 +273,7 @@ jobs:
           fi
           expected_apk_sha256="${release_digest#sha256:}"
           apk_file="/tmp/hari-ram-awpl-store-latest.apk"
-          apk_status="$(curl --silent --show-error --location --retry 5 --retry-delay 2 --output "$apk_file" --write-out '%{http_code}' "$apk_url")"
+          apk_status="$(curl --silent --show-error --location --retry 5 --retry-delay 2 --header 'Cache-Control: no-cache, no-store, max-age=0' --header 'Pragma: no-cache' --output "$apk_file" --write-out '%{http_code}' "$apk_url?cache_bust=${GITHUB_SHA}")"
           echo "Published APK: HTTP $apk_status"
           test "$apk_status" = "200"
           apk_size="$(stat -c '%s' "$apk_file")"
@@ -269,15 +284,26 @@ jobs:
           echo "Permanent APK verified: HTTP $apk_status; size $apk_size; SHA-256 $apk_sha256"
           # GitHub Pages/CDN propagation can lag the deployment action by several seconds.
           # Retry transient 404/5xx responses rather than treating a just-published route as absent.
-          home_html="$(curl --fail --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 "$base_url/")"
-          grep -q 'home-hero-carousel' <<< "$home_html"
+          home_status="000"
+          for attempt in {1..12}; do
+            home_status="$(curl --silent --show-error "${cache_headers[@]}" --location --retry 2 --retry-delay 2 --output /tmp/live-home.html --write-out '%{http_code}' "$base_url/?cache_bust=${GITHUB_SHA}" 2>/dev/null || true)"
+            if [[ "$home_status" == "200" ]]; then
+              break
+            fi
+            sleep 5
+          done
+          echo "Published root storefront: HTTP $home_status"
+          test "$home_status" = "200"
+          node scripts/check-pages-export.cjs /tmp/live-home.html
+          home_html="$(cat /tmp/live-home.html)"
 
-          dashboard_status="$(curl --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 --output /dev/null --write-out '%{http_code}' "$base_url/store-dashboard/")"
+          dashboard_status="$(curl --silent --show-error "${cache_headers[@]}" --location --retry 8 --retry-all-errors --retry-delay 5 --output /tmp/live-store-dashboard.html --write-out '%{http_code}' "$base_url/store-dashboard/?cache_bust=${GITHUB_SHA}")"
           echo "Published /store-dashboard/: HTTP $dashboard_status"
           test "$dashboard_status" = "200"
+          test -s /tmp/live-store-dashboard.html
 
           for route in settings help terms privacy licenses; do
-            route_status="$(curl --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 --output /dev/null --write-out '%{http_code}' "$base_url/$route/")"
+            route_status="$(curl --silent --show-error "${cache_headers[@]}" --location --retry 8 --retry-all-errors --retry-delay 5 --output /dev/null --write-out '%{http_code}' "$base_url/$route/?cache_bust=${GITHUB_SHA}")"
             echo "Published /$route/: HTTP $route_status"
             test "$route_status" = "200"
           done
@@ -292,7 +318,7 @@ jobs:
             /*) css_url="$base_url$css_path" ;;
             *) css_url="$base_url/$css_path" ;;
           esac
-          curl --fail --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 --head --header 'Accept-Encoding: br, gzip' "$css_url" > /tmp/deployed-css-headers.txt
+          curl --fail --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 5 --head --header 'Accept-Encoding: br, gzip' "$css_url?cache_bust=${GITHUB_SHA}" > /tmp/deployed-css-headers.txt
           encoding="$(awk 'BEGIN { IGNORECASE=1 } /^content-encoding:/ { gsub("\\r", "", $2); value=tolower($2) } END { print value }' /tmp/deployed-css-headers.txt)"
           if [[ "$encoding" != "gzip" && "$encoding" != "br" ]]; then
             echo "Published CSS compression is missing or unexpected: ${encoding:-identity}"
@@ -301,7 +327,7 @@ jobs:
 
           echo "Published app-version.json: HTTP $version_status"
           echo "Published /store-dashboard/: HTTP $dashboard_status"
-          echo "Published carousel and CSS compression: $encoding"
+          echo "Published carousel, root HTML, cache-busted app-version/APK, and CSS compression: $encoding"
 
       - name: Remove historical Pages build logs with unmasked contact environment
         env:

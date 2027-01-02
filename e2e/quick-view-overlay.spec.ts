@@ -45,6 +45,33 @@ test("catalogue links open an accessible marketplace PDP overlay with pricing, g
   await expect(overlay).toHaveCount(0);
 });
 
+
+
+test("PRICE_REVIEW_REQUIRED remains in catalogue data but is not rendered in the PDP quick-view or detail badge", async ({ page }) => {
+  const reviewProducts = awplProducts.filter((record) => record.status === "PRICE_REVIEW_REQUIRED");
+  expect(reviewProducts).toHaveLength(2);
+  const oil = reviewProducts.find((record) => record.id === "awpl-jeeveda-rice-bran-oil-2l");
+  expect(oil?.status).toBe("PRICE_REVIEW_REQUIRED");
+
+  await page.goto("./");
+  const search = page.getByRole("combobox", { name: "Search products" });
+  await search.fill("JEEVEDA RICE BRAN OIL (2 LTR)");
+  const oilLink = page.locator(".home-product-tile__link").filter({ hasText: "JEEVEDA RICE BRAN OIL (2 LTR)" });
+  await expect(oilLink).toHaveCount(1);
+  await oilLink.click();
+
+  const panel = page.getByTestId("pdp-quick-view-panel");
+  await expect(panel).toBeVisible();
+  await expect(panel.getByTestId("quick-view-product-review-notes")).toHaveCount(0);
+  await expect(panel.getByText(/price review|required before ordering/i)).toHaveCount(0);
+  await expect(panel.getByTestId("quick-view-add-to-cart")).toBeDisabled();
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("pdp-quick-view-overlay")).toHaveCount(0);
+  await page.goto("./product/awpl-jeeveda-rice-bran-oil-2l/");
+  await expect(page.getByTestId("pdp-product-status-review")).toHaveCount(0);
+});
+
 test("nested gallery lightbox consumes Escape without closing the parent quick-view", async ({ page }) => {
   await page.goto("./");
   await page.locator(".home-product-tile__link").first().click();
@@ -171,6 +198,8 @@ test("offline HTML renders the cached 147-SKU catalogue, held flags and NR marke
     sourceStatus: nrIds.has(record.id) ? "NR_UNVERIFIED" : "CATALOGUE_SNAPSHOT",
   }));
   expect(snapshotProducts).toHaveLength(147);
+  expect(snapshotProducts.filter((record) => record.priceReviewRequired)).toHaveLength(2);
+  expect(snapshotProducts.find((record) => record.id === "awpl-jeeveda-rice-bran-oil-2l")?.priceReviewRequired).toBe(true);
 
   await page.route("**/offline-catalog.json", (route) => route.fulfill({
     status: 200,
@@ -186,7 +215,11 @@ test("offline HTML renders the cached 147-SKU catalogue, held flags and NR marke
   await expect(page.getByText("Source unverified")).toBeVisible();
 
   await search.fill("JEEVEDA RICE BRAN OIL (2 LTR)");
-  await expect(page.getByText("Price review required")).toBeVisible();
+  const oilCard = page.getByTestId("offline-product-list").locator(".product-card").filter({ hasText: "JEEVEDA RICE BRAN OIL (2 LTR)" });
+  await expect(oilCard).toBeVisible();
+  await expect(oilCard.getByText("Price review required")).toHaveCount(0);
+  await expect(oilCard.locator(".product-price")).toContainText("MRP ₹699");
+  await expect(oilCard.locator(".product-price")).toContainText("₹671");
 
   const heldPanel = page.getByTestId("offline-held-categories");
   await expect(heldPanel.getByText("Wellness")).toBeVisible();
