@@ -158,11 +158,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           : 0;
         const scrollingElement = document.scrollingElement ?? document.documentElement;
         const targetY = Math.max(0, scrollingElement.scrollTop + delta);
-        // Assigning scrollTop applies the correction synchronously. Do not
-        // call window.scrollTo here: the site's global smooth-scroll rule may
-        // already be restored during the final post-paint correction, which
-        // would animate this write and expose an intermediate displaced anchor.
+        // Write only to the browser's actual document scroll root. Writing to
+        // body as well can create a second scroll offset when body overflow is
+        // auto, which compounds the correction after horizontal clipping.
         scrollingElement.scrollTop = targetY;
+        window.scrollTo(0, targetY);
       };
 
       const keepAnchorStable = () => {
@@ -186,18 +186,22 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         }
 
         restoreVisualAnchor();
-        // Keep native scroll anchoring disabled for this route after a
-        // language change. Chromium otherwise compensates for the translated
-        // layout after our manual anchor restore and shifts the viewport again.
-        // The pathname effect restores the user's original overflow-anchor
-        // styles on the next route navigation.
         const previousAnchor = pendingOverflowAnchor.current;
         if (previousAnchor) {
+          document.documentElement.style.overflowAnchor = previousAnchor.root;
+          document.body.style.overflowAnchor = previousAnchor.body;
           document.documentElement.style.scrollBehavior = previousAnchor.scrollBehavior;
+          pendingOverflowAnchor.current = null;
         }
-        restoreVisualAnchor();
-        pendingScrollRestore.current = null;
-        delete document.documentElement.dataset.languageScrollRestoring;
+        // Chromium may apply its native scroll-anchor compensation at the
+        // paint following overflow-anchor restoration. Reapply the visual
+        // anchor after that paint, then release the pending snapshot.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (pendingScrollRestore.current !== snapshot) return;
+          restoreVisualAnchor();
+          pendingScrollRestore.current = null;
+          delete document.documentElement.dataset.languageScrollRestoring;
+        }));
       };
 
       // Correct once immediately from the committed translated layout, so the
