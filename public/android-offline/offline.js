@@ -36,7 +36,6 @@
       appendText(details, "p", "meta", [product.category, product.packSize].filter(Boolean).join(" · "));
       const flags = appendText(details, "div", "product-flags", "");
       if (product.heldCategory) appendText(flags, "span", "flag held", "Held — not orderable");
-      if (product.priceReviewRequired) appendText(flags, "span", "flag review", "Price review required");
       if (product.sourceStatus === "NR_UNVERIFIED") appendText(flags, "span", "flag review", "Source unverified");
       if (product.status !== "VERIFIED" && !product.heldCategory && !product.priceReviewRequired) {
         appendText(flags, "span", "flag", "Details not verified");

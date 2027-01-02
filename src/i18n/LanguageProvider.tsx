@@ -56,6 +56,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       pendingOverflowAnchor.current = null;
     }
     pendingScrollRestore.current = null;
+    delete document.documentElement.dataset.languageScrollRestoring;
   }, [pathname]);
 
   useEffect(() => {
@@ -87,6 +88,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const setLang = useCallback((next: Language) => {
     try { window.localStorage.setItem("hr-language-mode", "manual"); } catch { /* In-memory language still works. */ }
     if (next === lang) return;
+    document.documentElement.dataset.languageScrollRestoring = "true";
     const scrollY = window.scrollY;
     if (!pendingOverflowAnchor.current) {
       pendingOverflowAnchor.current = {
@@ -160,7 +162,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         // body as well can create a second scroll offset when body overflow is
         // auto, which compounds the correction after horizontal clipping.
         scrollingElement.scrollTop = targetY;
-        window.scrollTo({ left: 0, top: targetY, behavior: "instant" });
+        window.scrollTo(0, targetY);
       };
 
       const keepAnchorStable = () => {
@@ -198,6 +200,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           if (pendingScrollRestore.current !== snapshot) return;
           restoreVisualAnchor();
           pendingScrollRestore.current = null;
+          delete document.documentElement.dataset.languageScrollRestoring;
         }));
       };
 

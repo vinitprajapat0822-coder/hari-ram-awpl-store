@@ -184,11 +184,11 @@ export default function ProductDetailClient({ product }: Props) {
                   <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/15 bg-emerald-200/[0.06] px-2.5 py-1.5 text-[9px] font-bold text-emerald-100/75">
                     <Check size={11} aria-hidden="true" /> {t("productVerifiedStatus")}
                   </span>
-                ) : (
-                  <span className="rounded-full border border-amber-200/15 bg-amber-200/[0.06] px-2.5 py-1.5 text-[9px] font-bold text-amber-100/80">
+                ) : product.status !== "PRICE_REVIEW_REQUIRED" ? (
+                  <span data-testid="pdp-product-status-review" className="rounded-full border border-amber-200/15 bg-amber-200/[0.06] px-2.5 py-1.5 text-[9px] font-bold text-amber-100/80">
                     {t("productDetailsReview")}
                   </span>
-                )}
+                ) : null}
                 {product.translationStatus === "pending" && (
                   <span className="rounded-full border border-amber-200/20 bg-amber-200/[0.07] px-2.5 py-1.5 text-[9px] font-bold text-amber-100/90">
                     {t("translationPending")}
