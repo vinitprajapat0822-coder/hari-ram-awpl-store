@@ -36,5 +36,5 @@ The Android status bar, navigation bar, splash background, and native window bac
 - The wrapper loads only the HTTPS GitHub Pages URL; cleartext HTTP is disabled.
 - The APK does not contain a copy of the website bundle. It requires an internet connection to load the live storefront.
 - Do not put seller phone numbers, seller-authorised WhatsApp destinations, sourcing-store identifiers, outlet addresses/coordinates, or private credentials in this wrapper configuration or build logs.
-- `NEXT_PUBLIC_SELLER_WHATSAPP_NUMBER` is a public client-build variable, not a secret. Its configured value must remain out of visible phone text, source files, docs, and logs; the WhatsApp destination is still discoverable from the generated `wa.me` link by design.
+- The seller-authorised WhatsApp destination is supplied through deployment configuration only. Keep its setting name and value out of source files, public documentation, logs, visible UI text, and compiled public assets; do not expose it in wrapper configuration or generated client bundles.
 - Demo store coordinates are illustrative mock data, not sourcing-store locations. The actual Sikar outlet address and coordinates remain unpublished pending owner confirmation.
