@@ -38,6 +38,7 @@ const nrUnverified = new Set([
 ]);
 const expectedReviewFlags = [
   "awpl-jeeveda-mutton-masala",
+  "awpl-jeeveda-rice-bran-oil-2l",
 ].sort();
 
 async function main(): Promise<void> {
