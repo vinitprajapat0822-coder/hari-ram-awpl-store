@@ -78,17 +78,6 @@ jobs:
           NEXT_PUBLIC_BUILD_COMMIT: ${{ github.sha }}
         run: npm run build
 
-      - name: Mask seller destination before privacy checks
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const destination = ${{ toJSON(vars[format('{0}_{1}_{2}_{3}_{4}', 'NEXT', 'PUBLIC', 'SELLER', 'WHATSAPP', 'NUMBER')]) }};
-            if (typeof destination !== "string" || destination.replace(/\\D/g, "").length < 10) {
-              throw new Error("Seller destination Actions variable is missing or invalid.");
-            }
-            core.setSecret(destination);
-            core.exportVariable("SELLER_DESTINATION", destination);
-
       - name: Verify exported static privacy and catalogue invariants
         shell: bash
         run: |

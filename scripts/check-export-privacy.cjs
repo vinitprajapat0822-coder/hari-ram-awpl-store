@@ -5,8 +5,8 @@ const root = path.resolve(process.argv[2] ?? "out");
 const nextRoot = path.join(root, "_next");
 const destination = String(process.env.SELLER_DESTINATION ?? "").replace(/[^0-9]/g, "");
 
-if (!/^[1-9][0-9]{9,14}$/.test(destination)) {
-  throw new Error("SELLER_DESTINATION must be a valid CI-only privacy-scan input.");
+if (destination && !/^[1-9][0-9]{9,14}$/.test(destination)) {
+  throw new Error("Optional SELLER_DESTINATION scan input is invalid.");
 }
 if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
   throw new Error("Static export directory does not exist.");
@@ -32,7 +32,7 @@ if (nextFiles.length === 0) {
 
 const protectedName = ["Kamla", "Wellness", "Center", "Sikar"].join(" ");
 const privateMarkers = [
-  destination,
+  ...(destination ? [destination] : []),
   protectedName,
   ["NEXT", "PUBLIC", "SELLER", "WHATSAPP", "NUMBER"].join("_"),
   ["source", "Store"].join(""),
@@ -52,7 +52,10 @@ for (const file of files) {
     contents.toLowerCase().includes(marker.toLowerCase())
       || normalizedContents.includes(normalizedMarkers[index]),
   );
-  if (matchIndex !== -1) {
+  const indianPhonePattern = /(?<![0-9])(?:\\+?91[\\s().-]*)?[6-9](?:[\\s().-]*[0-9]){9}(?![0-9])/g;
+  const phoneMatch = indianPhonePattern.test(contents);
+  indianPhonePattern.lastIndex = 0;
+  if (matchIndex !== -1 || phoneMatch) {
     console.error("Privacy scan failed: protected seller/source content found in " + path.relative(root, file) + ".");
     failures += 1;
   }
