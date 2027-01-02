@@ -2204,9 +2204,10 @@ small, .text-small { font-size: .875rem; line-height: 1.5; }
     linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018)),
     #10251e;
   box-shadow: 0 18px 42px -30px rgba(0,0,0,.88), inset 0 1px 0 rgba(255,255,255,.1);
-  content-visibility: auto;
+  /* Keep the three-panel section in normal layout: an intrinsic-size
+     placeholder expands when scrolled into view and shifts the document
+     scroll offset before interactions such as the language toggle. */
   contain: layout paint style;
-  contain-intrinsic-size: auto 620px;
 }
 .awpl-scroll-assembly__header { max-width: 680px; margin: 0 auto 15px; text-align: center; }
 .awpl-scroll-assembly__eyebrow { color: #dfbd73; font-size: 9px; font-weight: 900; letter-spacing: .17em; }
