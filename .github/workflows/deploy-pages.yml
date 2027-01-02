@@ -159,9 +159,18 @@ jobs:
           echo "Exported product detail pages: ${count}"
           test "${count}" -ge 148
 
+      - name: Mask seller destination before privacy checks
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const destination = ${{ toJSON(vars[format('{0}_{1}_{2}_{3}_{4}', 'NEXT', 'PUBLIC', 'SELLER', 'WHATSAPP', 'NUMBER')]) }};
+            if (typeof destination !== "string" || destination.replace(/\\D/g, "").length < 10) {
+              throw new Error("Seller destination Actions variable is missing or invalid.");
+            }
+            core.setSecret(destination);
+            core.exportVariable("SELLER_DESTINATION", destination);
+
       - name: Verify exported feature bundles and privacy
-        env:
-          SELLER_DESTINATION: ${{ vars[format('{0}_{1}_{2}_{3}_{4}', 'NEXT', 'PUBLIC', 'SELLER', 'WHATSAPP', 'NUMBER')] }}
         shell: bash
         run: |
           set -euo pipefail
@@ -171,7 +180,6 @@ jobs:
           grep -q 'home-hero-carousel' ./out/index.html
           grep -R -q 'app-update-banner' ./out/_next/static/chunks
           grep -R -q 'order-open-map' ./out/_next/static/chunks
-          echo "::add-mask::${SELLER_DESTINATION}"
           node scripts/verify-offline-catalogue.cjs ./out/android-offline/offline-catalog.json
           node scripts/check-export-privacy.cjs ./out
 
